@@ -1,0 +1,584 @@
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls .wide { grid-column: 1 / -1; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select, .controls textarea { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; font-family: inherit; }
+  .controls input:focus, .controls select:focus, .controls textarea:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .btn { display: inline-block; padding: 11px 20px; font-size: 16px; font-weight: 700; border-radius: 10px; border: 1.5px solid #14532d; cursor: pointer; font-family: inherit; }
+  .btn.primary { background: #14532d; color: #fff; }
+  .btn.primary:hover { background: #1b6b3a; }
+  .btn.ghost { background: #fff; color: #14532d; }
+  .btn.small { padding: 7px 12px; font-size: 14px; margin-top: 8px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .logo-box { border: 1.5px dashed #b9c9b9; border-radius: 9px; padding: 12px; min-height: 58px; display: flex; align-items: center; }
+  .logo-box img { max-height: 64px; max-width: 220px; }
+  .due-box { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 9px; padding: 10px 12px; font-size: 20px; font-weight: 800; color: #14532d; }
+  .items-head, .item-row { display: grid; grid-template-columns: 1fr 76px 110px 120px 84px; gap: 10px; align-items: center; }
+  .items-head { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: #14532d; padding: 6px 2px; }
+  .items-head .num, .item-row .num { text-align: right; }
+  .item-row { margin-bottom: 10px; }
+  .item-row input { width: 100%; padding: 10px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; font-family: inherit; }
+  .item-row input:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .it-amount { font-weight: 700; color: #14532d; }
+  .item-row .btn.small { margin-top: 0; }
+  .inv-sheet { background: #fff; border: 1px solid #dce5dc; border-radius: 10px; padding: 28px; }
+  .inv-top { display: flex; justify-content: space-between; gap: 24px; border-bottom: 3px solid #14532d; padding-bottom: 16px; flex-wrap: wrap; }
+  .inv-logo { max-height: 70px; max-width: 220px; display: block; margin-bottom: 8px; }
+  .inv-bizname { font-size: 22px; font-weight: 800; color: #14532d; }
+  .inv-meta { text-align: right; }
+  .inv-title { font-size: 30px; font-weight: 800; color: #14532d; letter-spacing: 2px; }
+  .inv-small { font-size: 13px; color: #4b5b4b; }
+  .inv-billto { margin: 22px 0; }
+  .inv-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #14532d; }
+  .inv-client { font-size: 17px; font-weight: 700; }
+  .inv-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .inv-table th { background: #14532d; color: #fff; text-align: left; padding: 9px 10px; }
+  .inv-table td { padding: 9px 10px; border-bottom: 1px solid #e6eee6; }
+  .inv-table th.num, .inv-table td.num, .inv-totals td.num { text-align: right; }
+  .inv-totals { margin: 16px 0 0 auto; width: 300px; max-width: 100%; border-collapse: collapse; font-size: 15px; }
+  .inv-totals td { padding: 6px 10px; }
+  .inv-totals .grand td { font-weight: 800; border-top: 2px solid #14532d; }
+  .inv-totals .due td { color: #14532d; font-size: 17px; }
+  .inv-foot { margin-top: 24px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .controls { grid-template-columns: 1fr; }
+    .items-head { display: none; }
+    .item-row { grid-template-columns: 1fr 64px 92px; }
+    .item-row .it-desc { grid-column: 1 / -1; }
+    .inv-sheet { padding: 18px; }
+    .inv-meta { text-align: left; }
+  }
+  @media print {
+    body { background: #fff; }
+    body * { visibility: hidden; }
+    #invoicePreview, #invoicePreview * { visibility: visible; }
+    #invoicePreview { position: absolute; left: 0; top: 0; width: 100%; }
+    .inv-sheet { border: none; border-radius: 0; }
+  }
+</style>
+<div class="wrap">
+
+<p class="sub">Create a professional invoice and download it as a PDF - <strong>unlimited invoices, completely free, no signup</strong>. Add your logo, line items, tax and discount, watch the live preview, then download. Everything runs in your browser: your business and client details are never uploaded anywhere.</p>
+
+<div class="card">
+  <h2 style="margin-top:0">Your details</h2>
+  <div class="controls">
+    <div>
+      <label for="bizName">Business name</label>
+      <input type="text" id="bizName" placeholder="Your Business" autocomplete="organization">
+    </div>
+    <div>
+      <label for="bizEmail">Business email</label>
+      <input type="email" id="bizEmail" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="wide">
+      <label for="bizAddress">Business address</label>
+      <textarea id="bizAddress" rows="2" placeholder="Street, city, country"></textarea>
+    </div>
+    <div>
+      <label for="logoFile">Logo (optional)</label>
+      <input type="file" id="logoFile" accept="image/*">
+      <p class="note">Shown on the invoice. The image stays on your device - it is never uploaded.</p>
+    </div>
+    <div>
+      <label>Logo preview</label>
+      <div class="logo-box"><img id="logoPreview" alt="Your logo preview" style="display:none"><span id="logoEmpty" class="note">No logo chosen</span></div>
+      <button type="button" class="btn small ghost" id="removeLogo" style="display:none">Remove logo</button>
+    </div>
+  </div>
+
+  <h2>Client and invoice</h2>
+  <div class="controls">
+    <div>
+      <label for="clientName">Client name</label>
+      <input type="text" id="clientName" placeholder="Client or company name">
+    </div>
+    <div>
+      <label for="clientEmail">Client email (optional)</label>
+      <input type="email" id="clientEmail" placeholder="client@example.com">
+    </div>
+    <div class="wide">
+      <label for="clientAddress">Client address</label>
+      <textarea id="clientAddress" rows="2" placeholder="Street, city, country"></textarea>
+    </div>
+    <div>
+      <label for="invNumber">Invoice number</label>
+      <input type="text" id="invNumber" value="INV-001">
+    </div>
+    <div>
+      <label for="currency">Currency</label>
+      <select id="currency">
+        <option value="USD" selected>USD - US Dollar</option>
+        <option value="EUR">EUR - Euro</option>
+        <option value="GBP">GBP - British Pound</option>
+        <option value="PKR">PKR - Pakistani Rupee</option>
+        <option value="INR">INR - Indian Rupee</option>
+        <option value="AED">AED - UAE Dirham</option>
+        <option value="CAD">CAD - Canadian Dollar</option>
+        <option value="AUD">AUD - Australian Dollar</option>
+        <option value="SAR">SAR - Saudi Riyal</option>
+        <option value="QAR">QAR - Qatari Riyal</option>
+        <option value="BDT">BDT - Bangladeshi Taka</option>
+        <option value="NPR">NPR - Nepalese Rupee</option>
+        <option value="LKR">LKR - Sri Lankan Rupee</option>
+        <option value="ZAR">ZAR - South African Rand</option>
+        <option value="CHF">CHF - Swiss Franc</option>
+        <option value="SGD">SGD - Singapore Dollar</option>
+        <option value="NZD">NZD - New Zealand Dollar</option>
+      </select>
+    </div>
+    <div>
+      <label for="invDate">Invoice date</label>
+      <input type="date" id="invDate">
+    </div>
+    <div>
+      <label for="dueDate">Due date</label>
+      <input type="date" id="dueDate">
+    </div>
+  </div>
+
+  <h2>Items</h2>
+  <div class="items-head"><span>Description</span><span>Qty</span><span>Rate</span><span class="num">Amount</span><span></span></div>
+  <div id="items"></div>
+  <button type="button" class="btn ghost" id="addItem">+ Add item</button>
+
+  <div class="controls" style="margin-top:18px">
+    <div>
+      <label for="discountPct">Discount (%)</label>
+      <input type="number" id="discountPct" min="0" max="100" step="any" value="0">
+      <p class="note">Taken off the subtotal first.</p>
+    </div>
+    <div>
+      <label for="taxPct">Tax (%)</label>
+      <input type="number" id="taxPct" min="0" max="100" step="any" value="0">
+      <p class="note">Charged on the amount after discount. Enter your local rate, for example VAT, GST or sales tax.</p>
+    </div>
+    <div>
+      <label for="amountPaid">Amount already paid</label>
+      <input type="number" id="amountPaid" min="0" step="any" value="0">
+      <p class="note">Leave 0 if nothing has been paid yet.</p>
+    </div>
+    <div>
+      <label>Amount due</label>
+      <div class="due-box" id="dueBox">-</div>
+    </div>
+    <div class="wide">
+      <label for="payDetails">Payment details</label>
+      <textarea id="payDetails" rows="2" placeholder="Bank name, account number / IBAN, PayPal email, etc."></textarea>
+    </div>
+    <div class="wide">
+      <label for="notes">Notes</label>
+      <textarea id="notes" rows="2" placeholder="Thank you for your business. Payment due within 14 days."></textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn primary" id="downloadPdf">Download PDF</button>
+    <button type="button" class="btn ghost" id="clearAll">Clear / start over</button>
+  </div>
+  <p class="note" id="statusNote">Download opens a print window with only your invoice - choose "Save as PDF" as the destination. Your draft is auto-saved in this browser on this device (localStorage) so you can come back and finish it; it is never sent to a server. Clearing your browser data deletes the draft, so keep the downloaded PDF as your record.</p>
+</div>
+
+<div class="card preview-card">
+  <h2 style="margin-top:0" class="no-print">Live preview</h2>
+  <div id="invoicePreview"></div>
+</div>
+
+<h2>How the totals are worked out</h2>
+<p>Each line amount is quantity x rate, rounded to the nearest cent. The <strong>subtotal</strong> is the sum of the lines. The <strong>discount</strong> percentage comes off the subtotal first, then the <strong>tax</strong> percentage is charged on the discounted amount. The <strong>total</strong> is the discounted amount plus tax, and the <strong>amount due</strong> is the total minus anything already paid (never below zero).</p>
+<p><strong>Worked example:</strong> 2 x USD 500.00 plus 1 x USD 250.00 gives a subtotal of USD 1,250.00. A 10% discount takes off USD 125.00, leaving USD 1,125.00. Tax at 8% on that is USD 90.00, so the total and amount due are USD 1,215.00.</p>
+<p>There is no limit on invoices or clients here, and no account to create. For comparison, FreshBooks Lite - a popular invoicing and accounting service - lists at USD 23 a month and covers up to 5 billable clients; tools like that also add bookkeeping, online card payments and automatic reminders, which this free generator does not do. If you just need a clean invoice PDF, this page is enough.</p>
+
+<div class="warn"><strong>Please check before you send:</strong> this is an invoice maker, not accounting software. Tax rules vary by country, state and what you sell, so confirm the tax rate and whether tax should apply before or after a discount where you are. Always re-check totals, dates and your payment details on the preview - the tool applies the numbers you enter and cannot verify them.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>Is this invoice generator really free and unlimited?</strong><br>Yes. Create as many invoices for as many clients as you like, with logo, tax and discount included. There is no signup, no email required and no watermark.</p>
+  <p><strong>How do I download the invoice as a PDF?</strong><br>Fill in the form, check the live preview, then press Download PDF. A print window opens showing only the invoice - choose "Save as PDF" as the destination and save the file. You can also print it on paper from the same window.</p>
+  <p><strong>Is my business and client data uploaded anywhere?</strong><br>No. Everything runs in your browser. Your draft is saved only in this browser on this device (localStorage on this site) so you can return to it, and your logo never leaves your device. Use Clear / start over to wipe the saved draft.</p>
+  <p><strong>How are discount and tax calculated?</strong><br>Discount comes off the subtotal first, then tax is charged on the discounted amount. Example: subtotal USD 1,250.00, 10% discount leaves USD 1,125.00, 8% tax adds USD 90.00, total USD 1,215.00. Check your local rules, as some places tax the full amount.</p>
+  <p><strong>Can I invoice in PKR, INR, AED or other currencies?</strong><br>Yes - pick from USD, EUR, GBP, PKR, INR, AED and more in the currency menu. The currency is a label and number format only; the tool does not convert exchange rates, so enter amounts in the currency you are billing.</p>
+  <p><strong>Can clients pay me through this tool?</strong><br>No. It creates the invoice document only - no online payments, reminders, recurring invoices or bookkeeping. Put your bank, IBAN or PayPal details in the Payment details box so the client knows how to pay you.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/invoice-generator.html">Invoice Generator</a> - create unlimited free PDF invoices with logo, tax and discount, no signup.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/compound-interest-calculator-with.html">Compound Interest Calculator with Withdrawals</a> - see how long your savings last while you take money out each month.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> - weighted, unweighted and cumulative GPA from your classes.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/52-week-savings-challenge-calculator.html">52-Week Savings Challenge Calculator 2027</a> - save $1,378 in a year, one week at a time.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split your pay into needs, wants and savings.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - compare your weekly grocery spending with the USDA benchmark.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/100-envelope-challenge-calculator.html">100 Envelope Challenge Calculator</a> - save $5,050, one envelope at a time.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/copyright-match-tool.html">Copyright Match Tool</a> - compare two texts and find matching sentences and phrases.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate your monthly mortgage payment and total cost.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/final-grade-calculator.html">Final Grade Calculator</a> - find the exam score you need to reach your target grade.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/tip-calculator.html">Tip Calculator</a> - work out the tip, split the bill and round the total up.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/age-calculator.html">Age Calculator</a> - find your exact age in years, months and days.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/password-generator.html">Password Generator</a> - create a strong random password in one click.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - find how much to save for 3 to 6 months of expenses.</p>
+</div>
+
+</div>
+
+<noscript>
+<p><strong>Without JavaScript:</strong> work out each line as quantity x rate, add the lines for the subtotal, take the discount percentage off the subtotal, then add tax on the discounted amount. Example: subtotal USD 1,250.00 with 10% discount leaves USD 1,125.00; 8% tax adds USD 90.00; total USD 1,215.00. Enable JavaScript to build and download the PDF invoice.</p>
+</noscript>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var DRAFT_KEY = 'mydailytoolbox-invoice-draft-v1';
+  var LOGO_KEY = 'mydailytoolbox-invoice-logo-v1';
+  var logoData = '';
+
+  // MATH START
+  function computeTotals(items, discountPct, taxPct, amountPaid) {
+    function clampPct(p) { p = parseFloat(p); if (isNaN(p) || p < 0) { return 0; } if (p > 100) { return 100; } return p; }
+    var lines = [];
+    var subtotalCents = 0;
+    (items || []).forEach(function (it) {
+      var qty = parseFloat(it.qty); if (isNaN(qty) || qty < 0) { qty = 0; }
+      var rate = parseFloat(it.rate); if (isNaN(rate) || rate < 0) { rate = 0; }
+      var cents = Math.round(qty * rate * 100);
+      lines.push(cents / 100);
+      subtotalCents += cents;
+    });
+    var dPct = clampPct(discountPct);
+    var tPct = clampPct(taxPct);
+    var discountCents = Math.round(subtotalCents * dPct / 100);
+    var taxableCents = subtotalCents - discountCents;
+    var taxCents = Math.round(taxableCents * tPct / 100);
+    var totalCents = taxableCents + taxCents;
+    var paid = parseFloat(amountPaid); if (isNaN(paid) || paid < 0) { paid = 0; }
+    var paidCents = Math.round(paid * 100);
+    var dueCents = Math.max(totalCents - paidCents, 0);
+    return {
+      lines: lines,
+      subtotal: subtotalCents / 100,
+      discount: discountCents / 100,
+      taxable: taxableCents / 100,
+      tax: taxCents / 100,
+      total: totalCents / 100,
+      paid: paidCents / 100,
+      due: dueCents / 100,
+      discountPct: dPct,
+      taxPct: tPct
+    };
+  }
+  // MATH END
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function money(code, n) {
+    return code + ' ' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtDate(v) {
+    if (!v) { return ''; }
+    var p = v.split('-');
+    if (p.length !== 3) { return v; }
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var m = parseInt(p[1], 10);
+    return parseInt(p[2], 10) + ' ' + (months[m - 1] || p[1]) + ' ' + p[0];
+  }
+  function todayStr(offsetDays) {
+    var d = new Date();
+    d.setDate(d.getDate() + (offsetDays || 0));
+    function pad(x) { return (x < 10 ? '0' : '') + x; }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  var FIELD_IDS = ['bizName', 'bizEmail', 'bizAddress', 'clientName', 'clientEmail', 'clientAddress', 'invNumber', 'currency', 'invDate', 'dueDate', 'discountPct', 'taxPct', 'amountPaid', 'payDetails', 'notes'];
+
+  function readItems() {
+    var rows = document.querySelectorAll('#items .item-row');
+    var items = [];
+    rows.forEach(function (row) {
+      items.push({
+        desc: row.querySelector('.it-desc').value,
+        qty: row.querySelector('.it-qty').value,
+        rate: row.querySelector('.it-rate').value
+      });
+    });
+    return items;
+  }
+
+  function addItemRow(desc, qty, rate) {
+    var row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML =
+      '<input type="text" class="it-desc" placeholder="Description of work or product">' +
+      '<input type="number" class="it-qty" min="0" step="any" aria-label="Quantity">' +
+      '<input type="number" class="it-rate" min="0" step="any" aria-label="Rate">' +
+      '<div class="it-amount num">-</div>' +
+      '<button type="button" class="btn small ghost it-remove" aria-label="Remove item">Remove</button>';
+    row.querySelector('.it-desc').value = desc || '';
+    row.querySelector('.it-qty').value = (qty === undefined || qty === null) ? 1 : qty;
+    row.querySelector('.it-rate').value = (rate === undefined || rate === null) ? 0 : rate;
+    row.querySelector('.it-remove').addEventListener('click', function () {
+      row.parentNode.removeChild(row);
+      if (!document.querySelector('#items .item-row')) { addItemRow('', 1, 0); }
+      render();
+    });
+    row.addEventListener('input', render);
+    $('items').appendChild(row);
+  }
+
+  function collectState() {
+    var state = { items: readItems() };
+    FIELD_IDS.forEach(function (id) { state[id] = $(id).value; });
+    return state;
+  }
+
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collectState())); } catch (e) { /* storage full or blocked: tool still works */ }
+  }
+  function saveLogo() {
+    try {
+      if (logoData) { localStorage.setItem(LOGO_KEY, logoData); }
+      else { localStorage.removeItem(LOGO_KEY); }
+    } catch (e) {
+      $('statusNote').textContent = 'Note: your logo is too large to save in this browser, so it will not be here next visit - it still appears on this invoice and in the PDF. Your draft text is auto-saved in this browser only and never sent to a server.';
+    }
+  }
+
+  function invoiceHTML() {
+    var code = $('currency').value;
+    var items = readItems();
+    var t = computeTotals(items, $('discountPct').value, $('taxPct').value, $('amountPaid').value);
+    var bizName = $('bizName').value.trim() || 'Your Business';
+    var clientName = $('clientName').value.trim() || 'Client name';
+    var rows = '';
+    items.forEach(function (it, i) {
+      var qty = parseFloat(it.qty); if (isNaN(qty)) { qty = 0; }
+      var rate = parseFloat(it.rate); if (isNaN(rate)) { rate = 0; }
+      rows += '<tr><td>' + esc(it.desc || '-') + '</td><td class="num">' + qty + '</td><td class="num">' + money(code, rate) + '</td><td class="num">' + money(code, t.lines[i]) + '</td></tr>';
+    });
+    if (!rows) { rows = '<tr><td colspan="4">No items yet</td></tr>'; }
+    var totals = '<tr><td>Subtotal</td><td class="num">' + money(code, t.subtotal) + '</td></tr>';
+    if (t.discount > 0) {
+      totals += '<tr><td>Discount (' + t.discountPct + '%)</td><td class="num">-' + money(code, t.discount) + '</td></tr>';
+    }
+    if (t.tax > 0 || t.taxPct > 0) {
+      totals += '<tr><td>Tax (' + t.taxPct + '%)</td><td class="num">' + money(code, t.tax) + '</td></tr>';
+    }
+    totals += '<tr class="grand"><td>Total</td><td class="num">' + money(code, t.total) + '</td></tr>';
+    if (t.paid > 0) {
+      totals += '<tr><td>Amount paid</td><td class="num">-' + money(code, t.paid) + '</td></tr>';
+    }
+    totals += '<tr class="grand due"><td>Amount due</td><td class="num">' + money(code, t.due) + '</td></tr>';
+
+    var html = '<div class="inv-sheet">';
+    html += '<div class="inv-top"><div class="inv-biz">';
+    if (logoData) { html += '<img class="inv-logo" src="' + logoData + '" alt="">'; }
+    html += '<div class="inv-bizname">' + esc(bizName) + '</div>';
+    if ($('bizAddress').value.trim()) { html += '<div class="inv-small">' + esc($('bizAddress').value.trim()).replace(/\n/g, '<br>') + '</div>'; }
+    if ($('bizEmail').value.trim()) { html += '<div class="inv-small">' + esc($('bizEmail').value.trim()) + '</div>'; }
+    html += '</div><div class="inv-meta"><div class="inv-title">INVOICE</div>';
+    html += '<div class="inv-small">Invoice no: <strong>' + esc($('invNumber').value.trim() || '-') + '</strong></div>';
+    if ($('invDate').value) { html += '<div class="inv-small">Date: ' + esc(fmtDate($('invDate').value)) + '</div>'; }
+    if ($('dueDate').value) { html += '<div class="inv-small">Due date: ' + esc(fmtDate($('dueDate').value)) + '</div>'; }
+    html += '</div></div>';
+    html += '<div class="inv-billto"><div class="inv-label">Bill to</div><div class="inv-client">' + esc(clientName) + '</div>';
+    if ($('clientAddress').value.trim()) { html += '<div class="inv-small">' + esc($('clientAddress').value.trim()).replace(/\n/g, '<br>') + '</div>'; }
+    if ($('clientEmail').value.trim()) { html += '<div class="inv-small">' + esc($('clientEmail').value.trim()) + '</div>'; }
+    html += '</div>';
+    html += '<table class="inv-table"><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    html += '<table class="inv-totals"><tbody>' + totals + '</tbody></table>';
+    if ($('payDetails').value.trim()) {
+      html += '<div class="inv-foot"><div class="inv-label">Payment details</div><div class="inv-small">' + esc($('payDetails').value.trim()).replace(/\n/g, '<br>') + '</div></div>';
+    }
+    if ($('notes').value.trim()) {
+      html += '<div class="inv-foot"><div class="inv-label">Notes</div><div class="inv-small">' + esc($('notes').value.trim()).replace(/\n/g, '<br>') + '</div></div>';
+    }
+    html += '</div>';
+    return { html: html, totals: t, code: code };
+  }
+
+  function render() {
+    var inv = invoiceHTML();
+    $('invoicePreview').innerHTML = inv.html;
+    $('dueBox').textContent = money(inv.code, inv.totals.due);
+    var rows = document.querySelectorAll('#items .item-row');
+    rows.forEach(function (row, i) {
+      row.querySelector('.it-amount').textContent = money(inv.code, inv.totals.lines[i] || 0);
+    });
+    saveDraft();
+  }
+
+  function setLogo(data) {
+    logoData = data || '';
+    if (logoData) {
+      $('logoPreview').src = logoData;
+      $('logoPreview').style.display = 'block';
+      $('logoEmpty').style.display = 'none';
+      $('removeLogo').style.display = 'inline-block';
+    } else {
+      $('logoPreview').removeAttribute('src');
+      $('logoPreview').style.display = 'none';
+      $('logoEmpty').style.display = 'inline';
+      $('removeLogo').style.display = 'none';
+      $('logoFile').value = '';
+    }
+  }
+
+  $('logoFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) { return; }
+    if (f.type.indexOf('image/') !== 0) {
+      $('statusNote').textContent = 'That file is not an image. Please choose a PNG or JPG logo.';
+      this.value = '';
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () { setLogo(reader.result); saveLogo(); render(); };
+    reader.readAsDataURL(f);
+  });
+  $('removeLogo').addEventListener('click', function () { setLogo(''); saveLogo(); render(); });
+  $('addItem').addEventListener('click', function () { addItemRow('', 1, 0); render(); });
+
+  $('downloadPdf').addEventListener('click', function () {
+    var inv = invoiceHTML();
+    var num = ($('invNumber').value.trim() || 'invoice').replace(/[^A-Za-z0-9_-]/g, '-');
+    var css = 'body{font-family:Arial,Helvetica,sans-serif;color:#1c2b1c;margin:40px;line-height:1.5}' +
+      '.inv-top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #14532d;padding-bottom:16px}' +
+      '.inv-logo{max-height:70px;max-width:220px;display:block;margin-bottom:8px}' +
+      '.inv-bizname{font-size:22px;font-weight:800;color:#14532d}' +
+      '.inv-meta{text-align:right}.inv-title{font-size:30px;font-weight:800;color:#14532d;letter-spacing:2px}' +
+      '.inv-small{font-size:13px;color:#444}.inv-billto{margin:22px 0}' +
+      '.inv-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#14532d}' +
+      '.inv-client{font-size:17px;font-weight:700}' +
+      'table{border-collapse:collapse}.inv-table{width:100%;font-size:14px}' +
+      '.inv-table th{background:#14532d;color:#fff;text-align:left;padding:9px 10px}' +
+      '.inv-table td{padding:9px 10px;border-bottom:1px solid #e2e8e2}' +
+      '.num{text-align:right}.inv-totals{margin:16px 0 0 auto;width:300px;font-size:14px}' +
+      '.inv-totals td{padding:6px 10px}.inv-totals .grand td{font-weight:800;border-top:2px solid #14532d}' +
+      '.inv-totals .due td{color:#14532d;font-size:17px}.inv-foot{margin-top:24px}' +
+      '@page{margin:15mm}';
+    var doc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Invoice-' + esc(num) + '</title><style>' + css + '</style></head><body>' + inv.html + '</body></html>';
+    var w = window.open('', '_blank');
+    if (!w) {
+      $('statusNote').textContent = 'Your browser blocked the print window, so the print dialog will open on this page instead - choose "Save as PDF". Only the invoice preview is included.';
+      window.print();
+      return;
+    }
+    w.document.open();
+    w.document.write(doc);
+    w.document.close();
+    w.focus();
+    setTimeout(function () { w.print(); }, 350);
+  });
+
+  $('clearAll').addEventListener('click', function () {
+    try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(LOGO_KEY); } catch (e) {}
+    FIELD_IDS.forEach(function (id) { $(id).value = ''; });
+    $('invNumber').value = 'INV-001';
+    $('currency').value = 'USD';
+    $('discountPct').value = 0;
+    $('taxPct').value = 0;
+    $('amountPaid').value = 0;
+    $('invDate').value = todayStr(0);
+    $('dueDate').value = todayStr(14);
+    $('items').innerHTML = '';
+    addItemRow('', 1, 0);
+    setLogo('');
+    render();
+    $('statusNote').textContent = 'Cleared. Your old draft and logo were removed from this browser. A fresh empty invoice is ready.';
+  });
+
+  FIELD_IDS.forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  // Restore draft if one exists, otherwise start with a small example.
+  var restored = false;
+  try {
+    var raw = localStorage.getItem(DRAFT_KEY);
+    if (raw) {
+      var state = JSON.parse(raw);
+      FIELD_IDS.forEach(function (id) { if (state[id] !== undefined) { $(id).value = state[id]; } });
+      var items = (state.items && state.items.length) ? state.items : [{ desc: '', qty: 1, rate: 0 }];
+      items.forEach(function (it) { addItemRow(it.desc, it.qty, it.rate); });
+      restored = true;
+    }
+    var savedLogo = localStorage.getItem(LOGO_KEY);
+    if (savedLogo) { setLogo(savedLogo); }
+  } catch (e) { restored = false; }
+  if (!restored) {
+    $('invDate').value = todayStr(0);
+    $('dueDate').value = todayStr(14);
+    addItemRow('Website design', 1, 500);
+    addItemRow('Hosting setup', 2, 75);
+  }
+  render();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this invoice generator really free and unlimited?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Create as many invoices for as many clients as you like, with logo, tax and discount included. There is no signup, no email required and no watermark." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I download the invoice as a PDF?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Fill in the form, check the live preview, then press Download PDF. A print window opens showing only the invoice - choose Save as PDF as the destination and save the file." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my business and client data uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs in your browser. Your draft is saved only in this browser on this device (localStorage on this site) so you can return to it, and your logo never leaves your device." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are discount and tax calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Discount comes off the subtotal first, then tax is charged on the discounted amount. Example: subtotal USD 1,250.00, 10% discount leaves USD 1,125.00, 8% tax adds USD 90.00, total USD 1,215.00." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I invoice in PKR, INR, AED or other currencies?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes - pick from USD, EUR, GBP, PKR, INR, AED and more. The currency is a label and number format only; the tool does not convert exchange rates." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can clients pay me through this tool?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It creates the invoice document only - no online payments, reminders, recurring invoices or bookkeeping. Put your bank, IBAN or PayPal details in the Payment details box." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Invoice Generator",
+  "url": "https://mydailytoolbox.blogspot.com/p/invoice-generator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free invoice generator with logo, tax, discount and multi-currency. Preview live, download PDF. Unlimited, no signup, data stays in your browser."
+}
+</script>

@@ -1,0 +1,553 @@
+<!-- Merge, Split and Rotate PDF - MyDailyToolbox. Original clean-room code.
+     PDF processing uses pdf-lib (MIT License, Copyright (c) 2019 Andrew Dillon),
+     loaded from CDN: https://github.com/Hopding/pdf-lib
+     All processing happens in the visitor's browser. Files are never uploaded. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  h3 { font-size: 17px; margin: 22px 0 6px; color: #1c2b1c; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .drop { border: 2px dashed #8fbc8f; border-radius: 12px; padding: 28px 16px; text-align: center; background: #f7fbf7; cursor: pointer; }
+  .drop:hover, .drop.over { background: #eaf7ee; border-color: #14532d; }
+  .drop .big { font-size: 17px; font-weight: 700; color: #14532d; }
+  .filelist { list-style: none; margin: 14px 0 0; padding: 0; }
+  .filelist li { display: flex; align-items: center; gap: 8px; border: 1px solid #dce5dc; border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #fff; }
+  .filelist .fname { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 15px; }
+  .filelist .fmeta { display: block; font-weight: 400; font-size: 13px; color: #6b7a6b; }
+  .smallbtn { padding: 6px 10px; font-size: 14px; border: 1.5px solid #b9c9b9; border-radius: 8px; background: #f0f7f0; color: #14532d; cursor: pointer; white-space: nowrap; }
+  .smallbtn:hover { background: #eaf7ee; }
+  .smallbtn:disabled { opacity: .45; cursor: default; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.secondary:hover { background: #eaf7ee; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .controls { grid-template-columns: 1fr; }
+    .filelist li { flex-wrap: wrap; }
+  }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<div class="wrap">
+
+<p class="sub">Merge several PDFs into one, split out the pages you need, or rotate sideways pages - all on this one page, free, with no account and no file cap set by us. Your PDFs are processed inside your own browser and are <strong>never uploaded</strong> to any server, so private documents stay private.</p>
+
+<div class="privacy"><strong>Private by design:</strong> unlike most online PDF tools, this page does not upload your files anywhere. The merging, splitting and rotating happen on your device, in your browser. When you close the tab, your files are gone - nothing is stored.</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">1</span>Add your PDF files</h2>
+  <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Add PDF files">
+    <div class="big">Drop PDF files here, or click to choose</div>
+    <p class="note" style="margin:4px 0 0">You can add several files at once. No account, no upload, no file-count or size cap set by us - your browser memory is the only limit.</p>
+  </div>
+  <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple style="display:none">
+  <ul class="filelist" id="fileList"></ul>
+  <p class="note" id="fileSummary">No files added yet.</p>
+  <p class="status" id="status" aria-live="polite"></p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">2</span>Merge PDFs into one</h2>
+  <p>Files are merged in the order shown in the list above. Use the Up and Down buttons to reorder them first, then merge.</p>
+  <button type="button" class="btn" id="mergeBtn">Merge and download</button>
+  <p class="note">You need at least two PDFs to merge. The result downloads as <strong>merged.pdf</strong>.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">3</span>Split a PDF / extract pages</h2>
+  <div class="controls">
+    <div>
+      <label for="splitFile">Choose a file</label>
+      <select id="splitFile"><option value="">Add a PDF above first</option></select>
+    </div>
+    <div>
+      <label for="splitRanges">Pages to keep (for example 1-3, 5)</label>
+      <input type="text" id="splitRanges" placeholder="1-3, 5" autocomplete="off">
+      <p class="note">Use commas and ranges. Pages come out in the order you type them.</p>
+    </div>
+  </div>
+  <button type="button" class="btn" id="splitBtn">Extract pages and download</button>
+  <button type="button" class="btn secondary" id="splitAllBtn">Split into one PDF per page</button>
+  <p class="note">Splitting into single pages downloads one small PDF for every page. Your browser may ask you to allow multiple downloads - please allow it, or the extra files will be blocked.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">4</span>Rotate PDF pages</h2>
+  <div class="controls">
+    <div>
+      <label for="rotateFile">Choose a file</label>
+      <select id="rotateFile"><option value="">Add a PDF above first</option></select>
+    </div>
+    <div>
+      <label for="rotateAngle">Rotate clockwise by</label>
+      <select id="rotateAngle">
+        <option value="90">90 degrees (sideways to upright)</option>
+        <option value="180">180 degrees (upside down to upright)</option>
+        <option value="270">270 degrees (the other sideways)</option>
+      </select>
+    </div>
+    <div>
+      <label for="rotatePages">Pages to rotate</label>
+      <input type="text" id="rotatePages" placeholder="Leave empty for all pages" autocomplete="off">
+      <p class="note">Leave empty to rotate every page, or type pages like 2, 4-6 to rotate only those.</p>
+    </div>
+  </div>
+  <button type="button" class="btn" id="rotateBtn">Rotate and download</button>
+  <p class="note">Rotation is added on top of each page's current rotation, so rotating a sideways page by 90 degrees makes it upright.</p>
+</div>
+
+<h2>How to merge, split and rotate a PDF for free</h2>
+<p><strong>To merge:</strong> add two or more PDFs in step 1, check the order in the list (Up and Down buttons move a file), then click "Merge and download". One combined PDF saves to your device.</p>
+<p><strong>To split or extract pages:</strong> add the PDF, choose it in step 3, type the pages you want to keep - for example <strong>1-3, 5</strong> keeps pages 1, 2, 3 and 5 - then click "Extract pages and download". Or use "Split into one PDF per page" to break a document into single-page files.</p>
+<p><strong>To rotate:</strong> add the PDF, choose it in step 4, pick 90, 180 or 270 degrees, and either leave the pages box empty (all pages) or type the pages to fix. Click "Rotate and download".</p>
+<p>Because everything runs in your browser, there is no waiting for an upload, no queue, and no daily task limit. You can merge, split and rotate as many times as you like, one job after another, without reloading the page.</p>
+
+<div class="warn"><strong>Honest limits:</strong> your browser does the work, so very large PDFs (hundreds of MB) or huge page counts can be slow or run out of memory, especially on an older phone. Password-protected or encrypted PDFs cannot be opened here - remove the password first with the app that created it. This tool merges, splits and rotates pages; it does not edit text, compress files or convert PDFs to Word.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>Are my PDF files uploaded anywhere?</strong><br>No. This tool runs 100% in your browser. Your files never leave your device, are not sent to any server, and are not stored. That makes it safe for contracts, ID scans, bank statements and other private documents.</p>
+  <p><strong>Is it really free? Is there a file limit?</strong><br>Yes, it is free, with no account and no file-count or file-size cap set by us. The only limit is your device's memory, so extremely large PDFs may be slow on older phones.</p>
+  <p><strong>How do I merge PDFs in a specific order?</strong><br>Add the files, then use the Up and Down buttons next to each file in the list. The merge follows the list order from top to bottom.</p>
+  <p><strong>How do I extract only some pages from a PDF?</strong><br>Choose the file in the split section and type the pages, for example 1-3, 5. That downloads a new PDF with pages 1, 2, 3 and 5, in that order.</p>
+  <p><strong>Can I split a PDF into separate single pages?</strong><br>Yes. Use "Split into one PDF per page". Each page downloads as its own file, so allow multiple downloads if your browser asks.</p>
+  <p><strong>Why will my PDF not open here?</strong><br>Password-protected or encrypted PDFs cannot be processed by this tool, and a damaged file will also fail. Remove the password first, or try re-saving the file from its original app.</p>
+  <p><strong>What technology does this tool use?</strong><br>It uses the open-source pdf-lib library (MIT License) running locally in your browser. No part of your document is sent anywhere for processing.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/merge-split-rotate-pdf.html">Merge, Split and Rotate PDF</a> - combine PDFs, extract pages or fix sideways pages, with no upload.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/compound-interest-calculator-with.html">Compound Interest Calculator with Withdrawals</a> - see how long your savings last while you take money out each month.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> - weighted, unweighted and cumulative GPA from your classes.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/52-week-savings-challenge-calculator.html">52-Week Savings Challenge Calculator 2027</a> - save $1,378 in a year, one week at a time.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split your pay into needs, wants and savings.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - compare your weekly grocery spending with the USDA benchmark.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/100-envelope-challenge-calculator.html">100 Envelope Challenge Calculator</a> - save $5,050, one envelope at a time.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/copyright-match-tool.html">Copyright Match Tool</a> - compare two texts and find matching sentences and phrases.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate your monthly mortgage payment and total cost.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/final-grade-calculator.html">Final Grade Calculator</a> - find the exam score you need to reach your target grade.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/tip-calculator.html">Tip Calculator</a> - work out the tip, split the bill and round the total up.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/age-calculator.html">Age Calculator</a> - find your exact age in years, months and days.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/password-generator.html">Password Generator</a> - create a strong random password in one click.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - find how much to save for 3 to 6 months of expenses.</p>
+</div>
+
+</div>
+
+<noscript>
+<p><strong>Without JavaScript:</strong> this tool needs JavaScript because your PDFs are merged, split and rotated inside your browser - that is what keeps them private and never uploaded. Please enable JavaScript to use it. To merge PDFs, add two or more files, order them with the Up and Down buttons, then click Merge. To extract pages, type pages like 1-3, 5. To rotate, pick 90, 180 or 270 degrees for all pages or only the pages you type.</p>
+</noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var files = []; // {id, name, size, pageCount, bytes}
+  var nextId = 1;
+  var busy = false;
+
+  function setStatus(msg, isError) {
+    var el = $('status');
+    el.textContent = msg || '';
+    el.className = 'status' + (isError ? ' error' : '');
+  }
+
+  function libReady() {
+    if (typeof PDFLib === 'undefined' || !PDFLib.PDFDocument) {
+      setStatus('The PDF library could not load. Please check your connection and refresh the page.', true);
+      return false;
+    }
+    return true;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024) { return bytes + ' B'; }
+    if (bytes < 1024 * 1024) { return (bytes / 1024).toFixed(1) + ' KB'; }
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function baseName(name) {
+    var b = String(name || 'document').replace(/\.pdf$/i, '').replace(/[^A-Za-z0-9 _-]/g, '').trim().replace(/\s+/g, '-');
+    return b || 'document';
+  }
+
+  // Parse "1-3, 5" into zero-based page indices, in the order typed.
+  // Returns {indices: [...]} or {error: "message"}.
+  function parseRanges(text, pageCount) {
+    var parts = String(text || '').split(',');
+    var indices = [];
+    var seen = {};
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].trim();
+      if (!part) { continue; }
+      var m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      var single = part.match(/^(\d+)$/);
+      var start, end;
+      if (m) { start = parseInt(m[1], 10); end = parseInt(m[2], 10); }
+      else if (single) { start = end = parseInt(single[1], 10); }
+      else { return { error: '"' + part + '" is not a page or range. Use pages like 1-3, 5.' }; }
+      if (start > end) { return { error: 'Range "' + part + '" goes backwards. Write the smaller page first, like ' + end + '-' + start + '.' }; }
+      if (start < 1 || end > pageCount) {
+        return { error: 'Page ' + (start < 1 ? start : end) + ' does not exist. This file has ' + pageCount + (pageCount === 1 ? ' page' : ' pages') + ' (1-' + pageCount + ').' };
+      }
+      for (var p = start; p <= end; p++) {
+        if (!seen[p]) { seen[p] = true; indices.push(p - 1); }
+      }
+    }
+    if (!indices.length) { return { error: 'Please type at least one page, for example 1-3, 5.' }; }
+    return { indices: indices };
+  }
+
+  function download(bytes, filename) {
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function friendlyError(err, fileName) {
+    var msg = (err && err.message) ? err.message : String(err);
+    if (/encrypt/i.test(msg)) {
+      return '"' + fileName + '" is password-protected or encrypted, so it cannot be processed here. Remove the password first, then try again.';
+    }
+    return 'Could not process "' + fileName + '". The file may be damaged or not a real PDF. (' + msg + ')';
+  }
+
+  function totalPages() {
+    var t = 0;
+    files.forEach(function (f) { t += f.pageCount; });
+    return t;
+  }
+
+  function render() {
+    var list = $('fileList');
+    var html = '';
+    files.forEach(function (f, i) {
+      html += '<li><span class="fname">' + (i + 1) + '. ' + escapeHtml(f.name) +
+        '<span class="fmeta">' + f.pageCount + (f.pageCount === 1 ? ' page' : ' pages') + ' - ' + formatSize(f.size) + '</span></span>' +
+        '<button type="button" class="smallbtn" data-move="-1" data-id="' + f.id + '"' + (i === 0 ? ' disabled' : '') + '>Up</button>' +
+        '<button type="button" class="smallbtn" data-move="1" data-id="' + f.id + '"' + (i === files.length - 1 ? ' disabled' : '') + '>Down</button>' +
+        '<button type="button" class="smallbtn" data-remove="' + f.id + '">Remove</button></li>';
+    });
+    list.innerHTML = html;
+
+    $('fileSummary').textContent = files.length
+      ? files.length + (files.length === 1 ? ' file' : ' files') + ' added, ' + totalPages() + ' pages in total. Nothing has been uploaded - files stay in this tab.'
+      : 'No files added yet.';
+
+    ['splitFile', 'rotateFile'].forEach(function (selId) {
+      var sel = $(selId);
+      var prev = sel.value;
+      var opts = '';
+      if (!files.length) {
+        opts = '<option value="">Add a PDF above first</option>';
+      } else {
+        files.forEach(function (f) {
+          opts += '<option value="' + f.id + '">' + escapeHtml(f.name) + ' (' + f.pageCount + (f.pageCount === 1 ? ' page' : ' pages') + ')</option>';
+        });
+      }
+      sel.innerHTML = opts;
+      if (prev && files.some(function (f) { return String(f.id) === prev; })) { sel.value = prev; }
+    });
+  }
+
+  function findFile(id) {
+    for (var i = 0; i < files.length; i++) {
+      if (String(files[i].id) === String(id)) { return files[i]; }
+    }
+    return null;
+  }
+
+  async function addFiles(fileListObj) {
+    if (!libReady() || busy) { return; }
+    var incoming = Array.prototype.slice.call(fileListObj || []);
+    if (!incoming.length) { return; }
+    busy = true;
+    var added = 0;
+    var problems = [];
+    for (var i = 0; i < incoming.length; i++) {
+      var file = incoming[i];
+      setStatus('Reading ' + file.name + ' ...');
+      try {
+        if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
+          problems.push('"' + file.name + '" is not a PDF file, so it was skipped.');
+          continue;
+        }
+        var bytes = await file.arrayBuffer();
+        var doc = await PDFLib.PDFDocument.load(bytes.slice(0));
+        files.push({ id: nextId++, name: file.name, size: file.size, pageCount: doc.getPageCount(), bytes: bytes });
+        added++;
+      } catch (err) {
+        problems.push(friendlyError(err, file.name));
+      }
+    }
+    busy = false;
+    render();
+    if (problems.length) {
+      setStatus(problems.join(' '), true);
+    } else if (added) {
+      var totalBytes = 0;
+      files.forEach(function (f) { totalBytes += f.size; });
+      setStatus('Added ' + added + (added === 1 ? ' file.' : ' files.') +
+        (totalBytes > 100 * 1024 * 1024 ? ' Note: these are large files, so processing may be slow on this device.' : ''));
+    }
+  }
+
+  async function withBusy(label, fn) {
+    if (!libReady() || busy) { return; }
+    busy = true;
+    ['mergeBtn', 'splitBtn', 'splitAllBtn', 'rotateBtn'].forEach(function (id) { $(id).disabled = true; });
+    setStatus(label);
+    try {
+      await fn();
+    } catch (err) {
+      setStatus(err && err.message ? err.message : String(err), true);
+    } finally {
+      busy = false;
+      ['mergeBtn', 'splitBtn', 'splitAllBtn', 'rotateBtn'].forEach(function (id) { $(id).disabled = false; });
+    }
+  }
+
+  async function merge() {
+    if (files.length < 2) {
+      setStatus('Add at least two PDFs above, then merge. You currently have ' + files.length + '.', true);
+      return;
+    }
+    await withBusy('Merging ' + files.length + ' files (' + totalPages() + ' pages) ...', async function () {
+      var out = await PDFLib.PDFDocument.create();
+      for (var i = 0; i < files.length; i++) {
+        var src;
+        try {
+          src = await PDFLib.PDFDocument.load(files[i].bytes.slice(0));
+        } catch (err) {
+          throw new Error(friendlyError(err, files[i].name));
+        }
+        var copied = await out.copyPages(src, src.getPageIndices());
+        copied.forEach(function (page) { out.addPage(page); });
+      }
+      var bytes = await out.save();
+      download(bytes, 'merged.pdf');
+      setStatus('Done. merged.pdf (' + out.getPageCount() + ' pages) has been downloaded.');
+    });
+  }
+
+  async function split() {
+    var f = findFile($('splitFile').value);
+    if (!f) { setStatus('Add a PDF above and choose it in the split section first.', true); return; }
+    var parsed = parseRanges($('splitRanges').value, f.pageCount);
+    if (parsed.error) { setStatus(parsed.error, true); return; }
+    await withBusy('Extracting ' + parsed.indices.length + (parsed.indices.length === 1 ? ' page' : ' pages') + ' ...', async function () {
+      var src;
+      try {
+        src = await PDFLib.PDFDocument.load(f.bytes.slice(0));
+      } catch (err) {
+        throw new Error(friendlyError(err, f.name));
+      }
+      var out = await PDFLib.PDFDocument.create();
+      var copied = await out.copyPages(src, parsed.indices);
+      copied.forEach(function (page) { out.addPage(page); });
+      var bytes = await out.save();
+      var label = $('splitRanges').value.replace(/[^0-9,-]/g, '');
+      download(bytes, baseName(f.name) + '-pages-' + label + '.pdf');
+      setStatus('Done. Extracted ' + out.getPageCount() + (out.getPageCount() === 1 ? ' page' : ' pages') + ' from "' + f.name + '" and downloaded the new PDF.');
+    });
+  }
+
+  async function splitAll() {
+    var f = findFile($('splitFile').value);
+    if (!f) { setStatus('Add a PDF above and choose it in the split section first.', true); return; }
+    if (f.pageCount > 50 && !window.confirm('This file has ' + f.pageCount + ' pages, so ' + f.pageCount + ' separate PDFs will download. Continue?')) {
+      return;
+    }
+    await withBusy('Splitting "' + f.name + '" into ' + f.pageCount + ' single-page PDFs ...', async function () {
+      var src;
+      try {
+        src = await PDFLib.PDFDocument.load(f.bytes.slice(0));
+      } catch (err) {
+        throw new Error(friendlyError(err, f.name));
+      }
+      for (var i = 0; i < src.getPageCount(); i++) {
+        var out = await PDFLib.PDFDocument.create();
+        var copied = await out.copyPages(src, [i]);
+        out.addPage(copied[0]);
+        var bytes = await out.save();
+        download(bytes, baseName(f.name) + '-page-' + (i + 1) + '.pdf');
+        setStatus('Downloaded page ' + (i + 1) + ' of ' + src.getPageCount() + ' ...');
+        await new Promise(function (resolve) { setTimeout(resolve, 350); });
+      }
+      setStatus('Done. ' + src.getPageCount() + ' single-page PDFs downloaded. If some are missing, allow multiple downloads in your browser and try again.');
+    });
+  }
+
+  async function rotate() {
+    var f = findFile($('rotateFile').value);
+    if (!f) { setStatus('Add a PDF above and choose it in the rotate section first.', true); return; }
+    var angle = parseInt($('rotateAngle').value, 10);
+    var pagesText = $('rotatePages').value.trim();
+    var indices = null;
+    if (pagesText) {
+      var parsed = parseRanges(pagesText, f.pageCount);
+      if (parsed.error) { setStatus(parsed.error, true); return; }
+      indices = parsed.indices;
+    }
+    await withBusy('Rotating pages by ' + angle + ' degrees ...', async function () {
+      var doc;
+      try {
+        doc = await PDFLib.PDFDocument.load(f.bytes.slice(0));
+      } catch (err) {
+        throw new Error(friendlyError(err, f.name));
+      }
+      var targets = indices || doc.getPageIndices();
+      targets.forEach(function (idx) {
+        var page = doc.getPage(idx);
+        var current = page.getRotation().angle || 0;
+        page.setRotation(PDFLib.degrees(((current + angle) % 360 + 360) % 360));
+      });
+      var bytes = await doc.save();
+      download(bytes, baseName(f.name) + '-rotated.pdf');
+      setStatus('Done. Rotated ' + targets.length + (targets.length === 1 ? ' page' : ' pages') + ' of "' + f.name + '" by ' + angle + ' degrees and downloaded the new PDF.');
+    });
+  }
+
+  var drop = $('dropZone');
+  var input = $('fileInput');
+  drop.addEventListener('click', function () { input.click(); });
+  drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.className = 'drop over'; });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.className = 'drop'; });
+  });
+  drop.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) { addFiles(e.dataTransfer.files); }
+  });
+  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('drop', function (e) { e.preventDefault(); });
+  input.addEventListener('change', function () {
+    addFiles(input.files);
+    input.value = '';
+  });
+
+  $('fileList').addEventListener('click', function (e) {
+    var btn = e.target;
+    if (!btn || btn.tagName !== 'BUTTON') { return; }
+    if (btn.getAttribute('data-remove')) {
+      var rid = btn.getAttribute('data-remove');
+      files = files.filter(function (f) { return String(f.id) !== rid; });
+      render();
+      setStatus('File removed.');
+      return;
+    }
+    var move = parseInt(btn.getAttribute('data-move') || '0', 10);
+    var mid = btn.getAttribute('data-id');
+    if (!move || !mid) { return; }
+    for (var i = 0; i < files.length; i++) {
+      if (String(files[i].id) === mid) {
+        var j = i + move;
+        if (j < 0 || j >= files.length) { return; }
+        var tmp = files[i]; files[i] = files[j]; files[j] = tmp;
+        break;
+      }
+    }
+    render();
+  });
+
+  $('mergeBtn').addEventListener('click', merge);
+  $('splitBtn').addEventListener('click', split);
+  $('splitAllBtn').addEventListener('click', splitAll);
+  $('rotateBtn').addEventListener('click', rotate);
+
+  render();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my PDF files uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. This tool runs 100% in your browser. Your files never leave your device, are not sent to any server, and are not stored. That makes it safe for contracts, ID scans, bank statements and other private documents." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really free? Is there a file limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is free, with no account and no file-count or file-size cap set by us. The only limit is your device's memory, so extremely large PDFs may be slow on older phones." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I merge PDFs in a specific order?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Add the files, then use the Up and Down buttons next to each file in the list. The merge follows the list order from top to bottom." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I extract only some pages from a PDF?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Choose the file in the split section and type the pages, for example 1-3, 5. That downloads a new PDF with pages 1, 2, 3 and 5, in that order." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I split a PDF into separate single pages?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use Split into one PDF per page. Each page downloads as its own file, so allow multiple downloads if your browser asks." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why will my PDF not open here?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Password-protected or encrypted PDFs cannot be processed by this tool, and a damaged file will also fail. Remove the password first, or try re-saving the file from its original app." }
+    },
+    {
+      "@type": "Question",
+      "name": "What technology does this tool use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It uses the open-source pdf-lib library (MIT License) running locally in your browser. No part of your document is sent anywhere for processing." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Merge, Split and Rotate PDF",
+  "url": "https://mydailytoolbox.blogspot.com/p/merge-split-rotate-pdf.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Merge, split and rotate PDF files free in your browser. No upload, no account, no file cap - your PDFs never leave your device."
+}
+</script>

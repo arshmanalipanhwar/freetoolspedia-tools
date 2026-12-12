@@ -1,0 +1,701 @@
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  h3 { font-size: 17px; margin: 22px 0 6px; color: #1c2b1c; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 15px; }
+  .privacy strong { color: #14532d; }
+  .drop { border: 2px dashed #7fb98e; border-radius: 14px; background: #f4fbf5; padding: 34px 16px; text-align: center; cursor: pointer; }
+  .drop:hover, .drop:focus { border-color: #14532d; outline: none; }
+  .drop.over { background: #e2f4e7; border-color: #14532d; }
+  .drop .big { font-size: 19px; font-weight: 800; color: #14532d; }
+  .drop .small { font-size: 14px; color: #4b5b4b; margin-top: 4px; }
+  .modeRow { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 14px; }
+  .modeBtn { flex: 1 1 200px; padding: 12px; border: 1.5px solid #b9c9b9; border-radius: 11px; background: #fff; cursor: pointer; text-align: left; font: inherit; }
+  .modeBtn strong { display: block; color: #14532d; font-size: 16px; }
+  .modeBtn span { font-size: 13px; color: #4b5b4b; }
+  .modeBtn.active { border-color: #14532d; background: #eaf7ee; box-shadow: inset 0 0 0 1px #14532d; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { padding: 6px 14px; border: 1.5px solid #b9c9b9; border-radius: 999px; background: #fff; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; color: #14532d; }
+  .chip.active { background: #14532d; color: #fff; border-color: #14532d; }
+  input[type=range] { width: 100%; accent-color: #14532d; }
+  .btn { display: inline-block; padding: 11px 20px; border: 0; border-radius: 10px; background: #14532d; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .btn:hover { background: #1b6b3c; }
+  .btn:disabled { background: #9db8a5; cursor: default; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.small { padding: 7px 14px; font-size: 14px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .totals { display: none; background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 16px 0 4px; font-size: 16px; }
+  .totals strong { color: #14532d; }
+  .item { display: flex; gap: 14px; align-items: center; border: 1px solid #dce5dc; border-radius: 12px; padding: 12px; margin: 12px 0; background: #fff; }
+  .item img { width: 72px; height: 72px; object-fit: cover; border-radius: 9px; background: #eef3ee; flex: 0 0 auto; }
+  .item .meta { flex: 1 1 auto; min-width: 0; font-size: 14px; }
+  .item .name { font-weight: 700; color: #1c2b1c; word-break: break-all; }
+  .item .sizes { color: #4b5b4b; margin-top: 2px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #14532d; color: #fff; font-size: 13px; font-weight: 700; }
+  .badge.bad { background: #b45309; }
+  .item .ops { display: flex; flex-direction: column; gap: 8px; flex: 0 0 auto; }
+  .removeBtn { background: none; border: 0; color: #8a4b00; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0; }
+  .hidden { display: none !important; }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .controls { grid-template-columns: 1fr; }
+    .item { flex-wrap: wrap; }
+    .item .ops { flex-direction: row; align-items: center; }
+  }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<div class="wrap">
+
+<p class="sub">Compress, resize and convert images in batches - JPG, PNG and WebP - or shrink a photo to an exact size limit like 100 KB for a job, exam or government form. No limit on the number of images, no account, no watermark.</p>
+
+<div class="privacy"><strong>Private by design:</strong> your images are never uploaded. Everything runs in your browser on your own device, so this works even for personal photos and ID documents. Compressing also removes hidden EXIF data, including GPS location from phone photos.</div>
+
+<div class="card">
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add images">
+    <div class="big">Drop images here, or click to choose</div>
+    <div class="small">JPG, PNG, WebP, GIF, BMP or AVIF - add as many as you like, or paste with Ctrl+V. Nothing is uploaded.</div>
+  </div>
+  <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" multiple class="hidden">
+
+  <h3>How do you want to compress?</h3>
+  <div class="modeRow">
+    <button type="button" class="modeBtn" id="modeTargetBtn"><strong>Target file size</strong><span>For forms with a limit: compress image to 100 KB, 200 KB or any size.</span></button>
+    <button type="button" class="modeBtn active" id="modeQualityBtn"><strong>Quality slider</strong><span>You pick the quality, the file size is whatever it gives.</span></button>
+  </div>
+
+  <div id="qualityBox">
+    <label for="quality" style="display:block;font-weight:600;font-size:14px;margin-bottom:5px">Quality: <span id="qualityVal">80</span>%</label>
+    <input type="range" id="quality" min="10" max="100" step="1" value="80">
+    <p class="note">80% is a good balance for photos. 90% keeps more detail, 60% makes much smaller files. PNG ignores this slider because PNG is lossless.</p>
+  </div>
+
+  <div id="targetBox" class="hidden">
+    <label for="targetKB" style="display:block;font-weight:600;font-size:14px;margin-bottom:5px">Target size (KB) - each image will be at or under this</label>
+    <input type="number" id="targetKB" min="5" max="20000" step="1" value="100" style="width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px">
+    <div class="chips" id="targetChips">
+      <button type="button" class="chip" data-kb="20">20 KB</button>
+      <button type="button" class="chip" data-kb="50">50 KB</button>
+      <button type="button" class="chip active" data-kb="100">100 KB</button>
+      <button type="button" class="chip" data-kb="200">200 KB</button>
+      <button type="button" class="chip" data-kb="500">500 KB</button>
+    </div>
+    <p class="note">The tool tries different quality levels and keeps the best-looking one that fits. If quality alone cannot reach your target, it also reduces the image dimensions. Here 1 KB = 1,000 bytes, so a 100 KB result also passes forms that count 1 KB as 1,024 bytes.</p>
+  </div>
+
+  <div class="controls" style="margin-top:14px">
+    <div>
+      <label for="format">Convert to</label>
+      <select id="format">
+        <option value="keep">Keep original format</option>
+        <option value="image/jpeg">JPG (best for photos and forms)</option>
+        <option value="image/webp">WebP (smallest, best for websites)</option>
+        <option value="image/png">PNG (lossless, best for graphics)</option>
+      </select>
+      <p class="note">Converting PNG to JPG removes transparency - transparent areas become white.</p>
+    </div>
+    <div>
+      <label for="resizeMode">Resize</label>
+      <select id="resizeMode">
+        <option value="none">Keep original size</option>
+        <option value="percent">Scale by percentage</option>
+        <option value="maxWidth">Maximum width (px)</option>
+        <option value="box">Fit within width x height (px)</option>
+      </select>
+      <p class="note">Aspect ratio is always kept. Images are never enlarged.</p>
+    </div>
+    <div id="resizeABox" class="hidden">
+      <label for="resizeA" id="resizeALabel">Percentage (%)</label>
+      <input type="number" id="resizeA" min="1" step="1" value="50">
+    </div>
+    <div id="resizeBBox" class="hidden">
+      <label for="resizeB">Maximum height (px)</label>
+      <input type="number" id="resizeB" min="1" step="1" value="1080">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn" id="compressBtn" disabled>Compress images</button>
+    <button type="button" class="btn secondary" id="downloadAllBtn" disabled>Download all</button>
+    <button type="button" class="btn secondary hidden" id="clearBtn">Clear all</button>
+    <span class="note" id="status"></span>
+  </div>
+
+  <div class="totals" id="totals"></div>
+  <div id="list"></div>
+</div>
+
+<h2>How to compress an image to 100 KB</h2>
+<p>Many job, exam, visa and government forms reject photos over a size limit, often 100 KB or 200 KB. To fit: add your photo above, choose <strong>Target file size</strong>, leave the target at 100 KB (or type your form's limit), set <strong>Convert to</strong> to JPG - the format forms accept most often - and press <strong>Compress images</strong>. You get the highest quality version that is still at or under 100 KB, ready to download. The same steps work for 20 KB, 50 KB, 200 KB, 500 KB or any custom size, and for a whole batch at once.</p>
+<p>Exact sizes are not possible - encoders cannot hit 100,000 bytes on the nose - but forms ask for "at most", so the tool gets as close below your limit as it can. If your photo is very large (for example 6000 x 4000 px) and the target is small, quality alone would make it blocky, so the tool also shrinks the dimensions until it fits.</p>
+
+<h2>Quality slider vs target size</h2>
+<p><strong>Quality slider</strong> answers "how good should it look?" Use it for websites, Etsy listings, social media and email, where smaller is better but there is no hard limit. <strong>Target size</strong> answers "how big may the file be?" Use it whenever a form or website states a maximum KB. Both modes work on batches, and both can be combined with converting format and resizing.</p>
+
+<h2>JPG, PNG or WebP?</h2>
+<p><strong>JPG</strong> is best for photos and the safest for upload forms. <strong>WebP</strong> is usually 25-35% smaller than JPG at the same quality and is ideal for websites, but some older forms and apps do not accept it. <strong>PNG</strong> is lossless and keeps transparency, so it suits logos, screenshots and graphics - but PNG photos compress poorly and can even come out larger than the original. If a PNG photo will not shrink, convert it to JPG or WebP.</p>
+
+<div class="warn"><strong>Honest limits:</strong> this tool uses your browser's built-in image encoder, so results can be slightly larger or softer than specialist tools like TinyPNG at the same settings. Animated GIFs keep only the first frame. iPhone HEIC photos open only in browsers that support them (Safari does, Chrome usually does not). Very large images and huge batches are limited by your device memory - if the page struggles, compress in smaller batches. Always keep your originals; compression discards detail that cannot be recovered.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>Is this image compressor really free and unlimited?</strong><br>Yes. There is no cap on the number or size of images, no account and no watermark. The only limit is your device's memory, because everything runs locally in your browser.</p>
+  <p><strong>Are my images uploaded to a server?</strong><br>No. Your images never leave your device. The compression happens in this browser tab, and closing the tab removes everything. Hidden EXIF data, including GPS location, is stripped from the compressed copies.</p>
+  <p><strong>How do I compress an image to exactly 100 KB?</strong><br>Add the image, choose Target file size, set 100 KB and press Compress. You cannot hit an exact byte count, but the result will be at or under 100 KB at the best quality that fits - which is what upload forms check.</p>
+  <p><strong>Why is my PNG still large after compressing?</strong><br>PNG is lossless, so photos saved as PNG stay big. Convert the photo to JPG or WebP above and it will usually shrink by 70-90%. Keep PNG for logos, screenshots and images that need transparency.</p>
+  <p><strong>What happens to transparency when I convert PNG to JPG?</strong><br>JPG has no transparency, so transparent areas become white. Convert to WebP or keep PNG if you need a transparent background.</p>
+  <p><strong>Can I compress many images at once?</strong><br>Yes. Drop a whole batch, pick your settings once, and every image is compressed with the same settings. Download them one by one or use Download all - your browser may ask permission for multiple downloads.</p>
+  <p><strong>Will compressing reduce my image quality?</strong><br>Some detail is always discarded, but at 80% quality most people cannot see a difference on screen. Lower quality or a very small target size (like 20 KB for a large photo) will look softer or blocky, so check the result before deleting the original.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/image-compressor.html">Image Compressor</a> - compress, resize and convert JPG, PNG and WebP in batches, or shrink a photo to 100 KB.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/compound-interest-calculator-with.html">Compound Interest Calculator with Withdrawals</a> - see how long your savings last while you take money out each month.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> - weighted, unweighted and cumulative GPA from your classes.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/52-week-savings-challenge-calculator.html">52-Week Savings Challenge Calculator 2027</a> - save $1,378 in a year, one week at a time.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split your pay into needs, wants and savings.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - compare your weekly grocery spending with the USDA benchmark.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/100-envelope-challenge-calculator.html">100 Envelope Challenge Calculator</a> - save $5,050, one envelope at a time.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/copyright-match-tool.html">Copyright Match Tool</a> - compare two texts and find matching sentences and phrases.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate your monthly mortgage payment and total cost.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/final-grade-calculator.html">Final Grade Calculator</a> - find the exam score you need to reach your target grade.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/tip-calculator.html">Tip Calculator</a> - work out the tip, split the bill and round the total up.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/age-calculator.html">Age Calculator</a> - find your exact age in years, months and days.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/password-generator.html">Password Generator</a> - create a strong random password in one click.</p>
+  <p><a href="https://mydailytoolbox.blogspot.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - find how much to save for 3 to 6 months of expenses.</p>
+</div>
+
+</div>
+
+<noscript>
+<p><strong>Without JavaScript:</strong> this compressor needs JavaScript because your images are processed inside your browser - that is what keeps them private and never uploaded. Enable JavaScript, then drop your images in, choose a quality or a target size like 100 KB, and download the smaller copies.</p>
+</noscript>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /*PURE-START*/
+  function fmtBytes(n) {
+    if (n < 1000) { return n + ' B'; }
+    if (n < 1000000) { return (n / 1000).toFixed(n < 10000 ? 1 : 0) + ' KB'; }
+    return (n / 1000000).toFixed(2) + ' MB';
+  }
+  function pctSaved(orig, now) {
+    if (!orig) { return 0; }
+    return Math.round((1 - now / orig) * 1000) / 10;
+  }
+  function targetBytes(kb) { return Math.round(kb * 1000); }
+  function planSize(w, h, mode, a, b) {
+    var scale = 1;
+    if (mode === 'percent' && a > 0) { scale = Math.min(a / 100, 1); }
+    else if (mode === 'maxWidth' && a > 0) { scale = Math.min(a / w, 1); }
+    else if (mode === 'box' && a > 0 && b > 0) { scale = Math.min(a / w, b / h, 1); }
+    return { w: Math.max(1, Math.round(w * scale)), h: Math.max(1, Math.round(h * scale)) };
+  }
+  function extFor(mime) {
+    if (mime === 'image/jpeg') { return 'jpg'; }
+    if (mime === 'image/webp') { return 'webp'; }
+    if (mime === 'image/png') { return 'png'; }
+    return 'img';
+  }
+  function outName(name, mime) {
+    var base = name.replace(/\.[^.]*$/, '') || 'image';
+    return base + '-compressed.' + extFor(mime);
+  }
+  function uniqueName(name, used) {
+    if (!used[name]) { used[name] = 1; return name; }
+    var dot = name.lastIndexOf('.');
+    var stem = dot > 0 ? name.slice(0, dot) : name;
+    var ext = dot > 0 ? name.slice(dot) : '';
+    var i = 2;
+    while (used[stem + ' (' + i + ')' + ext]) { i++; }
+    var out = stem + ' (' + i + ')' + ext;
+    used[out] = 1;
+    return out;
+  }
+  // measure(q) -> Promise of {size: bytes, blob: any}. Returns best fitting
+  // {quality, size, blob, fits} - highest quality at or under target.
+  function searchQuality(measure, target, minQ, maxQ) {
+    return measure(maxQ).then(function (top) {
+      if (top.size <= target) {
+        return { quality: maxQ, size: top.size, blob: top.blob, fits: true };
+      }
+      return measure(minQ).then(function (bottom) {
+        if (bottom.size > target) {
+          return { quality: minQ, size: bottom.size, blob: bottom.blob, fits: false };
+        }
+        var lo = minQ, hi = maxQ;
+        var best = { quality: minQ, size: bottom.size, blob: bottom.blob, fits: true };
+        var chain = Promise.resolve();
+        var step = function () {
+          if (hi - lo < 0.01) { return Promise.resolve(best); }
+          var mid = (lo + hi) / 2;
+          return measure(mid).then(function (r) {
+            if (r.size <= target) {
+              best = { quality: mid, size: r.size, blob: r.blob, fits: true };
+              lo = mid;
+            } else {
+              hi = mid;
+            }
+            return step();
+          });
+        };
+        return chain.then(step);
+      });
+    });
+  }
+  /*PURE-END*/
+
+  var items = [];
+  var nextId = 1;
+  var mode = 'quality';
+  var busy = false;
+
+  function settings() {
+    return {
+      mode: mode,
+      quality: parseInt($('quality').value, 10) / 100,
+      targetKB: parseFloat($('targetKB').value),
+      format: $('format').value,
+      resizeMode: $('resizeMode').value,
+      resizeA: parseFloat($('resizeA').value),
+      resizeB: parseFloat($('resizeB').value)
+    };
+  }
+
+  function loadBitmap(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () {
+        return createImageBitmap(file);
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('load')); };
+      img.src = url;
+    });
+  }
+
+  function encodeAt(bitmap, w, h, mime, quality) {
+    return new Promise(function (resolve) {
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      if (mime === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.drawImage(bitmap, 0, 0, w, h);
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) { resolve(blob); }, mime, quality);
+      } else {
+        var data = canvas.toDataURL(mime, quality);
+        var parts = data.split(',');
+        var bin = atob(parts[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) { arr[i] = bin.charCodeAt(i); }
+        resolve(new Blob([arr], { type: mime }));
+      }
+    });
+  }
+
+  function compressItem(item, s) {
+    var mime = s.format === 'keep' ? item.mime : s.format;
+    if (['image/jpeg', 'image/png', 'image/webp'].indexOf(mime) === -1) { mime = 'image/jpeg'; }
+    var size = planSize(item.w, item.h, s.resizeMode, s.resizeA, s.resizeB);
+
+    function finish(blob, w, h, qualityUsed, note) {
+      if (item.outUrl) { URL.revokeObjectURL(item.outUrl); }
+      item.outBlob = blob;
+      item.outMime = blob.type || mime;
+      item.outW = w; item.outH = h;
+      item.outUrl = URL.createObjectURL(blob);
+      item.qualityUsed = qualityUsed;
+      item.note = note || '';
+      if (item.outMime !== mime) {
+        item.note = (item.note + ' Your browser cannot save ' + extFor(mime).toUpperCase() + ', so it saved ' + extFor(item.outMime).toUpperCase() + ' instead.').trim();
+      }
+    }
+
+    if (s.mode === 'quality' || isNaN(s.targetKB) || s.targetKB <= 0) {
+      return encodeAt(item.bitmap, size.w, size.h, mime, s.quality).then(function (blob) {
+        finish(blob, size.w, size.h, mime === 'image/png' ? null : s.quality, '');
+      });
+    }
+
+    var target = targetBytes(s.targetKB);
+    var w = size.w, h = size.h, shrinks = 0;
+
+    function attempt() {
+      if (mime === 'image/png') {
+        return encodeAt(item.bitmap, w, h, mime, undefined).then(function (blob) {
+          if (blob.size <= target || shrinks >= 10 || (w <= 60 && h <= 60)) {
+            finish(blob, w, h, null, blob.size > target ? 'Could not reach the target as PNG - try JPG or WebP.' : (shrinks ? 'Dimensions reduced to fit the target.' : ''));
+            return null;
+          }
+          shrinks++;
+          w = Math.max(1, Math.round(w * 0.8));
+          h = Math.max(1, Math.round(h * 0.8));
+          return attempt();
+        });
+      }
+      var measure = function (q) {
+        return encodeAt(item.bitmap, w, h, mime, q).then(function (blob) {
+          return { size: blob.size, blob: blob };
+        });
+      };
+      return searchQuality(measure, target, 0.05, 0.95).then(function (r) {
+        if (r.fits || shrinks >= 10 || (w <= 60 && h <= 60)) {
+          finish(r.blob, w, h, r.quality, r.fits ? (shrinks ? 'Dimensions reduced to fit the target.' : '') : 'Could not reach the target - this is the smallest version.');
+          return null;
+        }
+        shrinks++;
+        w = Math.max(1, Math.round(w * 0.85));
+        h = Math.max(1, Math.round(h * 0.85));
+        return attempt();
+      });
+    }
+    return attempt();
+  }
+
+  function render() {
+    var list = $('list');
+    list.innerHTML = '';
+    var totalOrig = 0, totalOut = 0, doneCount = 0;
+    items.forEach(function (item) {
+      totalOrig += item.file.size;
+      var row = document.createElement('div');
+      row.className = 'item';
+      var img = document.createElement('img');
+      img.src = item.thumbUrl;
+      img.alt = '';
+      row.appendChild(img);
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = item.file.name;
+      meta.appendChild(name);
+      var sizes = document.createElement('div');
+      sizes.className = 'sizes';
+      var text = fmtBytes(item.file.size) + ' - ' + item.w + ' x ' + item.h + ' px';
+      if (item.error) {
+        text += ' - could not open this file in your browser.';
+      } else if (item.outBlob) {
+        doneCount++;
+        totalOut += item.outBlob.size;
+        var pct = pctSaved(item.file.size, item.outBlob.size);
+        text += ' -> ' + fmtBytes(item.outBlob.size) + ' - ' + item.outW + ' x ' + item.outH + ' px ' + extFor(item.outMime).toUpperCase();
+        if (item.qualityUsed !== null && item.qualityUsed !== undefined) {
+          text += ' - quality ' + Math.round(item.qualityUsed * 100) + '%';
+        }
+        sizes.textContent = text + ' ';
+        var badge = document.createElement('span');
+        badge.className = 'badge' + (pct < 0 ? ' bad' : '');
+        badge.textContent = pct >= 0 ? pct + '% smaller' : Math.abs(pct) + '% larger - keep the original';
+        sizes.appendChild(badge);
+        if (item.note) {
+          var note = document.createElement('div');
+          note.className = 'note';
+          note.textContent = item.note;
+          meta.appendChild(sizes);
+          meta.appendChild(note);
+        } else {
+          meta.appendChild(sizes);
+        }
+      } else {
+        sizes.textContent = text + ' - ready';
+        meta.appendChild(sizes);
+      }
+      row.appendChild(meta);
+      var ops = document.createElement('div');
+      ops.className = 'ops';
+      if (item.outBlob) {
+        var dl = document.createElement('button');
+        dl.type = 'button';
+        dl.className = 'btn small';
+        dl.textContent = 'Download';
+        dl.addEventListener('click', function () { download(item); });
+        ops.appendChild(dl);
+      }
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'removeBtn';
+      rm.textContent = 'Remove';
+      rm.addEventListener('click', function () { removeItem(item.id); });
+      ops.appendChild(rm);
+      row.appendChild(ops);
+      list.appendChild(row);
+    });
+    var totals = $('totals');
+    if (doneCount > 0) {
+      totals.style.display = 'block';
+      var pct = pctSaved(totalOrig, totalOut);
+      totals.innerHTML = '';
+      var strong = document.createElement('strong');
+      strong.textContent = doneCount + (doneCount === 1 ? ' image: ' : ' images: ');
+      totals.appendChild(strong);
+      totals.appendChild(document.createTextNode(fmtBytes(totalOrig) + ' -> ' + fmtBytes(totalOut) + ' (' + (pct >= 0 ? pct + '% smaller overall' : Math.abs(pct) + '% larger overall') + ')'));
+    } else {
+      totals.style.display = 'none';
+    }
+    $('compressBtn').disabled = busy || items.length === 0;
+    $('downloadAllBtn').disabled = busy || doneCount === 0;
+    $('clearBtn').className = 'btn secondary' + (items.length ? '' : ' hidden');
+  }
+
+  function download(item, usedNames) {
+    var a = document.createElement('a');
+    a.href = item.outUrl;
+    a.download = usedNames ? uniqueName(outName(item.file.name, item.outMime), usedNames) : outName(item.file.name, item.outMime);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function removeItem(id) {
+    items = items.filter(function (item) {
+      if (item.id === id) {
+        URL.revokeObjectURL(item.thumbUrl);
+        if (item.outUrl) { URL.revokeObjectURL(item.outUrl); }
+        if (item.bitmap && item.bitmap.close) { item.bitmap.close(); }
+        return false;
+      }
+      return true;
+    });
+    render();
+  }
+
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList).filter(function (f) {
+      return f.type.indexOf('image/') === 0;
+    });
+    if (!files.length) {
+      $('status').textContent = 'No image files found in that selection.';
+      return;
+    }
+    $('status').textContent = 'Opening ' + files.length + (files.length === 1 ? ' image...' : ' images...');
+    var chain = Promise.resolve();
+    files.forEach(function (file) {
+      chain = chain.then(function () {
+        return loadBitmap(file).then(function (bitmap) {
+          items.push({
+            id: nextId++, file: file, bitmap: bitmap,
+            w: bitmap.width, h: bitmap.height,
+            mime: file.type, thumbUrl: URL.createObjectURL(file),
+            outBlob: null, outUrl: null, error: false
+          });
+        }).catch(function () {
+          items.push({
+            id: nextId++, file: file, bitmap: null, w: 0, h: 0,
+            mime: file.type, thumbUrl: URL.createObjectURL(file),
+            outBlob: null, outUrl: null, error: true
+          });
+        }).then(render);
+      });
+    });
+    chain.then(function () {
+      $('status').textContent = items.length + (items.length === 1 ? ' image ready.' : ' images ready.');
+      render();
+      compressAll();
+    });
+  }
+
+  function compressAll() {
+    var ready = items.filter(function (item) { return !item.error; });
+    if (!ready.length || busy) { return; }
+    busy = true;
+    render();
+    var s = settings();
+    var i = 0;
+    function next() {
+      if (i >= ready.length) {
+        busy = false;
+        $('status').textContent = 'Done - ' + ready.length + (ready.length === 1 ? ' image compressed.' : ' images compressed.');
+        render();
+        return;
+      }
+      $('status').textContent = 'Compressing ' + (i + 1) + ' of ' + ready.length + '...';
+      compressItem(ready[i], s).then(function () {
+        i++;
+        render();
+        setTimeout(next, 0);
+      }).catch(function () {
+        ready[i].error = true;
+        i++;
+        render();
+        setTimeout(next, 0);
+      });
+    }
+    next();
+  }
+
+  function markStale() {
+    if (items.some(function (item) { return item.outBlob; }) && !busy) {
+      $('status').textContent = 'Settings changed - press Compress images to apply them.';
+    }
+  }
+
+  function setMode(m) {
+    mode = m;
+    $('modeQualityBtn').className = 'modeBtn' + (m === 'quality' ? ' active' : '');
+    $('modeTargetBtn').className = 'modeBtn' + (m === 'target' ? ' active' : '');
+    $('qualityBox').className = m === 'quality' ? '' : 'hidden';
+    $('targetBox').className = m === 'target' ? '' : 'hidden';
+    markStale();
+  }
+
+  var drop = $('drop');
+  drop.addEventListener('click', function () { $('fileInput').click(); });
+  drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fileInput').click(); }
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.className = 'drop over'; });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.className = 'drop'; });
+  });
+  drop.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files.length) { addFiles(e.dataTransfer.files); }
+  });
+  document.addEventListener('paste', function (e) {
+    if (e.clipboardData && e.clipboardData.files.length) { addFiles(e.clipboardData.files); }
+  });
+  $('fileInput').addEventListener('change', function () {
+    if (this.files.length) { addFiles(this.files); }
+    this.value = '';
+  });
+
+  $('modeQualityBtn').addEventListener('click', function () { setMode('quality'); });
+  $('modeTargetBtn').addEventListener('click', function () { setMode('target'); });
+  $('quality').addEventListener('input', function () {
+    $('qualityVal').textContent = this.value;
+    markStale();
+  });
+  $('targetKB').addEventListener('input', function () {
+    var v = this.value;
+    Array.prototype.forEach.call($('targetChips').children, function (chip) {
+      chip.className = 'chip' + (chip.getAttribute('data-kb') === v ? ' active' : '');
+    });
+    markStale();
+  });
+  Array.prototype.forEach.call($('targetChips').children, function (chip) {
+    chip.addEventListener('click', function () {
+      $('targetKB').value = chip.getAttribute('data-kb');
+      $('targetKB').dispatchEvent(new Event('input'));
+    });
+  });
+  $('resizeMode').addEventListener('change', function () {
+    var m = this.value;
+    $('resizeABox').className = m === 'none' ? 'hidden' : '';
+    $('resizeBBox').className = m === 'box' ? '' : 'hidden';
+    $('resizeALabel').textContent = m === 'percent' ? 'Percentage (%)' : 'Maximum width (px)';
+    if (m === 'percent' && parseFloat($('resizeA').value) > 100) { $('resizeA').value = 50; }
+    if (m !== 'percent' && m !== 'none' && parseFloat($('resizeA').value) <= 100) { $('resizeA').value = 1920; }
+    markStale();
+  });
+  ['format', 'resizeA', 'resizeB'].forEach(function (id) {
+    $(id).addEventListener('change', markStale);
+    $(id).addEventListener('input', markStale);
+  });
+
+  $('compressBtn').addEventListener('click', compressAll);
+  $('downloadAllBtn').addEventListener('click', function () {
+    var ready = items.filter(function (item) { return item.outBlob; });
+    var used = {};
+    $('status').textContent = 'Downloading ' + ready.length + ' files one by one - allow multiple downloads if your browser asks.';
+    ready.forEach(function (item, idx) {
+      setTimeout(function () { download(item, used); }, idx * 400);
+    });
+  });
+  $('clearBtn').addEventListener('click', function () {
+    items.forEach(function (item) {
+      URL.revokeObjectURL(item.thumbUrl);
+      if (item.outUrl) { URL.revokeObjectURL(item.outUrl); }
+      if (item.bitmap && item.bitmap.close) { item.bitmap.close(); }
+    });
+    items = [];
+    $('status').textContent = '';
+    render();
+  });
+
+  render();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this image compressor really free and unlimited?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no cap on the number or size of images, no account and no watermark. The only limit is your device's memory, because everything runs locally in your browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my images uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Your images never leave your device. The compression happens in this browser tab, and closing the tab removes everything. Hidden EXIF data, including GPS location, is stripped from the compressed copies." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compress an image to exactly 100 KB?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Add the image, choose Target file size, set 100 KB and press Compress. You cannot hit an exact byte count, but the result will be at or under 100 KB at the best quality that fits - which is what upload forms check." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my PNG still large after compressing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "PNG is lossless, so photos saved as PNG stay big. Convert the photo to JPG or WebP and it will usually shrink by 70-90%. Keep PNG for logos, screenshots and images that need transparency." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to transparency when I convert PNG to JPG?",
+      "acceptedAnswer": { "@type": "Answer", "text": "JPG has no transparency, so transparent areas become white. Convert to WebP or keep PNG if you need a transparent background." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compress many images at once?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drop a whole batch, pick your settings once, and every image is compressed with the same settings. Download them one by one or use Download all." }
+    },
+    {
+      "@type": "Question",
+      "name": "Will compressing reduce my image quality?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Some detail is always discarded, but at 80% quality most people cannot see a difference on screen. Lower quality or a very small target size will look softer or blocky, so check the result before deleting the original." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image Compressor",
+  "url": "https://mydailytoolbox.blogspot.com/p/image-compressor.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free image compressor: batch compress, resize and convert JPG, PNG, WebP, or compress to 100KB. No upload - images never leave your device."
+}
+</script>
