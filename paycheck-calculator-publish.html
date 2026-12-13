@@ -1,0 +1,142 @@
+<!-- Suggested title: Paycheck Calculator 2026 - Net Pay After Tax and 401(k) | FreeToolsPedia -->
+<!-- Search description: Free 2026 paycheck calculator: net pay per paycheck after federal tax, FICA, state tax, 401(k) and health premiums, for any pay frequency. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>Why is your paycheck smaller than your salary divided by 26?</strong> Because federal tax, Social Security, Medicare, state tax, retirement and health premiums all come out first - and they do not all come out of the same base. Enter your gross pay per period and see the full breakdown, line by line, for weekly, biweekly, semimonthly or monthly pay.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card"><h2>Paycheck Calculator</h2><div class="controls"><div><label for="gross">Gross pay per paycheck ($)</label><input id="gross" type="number" min="0" step="10" value="2307.69"></div><div><label for="freq">Pay frequency</label><select id="freq"><option value="52">Weekly (52)</option><option value="26" selected>Every two weeks (26)</option><option value="24">Twice a month (24)</option><option value="12">Monthly (12)</option></select></div><div><label for="filing">Filing status</label><select id="filing"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div><div><label for="k401">401(k) contribution (% of gross)</label><input id="k401" type="number" min="0" step="0.5" value="6"></div><div><label for="health">Health and other pre-tax premiums per paycheck ($)</label><input id="health" type="number" min="0" step="5" value="150"></div><div><label for="state">State income tax rate (%) - 0 if none</label><input id="state" type="number" min="0" step="0.1" value="5"></div><div><label for="extra">Extra federal withholding per paycheck ($)</label><input id="extra" type="number" min="0" step="5" value="0"></div></div>
+<p class="note">Annualized 2026 estimate: 401(k) lowers income tax but not FICA; health premiums lower both. State tax is a flat rate you enter - check your state rules.</p>
+<div class="result" id="result" aria-live="polite"></div></div>
+<h2 class="sec">How a paycheck is built</h2>
+<p>Start with gross pay. Pre-tax deductions come out next, but they are not all equal. A traditional 401(k) contribution reduces federal and usually state income tax, yet Social Security and Medicare still apply to it. Health insurance premiums paid through a cafeteria plan reduce income tax and FICA. That single difference is why two people with the same salary and the same total deductions can take home different amounts.</p>
+<div class="formula">taxable income = annual gross - 401(k) - premiums - standard deduction<br>net pay = gross - 401(k) - premiums - federal - FICA - state - extra withholding</div>
+<p>This calculator annualizes your paycheck, applies the 2026 standard deduction and brackets, computes FICA with the $184,500 Social Security wage base, then divides back to one paycheck. Real payroll withholding uses IRS Publication 15-T tables and your Form W-4, so a real stub can differ by a few dollars; the annual total is what this estimate targets.</p>
+<h2 class="sec">Worked example: $60,000 salary, paid every two weeks</h2>
+<p>Gross is $2,307.69 per paycheck. A 6% 401(k) is $138.46 and health premiums are $150, leaving $2,019.23 before tax. Over a year that is $60,000 gross, $3,600 into the 401(k) and $3,900 of premiums. Taxable income is $60,000 - $3,600 - $3,900 - $16,100 standard deduction = $36,400, so federal tax is $1,240 plus 12% of $24,000, which is $4,120 a year. FICA applies to $56,100 (gross minus premiums): Social Security $3,478.20 and Medicare $813.45. State tax at 5% of $52,500 is $2,625. Net pay is about <strong>$41,463 a year, or $1,594.74 per biweekly paycheck</strong>.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Confusing biweekly with twice a month.</strong> Every two weeks means 26 paychecks and two months a year with three checks. Twice a month means 24. Mixing them up misstates monthly income by about 8%.</p>
+<p><strong>Assuming a 401(k) avoids payroll tax.</strong> It does not. Only cafeteria-plan premiums and HSA contributions through payroll reduce FICA wages.</p>
+<p><strong>Reading the marginal bracket as your tax rate.</strong> In the example the top bracket is 12%, yet federal tax is only about 6.9% of gross pay because the standard deduction and the 10% band come first.</p>
+<table class="plain"><tr><th>Pay frequency</th><th>Checks a year</th><th>$60,000 gross per check</th></tr>
+<tr><td>Weekly</td><td>52</td><td>$1,153.85</td></tr>
+<tr><td>Every two weeks</td><td>26</td><td>$2,307.69</td></tr>
+<tr><td>Twice a month</td><td>24</td><td>$2,500.00</td></tr>
+<tr><td>Monthly</td><td>12</td><td>$5,000.00</td></tr></table>
+<p>Check the gross-per-check column against your offer letter before you trust any net-pay estimate: a frequency mix-up at this step flows through every tax line below it.</p>
+<div class="warn"><strong>Estimate only - not tax advice.</strong> 2026 figures from official sources: IRS Revenue Procedure 2025-32 (standard deduction and brackets), IRS Topic No. 751 and SSA (6.2% Social Security up to $184,500, 1.45% Medicare, 0.9% Additional Medicare Tax over the threshold). Withholding on a real stub follows IRS Publication 15-T and your W-4 and can differ. Credits, local tax, garnishments and post-tax deductions are not included. Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill">IRS - 2026 inflation adjustments</a>, <a href="https://www.irs.gov/publications/p15t">IRS Publication 15-T - federal withholding</a>, <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA - contribution and benefit base</a>. Last updated: December 14, 2026.</div>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much is a $60,000 salary per biweekly paycheck after tax?</strong><br>Gross is $2,307.69. With 6% into a 401(k), $150 health premiums, single filing and 5% state tax, net is about $1,594.74 per paycheck. Change the inputs above for your own deductions and state.</p>
+<p><strong>Does a 401(k) reduce Social Security and Medicare tax?</strong><br>No. Traditional 401(k) contributions reduce income tax only. FICA still applies. Health premiums through a cafeteria plan reduce both income tax and FICA, which is why this calculator treats them separately.</p>
+<p><strong>Why does my real paycheck differ from this estimate?</strong><br>Employers withhold using IRS Publication 15-T tables and your Form W-4 choices, and rounding happens every period. This tool estimates the annual total and divides it evenly, so small per-check differences are normal.</p>
+<p><strong>What is the difference between biweekly and semimonthly pay?</strong><br>Biweekly is every two weeks, 26 checks a year. Semimonthly is twice a month, 24 checks. The same salary produces a bigger semimonthly check but no three-check months.</p>
+<p><strong>When does Social Security tax stop coming out?</strong><br>Once your wages for the year pass the 2026 wage base of $184,500, the 6.2% Social Security part stops. Medicare at 1.45% continues, plus 0.9% over the Additional Medicare Tax threshold.</p>
+<p><strong>What state tax rate should I enter?</strong><br>Enter your approximate effective state rate, or 0 if your state has no income tax on wages. State systems vary widely, so this flat rate is a planning estimate only.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> net pay is gross minus pre-tax deductions, federal tax after the standard deduction, FICA at 7.65% up to the Social Security wage base, and state tax. Enable JavaScript for your own paycheck breakdown.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a> - hourly, monthly and true hourly pay from a salary.</p>
+<p><a href="https://www.freetoolspedia.com/p/side-hustle-tax-calculator.html">Side Hustle Tax Calculator</a> - set-aside for 1099 income beside a W-2 job.</p>
+<p><a href="https://www.freetoolspedia.com/p/childcare-vs-working-calculator.html">Childcare vs Working Calculator</a> - daycare cost against a second income.</p>
+<p><a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - build a cushion from each paycheck.</p>
+<p><a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with.html">Compound Interest Calculator</a> - grow a per-paycheck saving habit.</p>
+<p><a href="https://www.freetoolspedia.com/p/tip-calculator.html">Tip Calculator</a> - split a bill and tip in seconds.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+/*PURE-START*/
+
+var STD={single:16100,mfj:32200,hoh:24150,mfs:16100};
+var BRACKETS={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],mfs:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[Infinity,.37]],mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]};
+function fedTax(taxable,filing){var tax=0,prev=0,bands=BRACKETS[filing]||BRACKETS.single;taxable=Math.max(0,taxable);for(var i=0;i<bands.length;i++){if(taxable<=prev)break;tax+=(Math.min(taxable,bands[i][0])-prev)*bands[i][1];prev=bands[i][0];}return tax;}
+function fica(wages,filing){wages=Math.max(0,wages);var ss=Math.min(wages,184500)*0.062;var med=wages*0.0145;var th=filing==='mfj'?250000:(filing==='mfs'?125000:200000);var addl=Math.max(0,wages-th)*0.009;return{ss:ss,med:med,addl:addl,total:ss+med+addl};}
+
+function paycheckCalc(o){var periods=o.periods;var gross=o.gross*periods;var k=gross*o.k401/100;var health=o.health*periods;
+var taxable=Math.max(0,gross-k-health-STD[o.filing]);var fed=fedTax(taxable,o.filing);
+var f=fica(gross-health,o.filing);var state=Math.max(0,gross-k-health)*Math.max(0,o.stateRate)/100;
+var extra=o.extra*periods;var net=gross-k-health-fed-f.total-state-extra;
+return{gross:gross,k:k,health:health,taxable:taxable,fed:fed,fica:f,state:state,net:net,netPer:periods>0?net/periods:0,fedPer:periods>0?fed/periods:0,ficaPer:periods>0?f.total/periods:0,statePer:periods>0?state/periods:0,kPer:periods>0?k/periods:0};}
+
+/*PURE-END*/
+function calc(){var r=paycheckCalc({gross:num('gross'),periods:parseFloat($('freq').value),filing:$('filing').value,k401:num('k401'),health:num('health'),stateRate:num('state'),extra:num('extra')});
+$('result').innerHTML='<div class="big">Net pay about '+money(r.netPer)+' per paycheck</div><p>About '+money0(r.net)+' take-home a year on '+money0(r.gross)+' gross.</p><table>'
++'<tr><td>401(k) per paycheck</td><td>'+money(r.kPer)+'</td></tr>'
++'<tr><td>Health premiums per paycheck</td><td>'+money(num('health'))+'</td></tr>'
++'<tr><td>Federal tax per paycheck</td><td>'+money(r.fedPer)+'</td></tr>'
++'<tr><td>Social Security + Medicare per paycheck</td><td>'+money(r.ficaPer)+'</td></tr>'
++'<tr><td>State tax per paycheck</td><td>'+money(r.statePer)+'</td></tr>'
++'<tr><td>Net pay per paycheck</td><td>'+money(r.netPer)+'</td></tr></table>';}
+['gross','freq','filing','k401','health','state','extra'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much is a $60,000 salary per biweekly paycheck after tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gross is $2,307.69. With 6% into a 401(k), $150 health premiums, single filing and 5% state tax, net is about $1,594.74 per paycheck. Change the inputs above for your own deductions and state."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a 401(k) reduce Social Security and Medicare tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Traditional 401(k) contributions reduce income tax only. FICA still applies. Health premiums through a cafeteria plan reduce both income tax and FICA, which is why this calculator treats them separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my real paycheck differ from this estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Employers withhold using IRS Publication 15-T tables and your Form W-4 choices, and rounding happens every period. This tool estimates the annual total and divides it evenly, so small per-check differences are normal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between biweekly and semimonthly pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Biweekly is every two weeks, 26 checks a year. Semimonthly is twice a month, 24 checks. The same salary produces a bigger semimonthly check but no three-check months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does Social Security tax stop coming out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once your wages for the year pass the 2026 wage base of $184,500, the 6.2% Social Security part stops. Medicare at 1.45% continues, plus 0.9% over the Additional Medicare Tax threshold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What state tax rate should I enter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your approximate effective state rate, or 0 if your state has no income tax on wages. State systems vary widely, so this flat rate is a planning estimate only."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Paycheck Calculator",
+  "url": "https://www.freetoolspedia.com/p/paycheck-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free 2026 paycheck calculator: net pay per paycheck after federal tax, FICA, state tax, 401(k) and health premiums, for any pay frequency."
+}
+</script>
