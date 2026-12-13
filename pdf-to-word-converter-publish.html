@@ -1,0 +1,290 @@
+<!-- Suggested title: PDF to Word Converter - Free DOCX, No Upload | FreeToolsPedia -->
+<!-- Search description: Free PDF to Word converter: extract text from a PDF into an editable DOCX in your browser. No sign-up, no upload, no watermark. Text only, no OCR. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.btn{display:inline-block;background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 20px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 8px 8px 0}.btn:disabled{opacity:.55;cursor:wait}.btn[hidden]{display:none}.btn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}input[type=file]{width:100%;padding:12px;font-size:15px;border:1.5px dashed #7ba37b;border-radius:9px;background:#f4f9f4}textarea{width:100%;min-height:180px;padding:12px;font-size:14px;line-height:1.5;border:1.5px solid #b9c9b9;border-radius:9px;font-family:inherit}label{display:block;font-weight:600;font-size:14px;margin:10px 0 5px}a{color:#14532d}</style>
+<p class="sub"><strong>Need the words out of a PDF so you can edit them in Word?</strong> Choose a PDF below and this converter extracts its text, page by page, and builds a real editable .docx file you can open in Microsoft Word, Google Docs or LibreOffice. It is built for text-based PDFs - reports, essays, contracts, invoices and ebooks - where the words matter more than the exact page design.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no watermark and no page limit set by us. Your file is read locally in your browser with the File API (arrayBuffer) and is never uploaded to FreeToolsPedia or any server - that is true by design, because the conversion code below has no upload step at all. Two open-source libraries, Mozilla PDF.js and JSZip, are loaded as code from the jsDelivr CDN (with unpkg as a fallback) only when you convert; the library code travels over the network, your PDF does not.</div>
+<div class="card"><h2>PDF to Word Converter</h2>
+<label for="pdfFile">Choose a PDF file</label>
+<input id="pdfFile" type="file" accept="application/pdf,.pdf">
+<p class="note">Files over 25 MB get a warning and may be slow or run out of memory in the browser, especially on phones. Password-protected PDFs cannot be opened here - remove the password first. Scanned PDFs (photos of pages) contain no text layer, so there is nothing to extract; see the limitations below.</p>
+<button class="btn" id="convertBtn" type="button">Convert to Word (.docx)</button>
+<button class="btn alt" id="downloadBtn" type="button" hidden>Download .docx again</button>
+<div class="result" id="status" aria-live="polite">No file chosen yet. Pick a PDF, then press Convert.</div>
+<label for="preview">Extracted text preview</label>
+<textarea id="preview" readonly placeholder="The extracted text will appear here so you can check it before you rely on the Word file."></textarea>
+<p class="note" id="counts"></p>
+</div>
+<h2 class="sec">How it works</h2>
+<p>When you press Convert, the page lazy-loads PDF.js version 3.11.174, Mozilla's open-source PDF reader, from jsDelivr, or from unpkg if jsDelivr cannot be reached. Your PDF is read into memory on your own device and PDF.js opens it page by page. For each page, the converter asks PDF.js for the page's text items and groups them into lines using each item's vertical position, so words that sit on the same line stay together and reading order follows the page from top to bottom as far as the PDF itself allows.</p>
+<p>Those lines are then written into a genuine Word document. A .docx is a zip archive of XML parts, so JSZip 3.10.1 packages the standard parts - [Content_Types].xml, the relationship file and word/document.xml - with one paragraph per line and a page break between pages. Text is XML-escaped and invalid XML characters are stripped, so ampersands and stray control codes cannot corrupt the file.</p>
+<h2 class="sec">Worked example: what to expect</h2>
+<p>Say you convert a three-page, text-based report of about 1,200 words. The status box reports 3 pages and roughly 1,200 words, the preview shows the report's text with a blank line between pages, and the downloaded file - named after your PDF, for example report.docx - opens in Word with the same paragraphs and a page break after page one and page two. Headings arrive as ordinary paragraphs in the same size as body text, because this converter keeps the words, not the styling. From there you can apply Word heading styles, change fonts and edit freely, which is exactly what most people converting a PDF actually need.</p>
+<p>A good check is the word count: if the preview roughly matches the original and each page's first and last lines look right, the conversion worked. An empty preview means a scan or image-only export.</p>
+<h2 class="sec">Limitations - please read before you rely on it</h2>
+<div class="warn"><strong>Text paragraphs only.</strong> Layout, tables, columns, images, fonts, colors, headers, footers, footnotes and exact spacing are <strong>not</strong> preserved. Table cells come out as lines of text, multi-column pages may interleave, and hyphenated words at line ends stay hyphenated. There is <strong>no OCR</strong>: scanned or photographed pages produce an honest "no extractable text" message instead of a blank or fake document. Encrypted or password-protected PDFs are refused by PDF.js. Very large files can be slow because everything happens on your device. If you need a pixel-perfect replica of the original page, keep the PDF itself - a PDF is a fixed-layout format, and Word is a flowing-text format, so some rework after conversion is normal even with paid tools.</div>
+<p>It is good for rescuing editable text quickly and privately - reusing a paragraph, editing a contract draft, revising an essay. It is not a design-reproduction service; the preview lets you judge before you depend on it.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is my PDF uploaded to a server?</strong><br>No. The file is read locally in your browser and converted on your device. Only the PDF.js and JSZip library code is downloaded, from jsDelivr or unpkg; your document never leaves your computer.</p>
+<p><strong>Why is my converted document empty?</strong><br>Your PDF is probably a scan or image-only file with no text layer. This tool does not do OCR, so it reports that no extractable text was found instead of inventing words. An OCR tool or re-exporting the original as a text PDF is the fix.</p>
+<p><strong>Will tables, images and formatting be kept?</strong><br>No. Only text paragraphs and page breaks are kept. Tables become lines of text, and images, fonts, columns and colors are dropped. Check the preview to see exactly what you will get.</p>
+<p><strong>Does it work with password-protected PDFs?</strong><br>No. If the PDF needs a password to open, remove that protection first in the app that created it, then convert the unlocked copy.</p>
+<p><strong>Is there a page limit or watermark?</strong><br>Neither. The practical limit is your device's memory: files over about 25 MB may be slow, and very large PDFs are better split into parts first with our PDF tools below.</p>
+<p><strong>Which apps open the downloaded file?</strong><br>The .docx is a standard Office Open XML document, so Microsoft Word, Google Docs, LibreOffice Writer and Apple Pages can all open and edit it.</p>
+</div>
+<p class="note">Sources: <a href="https://mozilla.github.io/pdf.js/">Mozilla PDF.js</a> (PDF parsing and text extraction, version 3.11.174), <a href="https://stuk.github.io/jszip/">JSZip</a> (zip packaging, version 3.10.1), and <a href="https://ecma-international.org/publications-and-standards/standards/ecma-376/">ECMA-376 Office Open XML</a> (the .docx format). Last updated: December 14, 2026.</p>
+<noscript><p><strong>Without JavaScript:</strong> this converter cannot run, because reading the PDF and building the .docx both happen in your browser. Enable JavaScript, or open the PDF in Word or Google Docs, which can import some PDFs directly.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos and scans into a PDF.</p>
+<p><a href="https://www.freetoolspedia.com/p/compress-pdf.html">Compress PDF</a> - shrink a large PDF before converting or sending it.</p>
+<p><a href="https://www.freetoolspedia.com/p/merge-split-rotate-pdf.html">Merge, Split and Rotate PDF</a> - split a big PDF into smaller parts first.</p>
+<p><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - count words and characters in the extracted text.</p>
+<p><a href="https://www.freetoolspedia.com/p/image-converter.html">Image Converter</a> - convert images between JPG, PNG and WebP.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var PDFJS_URLS=['https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'];
+var PDFJS_WORKERS=['https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js','https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'];
+var JSZIP_URLS=['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'];
+var lastBlob=null,lastName='converted.docx';
+function loadScript(urls){
+  return new Promise(function(resolve,reject){
+    var i=0;
+    function attempt(){
+      if(i>=urls.length){reject(new Error('Could not load a required library from jsDelivr or unpkg. Check your connection and try again.'));return;}
+      var s=document.createElement('script');
+      s.src=urls[i];
+      s.onload=function(){resolve(i);};
+      s.onerror=function(){i++;attempt();};
+      document.head.appendChild(s);
+    }
+    attempt();
+  });
+}
+var libsPromise=null;
+function loadLibs(){
+  if(libsPromise)return libsPromise;
+  libsPromise=Promise.all([
+    (window.pdfjsLib?Promise.resolve(0):loadScript(PDFJS_URLS)),
+    (window.JSZip?Promise.resolve(0):loadScript(JSZIP_URLS))
+  ]).then(function(idx){
+    if(window.pdfjsLib&&window.pdfjsLib.GlobalWorkerOptions){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKERS[idx[0]]||PDFJS_WORKERS[0];
+    }
+  });
+  libsPromise.catch(function(){libsPromise=null;});
+  return libsPromise;
+}
+/*PURE-START*/
+function cleanText(s){
+  return String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'');
+}
+function escapeXml(s){
+  return cleanText(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+}
+function groupLines(items){
+  var lines=[],cur='',curY=null;
+  function flush(){var t=cur.replace(/\s+/g,' ').trim();if(t)lines.push(t);cur='';}
+  for(var i=0;i<items.length;i++){
+    var it=items[i];
+    if(!it||typeof it.str!=='string')continue;
+    var y=(it.transform&&typeof it.transform[5]==='number')?it.transform[5]:null;
+    if(curY!==null&&y!==null&&Math.abs(y-curY)>2){flush();}
+    if(y!==null)curY=y;
+    var str=cleanText(it.str);
+    if(str){
+      if(cur&&!/\s$/.test(cur)&&!/^\s/.test(str)&&!/^[.,;:!?%)\]]/.test(str))cur+=' ';
+      cur+=str;
+    }
+    if(it.hasEOL){flush();curY=null;}
+  }
+  flush();
+  return lines;
+}
+function buildDocumentXml(pages){
+  var body='';
+  for(var p=0;p<pages.length;p++){
+    if(p>0)body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    var lines=pages[p]||[];
+    if(!lines.length){body+='<w:p/>';}
+    for(var i=0;i<lines.length;i++){
+      body+='<w:p><w:r><w:t xml:space="preserve">'+escapeXml(lines[i])+'</w:t></w:r></w:p>';
+    }
+  }
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+    +body
+    +'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>'
+    +'</w:body></w:document>';
+}
+function contentTypesXml(){
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+    +'<Default Extension="xml" ContentType="application/xml"/>'
+    +'<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+    +'</Types>';
+}
+function relsXml(){
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+    +'</Relationships>';
+}
+function countWords(pages){
+  var n=0;
+  for(var p=0;p<pages.length;p++)for(var i=0;i<pages[p].length;i++){
+    var parts=pages[p][i].trim().split(/\s+/);
+    if(parts.length&&parts[0])n+=parts.length;
+  }
+  return n;
+}
+/*PURE-END*/
+function setStatus(msg){$('status').textContent=msg;}
+function download(blob,name){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+$('downloadBtn').addEventListener('click',function(){
+  if(lastBlob)download(lastBlob,lastName);
+});
+$('pdfFile').addEventListener('change',function(){
+  var f=$('pdfFile').files[0];
+  if(!f){setStatus('No file chosen yet. Pick a PDF, then press Convert.');return;}
+  var mb=(f.size/1048576).toFixed(1);
+  setStatus('Selected: '+f.name+' ('+mb+' MB). Press Convert to Word.'+(f.size>25*1048576?' Warning: this file is over 25 MB and may be slow or run out of memory in the browser.':''));
+});
+$('convertBtn').addEventListener('click',function(){
+  var f=$('pdfFile').files[0];
+  if(!f){setStatus('Please choose a PDF file first.');return;}
+  if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){setStatus('That does not look like a PDF file. Please choose a .pdf file.');return;}
+  var btn=$('convertBtn');btn.disabled=true;
+  $('downloadBtn').hidden=true;lastBlob=null;
+  $('preview').value='';$('counts').textContent='';
+  var warn=f.size>25*1048576?' Warning: over 25 MB, this may take a while.':'';
+  setStatus('Loading PDF.js and JSZip libraries, then reading your PDF locally...'+warn);
+  loadLibs().then(function(){
+    return f.arrayBuffer();
+  }).then(function(buf){
+    setStatus('Opening PDF on your device...'+warn);
+    return window.pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise;
+  }).then(function(pdf){
+    var pages=[],emptyPages=0,chain=Promise.resolve();
+    var step=function(pageNum){
+      return pdf.getPage(pageNum).then(function(page){
+        return page.getTextContent();
+      }).then(function(tc){
+        var lines=groupLines(tc.items);
+        if(!lines.length)emptyPages++;
+        pages.push(lines);
+        setStatus('Extracting text: page '+pageNum+' of '+pdf.numPages+'...');
+      });
+    };
+    for(var p=1;p<=pdf.numPages;p++)(function(n){chain=chain.then(function(){return step(n);});})(p);
+    return chain.then(function(){return{pages:pages,emptyPages:emptyPages,numPages:pdf.numPages};});
+  }).then(function(res){
+    var words=countWords(res.pages);
+    var preview=res.pages.map(function(lines){return lines.join('\n');}).join('\n\n');
+    $('preview').value=preview;
+    $('counts').textContent=res.numPages+' page(s), about '+words+' word(s) extracted'+(res.emptyPages?', '+res.emptyPages+' page(s) with no text':'')+'.';
+    if(words===0){
+      setStatus('No extractable text found in this PDF. It is likely a scanned or image-only PDF, and this tool does not do OCR, so no Word file was created. Try an OCR tool, or re-export the original document as a text PDF.');
+      btn.disabled=false;return;
+    }
+    var zip=new window.JSZip();
+    zip.file('[Content_Types].xml',contentTypesXml());
+    zip.folder('_rels').file('.rels',relsXml());
+    zip.folder('word').file('document.xml',buildDocumentXml(res.pages));
+    return zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}).then(function(blob){
+      lastBlob=blob;
+      lastName=f.name.replace(/\.pdf$/i,'')+'.docx';
+      $('downloadBtn').hidden=false;
+      download(blob,lastName);
+      setStatus('Done. Downloaded '+lastName+': '+res.numPages+' page(s), about '+words+' word(s).'+(res.emptyPages?' Note: '+res.emptyPages+' page(s) had no text (possibly scanned images) and are blank in the Word file.':'')+' Check the preview below; layout, tables and images are not preserved.');
+      btn.disabled=false;
+    });
+  }).catch(function(err){
+    var msg=(err&&err.message)?err.message:String(err);
+    if(err&&err.name==='PasswordException'){
+      msg='This PDF is password-protected, so it cannot be opened here. Remove the password first, then convert the unlocked copy.';
+    }else if(/Invalid PDF/i.test(msg)){
+      msg='This file could not be read as a PDF. It may be damaged or not really a PDF.';
+    }
+    setStatus('Conversion failed: '+msg);
+    btn.disabled=false;
+  });
+});
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The file is read locally in your browser and converted on your device. Only the PDF.js and JSZip library code is downloaded, from jsDelivr or unpkg; your document never leaves your computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my converted document empty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your PDF is probably a scan or image-only file with no text layer. This tool does not do OCR, so it reports that no extractable text was found instead of inventing words. An OCR tool or re-exporting the original as a text PDF is the fix."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will tables, images and formatting be kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only text paragraphs and page breaks are kept. Tables become lines of text, and images, fonts, columns and colors are dropped. Check the preview to see exactly what you will get."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with password-protected PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. If the PDF needs a password to open, remove that protection first in the app that created it, then convert the unlocked copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a page limit or watermark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neither. The practical limit is your device's memory: files over about 25 MB may be slow, and very large PDFs are better split into parts first with our PDF tools below."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which apps open the downloaded file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The .docx is a standard Office Open XML document, so Microsoft Word, Google Docs, LibreOffice Writer and Apple Pages can all open and edit it."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF to Word Converter",
+  "url": "https://www.freetoolspedia.com/p/pdf-to-word-converter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free PDF to Word converter: extract text from a PDF into an editable DOCX in your browser. No sign-up, no upload, no watermark. Text only, no OCR."
+}
+</script>
