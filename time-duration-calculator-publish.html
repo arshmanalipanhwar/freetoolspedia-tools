@@ -1,0 +1,137 @@
+<!-- Suggested title: Time Duration Calculator - Shift Hours, Breaks and Overtime | FreeToolsPedia -->
+<!-- Search description: Free time duration calculator: hours between start and end time minus breaks, weekly total, overtime split and pay estimate for shifts. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>How long was that shift, really?</strong> Enter start and end times, subtract unpaid breaks, and get paid hours per shift, the weekly total, and how much falls into overtime. Built for timesheets and shift work, including overnight shifts that cross midnight - the case simple time calculators usually get wrong.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card"><h2>Time Duration Calculator</h2><div class="controls"><div><label for="start">Start time</label><input id="start" type="time" value="09:00"></div><div><label for="end">End time</label><input id="end" type="time" value="17:30"></div><div><label for="break">Unpaid break (minutes)</label><input id="break" type="number" min="0" step="5" value="30"></div><div><label for="days">Shifts per week</label><input id="days" type="number" min="0" step="1" value="5"></div><div><label for="rate">Hourly pay ($) - 0 to skip</label><input id="rate" type="number" min="0" step="0.5" value="20"></div><div><label for="otafter">Overtime after hours per week</label><input id="otafter" type="number" min="0" step="1" value="40"></div></div>
+<p class="note">If end time is earlier than start time, the shift is treated as overnight and 24 hours are added. Overtime pay is estimated at 1.5 times the hourly rate.</p>
+<div class="result" id="result" aria-live="polite"></div></div>
+<h2 class="sec">How shift duration is calculated</h2>
+<p>Convert both times to minutes from midnight and subtract. If the end is earlier than the start, the shift crossed midnight, so add 1,440 minutes (24 hours) to the end before subtracting. Then remove unpaid break minutes to get paid time. Weekly hours are paid hours per shift times shifts per week, and any weekly hours beyond your overtime threshold are split out at time-and-a-half in the pay estimate.</p>
+<div class="formula">paid minutes = (end - start, +1440 if overnight) - break minutes<br>weekly hours = paid hours per shift x shifts per week</div>
+<p>Rounding is where timesheets quietly lose money. Some employers round to the nearest quarter hour; federal rules allow rounding only if it is neutral over time and does not systematically underpay. This calculator shows exact minutes first, so you can compare against a rounded stub.</p>
+<h2 class="sec">Worked example: 9:00 AM to 5:30 PM, 30-minute break</h2>
+<p>The span is 8 hours 30 minutes. Minus a 30-minute unpaid break gives <strong>8 paid hours</strong> per shift. Five shifts make exactly 40 hours a week, so no overtime. At $20 an hour that is $160 a shift and $800 a week before tax. Change the end time to 6:30 PM and paid time becomes 9 hours a shift, 45 a week: 40 hours at $20 plus 5 overtime hours at $30 gives $950. Try an overnight shift, 10:00 PM to 6:30 AM with a 30-minute break, and the calculator correctly returns 8 paid hours instead of a negative number.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Forgetting breaks are unpaid only if you are fully relieved.</strong> Short rest breaks are generally paid time under federal rules; meal periods are unpaid only when you are completely relieved of duty. Check your handbook and state rules.</p>
+<p><strong>Counting a week wrong for overtime.</strong> Federal overtime is based on a fixed workweek of 168 hours, not a calendar week or pay period. Your employer's workweek start day decides which hours group together.</p>
+<p><strong>Decimal-hour confusion.</strong> 8 hours 30 minutes is 8.5 hours, not 8.30. Payroll systems use decimals, so convert minutes by dividing by 60 before multiplying by a rate.</p>
+<table class="plain"><tr><th>Minutes</th><th>Decimal hours</th><th>Minutes</th><th>Decimal hours</th></tr>
+<tr><td>15</td><td>0.25</td><td>40</td><td>0.67</td></tr>
+<tr><td>20</td><td>0.33</td><td>45</td><td>0.75</td></tr>
+<tr><td>30</td><td>0.50</td><td>50</td><td>0.83</td></tr></table>
+<p>Keep the decimal table beside any paper timesheet. Most pay disputes start as a minutes-versus-decimals mix-up, not a wrong hourly rate.</p>
+<div class="warn"><strong>General information - not legal advice.</strong> Overtime and break summaries reflect general U.S. Department of Labor Wage and Hour Division guidance under the Fair Labor Standards Act: overtime at not less than 1.5 times the regular rate over 40 hours in a workweek for covered nonexempt employees, with state laws sometimes stricter. Exemptions and daily-overtime states change the result. Sources: <a href="https://www.dol.gov/agencies/whd/overtime">DOL - overtime</a>, <a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked">DOL Fact Sheet 22 - hours worked</a>. Last updated: December 14, 2026.</div>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How many hours is 9 AM to 5:30 PM with a 30-minute break?</strong><br>The span is 8.5 hours, minus 0.5 unpaid break equals 8 paid hours. Five such shifts make 40 hours a week with no overtime.</p>
+<p><strong>How does the calculator handle overnight shifts?</strong><br>If the end time is earlier than the start time, it adds 24 hours, so 10 PM to 6:30 AM with a 30-minute break returns 8 paid hours.</p>
+<p><strong>How is overtime estimated here?</strong><br>Weekly paid hours beyond your threshold, 40 by default, are paid at 1.5 times the hourly rate. Federal overtime generally applies over 40 hours in a workweek for covered nonexempt employees; some states add daily overtime.</p>
+<p><strong>Are breaks paid or unpaid?</strong><br>Short rest breaks are generally paid. Meal periods are unpaid only if you are completely relieved of duty. Enter only truly unpaid break minutes above.</p>
+<p><strong>How do I convert minutes to decimal hours?</strong><br>Divide minutes by 60: 15 minutes is 0.25, 30 is 0.50, 45 is 0.75. Never write 8 hours 30 minutes as 8.30 on a timesheet.</p>
+<p><strong>Can my employer round my time?</strong><br>Federal guidance allows rounding to the nearest 5 minutes, tenth or quarter hour only if it does not systematically underpay over time. Compare exact minutes here against your stub if rounding looks one-sided.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> paid time is end minus start, plus 24 hours for overnight shifts, minus unpaid break minutes; weekly hours are paid hours times shifts. Enable JavaScript for your own shift total.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a> - hourly and take-home pay from a salary.</p>
+<p><a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a> - net pay per paycheck after tax.</p>
+<p><a href="https://www.freetoolspedia.com/p/age-calculator.html">Age Calculator</a> - exact age in years, months and days.</p>
+<p><a href="https://www.freetoolspedia.com/p/sleep-calculator.html">Sleep Calculator</a> - best bedtime and wake-up time.</p>
+<p><a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a> - length, weight and temperature conversions.</p>
+<p><a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> - percent of and percent change.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+/*PURE-START*/
+
+function toMinutes(t){var p=(t||'0:0').split(':');return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0);}
+function timeCalc(o){var span=toMinutes(o.end)-toMinutes(o.start);if(span<0)span+=1440;
+var paidMin=Math.max(0,span-Math.max(0,o.breakMin));var perShift=paidMin/60;var weekly=perShift*Math.max(0,o.days);
+var ot=Math.max(0,weekly-Math.max(0,o.otAfter));var regular=weekly-ot;
+var pay=regular*Math.max(0,o.rate)+ot*Math.max(0,o.rate)*1.5;
+return{spanMin:span,paidMin:paidMin,perShift:perShift,weekly:weekly,regular:regular,ot:ot,pay:pay};}
+
+/*PURE-END*/
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);return h+' hr '+(m<10?'0':'')+m+' min';}
+function calc(){var r=timeCalc({start:$('start').value,end:$('end').value,breakMin:num('break'),days:num('days'),rate:num('rate'),otAfter:num('otafter')});
+$('result').innerHTML='<div class="big">'+r.perShift.toFixed(2)+' paid hours per shift ('+fmt(r.paidMin)+')</div><p>Weekly total '+r.weekly.toFixed(2)+' hours: '+r.regular.toFixed(2)+' regular, '+r.ot.toFixed(2)+' overtime.</p><table>'
++'<tr><td>Time on site per shift</td><td>'+fmt(r.spanMin)+'</td></tr>'
++'<tr><td>Paid hours per shift</td><td>'+r.perShift.toFixed(2)+'</td></tr>'
++'<tr><td>Weekly paid hours</td><td>'+r.weekly.toFixed(2)+'</td></tr>'
++'<tr><td>Overtime hours</td><td>'+r.ot.toFixed(2)+'</td></tr>'
++(num('rate')>0?'<tr><td>Estimated weekly pay before tax</td><td>'+money(r.pay)+'</td></tr>':'')+'</table>';}
+['start','end','break','days','rate','otafter'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many hours is 9 AM to 5:30 PM with a 30-minute break?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The span is 8.5 hours, minus 0.5 unpaid break equals 8 paid hours. Five such shifts make 40 hours a week with no overtime."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the calculator handle overnight shifts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the end time is earlier than the start time, it adds 24 hours, so 10 PM to 6:30 AM with a 30-minute break returns 8 paid hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is overtime estimated here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weekly paid hours beyond your threshold, 40 by default, are paid at 1.5 times the hourly rate. Federal overtime generally applies over 40 hours in a workweek for covered nonexempt employees; some states add daily overtime."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are breaks paid or unpaid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Short rest breaks are generally paid. Meal periods are unpaid only if you are completely relieved of duty. Enter only truly unpaid break minutes above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert minutes to decimal hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide minutes by 60: 15 minutes is 0.25, 30 is 0.50, 45 is 0.75. Never write 8 hours 30 minutes as 8.30 on a timesheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my employer round my time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Federal guidance allows rounding to the nearest 5 minutes, tenth or quarter hour only if it does not systematically underpay over time. Compare exact minutes here against your stub if rounding looks one-sided."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Time Duration Calculator",
+  "url": "https://www.freetoolspedia.com/p/time-duration-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free time duration calculator: hours between start and end time minus breaks, weekly total, overtime split and pay estimate for shifts."
+}
+</script>
