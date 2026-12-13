@@ -1,0 +1,142 @@
+<!-- Suggested title: EV Home Charging Cost Calculator - Cost Per Charge, Day and Month | FreeToolsPedia -->
+<!-- Search description: Free EV home charging cost calculator: kWh from the wall including charging losses, charging time, and cost per charge, day, month and mile using your own electricity price. No sign-up. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5}.check input{width:auto;margin-top:3px}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.btn{display:inline-block;padding:12px 22px;font-size:16px;font-weight:700;border:none;border-radius:10px;background:#14532d;color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn.secondary{background:#fff;color:#14532d;border:1.5px solid #14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result strong{font-size:17px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub">What does charging an electric car at home really cost per charge, per day and per month? The honest answer depends on three things most quick estimates skip: how efficient your car is, how much energy is lost between the wall and the battery, and the electricity price on your own bill. Enter your miles, your efficiency, your battery and charger size, and your own price per kWh. This calculator shows the kWh you actually buy from the wall, the charging time, the cost per charge, day, month and mile, and an optional comparison with a gasoline car using your own mpg and gas price.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card"><h2>EV Home Charging Cost Calculator</h2><div class="controls">
+<div><label for="miles">Miles driven</label><input id="miles" type="number" min="0" step="1" value="40"></div>
+<div><label for="period">Miles are per</label><select id="period"><option value="day" selected>Day</option><option value="month">Month</option></select></div>
+<div><label for="days">Days driven per month</label><input id="days" type="number" min="1" max="31" step="1" value="30"></div>
+<div><label for="effMode">Efficiency is shown as</label><select id="effMode"><option value="miPerKwh" selected>Miles per kWh (mi/kWh)</option><option value="kwhPer100">kWh per 100 miles</option></select></div>
+<div><label for="eff">Efficiency value</label><input id="eff" type="number" min="0" step="0.1" value="3.5"></div>
+<div><label for="lossPct">Charging loss (%)</label><input id="lossPct" type="number" min="0" max="90" step="1" value="10"></div>
+<div><label for="battery">Usable battery size (kWh)</label><input id="battery" type="number" min="0" step="1" value="60"></div>
+<div><label for="chargerKw">Home charger power (kW)</label><input id="chargerKw" type="number" min="0" step="0.1" value="7.2"></div>
+<div><label for="startPct">Charge starts at (%)</label><input id="startPct" type="number" min="0" max="100" step="1" value="20"></div>
+<div><label for="targetPct">Charge ends at (%)</label><input id="targetPct" type="number" min="0" max="100" step="1" value="80"></div>
+<div><label for="elecPrice">Your electricity price ($ per kWh)</label><input id="elecPrice" type="number" min="0" step="0.01" value="" placeholder="Blank = no cost shown"></div>
+<div><label for="mpg">Gas car mpg - optional comparison</label><input id="mpg" type="number" min="0" step="1" value="" placeholder="Blank = no comparison"></div>
+<div><label for="gasPrice">Your gas price ($ per gallon) - optional</label><input id="gasPrice" type="number" min="0" step="0.01" value="" placeholder="Blank = no comparison"></div>
+</div>
+<p class="check"><input id="effIncludesLoss" type="checkbox"><span><label for="effIncludesLoss"><strong>My efficiency figure already includes charging losses</strong> - tick this if you took kWh per 100 miles from the EPA rating on fueleconomy.gov, which is measured at the wall. Leave it unticked for a mi/kWh figure from your car display, which normally measures energy out of the battery.</label></span></p>
+<p class="note">The starting numbers above are an editable example only, so you can see how the tool works. Electricity and gas prices start blank on purpose: no price is guessed for you, because your rate depends on your utility, your plan and the time of day you charge. Find your price per kWh on your electricity bill, including delivery charges and taxes if you want the full cost, or use an off-peak rate if your plan has one and you charge at night.</p>
+<div class="result" id="result" aria-live="polite"></div>
+<button type="button" class="btn secondary" id="copyBtn">Copy result</button><p class="note" id="status"></p></div>
+<noscript><div class="warn">This calculator needs JavaScript turned on. The formula and worked example below still show how to do the math by hand.</div></noscript>
+
+<h2 class="sec">Why the kWh you buy is more than the kWh you drive on</h2>
+<p>Charging is not perfectly efficient. Your home supplies alternating current (AC), the battery stores direct current (DC), and converting between them in the car's onboard charger turns some energy into heat. More energy is used by cables, battery cooling or heating, and the car's electronics while it charges. So if your battery gains 36 kWh during a session, your meter may have supplied about 40 kWh. That gap is the charging loss, and it is real money: you pay for the wall kWh, not the battery kWh.</p>
+<p>Losses vary with the car, the charger, temperature and charging speed, so this calculator does not claim one universal figure. The 10 percent starting value is an editable example assumption. If your charger app or a smart plug reports the kWh delivered for a session, you can measure your own loss: compare the wall kWh with the battery kWh added, which is your usable battery size multiplied by the percentage points gained. Level 1 charging from a standard outlet is often less efficient than Level 2 because the car's systems run for many more hours and fixed overheads are spread over less energy, while very cold weather can raise losses further because the battery may be warmed before or during charging.</p>
+<p>One trap matters here. The kWh per 100 miles figure on the EPA label and on fueleconomy.gov is already a wall-to-wheels number: it includes charging losses. If you enter that figure and then add a loss percentage on top for your driving cost, you count the losses twice. That is why the calculator has the tick box above. Tick it for an EPA kWh per 100 miles figure and the driving cost uses your figure as-is, while the charge-session estimate still applies the loss to the battery percentage you gain. A mi/kWh reading from your own car display is usually battery-to-wheels, so leave the box unticked and let the loss be added.</p>
+
+<h2 class="sec">How the calculator works</h2>
+<div class="formula">Battery kWh per day = miles per day / mi per kWh<br>or miles per day x kWh per 100 miles / 100<br>Wall kWh = battery kWh / (1 - loss % / 100)<br>Battery kWh added in a session = usable battery kWh x (target % - start %) / 100<br>Charging hours = wall kWh for the session / charger kW<br>Cost = wall kWh x your price per kWh<br>Cost per mile = cost per day / miles per day<br>Gas cost = miles / mpg x your price per gallon</div>
+<p>Two different questions are answered separately, because they are often confused. The <strong>session</strong> result is one plug-in: from your start percentage to your target percentage, how many wall kWh, how many hours at your charger power, roughly how many miles of range that adds, and what that session costs. The <strong>driving</strong> result is your habit: at your miles per day or month, how much energy and money driving uses, whether or not you charge every day. If you charge from 20 to 80 percent twice a week, the session cost is the bigger number you see on each plug-in, while the daily and monthly costs spread the same energy over the days you drive. Both are correct; they just answer different questions.</p>
+<p>Charging time is wall kWh divided by charger kW, which assumes the charger holds its rated power for the whole session. Real sessions can run longer: the car, not the wall box, decides how much power it accepts, charging often slows as the battery approaches full, and a shared circuit or a charger setting may limit current. Treat the hours as a good planning estimate, especially for a 20 to 80 percent session, rather than a promise to the minute. The U.S. Department of Energy Alternative Fuels Data Center describes home charging as AC Level 1 from a standard household outlet or AC Level 2 from a 240 volt supply, with Level 2 adding range much faster overnight; enter the kW printed on your own equipment, or work it out as volts x amps / 1,000.</p>
+
+<h2 class="sec">Worked example (example prices only)</h2>
+<p>Say you drive 40 miles a day, your car shows 3.5 mi/kWh, charging losses are 10 percent, and - purely as an example, not as a claim about your rate - electricity costs $0.20 per kWh. Battery energy per day = 40 / 3.5 = 11.43 kWh. Wall energy = 11.43 / 0.90 = <strong>12.70 kWh per day</strong>. Cost per day = 12.70 x $0.20 = <strong>$2.54</strong>, which is about <strong>$76.19 over a 30-day month</strong> and <strong>$0.064 per mile</strong>. Note that 3.5 mi/kWh is the same efficiency as about 28.6 kWh per 100 miles, so either way of entering it gives the same answer.</p>
+<p>Now the session: a 60 kWh usable battery charged from 20 to 80 percent gains 60 x 60 / 100 = 36 kWh in the battery. With 10 percent losses the wall supplies 36 / 0.90 = <strong>40.00 kWh</strong>. At 7.2 kW that takes 40.00 / 7.2 = <strong>about 5.6 hours</strong>, adds roughly 36 x 3.5 = <strong>126 miles</strong> of range, and costs 40.00 x $0.20 = <strong>$8.00 for that session</strong> at the example price. For comparison, a gas car at an example 30 mpg and an example $3.50 per gallon uses 40 / 30 = 1.33 gallons a day, costing $4.67 a day or $140.00 a month - about $63.81 a month more than the EV in this example. Change any of those example prices to your own and the gap changes with them, which is exactly why the price boxes start blank.</p>
+
+<h2 class="sec">Finding your real inputs</h2>
+<table><tr><th>Input</th><th>Where to find it</th><th>Watch out for</th></tr>
+<tr><td>Efficiency</td><td>Car trip display (mi/kWh) or EPA rating on fueleconomy.gov (kWh/100 mi)</td><td>EPA figure already includes losses - tick the box</td></tr>
+<tr><td>Usable battery kWh</td><td>Owner manual or manufacturer specification</td><td>Usable capacity is less than total capacity</td></tr>
+<tr><td>Charger kW</td><td>Label on the wall box or cordset, or volts x amps / 1,000</td><td>The car may accept less than the box can give</td></tr>
+<tr><td>Electricity price</td><td>Your utility bill or plan details</td><td>Include delivery and taxes; off-peak rates differ</td></tr>
+<tr><td>Charging loss %</td><td>Charger app wall kWh vs battery kWh gained</td><td>Cold weather and Level 1 can raise losses</td></tr></table>
+<p>Efficiency is not a fixed property of the car. Speed, hills, heating and air conditioning, tyre pressure, roof boxes and cold weather all move it, sometimes a lot. If you have a few weeks of trip data, use your own average rather than the brochure figure, and try a winter value as well as a summer one to see the range of monthly costs. The same goes for miles: a month with a road trip is not your normal month, so the days-driven box lets you model a five-day commute honestly instead of spreading weekday miles over every calendar day.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Forgetting charging losses.</strong> Battery kWh times price understates the bill, because you pay for wall kWh.</p>
+<p><strong>Counting losses twice.</strong> Adding a loss percentage on top of an EPA kWh per 100 miles figure double-counts them for driving cost.</p>
+<p><strong>Using a price someone else quoted.</strong> Rates differ by utility, plan and hour. A cost built on a guessed price is a guess, which is why this tool leaves the price blank for your bill.</p>
+<p><strong>Confusing cost per charge with cost per day.</strong> A big 20 to 80 percent session may cover three days of driving; compare monthly costs, not single sessions, with gasoline.</p>
+<p><strong>Assuming full charger power to 100 percent.</strong> Charging slows near full, so a session to 100 percent takes longer than the simple division suggests.</p>
+<p><strong>Comparing with the wrong gas car.</strong> Use the mpg of the car you would actually drive instead, at the gas price you actually pay.</p>
+
+<h2 class="sec">Frequently asked questions</h2><div class="faq">
+<p><strong>How much does it cost to charge an EV at home?</strong><br>It depends on your efficiency, charging losses and your electricity price, so no single number fits everyone. In the worked example above - 40 miles a day at 3.5 mi/kWh, 10 percent losses and an example price of $0.20 per kWh - driving costs $2.54 a day and one 20 to 80 percent session on a 60 kWh battery costs $8.00. Enter your own price from your bill for your real figure.</p>
+<p><strong>What are charging losses and how big are they?</strong><br>They are the energy used converting AC to DC, heating cables and running the car's systems while charging, so the wall supplies more kWh than the battery gains. The size varies by car, charger and temperature; this calculator starts with an editable 10 percent example and lets you replace it with your own measured figure from a charger app.</p>
+<p><strong>Should I enter mi/kWh or kWh per 100 miles?</strong><br>Either works - they are two ways of writing the same efficiency, and 3.5 mi/kWh equals about 28.6 kWh per 100 miles. Use mi/kWh from your car display with the loss added, or the EPA kWh per 100 miles from fueleconomy.gov with the tick box marked, because the EPA figure already includes charging losses.</p>
+<p><strong>How long does home charging take?</strong><br>Divide the wall kWh for the session by your charger kW. In the example, 40.00 wall kWh at 7.2 kW takes about 5.6 hours. Level 1 charging from a standard outlet is much slower than Level 2, and charging slows near a full battery, so allow extra time for a charge to 100 percent.</p>
+<p><strong>Is home charging cheaper than gasoline?</strong><br>Compare cost per mile, not cost per fill-up. In the example the EV costs about $0.064 per mile against about $0.117 per mile for a 30 mpg gas car at an example $3.50 per gallon. Your gap depends on your electricity price, your gas price and both vehicles' efficiency, so enter your own numbers in the optional comparison boxes.</p>
+</div>
+<div class="warn"><strong>Estimate only:</strong> This calculator gives an estimate from the numbers you enter. Real efficiency, charging losses, charging speed and electricity prices vary with weather, driving, equipment and your utility plan, and this page does not include charger purchase or installation costs, public charging, maintenance or taxes beyond what you include in your price per kWh. Check your vehicle manual and utility bill for your own figures. Last updated: December 13, 2026.</div>
+<p class="note">Sources: U.S. Department of Energy, Alternative Fuels Data Center - Charging Electric Vehicles at Home (afdc.energy.gov/fuels/electricity-charging-home) for Level 1 and Level 2 home charging and kWh per 100 miles as the efficiency measure; U.S. Environmental Protection Agency and U.S. Department of Energy, fueleconomy.gov, for EPA electric vehicle ratings in kWh per 100 miles. Prices are entered by you from your own bill - none are assumed here.</p>
+<h2 class="sec">More free home tools</h2><ul><li><a href="https://www.freetoolspedia.com/p/dishwasher-cost-per-cycle-calculator.html">Dishwasher Cost Per Cycle Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/laundry-cost-per-load-calculator.html">Laundry Cost Per Load Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/shower-water-cost-calculator.html">Shower Water Cost Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/portable-ac-running-cost-calculator.html">Portable AC Running Cost Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/solar-battery-runtime-calculator.html">Solar Battery Runtime Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/attic-insulation-calculator.html">Attic Insulation Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/concrete-slab-cost-calculator.html">Concrete Slab Cost Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/fence-post-spacing-calculator.html">Fence Post Spacing Calculator</a></li></ul>
+<script>
+function num(id){var e=document.getElementById(id);var v=parseFloat(e.value);return isNaN(v)?0:v;}
+function money(v){return '$'+v.toFixed(2);}
+function hoursText(h){var hh=Math.floor(h);var mm=Math.round((h-hh)*60);if(mm===60){hh=hh+1;mm=0;}return hh+' h '+(mm<10?'0':'')+mm+' min ('+h.toFixed(2)+' hours)';}
+function calcEV(o){
+  if(o.miles<=0||o.eff<=0||o.days<=0)return null;
+  var loss=Math.min(Math.max(o.lossPct,0),90)/100;
+  var milesPerDay=o.period==='month'?o.miles/o.days:o.miles;
+  var milesPerMonth=milesPerDay*o.days;
+  var miPerKwh=o.effMode==='kwhPer100'?100/o.eff:o.eff;
+  var batteryPerDay=milesPerDay/miPerKwh;
+  var wallPerDay=o.effIncludesLoss?batteryPerDay:batteryPerDay/(1-loss);
+  var wallPerMonth=wallPerDay*o.days;
+  var r={milesPerDay:milesPerDay,milesPerMonth:milesPerMonth,miPerKwh:miPerKwh,kwhPer100:100/miPerKwh,
+    batteryPerDay:batteryPerDay,wallPerDay:wallPerDay,wallPerMonth:wallPerMonth,
+    hasPrice:o.elecPrice>0,costPerDay:0,costPerMonth:0,costPerMile:0,
+    sessionValid:false,sessionBattery:0,sessionWall:0,sessionHours:0,sessionRange:0,sessionCost:0,
+    replaceHours:o.chargerKw>0?wallPerDay/o.chargerKw:0,
+    hasGas:o.mpg>0&&o.gasPrice>0,gasPerDay:0,gasPerMonth:0,gasPerMile:0,gasGallonsMonth:0,savingPerMonth:0};
+  if(r.hasPrice){r.costPerDay=wallPerDay*o.elecPrice;r.costPerMonth=wallPerMonth*o.elecPrice;r.costPerMile=r.costPerDay/milesPerDay;}
+  if(o.battery>0&&o.targetPct>o.startPct&&o.startPct>=0&&o.targetPct<=100){
+    r.sessionValid=true;
+    r.sessionBattery=o.battery*(o.targetPct-o.startPct)/100;
+    r.sessionWall=r.sessionBattery/(1-loss);
+    r.sessionHours=o.chargerKw>0?r.sessionWall/o.chargerKw:0;
+    r.sessionRange=r.sessionBattery*miPerKwh;
+    r.sessionCost=r.hasPrice?r.sessionWall*o.elecPrice:0;
+  }
+  if(r.hasGas){
+    r.gasGallonsMonth=milesPerMonth/o.mpg;
+    r.gasPerMonth=r.gasGallonsMonth*o.gasPrice;
+    r.gasPerDay=r.gasPerMonth/o.days;
+    r.gasPerMile=o.gasPrice/o.mpg;
+    r.savingPerMonth=r.hasPrice?r.gasPerMonth-r.costPerMonth:0;
+  }
+  return r;
+}
+function render(){
+  var r=calcEV({miles:num('miles'),period:document.getElementById('period').value,days:num('days'),
+    effMode:document.getElementById('effMode').value,eff:num('eff'),lossPct:num('lossPct'),
+    effIncludesLoss:document.getElementById('effIncludesLoss').checked,
+    battery:num('battery'),startPct:num('startPct'),targetPct:num('targetPct'),chargerKw:num('chargerKw'),
+    elecPrice:num('elecPrice'),mpg:num('mpg'),gasPrice:num('gasPrice')});
+  var el=document.getElementById('result');
+  if(!r){el.innerHTML='Enter your miles, days driven per month and efficiency to see the result.';return;}
+  var h='<strong>Driving:</strong> '+r.milesPerDay.toFixed(1)+' miles/day, '+r.milesPerMonth.toFixed(0)+' miles/month at '+r.miPerKwh.toFixed(2)+' mi/kWh ('+r.kwhPer100.toFixed(1)+' kWh/100 mi)<br>';
+  h+='<strong>Electricity from the wall:</strong> '+r.wallPerDay.toFixed(2)+' kWh/day, '+r.wallPerMonth.toFixed(1)+' kWh/month (including charging losses)<br>';
+  if(r.replaceHours>0)h+='<strong>Time to replace one day of driving:</strong> '+hoursText(r.replaceHours)+'<br>';
+  if(r.hasPrice){
+    h+='<strong>Cost per day:</strong> '+money(r.costPerDay)+' &nbsp; <strong>Cost per month:</strong> '+money(r.costPerMonth)+' &nbsp; <strong>Cost per mile:</strong> $'+r.costPerMile.toFixed(3)+'<br>';
+  }else{
+    h+='<strong>Cost:</strong> enter your own electricity price per kWh above - no price is guessed for you.<br>';
+  }
+  if(r.sessionValid){
+    h+='<strong>One charge session:</strong> '+r.sessionBattery.toFixed(2)+' kWh into the battery, '+r.sessionWall.toFixed(2)+' kWh from the wall, about '+r.sessionRange.toFixed(0)+' miles of range';
+    if(r.sessionHours>0)h+=', taking '+hoursText(r.sessionHours);
+    if(r.hasPrice)h+=', costing <strong>'+money(r.sessionCost)+' per charge</strong>';
+    h+='<br>';
+  }else{
+    h+='<strong>One charge session:</strong> enter a battery size with a target percentage above the start percentage.<br>';
+  }
+  if(r.hasGas){
+    h+='<strong>Gas comparison:</strong> '+r.gasGallonsMonth.toFixed(1)+' gallons/month, '+money(r.gasPerDay)+'/day, '+money(r.gasPerMonth)+'/month, $'+r.gasPerMile.toFixed(3)+' per mile';
+    if(r.hasPrice)h+=' - home charging saves <strong>'+money(r.savingPerMonth)+' per month</strong> on these inputs';
+    h+='<br>';
+  }
+  el.innerHTML=h;
+}
+var ids=["miles","period","days","effMode","eff","lossPct","effIncludesLoss","battery","startPct","targetPct","chargerKw","elecPrice","mpg","gasPrice"];
+for(var i=0;i<ids.length;i++){var elx=document.getElementById(ids[i]);elx.addEventListener('input',render);elx.addEventListener('change',render);}
+document.getElementById('copyBtn').addEventListener('click',function(){var t=document.getElementById('result').innerText;if(navigator.clipboard){navigator.clipboard.writeText(t);document.getElementById('status').textContent='Result copied.';}});
+render();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EV Home Charging Cost Calculator", "url": "https://www.freetoolspedia.com/p/ev-home-charging-cost-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free EV home charging cost calculator: kWh from the wall including charging losses, charging time, and cost per charge, day, month and mile using your own electricity price. No sign-up."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost to charge an EV at home?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your efficiency, charging losses and your electricity price, so no single number fits everyone. In the worked example - 40 miles a day at 3.5 mi/kWh, 10 percent losses and an example price of $0.20 per kWh - driving costs $2.54 a day and one 20 to 80 percent session on a 60 kWh battery costs $8.00. Enter your own price from your bill for your real figure."}}, {"@type": "Question", "name": "What are charging losses and how big are they?", "acceptedAnswer": {"@type": "Answer", "text": "They are the energy used converting AC to DC, heating cables and running the car's systems while charging, so the wall supplies more kWh than the battery gains. The size varies by car, charger and temperature; this calculator starts with an editable 10 percent example and lets you replace it with your own measured figure from a charger app."}}, {"@type": "Question", "name": "Should I enter mi/kWh or kWh per 100 miles?", "acceptedAnswer": {"@type": "Answer", "text": "Either works - they are two ways of writing the same efficiency, and 3.5 mi/kWh equals about 28.6 kWh per 100 miles. Use mi/kWh from your car display with the loss added, or the EPA kWh per 100 miles from fueleconomy.gov with the tick box marked, because the EPA figure already includes charging losses."}}, {"@type": "Question", "name": "How long does home charging take?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the wall kWh for the session by your charger kW. In the example, 40.00 wall kWh at 7.2 kW takes about 5.6 hours. Level 1 charging from a standard outlet is much slower than Level 2, and charging slows near a full battery, so allow extra time for a charge to 100 percent."}}, {"@type": "Question", "name": "Is home charging cheaper than gasoline?", "acceptedAnswer": {"@type": "Answer", "text": "Compare cost per mile, not cost per fill-up. In the example the EV costs about $0.064 per mile against about $0.117 per mile for a 30 mpg gas car at an example $3.50 per gallon. Your gap depends on your electricity price, your gas price and both vehicles' efficiency, so enter your own numbers in the optional comparison boxes."}}]}</script>
