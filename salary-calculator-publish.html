@@ -1,0 +1,144 @@
+<!-- Suggested title: Salary Calculator - Hourly, Take-Home and True Hourly Pay | FreeToolsPedia -->
+<!-- Search description: Free salary calculator: convert salary to hourly, weekly and monthly pay, estimate 2026 take-home, and see true hourly pay after unpaid time off. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>What is that salary really worth per hour - and per paycheck?</strong> Convert an annual salary to hourly, daily, weekly, biweekly and monthly pay, estimate 2026 federal and FICA take-home pay, and see your true hourly rate once unpaid days off are counted. That last number is the one most salary calculators skip, and it is the one that matters when you compare a salaried offer with hourly work.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card"><h2>Salary Calculator</h2><div class="controls"><div><label for="salary">Annual salary ($)</label><input id="salary" type="number" min="0" step="500" value="75000"></div><div><label for="filing">Filing status</label><select id="filing"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div><div><label for="hours">Hours worked per week</label><input id="hours" type="number" min="0" step="0.5" value="40"></div><div><label for="weeks">Paid weeks per year</label><input id="weeks" type="number" min="0" step="1" value="52"></div><div><label for="unpaid">Unpaid days off per year</label><input id="unpaid" type="number" min="0" step="1" value="0"></div><div><label for="state">State income tax rate (%) - 0 if none</label><input id="state" type="number" min="0" step="0.1" value="5"></div><div><label for="pretax">Pre-tax 401(k) and benefits per year ($)</label><input id="pretax" type="number" min="0" step="100" value="0"></div></div>
+<p class="note">Take-home is a simplified 2026 federal estimate: standard deduction, ordinary brackets, Social Security 6.2% up to $184,500, Medicare 1.45%, plus your flat state rate. Pre-tax amount reduces income tax only in this estimate.</p>
+<div class="result" id="result" aria-live="polite"></div></div>
+<h2 class="sec">How the conversion works</h2>
+<p>Gross conversions are simple division. Paid hours per year are hours per week times paid weeks per year, so a standard full-time schedule is 40 x 52 = 2,080 hours. Hourly pay is salary divided by paid hours, weekly pay is salary divided by paid weeks, biweekly pay is weekly pay times two, and monthly pay is salary divided by 12. Those are the numbers to use when an employer quotes a salary but your budget runs on paychecks.</p>
+<div class="formula">hourly = salary / (hours per week x paid weeks)<br>true hourly = salary / (paid hours - unpaid days x hours per day)</div>
+<p>The true hourly rate answers a different question: what do you earn for each hour you actually work? If some days off are unpaid, you work fewer hours for the same salary, so each worked hour is worth more. If instead you regularly work unpaid overtime, enter your real hours per week - the rate drops fast, and that is often the honest comparison against an hourly job that pays overtime.</p>
+<h2 class="sec">Worked example: $75,000 salary</h2>
+<p>Single filer, 40 hours a week, 52 paid weeks, no unpaid days, 5% state tax, no pre-tax deductions. Gross pay is $36.06 an hour, $1,442.31 a week, $2,884.62 every two weeks and $6,250 a month. Taxable income is $75,000 minus the 2026 standard deduction of $16,100, which is $58,900. Federal tax on that is $1,240 at 10%, $4,560 at 12% and $1,870 at 22%, a total of $7,670. FICA is 7.65% of $75,000, which is $5,737.50, and state tax at 5% is $3,750. Estimated take-home is therefore about <strong>$57,843 a year, or $4,820 a month</strong> - roughly 77 cents kept from each salary dollar.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Dividing by 2,080 when you work more.</strong> A $75,000 salary at 50 real hours a week is $28.85 an hour, not $36.06. Always enter the hours you truly work.</p>
+<p><strong>Treating monthly pay as four weekly paychecks.</strong> There are 52 weeks but only 12 months, so monthly pay is salary divided by 12. Budgeting four weeks per month quietly loses four weeks of pay a year.</p>
+<p><strong>Forgetting that brackets are marginal.</strong> Only the income inside each bracket is taxed at that rate. A raise into the 22% bracket does not tax your whole salary at 22%.</p>
+<table class="plain"><tr><th>Salary</th><th>Hourly (40 hrs)</th><th>Biweekly gross</th><th>Monthly gross</th></tr>
+<tr><td>$50,000</td><td>$24.04</td><td>$1,923.08</td><td>$4,166.67</td></tr>
+<tr><td>$75,000</td><td>$36.06</td><td>$2,884.62</td><td>$6,250.00</td></tr>
+<tr><td>$100,000</td><td>$48.08</td><td>$3,846.15</td><td>$8,333.33</td></tr></table>
+<p>Use the table for a quick sanity check, then enter your own salary, hours and state rate above for a take-home estimate that fits your situation. For a per-paycheck breakdown with 401(k) and health premiums, use the paycheck calculator linked below.</p>
+<div class="warn"><strong>Estimate only - not tax advice.</strong> 2026 figures checked against official sources: IRS Revenue Procedure 2025-32 (standard deduction $16,100 single, $32,200 married filing jointly, $24,150 head of household, and the 2026 brackets), IRS Topic No. 751 and the Social Security Administration (6.2% Social Security up to the $184,500 wage base, 1.45% Medicare, 0.9% Additional Medicare Tax over the filing-status threshold). Credits, itemized deductions, local tax and the new 2026 deductions for tips, overtime and car-loan interest are not included. Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill">IRS - 2026 inflation adjustments</a>, <a href="https://www.irs.gov/taxtopics/tc751">IRS Topic No. 751 - Social Security and Medicare withholding</a>, <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA - contribution and benefit base</a>. Last updated: December 14, 2026.</div>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How do I convert a salary to hourly pay?</strong><br>Divide the salary by paid hours per year: hours per week times paid weeks. At 40 hours and 52 weeks that is 2,080 hours, so $75,000 is $36.06 an hour. Enter your real hours above if you work more or less.</p>
+<p><strong>What is take-home pay on a $75,000 salary in 2026?</strong><br>For a single filer with no pre-tax deductions and 5% state tax, about $57,843 a year or $4,820 a month: $7,670 federal tax, $5,737.50 FICA and $3,750 state tax. Your state, filing status and benefits change the number.</p>
+<p><strong>What is true hourly pay?</strong><br>It is salary divided by hours actually worked, after unpaid days off are removed. It shows what each worked hour earns, which is the fair number to compare with an hourly job or a contract rate.</p>
+<p><strong>Does a raise into a higher bracket reduce my pay?</strong><br>No. Brackets are marginal: only the income inside the higher bracket is taxed at the higher rate. A raise always increases take-home pay in this federal estimate, though credits and benefit phase-outs can complicate real life.</p>
+<p><strong>How many paid hours are in a year?</strong><br>A 40-hour week over 52 weeks is 2,080 hours. At 37.5 hours it is 1,950, and at 50 hours it is 2,600. Paid weeks drop below 52 if some time off is unpaid.</p>
+<p><strong>What does this estimate leave out?</strong><br>Credits, itemized deductions, local taxes, garnishments, and the 2026 deductions for tips, overtime and car-loan interest. State tax is a flat rate you enter. This is a planning estimate, not tax advice.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> hourly pay is salary divided by hours per week times paid weeks (2,080 for full-time), monthly pay is salary divided by 12, and 2026 federal tax uses the standard deduction ($16,100 single) before the brackets apply. Enable JavaScript for your own numbers.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a> - net pay per paycheck with 401(k) and health premiums.</p>
+<p><a href="https://www.freetoolspedia.com/p/side-hustle-tax-calculator.html">Side Hustle Tax Calculator</a> - how much to set aside on 1099 income.</p>
+<p><a href="https://www.freetoolspedia.com/p/no-tax-on-tips-calculator.html">No Tax on Tips Calculator</a> - 2026 tips and overtime deduction.</p>
+<p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - monthly payment and total interest.</p>
+<p><a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split take-home pay into needs, wants and savings.</p>
+<p><a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - how much cushion to build from your pay.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+/*PURE-START*/
+
+var STD={single:16100,mfj:32200,hoh:24150,mfs:16100};
+var BRACKETS={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],mfs:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[Infinity,.37]],mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]};
+function fedTax(taxable,filing){var tax=0,prev=0,bands=BRACKETS[filing]||BRACKETS.single;taxable=Math.max(0,taxable);for(var i=0;i<bands.length;i++){if(taxable<=prev)break;tax+=(Math.min(taxable,bands[i][0])-prev)*bands[i][1];prev=bands[i][0];}return tax;}
+function fica(wages,filing){wages=Math.max(0,wages);var ss=Math.min(wages,184500)*0.062;var med=wages*0.0145;var th=filing==='mfj'?250000:(filing==='mfs'?125000:200000);var addl=Math.max(0,wages-th)*0.009;return{ss:ss,med:med,addl:addl,total:ss+med+addl};}
+
+function salaryCalc(o){var paidHours=o.hours*o.weeks;var hourly=paidHours>0?o.salary/paidHours:0;
+var hoursPerDay=o.hours/5;var workedHours=Math.max(0,paidHours-o.unpaid*hoursPerDay);
+var trueHourly=workedHours>0?o.salary/workedHours:0;
+var taxable=Math.max(0,o.salary-o.pretax-STD[o.filing]);var fed=fedTax(taxable,o.filing);
+var f=fica(o.salary,o.filing);var state=Math.max(0,o.salary-o.pretax)*Math.max(0,o.stateRate)/100;
+var net=o.salary-o.pretax-fed-f.total-state;
+return{paidHours:paidHours,hourly:hourly,trueHourly:trueHourly,weekly:o.weeks>0?o.salary/o.weeks:0,biweekly:o.weeks>0?o.salary/o.weeks*2:0,monthly:o.salary/12,daily:o.weeks>0?o.salary/o.weeks/5:0,taxable:taxable,fed:fed,fica:f,state:state,net:net,netMonthly:net/12,kept:o.salary>0?net/o.salary*100:0};}
+
+/*PURE-END*/
+function calc(){var r=salaryCalc({salary:num('salary'),filing:$('filing').value,hours:num('hours'),weeks:num('weeks'),unpaid:num('unpaid'),stateRate:num('state'),pretax:num('pretax')});
+$('result').innerHTML='<div class="big">'+money(r.hourly)+' an hour gross - about '+money0(r.net)+' take-home a year</div><p>True hourly rate for hours actually worked: <strong>'+money(r.trueHourly)+'</strong>. You keep about '+r.kept.toFixed(1)+'% of salary in this estimate.</p><table>'
++'<tr><td>Hourly / daily gross</td><td>'+money(r.hourly)+' / '+money(r.daily)+'</td></tr>'
++'<tr><td>Weekly / biweekly gross</td><td>'+money(r.weekly)+' / '+money(r.biweekly)+'</td></tr>'
++'<tr><td>Monthly gross</td><td>'+money(r.monthly)+'</td></tr>'
++'<tr><td>Federal income tax estimate</td><td>'+money0(r.fed)+'</td></tr>'
++'<tr><td>Social Security + Medicare (FICA)</td><td>'+money0(r.fica.total)+'</td></tr>'
++'<tr><td>State tax estimate</td><td>'+money0(r.state)+'</td></tr>'
++'<tr><td>Take-home per month</td><td>'+money0(r.netMonthly)+'</td></tr></table>';}
+['salary','filing','hours','weeks','unpaid','state','pretax'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert a salary to hourly pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the salary by paid hours per year: hours per week times paid weeks. At 40 hours and 52 weeks that is 2,080 hours, so $75,000 is $36.06 an hour. Enter your real hours above if you work more or less."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is take-home pay on a $75,000 salary in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a single filer with no pre-tax deductions and 5% state tax, about $57,843 a year or $4,820 a month: $7,670 federal tax, $5,737.50 FICA and $3,750 state tax. Your state, filing status and benefits change the number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is true hourly pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is salary divided by hours actually worked, after unpaid days off are removed. It shows what each worked hour earns, which is the fair number to compare with an hourly job or a contract rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a raise into a higher bracket reduce my pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Brackets are marginal: only the income inside the higher bracket is taxed at the higher rate. A raise always increases take-home pay in this federal estimate, though credits and benefit phase-outs can complicate real life."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many paid hours are in a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 40-hour week over 52 weeks is 2,080 hours. At 37.5 hours it is 1,950, and at 50 hours it is 2,600. Paid weeks drop below 52 if some time off is unpaid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does this estimate leave out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Credits, itemized deductions, local taxes, garnishments, and the 2026 deductions for tips, overtime and car-loan interest. State tax is a flat rate you enter. This is a planning estimate, not tax advice."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Salary Calculator",
+  "url": "https://www.freetoolspedia.com/p/salary-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free salary calculator: convert salary to hourly, weekly and monthly pay, estimate 2026 take-home, and see true hourly pay after unpaid time off."
+}
+</script>
