@@ -1,0 +1,234 @@
+<!-- Suggested title: Etsy Tag Generator - 13 Tags Under 20 Characters | FreeToolsPedia -->
+<!-- Search description: Free Etsy tag generator: build up to 13 multi-word tags under 20 characters, check duplicates and over-limit tags, and draft a 140-character title. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:22px 0 6px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.wide{grid-column:1/-1}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result ol{margin:8px 0;padding-left:24px;color:#1c2b1c}.result li{margin:3px 0}.count{color:#4b5b4b;font-size:13px}button{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 8px 6px 0}button:hover{background:#1b6b3a}.bad{color:#9c1c1c;font-weight:700}.ok{color:#14532d;font-weight:700}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>Thirteen tag slots, twenty characters each - and spaces count.</strong> This free generator turns your product, material or style, recipient or occasion, use and keywords into up to 13 different multi-word tags that each fit the limit, shows every character count, checks tags you already have, and drafts a title with a 140-character counter.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - your product ideas are not uploaded anywhere.</div>
+<div class="card"><h2>Etsy Tag Generator</h2>
+<div class="controls">
+<div><label for="product">Product (what it is)</label><input id="product" type="text" value="soy candle"></div>
+<div><label for="material">Material or style</label><input id="material" type="text" value="lavender"></div>
+<div><label for="recipient">Recipient or occasion</label><input id="recipient" type="text" value="mom"></div>
+<div><label for="use">Use or room</label><input id="use" type="text" value="home decor"></div>
+<div class="wide"><label for="keywords">Extra keywords, separated by commas</label><input id="keywords" type="text" value="candle gift, cozy home, self care, birthday gift, housewarming"></div>
+</div>
+<p class="note">Short inputs work best. Phrases over 20 characters are skipped and listed below so you can split them.</p>
+<div class="result" id="tagsOut" aria-live="polite"></div>
+<button type="button" id="copyBtn">Copy all tags</button><span class="note" id="copyMsg"></span>
+<h3>Title builder</h3>
+<div class="controls"><div class="wide"><label for="title">Draft listing title (edit it freely)</label><input id="title" type="text" value=""></div></div>
+<p class="note" id="titleCount" aria-live="polite"></p>
+<button type="button" id="titleBtn">Rebuild title from inputs</button>
+<h3>Tag checker</h3>
+<div class="controls"><div class="wide"><label for="checkIn">Paste your tags, one per line or separated by commas</label><textarea id="checkIn" rows="5">lavender soy candle
+candle
+soy candle for mom
+soy candle for mom
+personalized birthday gift</textarea></div></div>
+<div class="result" id="checkOut" aria-live="polite"></div>
+</div>
+<h2 class="sec">How it works</h2>
+<p>Etsy allows up to 13 tags per listing, each up to 20 characters, spaces included. Tags may use letters, numbers and spaces, with an apostrophe or hyphen inside a word or phrase, not at the start or end. A tag can be a short phrase, so &quot;lavender soy candle&quot; uses one slot better than three single words.</p>
+<p>This tool is a deterministic phrase builder, not AI and not a search-volume database. It cleans inputs to lowercase allowed characters, then combines them in a fixed order: material plus product, the product alone, product for recipient, material plus the product's last word, and that word for the recipient. Your keywords come next - a single-word keyword gets &quot;gift&quot; added - then fillers such as recipient gift and use plus product. Candidates over 20 characters, single words and repeats (including the same words reversed) are dropped; the first 13 survivors are shown with counts.</p>
+<p>Read the list before using it. The builder cannot know whether a phrase truly describes your item or matches buyer searches, and no tag set can promise ranking or sales. Delete anything inaccurate and replace weak fillers with phrases from your customer messages, reviews and search terms.</p>
+<h2 class="sec">Worked example: lavender soy candle</h2>
+<p>With the sample inputs above, the generator produces exactly these 13 tags, in this order:</p>
+<table class="plain"><tr><th>#</th><th>Tag</th><th>Characters</th></tr>
+<tr><td>1</td><td>lavender soy candle</td><td>19/20</td></tr>
+<tr><td>2</td><td>soy candle</td><td>10/20</td></tr>
+<tr><td>3</td><td>soy candle for mom</td><td>18/20</td></tr>
+<tr><td>4</td><td>lavender candle</td><td>15/20</td></tr>
+<tr><td>5</td><td>candle for mom</td><td>14/20</td></tr>
+<tr><td>6</td><td>candle gift</td><td>11/20</td></tr>
+<tr><td>7</td><td>cozy home</td><td>9/20</td></tr>
+<tr><td>8</td><td>self care</td><td>9/20</td></tr>
+<tr><td>9</td><td>birthday gift</td><td>13/20</td></tr>
+<tr><td>10</td><td>housewarming gift</td><td>17/20</td></tr>
+<tr><td>11</td><td>mom gift</td><td>8/20</td></tr>
+<tr><td>12</td><td>soy candle gift</td><td>15/20</td></tr>
+<tr><td>13</td><td>home decor candle</td><td>17/20</td></tr></table>
+<p>The single keyword &quot;housewarming&quot; became &quot;housewarming gift&quot;, and every tag is a different phrase, not the same words reshuffled. The checker sample shows the opposite problems: &quot;candle&quot; is one word, &quot;soy candle for mom&quot; repeats, and &quot;personalized birthday gift&quot; is 26 characters, so it must be split to fit.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Counting words instead of characters.</strong> Twenty characters includes spaces, so a three-word tag can still be too long. Check the count beside each tag.</p>
+<p><strong>Spending slots on single words.</strong> One-word tags are broad and waste phrase space. Add a material, recipient, occasion or use so each tag fits a specific search.</p>
+<p><strong>Repeating yourself.</strong> Near-identical tags cover the same search twice. Thirteen different angles - product, material, style, recipient, occasion, use - give each slot its own job.</p>
+<p><strong>Stuffing the title instead.</strong> A title can be up to 140 characters, but should read like a clear description. Put extra phrases in tags and check the counter before pasting into Etsy.</p>
+<div class="warn"><strong>Rules checked against Etsy:</strong> tag count, tag length and allowed characters from the Etsy Help Center article &quot;How to Use Tags to Get Found in Search&quot; (<a href="https://help.etsy.com/hc/en-in/articles/360000336307-How-to-Use-Tags-to-Get-Found-in-Search">help.etsy.com</a>), and the 140-character title limit from the Etsy Help Center article &quot;How to Create a Listing&quot; (<a href="https://help.etsy.com/hc/en-us/articles/115015628707-How-to-Create-a-Listing">help.etsy.com</a>). Independent tool, not affiliated with Etsy; no promise about ranking or sales. Last updated: December 14, 2026.</div>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How many tags can an Etsy listing have?</strong><br>Up to 13 tags per listing, and each tag can contain up to 20 characters including spaces, according to the Etsy Help Center article &quot;How to Use Tags to Get Found in Search&quot;. This generator fills as many of the 13 slots as your inputs allow.</p>
+<p><strong>Can an Etsy tag be more than one word?</strong><br>Yes. A tag can be a short phrase such as &quot;lavender soy candle&quot;. Multi-word phrases are usually a better use of a slot than single broad words, which is why this tool only generates phrases and the checker flags single words.</p>
+<p><strong>What characters are allowed in Etsy tags?</strong><br>Letters, numbers and spaces, with an apostrophe or hyphen inside a word or phrase, not at the start or end. The generator strips other characters from your inputs, and the checker flags anything outside those rules.</p>
+<p><strong>Why did the generator return fewer than 13 tags?</strong><br>Your phrases were probably too long to fit in 20 characters, or too similar to each other. Shorten the product name, add more comma keywords, and split long phrases - the skipped list under the results shows what did not fit.</p>
+<p><strong>How long can an Etsy listing title be?</strong><br>Up to 140 characters, per the Etsy Help Center article &quot;How to Create a Listing&quot;. The title builder drafts one from your inputs and counts characters as you edit, but read it aloud and remove repeated words before publishing.</p>
+<p><strong>Will these tags make my listing rank or sell?</strong><br>No tool can promise that. Tags only help Etsy match a listing to relevant searches; photos, price, description, reviews and demand matter too. Use the list as an accurate starting draft, then improve it with your own shop data.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> remember the limits - up to 13 tags, each at most 20 characters including spaces, letters, numbers and spaces with an apostrophe or hyphen only inside a phrase, and a title of at most 140 characters. Enable JavaScript to generate and check tags.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - see what fees take from each sale.</p>
+<p><a href="https://www.freetoolspedia.com/p/ai-caption-generator.html">AI Caption Generator</a> - caption ideas for product posts.</p>
+<p><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - count words and characters in any text.</p>
+<p><a href="https://www.freetoolspedia.com/p/ai-image-generator.html">AI Image Generator</a> - create product and social images.</p>
+<p><a href="https://www.freetoolspedia.com/p/ai-background-remover.html">AI Background Remover</a> - clean up product photos.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+/*PURE-START*/
+function cleanTag(s){return String(s||'').toLowerCase().replace(/[^\p{L}\p{N} '-]/gu,' ').split(/\s+/).map(function(w){return w.replace(/^['-]+|['-]+$/g,'');}).filter(function(w){return w.length>0;}).join(' ');}
+function generateTags(o){
+var p=cleanTag(o.product),m=cleanTag(o.material),r=cleanTag(o.recipient),u=cleanTag(o.use);
+var kws=String(o.keywords||'').split(',').map(cleanTag).filter(function(k){return k.length>0;});
+var pw=p?p.split(' '):[],h=pw.length?pw[pw.length-1]:'';
+var cand=[];
+function add(x){x=cleanTag(x);if(x)cand.push(x);}
+if(!p)return{tags:[],skipped:[]};
+add(m+' '+p);add(p);if(r)add(p+' for '+r);add(m+' '+h);if(r)add(h+' for '+r);
+kws.forEach(function(k){if(k.split(' ').length>1)add(k);else add(k+' gift');});
+add(r+' gift');add(p+' gift');add(u+' '+h);add(m+' gift');add(r+' '+h);
+add(u+' gift');if(r)add('gift for '+r);add(m+' '+h+' gift');
+kws.forEach(function(k){add(k+' '+h);if(r)add(k+' for '+r);});
+add(m+' '+u);add(r+' '+u);add(m+' '+r+' gift');add(u+' '+p);add(p+' '+u);add(h+' '+u);
+var seen={},tags=[],skipped=[],skipSeen={};
+cand.forEach(function(t){
+if(t.split(' ').length<2)return;
+if(t.length>20){if(!skipSeen[t]){skipSeen[t]=1;skipped.push(t);}return;}
+if(tags.length>=13)return;
+var key=t.split(' ').slice().sort().join(' ');
+if(seen[key])return;
+seen[key]=1;tags.push(t);
+});
+return{tags:tags,skipped:skipped};
+}
+function checkTags(text){
+var parts=String(text||'').split(/[\n,;]+/).map(function(s){return s.trim();}).filter(function(s){return s.length>0;});
+var seen={};
+return parts.map(function(tag){
+var issues=[];
+var norm=tag.toLowerCase().replace(/\s+/g,' ');
+if(tag.length>20)issues.push('over the 20-character limit');
+if(norm.split(' ').length<2)issues.push('single word - make it a phrase');
+if(/[^\p{L}\p{N} '-]/u.test(tag))issues.push('character not allowed in Etsy tags');
+if(/(^|\s)['-]|['-](\s|$)/.test(tag))issues.push('apostrophe or hyphen must sit inside a word');
+if(seen[norm])issues.push('duplicate tag');else seen[norm]=1;
+return{tag:tag,length:tag.length,issues:issues};
+});
+}
+function titleCase(s){return cleanTag(s).split(' ').map(function(w){return w?w.charAt(0).toUpperCase()+w.slice(1):w;}).join(' ');}
+function buildTitle(o){
+var p=cleanTag(o.product),m=cleanTag(o.material),r=cleanTag(o.recipient),u=cleanTag(o.use);
+var kws=String(o.keywords||'').split(',').map(cleanTag).filter(function(k){return k.length>0;});
+var segs=[],seen={};
+function seg(s){s=cleanTag(s);if(s&&!seen[s]){seen[s]=1;segs.push(titleCase(s));}}
+seg((m?m+' ':'')+p);seg(u);if(r)seg('gift for '+r);
+kws.slice(0,3).forEach(seg);
+return segs.join(' - ');
+}
+/*PURE-END*/
+var currentTags=[],titleEdited=false;
+function inputs(){return{product:$('product').value,material:$('material').value,recipient:$('recipient').value,use:$('use').value,keywords:$('keywords').value};}
+function renderTags(){
+var r=generateTags(inputs());currentTags=r.tags;
+var html='<strong>'+r.tags.length+' of 13 tags</strong>';
+if(r.tags.length){html+='<ol>'+r.tags.map(function(t){return '<li>'+esc(t)+' <span class="count">('+t.length+'/20)</span></li>';}).join('')+'</ol>';}
+else{html+='<p>Enter a product to generate tags.</p>';}
+if(r.tags.length>0&&r.tags.length<13)html+='<p class="note">Add more keywords or shorter phrases to fill all 13 slots.</p>';
+if(r.skipped.length)html+='<p class="note">Skipped, over 20 characters: '+r.skipped.slice(0,5).map(esc).join('; ')+(r.skipped.length>5?' and more':'')+'. Split these into shorter phrases.</p>';
+$('tagsOut').innerHTML=html;
+}
+function renderTitleCount(){
+var t=$('title').value,n=t.length,words=t.trim()?t.trim().split(/\s+/).length:0;
+$('titleCount').innerHTML=n<=140?'<span class="ok">'+n+'/140 characters</span>, '+words+' words. Read it aloud and remove repeated words before publishing.':'<span class="bad">'+n+'/140 characters - '+(n-140)+' over the limit.</span> Shorten it before publishing.';
+}
+function rebuildTitle(){titleEdited=false;$('title').value=buildTitle(inputs());renderTitleCount();}
+function renderCheck(){
+var rows=checkTags($('checkIn').value);
+if(!rows.length){$('checkOut').innerHTML='<p>Paste at least one tag to check it.</p>';return;}
+var bad=rows.filter(function(x){return x.issues.length>0;}).length;
+var html='<strong>'+rows.length+' tag'+(rows.length===1?'':'s')+' checked</strong>'+(rows.length>13?' - <span class="bad">more than the 13 Etsy allows</span>':'')+', '+bad+' with problems.';
+html+='<ol>'+rows.map(function(x){return '<li>'+esc(x.tag)+' <span class="count">('+x.length+'/20)</span>'+(x.issues.length?' - <span class="bad">'+x.issues.map(esc).join('; ')+'</span>':' - <span class="ok">ok</span>')+'</li>';}).join('')+'</ol>';
+$('checkOut').innerHTML=html;
+}
+function refresh(){renderTags();if(!titleEdited){$('title').value=buildTitle(inputs());renderTitleCount();}}
+['product','material','recipient','use','keywords'].forEach(function(id){$(id).addEventListener('input',refresh);});
+$('checkIn').addEventListener('input',renderCheck);
+$('title').addEventListener('input',function(){titleEdited=true;renderTitleCount();});
+$('titleBtn').addEventListener('click',rebuildTitle);
+$('copyBtn').addEventListener('click',function(){
+if(!currentTags.length){$('copyMsg').textContent='Nothing to copy yet.';return;}
+var text=currentTags.join('\n');
+function done(){$('copyMsg').textContent='Copied '+currentTags.length+' tags, one per line. Paste them into Etsy one at a time.';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){$('copyMsg').textContent='Copy failed - select the tags above and copy manually.';});}
+else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){$('copyMsg').textContent='Copy failed - select the tags above and copy manually.';}document.body.removeChild(ta);}
+});
+refresh();renderCheck();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many tags can an Etsy listing have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 13 tags per listing, and each tag can contain up to 20 characters including spaces, according to the Etsy Help Center article \"How to Use Tags to Get Found in Search\". This generator fills as many of the 13 slots as your inputs allow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an Etsy tag be more than one word?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A tag can be a short phrase such as \"lavender soy candle\". Multi-word phrases are usually a better use of a slot than single broad words, which is why this tool only generates phrases and the checker flags single words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What characters are allowed in Etsy tags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Letters, numbers and spaces, with an apostrophe or hyphen inside a word or phrase, not at the start or end. The generator strips other characters from your inputs, and the checker flags anything outside those rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did the generator return fewer than 13 tags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your phrases were probably too long to fit in 20 characters, or too similar to each other. Shorten the product name, add more comma keywords, and split long phrases - the skipped list under the results shows what did not fit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long can an Etsy listing title be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 140 characters, per the Etsy Help Center article \"How to Create a Listing\". The title builder drafts one from your inputs and counts characters as you edit, but read it aloud and remove repeated words before publishing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will these tags make my listing rank or sell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No tool can promise that. Tags only help Etsy match a listing to relevant searches; photos, price, description, reviews and demand matter too. Use the list as an accurate starting draft, then improve it with your own shop data."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Etsy Tag Generator",
+  "url": "https://www.freetoolspedia.com/p/etsy-tag-generator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free Etsy tag generator: build up to 13 multi-word tags under 20 characters, check duplicates and over-limit tags, and draft a 140-character title."
+}
+</script>
