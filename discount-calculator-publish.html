@@ -1,0 +1,150 @@
+<!-- Suggested title: Discount Calculator - Coupon, Tax and Savings | FreeToolsPedia -->
+<!-- Search description: Free discount calculator: find sale price, extra coupon savings, sales tax total and effective discount percent. No sign-up, runs in your browser. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>What will you actually pay after the sale, the coupon and the tax?</strong> Enter the original price and either the discount percent or the sale price on the tag, plus any extra coupon, your sales tax rate and quantity. You get the final price, dollars saved, total with tax, and the effective discount percent - one honest number combining every reduction.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card"><h2>Discount Calculator</h2><div class="controls"><div><label for="original">Original price per item ($)</label><input id="original" type="number" min="0" step="0.01" value="80"></div><div><label for="mode">I know the</label><select id="mode"><option value="percent" selected>Discount percent</option><option value="sale">Sale price on the tag</option></select></div><div id="pctWrap"><label for="discount">Discount (%)</label><input id="discount" type="number" min="0" max="100" step="0.1" value="25"></div><div id="saleWrap" style="display:none"><label for="sale">Sale price per item ($)</label><input id="sale" type="number" min="0" step="0.01" value="60"></div><div><label for="coupon">Extra coupon (%) - 0 if none</label><input id="coupon" type="number" min="0" max="100" step="0.1" value="10"></div><div><label for="tax">Sales tax (%) on discounted price</label><input id="tax" type="number" min="0" step="0.01" value="8"></div><div><label for="qty">Quantity</label><input id="qty" type="number" min="1" step="1" value="1"></div></div>
+<p class="note">The extra coupon is applied after the first discount, the way most stores stack offers. Sales tax is calculated on the discounted price. Shipping and fees are not included.</p>
+<div class="result" id="result" aria-live="polite"></div></div>
+<h2 class="sec">How it works</h2>
+<p>A percent discount means you pay what is left. At 25% off you pay 75% of the original price, so multiply by 0.75. If the tag already shows a sale price, the calculator works backwards instead: the discount is the original price minus the sale price, divided by the original price. An extra coupon then comes off the reduced price, not the original - which is why stacked reductions never add up to their simple sum.</p>
+<div class="formula">price after discount = original x (1 - discount % / 100)<br>final price = price after discount x (1 - coupon % / 100)<br>you save = original - final price<br>effective discount % = you save / original x 100<br>total with tax = final price x quantity x (1 + tax % / 100)</div>
+<p>The effective discount percent compares final and original price in one number, the fairest way to compare offers. For example, 30% off plus an extra 15% coupon means paying 0.70 x 0.85 = 59.5% of the original - an effective 40.5% off, slightly better than a flat 40% off. Quantity multiplies price and savings; tax is added last, on the discounted amount.</p>
+<h2 class="sec">Worked example: $80 item, 25% off, extra 10% coupon, 8% tax</h2>
+<p>Start with an $80 item at 25% off. You pay 75% of $80, which is $60. The extra 10% coupon then comes off that $60, not off $80, so you pay 90% of $60, which is <strong>$54.00 before tax</strong>. You save $80 - $54 = <strong>$26</strong> on the item. The effective discount is $26 divided by $80, which is <strong>32.5%</strong> - not 35%, because the coupon only reduced the sale price. Sales tax at 8% on $54 is $4.32, so the <strong>total with tax is $58.32</strong> for one item. Two items would save $52 with a $116.64 total; the effective discount stays 32.5%.</p>
+<table class="plain"><tr><th>Original price</th><th>25% off</th><th>Plus extra 10% coupon</th><th>Effective discount</th></tr>
+<tr><td>$40.00</td><td>$30.00</td><td>$27.00</td><td>32.5%</td></tr>
+<tr><td>$80.00</td><td>$60.00</td><td>$54.00</td><td>32.5%</td></tr>
+<tr><td>$120.00</td><td>$90.00</td><td>$81.00</td><td>32.5%</td></tr></table>
+<p>The effective percent is the same at every price - only the dollars saved change.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Adding stacked percentages together.</strong> 25% off plus an extra 10% is not 35% off. The coupon applies to the reduced price, so the real total is 32.5% off. The gap grows as the percentages get bigger: 50% off plus an extra 50% is 75% off, not free.</p>
+<p><strong>Applying tax to the original price.</strong> Sales tax is usually charged on the price you actually pay after store discounts, so this calculator taxes the discounted price. Manufacturer-coupon rules can differ by state.</p>
+<p><strong>Trusting an inflated "was" price.</strong> A big percent off only saves real money if the original price was genuine. Compare the final price with other stores, not just the size of the claimed discount.</p>
+<p><strong>Forgetting shipping and fees.</strong> A lower sale price with paid shipping can cost more than a smaller discount with free shipping. Add delivery charges to the total before you decide.</p>
+<div class="warn"><strong>Estimate only.</strong> The math is plain arithmetic, shown in full above so you can check it. The Federal Trade Commission's Guides Against Deceptive Pricing (16 CFR Part 233) say a former-price comparison is legitimate only when that price was the actual, bona fide price offered regularly for a reasonably substantial period. Source: <a href="https://www.govinfo.gov/content/pkg/CFR-2024-title16-vol1/xhtml/CFR-2024-title16-vol1-part233.html">FTC Guides Against Deceptive Pricing, 16 CFR Part 233 (govinfo)</a>. Last updated: December 14, 2026.</div>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How do I calculate a discount percent?</strong><br>Subtract the sale price from the original, divide by the original, and multiply by 100. From $80 to $60 saves $20, and $20 / $80 = 0.25, so 25% off.</p>
+<p><strong>How do stacked discounts work?</strong><br>Each reduction applies to the price left by the previous one. 25% off then an extra 10% means paying 0.75 x 0.90 = 0.675 of the original price, an effective 32.5% discount - never the 35% you get by adding.</p>
+<p><strong>Is sales tax charged before or after a discount?</strong><br>Usually on the discounted price you pay, as here. Some states tax before a manufacturer coupon, so receipts may differ by a few cents.</p>
+<p><strong>What is the effective discount percent?</strong><br>Total saving divided by original price, times 100. It combines sale and coupon into one number for comparing offers fairly.</p>
+<p><strong>Which is better: 40% off, or 30% off plus 15% extra?</strong><br>The stacked offer, slightly. 30% off plus 15% extra means paying 0.70 x 0.85 = 59.5% of the original price, an effective 40.5% discount, just ahead of a flat 40% off.</p>
+<p><strong>Does quantity change the discount percent?</strong><br>No. More items multiply dollars saved and total with tax, but the effective percent stays the same.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> multiply the original price by (1 - discount % / 100), then by (1 - coupon % / 100) for an extra coupon. For example, $80 at 25% off with an extra 10% coupon is $80 x 0.75 x 0.90 = $54.00, a saving of $26 or 32.5%. Add tax on that final price. Enable JavaScript for your own numbers.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> - percent of a number, percent change and more.</p>
+<p><a href="https://www.freetoolspedia.com/p/tip-calculator.html">Tip Calculator</a> - tip amount and bill split per person.</p>
+<p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - fees and profit when you sell online.</p>
+<p><a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split take-home pay into needs, wants and savings.</p>
+<p><a href="https://www.freetoolspedia.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - plan food spending with USDA-based amounts.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function clampPct(n){return Math.min(100,Math.max(0,n));}
+/*PURE-START*/
+function discountCalc(o){
+var original=Math.max(0,o.original);
+var qty=Math.max(1,Math.round(o.qty)||1);
+var coupon=clampPct(o.coupon);
+var tax=Math.max(0,o.tax);
+var afterFirst;
+if(o.mode==='sale'){afterFirst=Math.max(0,o.salePrice);}
+else{afterFirst=original*(1-clampPct(o.discountPct)/100);}
+var firstDiscountPct=original>0?(original-afterFirst)/original*100:0;
+var finalPrice=afterFirst*(1-coupon/100);
+var savePerItem=original-finalPrice;
+var effectivePct=original>0?savePerItem/original*100:0;
+var subtotal=finalPrice*qty;
+var taxAmount=subtotal*tax/100;
+return{original:original,qty:qty,afterFirst:afterFirst,firstDiscountPct:firstDiscountPct,finalPrice:finalPrice,savePerItem:savePerItem,effectivePct:effectivePct,originalTotal:original*qty,subtotal:subtotal,saveTotal:savePerItem*qty,taxAmount:taxAmount,total:subtotal+taxAmount};
+}
+/*PURE-END*/
+function calc(){
+var mode=$('mode').value;
+$('pctWrap').style.display=mode==='percent'?'':'none';
+$('saleWrap').style.display=mode==='sale'?'':'none';
+var r=discountCalc({original:num('original'),mode:mode,discountPct:num('discount'),salePrice:num('sale'),coupon:num('coupon'),tax:num('tax'),qty:num('qty')});
+$('result').innerHTML='<div class="big">'+money(r.finalPrice)+' per item - you save '+money(r.saveTotal)+'</div><p>Effective total discount: <strong>'+r.effectivePct.toFixed(1)+'%</strong> off the original price. Total with tax for '+r.qty+(r.qty===1?' item':' items')+': <strong>'+money(r.total)+'</strong>.</p><table>'
++'<tr><td>Original price total</td><td>'+money(r.originalTotal)+'</td></tr>'
++'<tr><td>Price after first discount (per item)</td><td>'+money(r.afterFirst)+' ('+r.firstDiscountPct.toFixed(1)+'% off)</td></tr>'
++'<tr><td>Final price per item after coupon</td><td>'+money(r.finalPrice)+'</td></tr>'
++'<tr><td>You save per item / in total</td><td>'+money(r.savePerItem)+' / '+money(r.saveTotal)+'</td></tr>'
++'<tr><td>Subtotal before tax</td><td>'+money(r.subtotal)+'</td></tr>'
++'<tr><td>Sales tax</td><td>'+money(r.taxAmount)+'</td></tr>'
++'<tr><td>Total with tax</td><td>'+money(r.total)+'</td></tr></table>';}
+['original','mode','discount','sale','coupon','tax','qty'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate a discount percent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the sale price from the original, divide by the original, and multiply by 100. From $80 to $60 saves $20, and $20 / $80 = 0.25, so 25% off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do stacked discounts work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each reduction applies to the price left by the previous one. 25% off then an extra 10% means paying 0.75 x 0.90 = 0.675 of the original price, an effective 32.5% discount - never the 35% you get by adding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is sales tax charged before or after a discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually on the discounted price you pay, as here. Some states tax before a manufacturer coupon, so receipts may differ by a few cents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the effective discount percent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Total saving divided by original price, times 100. It combines sale and coupon into one number for comparing offers fairly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is better: 40% off, or 30% off plus 15% extra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The stacked offer, slightly. 30% off plus 15% extra means paying 0.70 x 0.85 = 59.5% of the original price, an effective 40.5% discount, just ahead of a flat 40% off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does quantity change the discount percent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. More items multiply dollars saved and total with tax, but the effective percent stays the same."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Discount Calculator",
+  "url": "https://www.freetoolspedia.com/p/discount-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free discount calculator: find sale price, extra coupon savings, sales tax total and effective discount percent. No sign-up, runs in your browser."
+}
+</script>
