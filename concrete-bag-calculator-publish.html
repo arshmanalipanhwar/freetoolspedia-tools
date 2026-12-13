@@ -1,0 +1,100 @@
+<!-- Suggested title: Concrete Bag Calculator - How Many Bags Do You Need | FreeToolsPedia -->
+<!-- Search description: Free concrete bag calculator: enter slab size, thickness and waste to find how many 80, 60 or 40 lb bags you need, plus cost. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.btn{display:inline-block;padding:12px 22px;font-size:16px;font-weight:700;border:none;border-radius:10px;background:#14532d;color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn:hover{background:#1b6b3a}.btn.secondary{background:#fff;color:#14532d;border:1.5px solid #14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result strong{font-size:17px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}@media(max-width:640px){.controls{grid-template-columns:1fr}}
+</style>
+<p class="sub">How many bags of concrete do you need? Enter your slab length, width and thickness plus a waste allowance, and this free calculator works out the volume and how many 80 lb, 60 lb or 40 lb bags to buy, with all three sizes compared side by side.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card">
+<h2>Concrete Bag Calculator</h2>
+<div class="controls">
+<div><label for="length">Length (feet)</label><input id="length" type="number" min="0" step="0.5" value="10"></div>
+<div><label for="width">Width (feet)</label><input id="width" type="number" min="0" step="0.5" value="10"></div>
+<div><label for="thickness">Thickness (inches)</label><input id="thickness" type="number" min="0" step="0.5" value="4"></div>
+<div><label for="waste">Waste allowance (%)</label><input id="waste" type="number" min="0" step="1" value="10"></div>
+<div><label for="bagSize">Bag size</label><select id="bagSize"><option value="80" selected>80 lb bag - yields about 0.60 cu ft</option><option value="60">60 lb bag - yields about 0.45 cu ft</option><option value="40">40 lb bag - yields about 0.30 cu ft</option></select></div>
+<div><label for="yieldCuFt">Yield per bag (cubic feet, editable)</label><input id="yieldCuFt" type="number" min="0" step="0.01" value="0.60"></div>
+<div><label for="price">Price per bag (optional, your store price)</label><input id="price" type="number" min="0" step="0.01" value="" placeholder="Leave blank if unknown"></div>
+</div>
+<p class="note">Yields are the published approximate Quikrete figures. If your bag prints a different yield, type it into the yield field. This tool is for a flat rectangular slab or pad; for round post holes use our <a href="https://www.freetoolspedia.com/p/fence-post-concrete-calculator.html">Fence Post Concrete Calculator</a>.</p>
+<div class="result" id="result" aria-live="polite"></div>
+<button type="button" class="btn secondary" id="copyBtn">Copy result</button>
+<p class="note" id="status"></p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript turned on to work out the numbers. The formula and worked example below still show how to do the math by hand.</div></noscript>
+<h2 class="sec">How the calculator works</h2>
+<p>Bagged concrete is sold by weight, but your slab needs a volume. The bridge between the two is yield: how many cubic feet of mixed concrete one bag makes. The calculator first finds the slab volume, dividing thickness in inches by 12 to convert it to feet. It then adds your waste allowance for uneven ground, spillage and concrete left in the mixer, divides by the yield per bag, and always rounds up - running short mid-pour is worse than one bag left over.</p>
+<div class="formula">Volume (cu ft) = length (ft) x width (ft) x thickness (in) / 12<br>Volume (cu yd) = volume (cu ft) / 27<br>Volume with waste = volume x (1 + waste % / 100)<br>Bags needed = volume with waste / yield per bag, rounded up<br>Cost = bags needed x price per bag (only if you enter a price)</div>
+<p>The cubic yard figure lets you compare bagged mix against a ready-mix delivery quote before committing to lifting and mixing dozens of bags by hand. The comparison table uses the standard published yields, while the headline count uses the editable yield field, so another brand can be checked without losing the comparison.</p>
+<h2 class="sec">Worked example: 10 x 10 foot slab, 4 inches thick</h2>
+<p>A 10 foot by 10 foot slab at 4 inches thick has a volume of 10 x 10 x (4 / 12) = <strong>33.33 cubic feet</strong>, which is 33.33 / 27 = about <strong>1.23 cubic yards</strong>. Adding 10 percent waste gives 33.33 x 1.10 = <strong>36.67 cubic feet</strong> to allow for. With 80 lb bags yielding about 0.60 cubic feet each, that is 36.67 / 0.60 = 61.1 bags, rounded up to <strong>62 bags</strong>. The same slab in smaller bags needs 36.67 / 0.45 = 81.5, rounded up to <strong>82 bags</strong> at 60 lb, or 36.67 / 0.30 = 122.2, rounded up to <strong>123 bags</strong> at 40 lb.</p>
+<table><tr><th>Bag size</th><th>Yield per bag</th><th>Division</th><th>Bags to buy (with 10% waste)</th></tr>
+<tr><td>80 lb</td><td>0.60 cu ft</td><td>36.67 / 0.60 = 61.1</td><td>62</td></tr>
+<tr><td>60 lb</td><td>0.45 cu ft</td><td>36.67 / 0.45 = 81.5</td><td>82</td></tr>
+<tr><td>40 lb</td><td>0.30 cu ft</td><td>36.67 / 0.30 = 122.2</td><td>123</td></tr></table>
+<p>The choice is really about handling: 62 bags at 80 lb is about the same concrete as 123 bags at 40 lb, but each lift is twice as heavy. Smaller bags mean more trips, yet they are kinder on your back. A price you enter is multiplied by the selected size only, since each size has its own price.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Forgetting waste.</strong> The exact mathematical volume leaves nothing for uneven subgrade or spills. Keep a waste allowance and round up.</p>
+<p><strong>Getting the thickness wrong.</strong> Thickness here is in inches, not feet, and 5 inches instead of 4 uses about 25 percent more concrete. Measure inside your forms in several places.</p>
+<p><strong>Confusing bag weight with yield.</strong> An 80 lb bag makes about 0.60 cubic feet of mixed concrete - always divide volume by yield, and check the yield printed on your bag.</p>
+<p><strong>Rounding down.</strong> 61.1 bags means 62 bags. A large count is a signal to compare ready-mix delivery, not to shave the order.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How many 80 lb bags of concrete do I need for a 10x10 slab?</strong><br>At 4 inches thick the slab is 33.33 cubic feet. With 10 percent waste, 36.67 cubic feet at about 0.60 cubic feet per 80 lb bag is 61.1 bags, so buy 62. Without waste it would be 56 bags, with no margin for spills.</p>
+<p><strong>What does yield per bag mean?</strong><br>Yield is the volume of mixed concrete one bag produces. Published Quikrete yields are about 0.60 cubic feet per 80 lb bag, 0.45 per 60 lb bag and 0.30 per 40 lb bag. Check your bag and edit the yield field if it differs.</p>
+<p><strong>How much waste should I add?</strong><br>The calculator starts at 10 percent as a planning allowance, not a rule. Flat, well-formed pads may need less; uneven ground or deeper spots argue for keeping or raising it.</p>
+<p><strong>Should I buy 80 lb, 60 lb or 40 lb bags?</strong><br>Larger bags mean fewer bags to open and mix, but each is heavier. Smaller bags are easier to handle and suit small batches, at the cost of many more bags. Compare the table in the result.</p>
+<p><strong>Can I use this calculator for fence post holes?</strong><br>Not directly - this tool assumes a flat rectangular slab, and a round hole with a post in it holds a different volume. Use the Fence Post Concrete Calculator linked above for posts.</p>
+</div>
+<div class="warn"><strong>Estimate only:</strong> Actual use varies with subgrade, formwork and mixing. Follow the mixing and curing instructions on your bag, wear eye and skin protection, avoid breathing dry mix dust, and check local code for structural work. Last updated: December 13, 2026.</div>
+<p class="note">Sources: Quikrete concrete mix published yield guidance (0.60 / 0.45 / 0.30 cu ft per 80 / 60 / 40 lb bag); 27 cubic feet per cubic yard. Confirm the yield printed on the bag you buy.</p>
+<h2 class="sec">More free home tools</h2><ul>
+<li><a href="https://www.freetoolspedia.com/p/concrete-slab-cost-calculator.html">Concrete Slab Cost Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/fence-post-concrete-calculator.html">Fence Post Concrete Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/deck-material-cost-calculator.html">Deck Material Cost Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/roof-shingle-bundle-calculator.html">Roof Shingle Bundle Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/spray-foam-insulation-calculator.html">Spray Foam Insulation Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/kitchen-cabinet-cost-calculator.html">Kitchen Cabinet Cost Calculator</a></li>
+</ul>
+<script>
+function num(id){var e=document.getElementById(id);var v=parseFloat(e.value);return isNaN(v)?0:v;}
+function money(v){return '$'+v.toFixed(2);}
+var yields={'80':0.60,'60':0.45,'40':0.30};
+function calcBags(o){
+  var volume=o.length*o.width*(o.thickness/12);
+  var volumeWaste=volume*(1+o.waste/100);
+  var bags=o.yieldCuFt>0?Math.ceil(volumeWaste/o.yieldCuFt):0;
+  var compare={};
+  for(var k in yields){compare[k]=Math.ceil(volumeWaste/yields[k]);}
+  var cost=o.price>0?bags*o.price:0;
+  return{volume:volume,cubicYards:volume/27,volumeWaste:volumeWaste,cubicYardsWaste:volumeWaste/27,bags:bags,compare:compare,cost:cost};
+}
+function render(){
+  var o={length:num('length'),width:num('width'),thickness:num('thickness'),waste:num('waste'),yieldCuFt:num('yieldCuFt'),price:num('price')};
+  var size=document.getElementById('bagSize').value;
+  var el=document.getElementById('result');
+  if(o.length<=0||o.width<=0||o.thickness<=0||o.yieldCuFt<=0){el.innerHTML='Enter a length, width, thickness and yield greater than zero to see the result.';return;}
+  var r=calcBags(o);
+  var h='<strong>Bags needed:</strong> '+r.bags+' x '+size+' lb bags (at '+o.yieldCuFt.toFixed(2)+' cu ft per bag, including '+o.waste+'% waste)<br>';
+  h+='<strong>Concrete volume:</strong> '+r.volume.toFixed(2)+' cu ft ('+r.cubicYards.toFixed(2)+' cu yd)<br>';
+  h+='<strong>Volume with waste:</strong> '+r.volumeWaste.toFixed(2)+' cu ft ('+r.cubicYardsWaste.toFixed(2)+' cu yd)<br>';
+  if(o.price>0){h+='<strong>Estimated bag cost:</strong> '+money(r.cost)+' ('+r.bags+' bags x '+money(o.price)+')<br>';}
+  h+='<table><tr><th>Bag size</th><th>Yield per bag</th><th>Bags needed (with waste)</th></tr>';
+  h+='<tr><td>80 lb</td><td>0.60 cu ft</td><td>'+r.compare['80']+'</td></tr>';
+  h+='<tr><td>60 lb</td><td>0.45 cu ft</td><td>'+r.compare['60']+'</td></tr>';
+  h+='<tr><td>40 lb</td><td>0.30 cu ft</td><td>'+r.compare['40']+'</td></tr></table>';
+  h+='<span class="note">Comparison uses the standard published yields above. The headline count uses the editable yield field.</span>';
+  el.innerHTML=h;
+}
+var ids=['length','width','thickness','waste','yieldCuFt','price'];
+for(var i=0;i<ids.length;i++){var el2=document.getElementById(ids[i]);el2.addEventListener('input',render);el2.addEventListener('change',render);}
+document.getElementById('bagSize').addEventListener('change',function(){
+  var size=document.getElementById('bagSize').value;
+  document.getElementById('yieldCuFt').value=yields[size].toFixed(2);
+  render();
+});
+document.getElementById('copyBtn').addEventListener('click',function(){var t=document.getElementById('result').innerText;if(navigator.clipboard){navigator.clipboard.writeText(t);document.getElementById('status').textContent='Result copied.';}});
+render();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Concrete Bag Calculator", "url": "https://www.freetoolspedia.com/p/concrete-bag-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free concrete bag calculator: enter slab size, thickness and waste to find how many 80, 60 or 40 lb bags you need, plus cost."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 80 lb bags of concrete do I need for a 10x10 slab?", "acceptedAnswer": {"@type": "Answer", "text": "At 4 inches thick the slab is 33.33 cubic feet. With 10 percent waste, 36.67 cubic feet at about 0.60 cubic feet per 80 lb bag is 61.1 bags, so buy 62. Without waste it would be 56 bags, with no margin for spills."}}, {"@type": "Question", "name": "What does yield per bag mean?", "acceptedAnswer": {"@type": "Answer", "text": "Yield is the volume of mixed concrete one bag produces. Published Quikrete yields are about 0.60 cubic feet per 80 lb bag, 0.45 per 60 lb bag and 0.30 per 40 lb bag. Check your bag and edit the yield field if it differs."}}, {"@type": "Question", "name": "How much waste should I add?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator starts at 10 percent as a planning allowance, not a rule. Flat, well-formed pads may need less; uneven ground or deeper spots argue for keeping or raising it."}}, {"@type": "Question", "name": "Should I buy 80 lb, 60 lb or 40 lb bags?", "acceptedAnswer": {"@type": "Answer", "text": "Larger bags mean fewer bags to open and mix, but each is heavier. Smaller bags are easier to handle and suit small batches, at the cost of many more bags. Compare the table in the result."}}, {"@type": "Question", "name": "Can I use this calculator for fence post holes?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly - this tool assumes a flat rectangular slab, and a round hole with a post in it holds a different volume. Use the Fence Post Concrete Calculator linked above for posts."}}]}</script>
