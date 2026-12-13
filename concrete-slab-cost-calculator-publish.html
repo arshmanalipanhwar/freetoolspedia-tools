@@ -1,0 +1,162 @@
+<!-- Concrete Slab Cost Calculator - Cubic Yards, Bags and Cost - FreeToolsPedia. Search description: Free concrete slab cost calculator for patios, driveways and garage floors. Enter length, width and thickness to get square feet, cubic feet, cubic yards with waste, 60 lb and 80 lb bags needed, and ready-mix or bag cost using your own local prices. No sign-up, no upload. Original clean-room code, runs in your browser. -->
+<style>
+  * { box-sizing: border-box; }
+  .ftp-wrap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; color: #1c2b1c; line-height: 1.6; }
+  .ftp-wrap h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  .ftp-wrap p { margin: 8px 0; }
+  .ftp-sub { color: #4b5b4b; font-size: 16px; }
+  .ftp-card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .ftp-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ftp-controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .ftp-controls input, .ftp-controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .ftp-controls input:focus, .ftp-controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .ftp-note { font-size: 13px; color: #6b7a6b; }
+  .ftp-faq p { margin: 4px 0 14px; }
+  .ftp-faq strong { color: #14532d; }
+  .ftp-warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .ftp-warn strong { color: #7a5b00; }
+  .ftp-privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .ftp-privacy strong { color: #14532d; }
+  .ftp-result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; color: #14532d; }
+  .ftp-result table { width: 100%; border-collapse: collapse; }
+  .ftp-result td { padding: 6px 4px; border-bottom: 1px solid #cfe8d4; }
+  .ftp-result td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .ftp-btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .ftp-btn:hover { background: #1b6b3a; }
+  .ftp-btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .ftp-status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .ftp-status.error { color: #a11; }
+  @media (max-width: 640px) { .ftp-controls { grid-template-columns: 1fr; } }
+</style>
+<div class="ftp-wrap">
+<p class="ftp-sub">Planning a patio, driveway, sidewalk, shed base or garage floor? Enter the slab size and your own local prices to see square feet, cubic yards, how many 60 lb or 80 lb bags you would need, and what the concrete itself may cost before labor and other extras.</p>
+<div class="ftp-privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - nothing is uploaded. Prices are never guessed for you: leave a price blank and that cost line simply stays out of the total.</div>
+
+<div class="ftp-card">
+<div class="ftp-controls">
+<div><label for="ftp-length">Slab length (feet)</label><input id="ftp-length" type="number" min="0" step="0.1" value="10" inputmode="decimal"></div>
+<div><label for="ftp-width">Slab width (feet)</label><input id="ftp-width" type="number" min="0" step="0.1" value="10" inputmode="decimal"></div>
+<div><label for="ftp-thick">Thickness (inches)</label><input id="ftp-thick" type="number" min="0" step="0.25" value="4" inputmode="decimal"><span class="ftp-note">Many patios and walkways are planned around 4 inches, but check local code and your load.</span></div>
+<div><label for="ftp-waste">Waste / extra allowance (%)</label><input id="ftp-waste" type="number" min="0" max="100" step="1" value="10" inputmode="decimal"><span class="ftp-note">Editable. Extra covers spillage, uneven subgrade and form movement.</span></div>
+<div><label for="ftp-yard-price">Ready-mix price per cubic yard ($) - optional</label><input id="ftp-yard-price" type="number" min="0" step="0.01" placeholder="Your local quote" inputmode="decimal"><span class="ftp-note">Ask your supplier if delivery, short-load or fuel fees are separate.</span></div>
+<div><label for="ftp-bag-size">Bag size for bag cost</label><select id="ftp-bag-size"><option value="80" selected>80 lb bag (about 0.60 cu ft yield)</option><option value="60">60 lb bag (about 0.45 cu ft yield)</option></select></div>
+<div><label for="ftp-bag-price">Price per bag ($) - optional</label><input id="ftp-bag-price" type="number" min="0" step="0.01" placeholder="Your store price" inputmode="decimal"></div>
+<div><label for="ftp-other">Labor / other costs ($) - optional</label><input id="ftp-other" type="number" min="0" step="0.01" placeholder="Forms, gravel, labor, permit" inputmode="decimal"><span class="ftp-note">Added once to each total below so you can compare fairly.</span></div>
+</div>
+<div class="ftp-result" id="ftp-result" aria-live="polite"></div>
+<button type="button" class="ftp-btn secondary" id="ftp-copy">Copy result</button>
+<p class="ftp-status" id="ftp-status" aria-live="polite"></p>
+</div>
+
+<h2>How the concrete slab formula works</h2>
+<p>A rectangular slab is a simple box, so its volume is length times width times thickness. The only trap is units: length and width are usually measured in feet, while thickness is usually stated in inches. Convert thickness to feet first by dividing inches by 12, then multiply. That gives cubic feet. Ready-mix concrete in the United States is ordered by the cubic yard, and one cubic yard is a cube 3 feet by 3 feet by 3 feet, which is exactly 27 cubic feet, so divide cubic feet by 27 to get cubic yards.</p>
+<p><strong>Square feet = length (ft) x width (ft)</strong><br>
+<strong>Cubic feet = length (ft) x width (ft) x thickness (in) / 12</strong><br>
+<strong>Cubic yards = cubic feet / 27</strong><br>
+<strong>Volume with waste = volume x (1 + waste % / 100)</strong><br>
+<strong>Bags needed = cubic feet with waste / yield per bag, rounded up to a whole bag</strong><br>
+<strong>Ready-mix cost = cubic yards with waste x your price per cubic yard</strong><br>
+<strong>Bag cost = bags needed x your price per bag</strong></p>
+<p>Bag counts use published manufacturer yields for QUIKRETE Concrete Mix No. 1101: an 80 lb bag yields approximately 0.60 cubic feet and a 60 lb bag yields approximately 0.45 cubic feet. That means about 45 of the 80 lb bags, or 60 of the 60 lb bags, make one cubic yard before waste. Other brands and specialty mixes can yield slightly differently, so always check the yield printed on the exact bag you plan to buy. Bags are rounded up because you cannot buy part of a bag, and running short mid-pour is far worse than having one unopened bag left over.</p>
+
+<h2>Worked example: a 10 x 10 ft slab, 4 inches thick</h2>
+<p>Area is 10 x 10 = 100 square feet. Thickness in feet is 4 / 12 = 0.333 ft, so volume is 100 x 0.333 = 33.3 cubic feet. Divide by 27 and you get about 1.23 cubic yards with no waste allowance. Add the default 10% extra and the order quantity becomes about 36.7 cubic feet, or 1.36 cubic yards. In bags, that is 36.7 / 0.60 = 61.1, rounded up to 62 bags at 80 lb, or 36.7 / 0.45 = 81.5, rounded up to 82 bags at 60 lb. Those bag counts show why larger pours are usually ordered as ready-mix: mixing 62 heavy bags by hand or in a small mixer takes time, and concrete starts setting while you work. For a small pad, bags can still be simpler because there is no truck scheduling or minimum-load fee. Enter your own ready-mix quote and bag price above and the calculator compares both routes using the same waste allowance and the same labor or other costs, so the comparison is honest.</p>
+<p>Thickness matters more than most people expect. Going from 4 inches to 6 inches on the same 10 x 10 ft slab raises volume by half, from about 1.23 to about 1.85 cubic yards before waste, and bag counts rise by the same proportion. Measure the formed depth in several places before ordering, because a subgrade that dips an extra inch in the middle quietly eats concrete that the neat rectangle math does not show. That is exactly what the waste allowance is for, and you can raise or lower it to match how flat and well-compacted your base really is.</p>
+
+<h2>What this estimate does not include</h2>
+<div class="ftp-warn"><strong>Honest limits:</strong> this is a volume and materials estimate only, not a structural design. It does not include excavation, subgrade preparation or compaction, gravel base, vapor barrier, reinforcement such as rebar or wire mesh, control joints, forms, finishing, curing, delivery or short-load fees, taxes, or permits. It assumes one flat rectangular slab of even thickness, so thickened edges, footings, steps, slopes and irregular shapes need separate calculations. Driveways, garage floors and anything carrying vehicles or building loads should follow local code and, where required, an engineer or experienced contractor. Always confirm quantities, mix strength and delivery terms with your supplier before you order.</div>
+<p>Before you pour, call your local building department about permits and setback rules, and in the United States call 811 before digging so underground utilities can be marked. Check the forecast too: very hot, windy or freezing weather changes curing and may need extra steps that no calculator can price for you. If a ready-mix supplier rounds orders up to a minimum increment, order the rounded amount the supplier requires rather than the exact decimal shown here.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="ftp-faq">
+<p><strong>How many cubic yards of concrete do I need for a 10 x 10 slab?</strong><br>At 4 inches thick, a 10 x 10 ft slab is 100 square feet and about 1.23 cubic yards before waste, or about 1.36 cubic yards with a 10% allowance. Change the thickness above and the result updates instantly.</p>
+<p><strong>How many 80 lb bags make a cubic yard?</strong><br>About 45 bags. QUIKRETE Concrete Mix No. 1101 lists an 80 lb bag yield of approximately 0.60 cubic feet, and 27 / 0.60 = 45. A 60 lb bag yields about 0.45 cubic feet, so about 60 bags make a cubic yard. Add waste and round up.</p>
+<p><strong>Should I order ready-mix or buy bags?</strong><br>Compare the two totals above using your real local prices. Bags suit small pads and tight access; ready-mix usually wins on larger slabs once you count mixing time, but delivery and minimum-load fees can change the answer, so include them in the other-costs field.</p>
+<p><strong>How much extra concrete should I allow for waste?</strong><br>This calculator starts at 10%, which is a common planning allowance for spillage and uneven subgrade, and the field is editable. A flat, well-compacted, accurately formed base may need less; rough ground or thickened edges may need more.</p>
+<p><strong>Does the total include labor, rebar and permits?</strong><br>Only if you enter them. The labor / other field is added to each total, but the calculator does not invent prices. Subgrade work, reinforcement, forms, finishing, delivery fees and permits are not included unless you add their cost yourself.</p>
+</div>
+
+<p class="ftp-note">Sources: QUIKRETE Concrete Mix No. 1101 product data (bag yields: 80 lb approximately 0.60 cu ft, 60 lb approximately 0.45 cu ft), quikrete.com; Portland Cement Association / cement.org guidance on ordering concrete by volume in cubic yards (1 cubic yard = 27 cubic feet). Estimates only - confirm with your supplier and local code. Last updated: December 13, 2026.</p>
+
+<noscript><p><strong>Without JavaScript:</strong> use the formula above by hand. Cubic feet = length x width x thickness in inches / 12. Cubic yards = cubic feet / 27. Add your waste percentage, then divide cubic feet by 0.60 for 80 lb bags or 0.45 for 60 lb bags and round up.</p></noscript>
+
+<div class="ftp-card"><h2 style="margin-top:0">More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/attic-insulation-calculator.html">Attic Insulation Calculator</a> - how much insulation your attic needs.</p>
+<p><a href="https://www.freetoolspedia.com/p/blown-in-insulation-calculator.html">Blown-In Insulation Calculator</a> - bags needed for blown-in insulation.</p>
+<p><a href="https://www.freetoolspedia.com/p/kitchen-remodel-cost-calculator.html">Kitchen Remodel Cost Calculator</a> - plan a kitchen remodel budget.</p>
+<p><a href="https://www.freetoolspedia.com/p/fence-post-concrete-calculator.html">Fence Post Calculator</a> - posts and concrete for a fence line.</p>
+<p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - monthly payment, interest and payoff.</p>
+</div>
+</div>
+<script>
+(function () {
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; }
+  function money(v) { return "$" + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function fmt(v, d) { return v.toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  var result = document.getElementById("ftp-result");
+  var status = document.getElementById("ftp-status");
+  var lastText = "";
+  function calc() {
+    var L = num("ftp-length"), W = num("ftp-width"), T = num("ftp-thick"), waste = num("ftp-waste");
+    var yardPrice = num("ftp-yard-price"), bagPrice = num("ftp-bag-price"), other = num("ftp-other");
+    var bagSize = document.getElementById("ftp-bag-size").value;
+    if (L === null || W === null || T === null || L <= 0 || W <= 0 || T <= 0) {
+      result.innerHTML = "Enter a length, width and thickness above zero to see your estimate.";
+      lastText = ""; return;
+    }
+    if (waste === null || waste < 0) { waste = 0; }
+    if (other === null || other < 0) { other = 0; }
+    var sqft = L * W;
+    var cuft = L * W * T / 12;
+    var cuyd = cuft / 27;
+    var cuftW = cuft * (1 + waste / 100);
+    var cuydW = cuftW / 27;
+    var bags80 = Math.ceil(cuftW / 0.60);
+    var bags60 = Math.ceil(cuftW / 0.45);
+    var bagsChosen = bagSize === "60" ? bags60 : bags80;
+    var rows = "";
+    rows += "<tr><td>Slab area</td><td>" + fmt(sqft, 1) + " sq ft</td></tr>";
+    rows += "<tr><td>Concrete volume (no waste)</td><td>" + fmt(cuft, 2) + " cu ft / " + fmt(cuyd, 2) + " cu yd</td></tr>";
+    rows += "<tr><td>Order volume with " + fmt(waste, 0) + "% waste</td><td>" + fmt(cuftW, 2) + " cu ft / " + fmt(cuydW, 2) + " cu yd</td></tr>";
+    rows += "<tr><td>80 lb bags needed (0.60 cu ft each)</td><td>" + bags80 + " bags</td></tr>";
+    rows += "<tr><td>60 lb bags needed (0.45 cu ft each)</td><td>" + bags60 + " bags</td></tr>";
+    var lines = ["Concrete slab: " + L + " x " + W + " ft, " + T + " in thick, " + waste + "% waste",
+      "Area: " + fmt(sqft, 1) + " sq ft",
+      "Volume: " + fmt(cuft, 2) + " cu ft (" + fmt(cuyd, 2) + " cu yd), with waste " + fmt(cuftW, 2) + " cu ft (" + fmt(cuydW, 2) + " cu yd)",
+      "Bags: " + bags80 + " x 80 lb or " + bags60 + " x 60 lb"];
+    if (yardPrice !== null && yardPrice >= 0) {
+      var ready = cuydW * yardPrice;
+      rows += "<tr><td>Ready-mix concrete cost</td><td>" + money(ready) + "</td></tr>";
+      rows += "<tr><td>Total with ready-mix + labor/other</td><td>" + money(ready + other) + "</td></tr>";
+      lines.push("Ready-mix cost: " + money(ready) + ", total with labor/other: " + money(ready + other));
+    }
+    if (bagPrice !== null && bagPrice >= 0) {
+      var bagCost = bagsChosen * bagPrice;
+      rows += "<tr><td>Bag concrete cost (" + bagsChosen + " x " + bagSize + " lb)</td><td>" + money(bagCost) + "</td></tr>";
+      rows += "<tr><td>Total with bags + labor/other</td><td>" + money(bagCost + other) + "</td></tr>";
+      lines.push("Bag cost (" + bagsChosen + " x " + bagSize + " lb): " + money(bagCost) + ", total with labor/other: " + money(bagCost + other));
+    }
+    if ((yardPrice === null || yardPrice < 0) && (bagPrice === null || bagPrice < 0)) {
+      rows += "<tr><td>Cost</td><td>Add your local price above</td></tr>";
+    }
+    result.innerHTML = "<table>" + rows + "</table>";
+    lastText = lines.join("\n");
+    status.textContent = "";
+    status.className = "ftp-status";
+  }
+  var ids = ["ftp-length", "ftp-width", "ftp-thick", "ftp-waste", "ftp-yard-price", "ftp-bag-size", "ftp-bag-price", "ftp-other"];
+  for (var i = 0; i < ids.length; i++) {
+    document.getElementById(ids[i]).addEventListener("input", calc);
+    document.getElementById(ids[i]).addEventListener("change", calc);
+  }
+  document.getElementById("ftp-copy").addEventListener("click", function () {
+    if (!lastText) { status.textContent = "Enter valid slab dimensions first."; status.className = "ftp-status error"; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(function () { status.textContent = "Result copied."; }, function () { status.textContent = "Copy failed in this browser."; status.className = "ftp-status error"; });
+    } else { status.textContent = "Copy is not supported in this browser."; status.className = "ftp-status error"; }
+  });
+  calc();
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Concrete Slab Cost Calculator", "url": "https://www.freetoolspedia.com/p/concrete-slab-cost-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free concrete slab cost calculator. Enter length, width and thickness for square feet, cubic yards with waste, 60 lb and 80 lb bags needed, and ready-mix or bag cost from your own local prices."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many cubic yards of concrete do I need for a 10 x 10 slab?", "acceptedAnswer": {"@type": "Answer", "text": "At 4 inches thick, a 10 x 10 ft slab is 100 square feet and about 1.23 cubic yards before waste, or about 1.36 cubic yards with a 10% allowance."}}, {"@type": "Question", "name": "How many 80 lb bags make a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "About 45 bags. QUIKRETE Concrete Mix No. 1101 lists an 80 lb bag yield of approximately 0.60 cubic feet, and 27 divided by 0.60 is 45. A 60 lb bag yields about 0.45 cubic feet, so about 60 bags make a cubic yard."}}, {"@type": "Question", "name": "Should I order ready-mix or buy bags?", "acceptedAnswer": {"@type": "Answer", "text": "Compare both totals using your real local prices. Bags suit small pads; ready-mix usually wins on larger slabs, but delivery and minimum-load fees can change the answer."}}, {"@type": "Question", "name": "How much extra concrete should I allow for waste?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator starts at 10%, a common planning allowance for spillage and uneven subgrade, and the field is editable."}}, {"@type": "Question", "name": "Does the total include labor, rebar and permits?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you enter them in the labor and other costs field. Subgrade work, reinforcement, forms, finishing, delivery fees and permits are not included unless you add their cost yourself."}}]}</script>
