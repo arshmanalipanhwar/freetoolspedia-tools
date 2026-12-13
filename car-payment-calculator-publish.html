@@ -1,0 +1,136 @@
+<!-- Suggested title: Car Payment Calculator - Total Cost and Extra Payment Savings | FreeToolsPedia -->
+<!-- Search description: Free car payment calculator: monthly payment with tax, fees, down payment and trade-in, total interest, and payoff savings from extra payments. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>A dealer quote is a monthly payment; your cost is the total.</strong> Enter the car price, down payment, trade-in, sales tax, fees, APR and term to see the real monthly payment, total interest, and how much an extra amount each month saves. Comparing two quotes by total cost, not by payment alone, is how you avoid a longer term quietly costing thousands more.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card"><h2>Car Payment Calculator</h2><div class="controls"><div><label for="price">Car price ($)</label><input id="price" type="number" min="0" step="100" value="35000"></div><div><label for="down">Down payment ($)</label><input id="down" type="number" min="0" step="100" value="5000"></div><div><label for="trade">Trade-in value ($)</label><input id="trade" type="number" min="0" step="100" value="3000"></div><div><label for="tax">Sales tax rate (%)</label><input id="tax" type="number" min="0" step="0.1" value="7"></div><div><label for="fees">Fees and add-ons financed ($)</label><input id="fees" type="number" min="0" step="50" value="500"></div><div><label for="apr">APR (%)</label><input id="apr" type="number" min="0" step="0.1" value="7"></div><div><label for="term">Loan term (months)</label><input id="term" type="number" min="0" step="1" value="60"></div><div><label for="extra">Extra payment each month ($)</label><input id="extra" type="number" min="0" step="10" value="100"></div></div>
+<p class="note">Sales tax is estimated on price minus trade-in, as many states allow; some states tax the full price. Enter fees you finance, not fees you pay in cash.</p>
+<div class="result" id="result" aria-live="polite"></div></div>
+<h2 class="sec">How the payment is calculated</h2>
+<p>First the amount financed: price, minus down payment and trade-in, plus sales tax and any fees rolled into the loan. Then the standard loan formula spreads that principal over the term at the monthly rate, which is APR divided by 12. Early payments are mostly interest; later payments are mostly principal, which is why extra payments early in the loan save the most.</p>
+<div class="formula">amount financed = price - down - trade-in + tax + fees<br>payment = principal x r / (1 - (1 + r)^-months), r = APR / 12</div>
+<p>The extra-payment result reruns the loan month by month with your extra amount added to principal. It reports the earlier payoff month and the interest avoided, so you can judge whether extra cash belongs in the car loan or somewhere else.</p>
+<h2 class="sec">Worked example: $35,000 car, 60 months at 7% APR</h2>
+<p>With $5,000 down, a $3,000 trade-in, 7% tax on $32,000 ($2,240) and $500 of fees, the amount financed is $29,740. At 7% APR over 60 months the payment is about <strong>$588.89 a month</strong>, and total interest is about $5,593. Adding $100 a month pays the loan off in about 50 months instead of 60 and cuts interest to about $4,623, saving roughly <strong>$971</strong>. Stretching the same loan to 72 months would lower the payment but add well over a thousand dollars of interest - run both terms above and compare the totals.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Shopping by payment only.</strong> A lower payment from a longer term usually means more interest and a longer time owing more than the car is worth. Compare total cost and term together.</p>
+<p><strong>Financing add-ons without pricing them.</strong> Warranties, protection packages and dealer fees rolled into the loan also earn interest for years. Enter them in the fees box and watch the total move.</p>
+<p><strong>Forgetting tax treatment differences.</strong> Many states tax price minus trade-in; some tax the full price. On a $35,000 car that difference is hundreds of dollars, so check your state rule and adjust the rate if needed.</p>
+<table class="plain"><tr><th>Term</th><th>Payment on $29,740 at 7%</th><th>Total interest</th></tr>
+<tr><td>48 months</td><td>$712.16</td><td>$4,444</td></tr>
+<tr><td>60 months</td><td>$588.89</td><td>$5,593</td></tr>
+<tr><td>72 months</td><td>$507.04</td><td>$6,767</td></tr></table>
+<p>The table uses the worked example. Your APR depends on credit, vehicle age and lender, so get quotes before signing and enter the real APR offered to you.</p>
+<div class="warn"><strong>Estimate only - not a loan offer.</strong> Formula is the standard amortizing-loan formula; the Consumer Financial Protection Bureau explains auto loan terms, APR and total cost of credit. Actual tax, title, registration and dealer fees vary by state and dealer, and some states tax the full price without a trade-in credit. Confirm the amount financed on the contract before signing. Sources: <a href="https://www.consumerfinance.gov/consumer-tools/auto-loans/">CFPB - auto loans</a>, <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-term-and-an-amortization-schedule-en-101/">CFPB - loan term and amortization</a>. Last updated: December 14, 2026.</div>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much is the payment on a $35,000 car?</strong><br>With $5,000 down, $3,000 trade-in, 7% tax, $500 fees, 7% APR and 60 months, about $588.89 a month on $29,740 financed, with about $5,593 total interest. Your down payment, APR and term change it.</p>
+<p><strong>Does a longer term save money?</strong><br>It lowers the payment but raises total interest. On the example loan, 72 months costs about $1,174 more interest than 60 months. Compare total cost, not payment alone.</p>
+<p><strong>How much does an extra $100 a month save?</strong><br>On the example loan it ends the loan about 10 months early and saves roughly $971 of interest, because extra money goes straight to principal.</p>
+<p><strong>Is sales tax charged on the price after trade-in?</strong><br>In many states yes; in some, tax applies to the full price. This calculator estimates tax on price minus trade-in. Check your state rule and adjust if needed.</p>
+<p><strong>What APR should I enter?</strong><br>Enter the APR from an actual quote for your credit and vehicle. Advertised rates often assume excellent credit and a specific term. A pre-approval from your bank or credit union gives a real comparison.</p>
+<p><strong>What is included in the amount financed?</strong><br>Price minus down payment and trade-in, plus estimated sales tax and the fees you enter. Insurance, fuel and maintenance are separate ownership costs, not part of the loan.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> amount financed is price minus down payment and trade-in, plus tax and fees; payment equals principal times monthly rate divided by one minus one plus monthly rate to the negative months. Enable JavaScript for your own quote check.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - any loan payment and payoff date.</p>
+<p><a href="https://www.freetoolspedia.com/p/mortgage-calculator.html">Mortgage Calculator</a> - home payment with taxes and insurance.</p>
+<p><a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a> - what a salary is per hour and per month.</p>
+<p><a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a> - net pay after tax and deductions.</p>
+<p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - fees and profit on Etsy, Amazon and eBay.</p>
+<p><a href="https://www.freetoolspedia.com/p/dim-weight-calculator.html">DIM Weight Calculator</a> - billable weight for USPS, UPS and FedEx.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return '$'+Math.round(n).toLocaleString('en-US');}
+/*PURE-START*/
+
+function carCalc(o){var taxBase=Math.max(0,o.price-o.trade);var tax=taxBase*Math.max(0,o.taxRate)/100;
+var principal=Math.max(0,o.price-o.down-o.trade+tax+o.fees);var r=Math.max(0,o.apr)/100/12;var n=Math.max(1,Math.round(o.term));
+var pmt=r>0?principal*r/(1-Math.pow(1+r,-n)):(n>0?principal/n:0);
+var interest=pmt*n-principal;var bal=principal,months=0,extraInterest=0;
+while(bal>0.005&&months<1200){var i=bal*r;var pay=Math.min(pmt+Math.max(0,o.extra),bal+i);bal-=pay-i;extraInterest+=i;months++;}
+return{tax:tax,principal:principal,pmt:pmt,interest:interest,total:pmt*n,extraMonths:months,extraInterest:extraInterest,saved:interest-extraInterest};}
+
+/*PURE-END*/
+function calc(){var r=carCalc({price:num('price'),down:num('down'),trade:num('trade'),taxRate:num('tax'),fees:num('fees'),apr:num('apr'),term:num('term'),extra:num('extra')});
+$('result').innerHTML='<div class="big">'+money(r.pmt)+' a month</div><p>Amount financed '+money0(r.principal)+' including '+money0(r.tax)+' estimated tax. Total interest '+money0(r.interest)+'.</p><table>'
++'<tr><td>Monthly payment</td><td>'+money(r.pmt)+'</td></tr>'
++'<tr><td>Total of payments</td><td>'+money0(r.total)+'</td></tr>'
++'<tr><td>With extra payment: payoff in</td><td>'+r.extraMonths+' months</td></tr>'
++'<tr><td>Interest with extra payment</td><td>'+money0(r.extraInterest)+'</td></tr>'
++'<tr><td>Interest saved</td><td>'+money0(r.saved)+'</td></tr></table>';}
+['price','down','trade','tax','fees','apr','term','extra'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much is the payment on a $35,000 car?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With $5,000 down, $3,000 trade-in, 7% tax, $500 fees, 7% APR and 60 months, about $588.89 a month on $29,740 financed, with about $5,593 total interest. Your down payment, APR and term change it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a longer term save money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It lowers the payment but raises total interest. On the example loan, 72 months costs about $1,174 more interest than 60 months. Compare total cost, not payment alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does an extra $100 a month save?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the example loan it ends the loan about 10 months early and saves roughly $971 of interest, because extra money goes straight to principal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is sales tax charged on the price after trade-in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In many states yes; in some, tax applies to the full price. This calculator estimates tax on price minus trade-in. Check your state rule and adjust if needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What APR should I enter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the APR from an actual quote for your credit and vehicle. Advertised rates often assume excellent credit and a specific term. A pre-approval from your bank or credit union gives a real comparison."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the amount financed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Price minus down payment and trade-in, plus estimated sales tax and the fees you enter. Insurance, fuel and maintenance are separate ownership costs, not part of the loan."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Car Payment Calculator",
+  "url": "https://www.freetoolspedia.com/p/car-payment-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free car payment calculator: monthly payment with tax, fees, down payment and trade-in, total interest, and payoff savings from extra payments."
+}
+</script>
