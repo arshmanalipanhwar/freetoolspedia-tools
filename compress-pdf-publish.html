@@ -1,0 +1,391 @@
+<!-- Compress PDF - FreeToolsPedia. Original clean-room code. pdf.js (Apache-2.0) + pdf-lib (MIT) from CDN. PDFs never uploaded. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .controls input[type=range] { padding: 0; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .drop { border: 2px dashed #8fbc8f; border-radius: 12px; padding: 28px 16px; text-align: center; background: #f7fbf7; cursor: pointer; }
+  .drop:hover, .drop.over { background: #eaf7ee; border-color: #14532d; }
+  .drop .big { font-size: 17px; font-weight: 700; color: #14532d; }
+  .filelist { list-style: none; margin: 14px 0 0; padding: 0; }
+  .filelist li { display: flex; align-items: center; gap: 8px; border: 1px solid #dce5dc; border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #fff; }
+  .filelist img.thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; border: 1px solid #dce5dc; }
+  .filelist .fname { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 15px; }
+  .filelist .fmeta { display: block; font-weight: 400; font-size: 13px; color: #6b7a6b; }
+  .smallbtn { padding: 6px 10px; font-size: 14px; border: 1.5px solid #b9c9b9; border-radius: 8px; background: #f0f7f0; color: #14532d; cursor: pointer; white-space: nowrap; }
+  .smallbtn:hover { background: #eaf7ee; }
+  .smallbtn:disabled { opacity: .45; cursor: default; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.secondary:hover { background: #eaf7ee; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .chip { padding: 7px 14px; border: 1.5px solid #b9c9b9; border-radius: 999px; background: #fff; color: #14532d; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .chip.active { background: #14532d; color: #fff; border-color: #14532d; }
+  .hidden { display: none; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-weight: 600; color: #14532d; }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .controls { grid-template-columns: 1fr; }
+    .filelist li { flex-wrap: wrap; }
+  }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<div class="wrap">
+
+<p class="sub">Compress a PDF to <strong>100 KB, 200 KB, 500 KB or 1 MB</strong> - free, unlimited, with no sign-up and no watermark. Strong compression is a paid feature on most sites; here it is free because it runs in your browser. Your PDF is <strong>never uploaded</strong>.</p>
+<div class="privacy"><strong>Private by design:</strong> unlike most online PDF compressors, this page does not upload your file anywhere. Compression happens on your device, so private documents stay private.</div>
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">1</span>Add your PDF</h2>
+  <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Add a PDF">
+    <div class="big">Drop a PDF here, or click to choose</div>
+    <p class="note" style="margin:4px 0 0">One PDF at a time. No account, no upload, no daily limit.</p>
+  </div>
+  <input type="file" id="fileInput" accept="application/pdf,.pdf" style="display:none">
+  <p class="note" id="fileSummary">No PDF added yet.</p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">2</span>Choose the target size</h2>
+  <div class="chips" id="targetChips">
+    <button type="button" class="chip" data-kb="100">Under 100 KB</button>
+    <button type="button" class="chip active" data-kb="200">Under 200 KB</button>
+    <button type="button" class="chip" data-kb="500">Under 500 KB</button>
+    <button type="button" class="chip" data-kb="1024">Under 1 MB</button>
+  </div>
+  <div class="controls">
+    <div>
+      <label for="targetKB">Target size (KB)</label>
+      <input type="number" id="targetKB" min="20" step="1" value="200">
+    </div>
+    <div>
+      <label for="grayMode">Colour</label>
+      <select id="grayMode">
+        <option value="color">Keep colour</option>
+        <option value="gray">Black and white (smaller, best for scans)</option>
+      </select>
+    </div>
+  </div>
+  <p class="note">A target is shared across all pages, so a long PDF under 100 KB will look soft. Forms check "at most", and this tool stays at or under your limit when it can.</p>
+  <button type="button" class="btn" id="compressBtn" disabled>Compress PDF and download</button>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="result hidden" id="result"></div>
+</div>
+<h2>How to compress a PDF to 200 KB for a form</h2>
+<p>Exam, job, visa and university portals often reject PDFs over 100 KB, 200 KB or 500 KB. Add your PDF above, tap the target that matches your portal, and press <strong>Compress PDF</strong>. Scanned documents and photo PDFs usually shrink by 70-95%. If your document is a black-and-white scan, choose <strong>Black and white</strong> for a smaller, cleaner result.</p>
+<div class="warn"><strong>Honest limits - please read:</strong> to hit an exact small size, each page is rebuilt as a compressed image. That means text is no longer selectable or searchable, and links, bookmarks and form fields are removed. A small target on many pages will look soft or blocky. Always keep your original and open the compressed PDF to check every page is readable before you submit it. Password-protected PDFs cannot be opened here.</div>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>Is this PDF compressor really free and unlimited?</strong><br>Yes. No daily file limit, no account and no watermark. Other sites lock strong compression behind a paid plan or allow only 2 files a day - here the exact-size compression is free because it runs in your browser.</p>
+  <p><strong>Are my PDFs uploaded to a server?</strong><br>No. Your PDF never leaves your device. Pages are rendered and rebuilt inside this browser tab, and closing the tab removes everything. That makes it safe for bank statements, ID documents and contracts.</p>
+  <p><strong>How do I compress a PDF to 100 KB or 200 KB?</strong><br>Add the PDF, pick the target button (100 KB, 200 KB, 500 KB or 1 MB) or type a custom size, then press Compress PDF. The tool adjusts page quality until the whole file is at or under your limit - what exam, job and government portals check.</p>
+  <p><strong>Will the text in my PDF stay selectable?</strong><br>No - this is the honest trade-off. To reach an exact small size, each page is rebuilt as a compressed image, so text cannot be selected or searched and links and bookmarks are removed. Keep your original PDF, and check the compressed copy is readable before submitting it.</p>
+  <p><strong>Why did my PDF get bigger, or barely shrink?</strong><br>If your PDF is already small or mostly text, rebuilding pages as images can make it larger. The tool shows before and after sizes - if the result is bigger, keep the original. Scanned and photo-heavy PDFs shrink the most.</p>
+  <p><strong>Can it compress a password-protected PDF?</strong><br>No. Remove the password first with a tool you trust, then compress. Very long PDFs (hundreds of pages) may be slow or run out of device memory - split them first with our Merge, Split and Rotate PDF tool.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> this compressor needs JavaScript because your PDF is compressed inside your browser - that is what keeps it private and never uploaded. Enable JavaScript, then add your PDF and pick a target size.</p></noscript>
+
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB, 200 KB or 500 KB for forms.</p>
+  <p><a href="https://www.freetoolspedia.com/p/compress-pdf.html">Compress PDF</a> - shrink a PDF to 100 KB, 200 KB, 500 KB or 1 MB, free with no upload.</p>
+  <p><a href="https://www.freetoolspedia.com/p/image-converter.html">Image Converter and Resizer</a> - convert JPG, PNG and WebP in batches and resize to exact pixels.</p>
+  <p><a href="https://www.freetoolspedia.com/p/merge-split-rotate-pdf.html">Merge, Split and Rotate PDF</a> - combine PDFs, extract pages or fix sideways pages, with no upload.</p>
+  <p><a href="https://www.freetoolspedia.com/p/image-compressor.html">Image Compressor</a> - compress, resize and convert JPG, PNG and WebP in batches, or shrink a photo to 100 KB.</p>
+  <p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/ai-image-generator.html">AI Image Generator</a> - create images from text, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/ai-background-remover.html">AI Background Remover</a> - remove a photo background at full size, free.</p>
+  <p><a href="https://www.freetoolspedia.com/p/speech-to-text.html">Speech to Text</a> - turn your voice or an audio file into text in your browser.</p>
+  <p><a href="https://www.freetoolspedia.com/p/ai-caption-generator.html">AI Caption Generator</a> - captions and hashtags for your posts in seconds.</p>
+  <p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://www.freetoolspedia.com/p/password-generator.html">Password Generator</a> - create a strong random password in one click.</p>
+  <p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /*PURE-START*/
+  function fmtBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1024 / 1024).toFixed(2) + ' MB';
+  }
+  function budgetPerPage(targetKB, pages) {
+    var total = Math.max(20, targetKB) * 1024;
+    var overhead = 1024 + pages * 1536;
+    return Math.max(5000, Math.floor((total - overhead) / Math.max(1, pages)));
+  }
+  function initialMaxDim(targetKB, pages) {
+    var per = budgetPerPage(targetKB, pages);
+    if (per >= 180000) return 2000;
+    if (per >= 90000) return 1700;
+    if (per >= 45000) return 1400;
+    if (per >= 22000) return 1150;
+    return 900;
+  }
+  function savingsPct(before, after) {
+    if (!before) return 0;
+    return Math.round((1 - after / before) * 100);
+  }
+  /*PURE-END*/
+  var pdfFile = null, pdfDoc = null, pageCount = 0;
+  function setStatus(msg, isError) {
+    var el = $('status'); el.textContent = msg || '';
+    el.className = 'status' + (isError ? ' error' : '');
+  }
+  function loadPdf(file) {
+    if (!window.pdfjsLib) { setStatus('The PDF reader is still loading - wait a second and try again.', true); return; }
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    setStatus('Opening PDF...');
+    file.arrayBuffer().then(function (buf) {
+      return pdfjsLib.getDocument({ data: buf }).promise;
+    }).then(function (doc) {
+      pdfFile = file; pdfDoc = doc; pageCount = doc.numPages;
+      $('fileSummary').textContent = file.name + ' - ' + pageCount + ' page(s), ' + fmtBytes(file.size) + '.';
+      $('compressBtn').disabled = false;
+      var target = parseFloat($('targetKB').value) || 200;
+      setStatus(file.size <= target * 1024 ? 'Good news: this PDF is already under ' + target + ' KB. Compressing may still shrink it, but keep the original if the result is bigger.' : 'Ready. Pick a target size and press Compress PDF.');
+    }).catch(function (err) {
+      pdfFile = null; pdfDoc = null; $('compressBtn').disabled = true;
+      setStatus('Could not open this PDF. It may be password-protected or damaged. (' + err.message + ')', true);
+    });
+  }
+  function renderPages(maxDim, gray) {
+    var canvases = [];
+    var seq = Promise.resolve();
+    var _loop = function (n) {
+      seq = seq.then(function () {
+        setStatus('Reading page ' + n + ' of ' + pageCount + '...');
+        return pdfDoc.getPage(n).then(function (page) {
+          var base = page.getViewport({ scale: 1 });
+          var scale = Math.min(3, maxDim / Math.max(base.width, base.height));
+          var vp = page.getViewport({ scale: scale });
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(vp.width));
+          canvas.height = Math.max(1, Math.round(vp.height));
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          if (gray) ctx.filter = 'grayscale(1)';
+          return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+            canvases.push({ canvas: canvas, pw: base.width, ph: base.height });
+          });
+        });
+      });
+    };
+    for (var n = 1; n <= pageCount; n++) _loop(n);
+    return seq.then(function () { return canvases; });
+  }
+  function encodeCanvas(canvas, quality) {
+    return new Promise(function (resolve) {
+      canvas.toBlob(function (blob) {
+        blob.arrayBuffer().then(function (buf) { resolve(new Uint8Array(buf)); });
+      }, 'image/jpeg', quality);
+    });
+  }
+  function encodeAll(pages, quality) {
+    var out = [], seq = Promise.resolve();
+    pages.forEach(function (p) {
+      seq = seq.then(function () {
+        return encodeCanvas(p.canvas, quality).then(function (bytes) { out.push(bytes); });
+      });
+    });
+    return seq.then(function () { return out; });
+  }
+  function totalBytes(list) { return list.reduce(function (s, b) { return s + b.length; }, 0); }
+  function fitQuality(pages, budgetTotal) {
+    var lo = 0.22, hi = 0.92, best = null, tries = 0;
+    function step() {
+      if (tries >= 7) return Promise.resolve(best);
+      tries++;
+      var q = (lo + hi) / 2;
+      return encodeAll(pages, q).then(function (encs) {
+        if (totalBytes(encs) <= budgetTotal) { best = encs; lo = q; }
+        else { hi = q; if (!best) best = encs; }
+        return step();
+      });
+    }
+    return step();
+  }
+  function downscale(pages, factor) {
+    return pages.map(function (p) {
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(p.canvas.width * factor));
+      c.height = Math.max(1, Math.round(p.canvas.height * factor));
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(p.canvas, 0, 0, c.width, c.height);
+      return { canvas: c, pw: p.pw, ph: p.ph };
+    });
+  }
+  function compress() {
+    if (!pdfDoc || !window.PDFLib) { setStatus('Add a PDF first, and give the libraries a second to load.', true); return; }
+    var targetKB = Math.max(20, parseFloat($('targetKB').value) || 200);
+    var gray = $('grayMode').value === 'gray';
+    var budgetTotal = budgetPerPage(targetKB, pageCount) * pageCount;
+    $('compressBtn').disabled = true;
+    $('result').className = 'result hidden';
+    renderPages(initialMaxDim(targetKB, pageCount), gray).then(function (pages) {
+      var rounds = 0;
+      function attempt(current) {
+        setStatus('Compressing to under ' + targetKB + ' KB...');
+        return fitQuality(current, budgetTotal).then(function (encs) {
+          if (totalBytes(encs) <= budgetTotal || rounds >= 4 || current[0].canvas.width < 420) {
+            return { pages: current, encs: encs };
+          }
+          rounds++;
+          return attempt(downscale(current, 0.72));
+        });
+      }
+      return attempt(pages);
+    }).then(function (res) {
+      return PDFLib.PDFDocument.create().then(function (doc) {
+        var seq = Promise.resolve();
+        res.encs.forEach(function (bytes, i) {
+          seq = seq.then(function () {
+            return doc.embedJpg(bytes).then(function (jpg) {
+              var page = doc.addPage([res.pages[i].pw, res.pages[i].ph]);
+              page.drawImage(jpg, { x: 0, y: 0, width: res.pages[i].pw, height: res.pages[i].ph });
+            });
+          });
+        });
+        return seq.then(function () { return doc.save(); });
+      });
+    }).then(function (bytes) {
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = pdfFile.name.replace(/\.pdf$/i, '') + '-compressed.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      var pct = savingsPct(pdfFile.size, blob.size);
+      var msg = 'Done: ' + fmtBytes(pdfFile.size) + ' -> ' + fmtBytes(blob.size) + (pct > 0 ? ' (' + pct + '% smaller).' : '.');
+      if (blob.size > targetKB * 1024) msg += ' Still over ' + targetKB + ' KB - this PDF has many pages; try a bigger target, black and white mode, or split it first.';
+      else msg += ' Under your ' + targetKB + ' KB limit.';
+      if (blob.size >= pdfFile.size) msg += ' Note: the result is not smaller than your original - keep the original.';
+      var res = $('result'); res.textContent = msg; res.className = 'result';
+      setStatus('');
+    }).catch(function (err) {
+      setStatus('Something went wrong compressing this PDF. It may be too long for this device - try splitting it first. (' + err.message + ')', true);
+    }).then(function () { $('compressBtn').disabled = !pdfDoc; });
+  }
+  var drop = $('dropZone');
+  drop.addEventListener('click', function () { $('fileInput').click(); });
+  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fileInput').click(); } });
+  ['dragover', 'dragenter'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.className = 'drop over'; }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.className = 'drop'; }); });
+  drop.addEventListener('drop', function (e) {
+    var f = e.dataTransfer.files[0];
+    if (f) loadPdf(f);
+  });
+  $('fileInput').addEventListener('change', function () {
+    if (this.files[0]) loadPdf(this.files[0]);
+    this.value = '';
+  });
+  $('targetKB').addEventListener('input', function () {
+    var v = this.value;
+    Array.prototype.forEach.call($('targetChips').children, function (chip) {
+      chip.className = 'chip' + (chip.getAttribute('data-kb') === v ? ' active' : '');
+    });
+  });
+  Array.prototype.forEach.call($('targetChips').children, function (chip) {
+    chip.addEventListener('click', function () {
+      $('targetKB').value = chip.getAttribute('data-kb');
+      $('targetKB').dispatchEvent(new Event('input'));
+    });
+  });
+  $('compressBtn').addEventListener('click', compress);
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this PDF compressor really free and unlimited?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. No daily file limit, no account and no watermark. Other sites lock strong compression behind a paid plan or allow only 2 files a day - here the exact-size compression is free because it runs in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my PDFs uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your PDF never leaves your device. Pages are rendered and rebuilt inside this browser tab, and closing the tab removes everything. That makes it safe for bank statements, ID documents and contracts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compress a PDF to 100 KB or 200 KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the PDF, pick the target button (100 KB, 200 KB, 500 KB or 1 MB) or type a custom size, then press Compress PDF. The tool adjusts page quality until the whole file is at or under your limit - what exam, job and government portals check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the text in my PDF stay selectable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - this is the honest trade-off. To reach an exact small size, each page is rebuilt as a compressed image, so text cannot be selected or searched and links and bookmarks are removed. Keep your original PDF, and check the compressed copy is readable before submitting it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my PDF get bigger, or barely shrink?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your PDF is already small or mostly text, rebuilding pages as images can make it larger. The tool shows before and after sizes - if the result is bigger, keep the original. Scanned and photo-heavy PDFs shrink the most."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it compress a password-protected PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Remove the password first with a tool you trust, then compress. Very long PDFs (hundreds of pages) may be slow or run out of device memory - split them first with our Merge, Split and Rotate PDF tool."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compress PDF",
+  "url": "https://www.freetoolspedia.com/p/compress-pdf.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free PDF compressor: shrink a PDF to 100KB, 200KB, 500KB or 1MB for forms. No upload, no sign-up, no daily limit, no watermark."
+}
+</script>
