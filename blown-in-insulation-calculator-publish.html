@@ -1,0 +1,171 @@
+<!-- Title: Blown-In Insulation Calculator - Bags, Depth and R-Value | FreeToolsPedia -->
+<!-- Search description: Estimate blown-in insulation bags, inches to add, final R-value and cost from your bag price and coverage chart. Free, no sign-up. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; color: #14532d; }
+  .result .big { font-size: 20px; font-weight: 800; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid #dce5dc; padding: 9px 10px; text-align: left; }
+  th { background: #eaf7ee; color: #14532d; }
+  code { background: #f0f7f0; padding: 2px 6px; border-radius: 6px; }
+  @media (max-width: 640px) { .controls { grid-template-columns: 1fr; } }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<p class="sub">Work out how many inches of blown-in attic insulation to add, how many bags to buy, and what those bags will cost at the price you enter. Choose blown fiberglass or cellulose, set a target R-value or a target total depth, and copy the bags-per-1,000-square-feet number from the coverage chart on your bag label.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - nothing is uploaded.</div>
+
+<div class="card">
+  <div class="controls">
+    <div><label for="area">Attic area (square feet)</label><input id="area" type="number" min="0" step="any" value="1000"><p class="note">If you enter length and width below, those are used instead.</p></div>
+    <div><label for="material">New material</label><select id="material"><option value="fiberglass">Blown-in fiberglass (loose-fill)</option><option value="cellulose">Blown-in cellulose (loose-fill)</option></select><p class="note">Changing material resets the R-per-inch box to a mid-range planning value. Edit it to match your product.</p></div>
+    <div><label for="length">Attic length (feet, optional)</label><input id="length" type="number" min="0" step="any" placeholder="e.g. 40"></div>
+    <div><label for="width">Attic width (feet, optional)</label><input id="width" type="number" min="0" step="any" placeholder="e.g. 25"></div>
+    <div><label for="currentDepth">Current insulation depth (inches)</label><input id="currentDepth" type="number" min="0" step="any" value="6"><p class="note">Measure in several places, away from the hatch, and use a typical settled depth. Enter 0 for a bare attic.</p></div>
+    <div><label for="currentR">Current R-value (optional, if known)</label><input id="currentR" type="number" min="0" step="any" placeholder="Leave blank to estimate from depth"></div>
+    <div><label for="mode">Target type</label><select id="mode"><option value="r">Target total R-value</option><option value="depth">Target total depth (inches)</option></select></div>
+    <div><label for="target">Target value</label><input id="target" type="number" min="0" step="any" value="49"><p class="note">For example, R-38, R-49 or R-60, or a total depth such as 17 inches.</p></div>
+    <div><label for="rPerInch">R-value per inch of new material</label><input id="rPerInch" type="number" min="0" step="any" value="2.5"><p class="note">Planning defaults: fiberglass 2.5, cellulose 3.2. See the ranges below and use your bag label if it differs.</p></div>
+    <div><label for="bagsPer1000">Bags per 1,000 sq ft for the layer you are adding</label><input id="bagsPer1000" type="number" min="0" step="any" placeholder="Copy from bag label coverage chart"><p class="note">Find the chart row closest to the R-value or depth you are adding - not the final total - and enter its bags-per-1,000-sq-ft value.</p></div>
+    <div><label for="price">Your price per bag (USD, optional)</label><input id="price" type="number" min="0" step="any" placeholder="Price at your store"></div>
+  </div>
+  <div class="result" id="result" aria-live="polite">Enter your numbers above.</div>
+  <button type="button" class="btn secondary" id="copy">Copy result</button>
+  <p class="status" id="status" aria-live="polite"></p>
+</div>
+
+<h2>How this blown-in insulation calculator works</h2>
+<p>R-value measures how well insulation resists heat flow. A higher R-value means better insulating performance, and R-values from separate layers add together. That is why a top-up job is planned from the gap between what you already have and the total you want, rather than from the final total alone. If your attic already holds about R-15 and you want R-49, the new layer needs to supply about R-34.</p>
+<p>Depth and R-value are linked by the material. U.S. Department of Energy guidance gives approximate ranges, not one fixed number, because loose-fill performance depends on installed density: blown fiberglass is commonly listed around R-2.2 to R-2.7 per inch and blown cellulose around R-2.9 to R-3.4 per inch. This calculator starts at R-2.5 per inch for fiberglass and R-3.2 per inch for cellulose, both inside those ranges. Cellulose therefore reaches a given R-value in fewer inches, but bag sizes and coverage differ a lot between brands, so fewer inches does not automatically mean fewer bags.</p>
+<p>Bag count is deliberately not guessed from a generic bag size. Every product prints a coverage chart that ties an R-value and a settled depth to the number of bags needed per 1,000 square feet. Copy the value for the layer you are adding into the box above. The calculator scales it to your attic area and rounds up to whole bags, because stores sell whole bags and running short mid-job is worse than having a spare. Cost is simply the rounded bag count multiplied by the price per bag you enter. We do not insert a market price, because prices vary by brand, bag weight, store and region.</p>
+
+<h2>Formula used</h2>
+<p><code>Current R (estimated) = current depth x R per inch</code>, unless you enter a known current R-value. In target R mode: <code>R to add = target R - current R</code> and <code>inches to add = R to add / R per inch</code>. In target depth mode: <code>inches to add = target total depth - current depth</code> and <code>R to add = inches to add x R per inch</code>. Then <code>approx. final R = current R + R to add</code>, <code>bags = round up (attic area / 1,000 x bags per 1,000 sq ft)</code>, and <code>bag cost = bags x your price per bag</code>. Negative gaps are shown as zero: if you are already at or above the target, the calculator says no added depth is needed for that target.</p>
+
+<h2>Worked example</h2>
+<p>Say the attic is 1,000 square feet with 6 inches of existing insulation, you choose blown fiberglass at R-2.5 per inch, and your target is R-49. The current layer is estimated at 6 x 2.5 = R-15. The gap is 49 - 15 = R-34, so the added depth is 34 / 2.5 = 13.6 inches, for a final settled depth of about 19.6 inches and an approximate final R-value of R-49. Now suppose the coverage chart on the bag you plan to buy lists 20 bags per 1,000 square feet for a layer of about that size. The bag count is 1,000 / 1,000 x 20 = 20 bags exactly, so no rounding is needed. Your bag cost is 20 multiplied by whatever price per bag you enter. If the same attic were 1,250 square feet instead, the count would be 1.25 x 20 = 25 bags. The chart value in this example is only an illustration of the arithmetic - always read the real chart for the exact product, bag weight and machine you will use.</p>
+
+<h2>Choosing a target R-value</h2>
+<p>Recommended attic levels depend on climate zone and on how much insulation is already there. ENERGY STAR guidance for existing homes, based on the 2021 International Energy Conservation Code, points to about R-30 in the warmest zone, R-49 in zones 2 and 3, and R-60 in zones 4 through 8 for an attic with no insulation, with lower add-on targets when 3 to 4 inches are already present. The Department of Energy Energy Saver guidance likewise gives zone-based ranges and notes that the right level depends on climate and heating and cooling system. Use those sources and your local building code to pick the target, then use this page for the depth, bag and cost arithmetic. Air sealing the ceiling, keeping soffit vents clear with baffles, and insulating the attic hatch matter as much as depth, and none of them are included in a bag count.</p>
+
+<div class="warn"><strong>Honest limits:</strong> this is a planning estimate, not a quote or an energy audit. Loose-fill settles after installation - cellulose typically settles more than fiberglass - so follow the initial blown depth on the bag label, not just the settled depth. Coverage varies by brand, bag weight, density and blowing machine, and over-fluffed fiberglass can deliver less R-value than the chart promises. Uneven joists, ducts, recessed lights, low eaves and compressed or damp old insulation all change real quantities. Check the bag label, keep insulation clear of heat sources and vents as the manufacturer directs, and confirm local code before you buy.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How many bags of blown-in insulation do I need?</strong><br>Scale the coverage-chart value to your area: bags = attic area divided by 1,000, multiplied by the bags per 1,000 square feet printed for the R-value layer you are adding, then round up. There is no single bag count for an R-value, because bag weight and coverage differ by brand.</p>
+<p><strong>Should I use the chart row for my final R-value or the R-value I am adding?</strong><br>Use the layer you are adding when you are topping up. If you already have R-15 and want R-49, look up about R-34 of new material. Using the R-49 row would buy insulation for depth you already own. For a bare attic, the added layer and the final total are the same.</p>
+<p><strong>How many inches is R-49 in blown fiberglass or cellulose?</strong><br>At the planning values used here, R-49 needs about 19.6 inches of blown fiberglass at R-2.5 per inch, or about 15.3 inches of cellulose at R-3.2 per inch, starting from zero. Your product chart may show a different depth because density differs, and that chart governs.</p>
+<p><strong>Can I blow new insulation over old insulation?</strong><br>Often yes, if the old material is dry, clean and not compressed, and loose-fill can be added over batts or the reverse. Wet, moldy or pest-damaged insulation should be dealt with first, and air leaks in the ceiling should be sealed before they are buried.</p>
+<p><strong>Why does the calculator ask for my price per bag?</strong><br>Bag prices vary too much by brand, size, store and region for one honest default. Entering the shelf price you actually see gives a bag-only cost for your job. Machine rental, baffles, hatch insulation and labor, if you hire it out, are extra.</p>
+</div>
+
+<h2>Sources and disclaimer</h2>
+<p>Official guidance used for the R-value ranges and target levels: U.S. Department of Energy, Energy Saver, home insulation guidance (<a href="https://www.energy.gov/sites/default/files/2021-11/ES-HomeInsulation_081721E-a.pdf">energy.gov Energy Saver insulation guide, PDF</a>) and ENERGY STAR, do-it-yourself sealing and insulating guide (<a href="https://www.energystar.gov/sites/default/files/asset/document/DIY_Guide_2016.pdf">energystar.gov DIY guide, PDF</a>). Last updated December 13, 2026.</p>
+<p class="note">Estimates only. Results depend on the R-per-inch and coverage values you enter, settled depth, installation density and attic conditions. Verify quantities against the manufacturer coverage chart for your exact product and check local building code and safety instructions before purchasing or installing.</p>
+
+<noscript><p><strong>Without JavaScript:</strong> this calculator needs JavaScript because it runs inside your browser, which keeps your data private. The formula and worked example above still let you estimate by hand: inches to add equals the R-value gap divided by R per inch, and bags equal area divided by 1,000 multiplied by the bags-per-1,000-square-feet value on your bag label, rounded up.</p></noscript>
+
+<div class="card"><h2 style="margin-top:0">More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/attic-insulation-calculator.html">Attic Insulation Calculator</a> - attic R-value and insulation planning.</p>
+<p><a href="https://www.freetoolspedia.com/p/kitchen-remodel-cost-calculator.html">Kitchen Remodel Cost Calculator</a> - plan a kitchen budget.</p>
+<p><a href="https://www.freetoolspedia.com/p/concrete-slab-cost-calculator.html">Concrete Slab Cost Calculator</a> - slab volume and cost.</p>
+<p><a href="https://www.freetoolspedia.com/p/fence-post-concrete-calculator.html">Fence Post Concrete Calculator</a> - concrete per post hole.</p>
+<p><a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - savings target and timeline.</p></div>
+
+<script>
+var ids = ['area','length','width','currentDepth','currentR','mode','target','rPerInch','bagsPer1000','price','material'];
+var el = {};
+ids.forEach(function (id) { el[id] = document.getElementById(id); });
+var result = document.getElementById('result');
+var statusEl = document.getElementById('status');
+function num(id) { var v = parseFloat(el[id].value); return isFinite(v) ? v : NaN; }
+function fmt(n, d) { return n.toFixed(d).replace(/\.?0+$/, ''); }
+function money(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function calc() {
+  var length = num('length'), width = num('width');
+  var area = (length > 0 && width > 0) ? length * width : num('area');
+  var currentDepth = num('currentDepth');
+  var target = num('target');
+  var rPerInch = num('rPerInch');
+  var bagsPer1000 = num('bagsPer1000');
+  var price = num('price');
+  var knownR = num('currentR');
+  if (!(area > 0) || !(currentDepth >= 0) || !(target > 0) || !(rPerInch > 0)) {
+    result.textContent = 'Enter attic area (or length and width), current depth, a target, and R-value per inch.';
+    return;
+  }
+  var currentR = (knownR >= 0 && el.currentR.value !== '') ? knownR : currentDepth * rPerInch;
+  var addInches, addR, finalDepth, finalR;
+  if (el.mode.value === 'depth') {
+    addInches = Math.max(0, target - currentDepth);
+    addR = addInches * rPerInch;
+    finalDepth = currentDepth + addInches;
+    finalR = currentR + addR;
+  } else {
+    addR = Math.max(0, target - currentR);
+    addInches = addR / rPerInch;
+    finalDepth = currentDepth + addInches;
+    finalR = currentR + addR;
+  }
+  var lines = [];
+  lines.push('Attic area: ' + fmt(area, 1) + ' sq ft');
+  lines.push('Current insulation: ' + fmt(currentDepth, 2) + ' in, approx. R-' + fmt(currentR, 1));
+  if (addInches <= 0) {
+    lines.push('Inches to add: 0 - you are already at or above this target.');
+  } else {
+    lines.push('Inches to add: ' + fmt(addInches, 2) + ' in (adds approx. R-' + fmt(addR, 1) + ')');
+  }
+  lines.push('Final settled depth: approx. ' + fmt(finalDepth, 2) + ' in');
+  lines.push('Approx. final R-value: R-' + fmt(finalR, 1));
+  if (addInches > 0 && bagsPer1000 > 0) {
+    var exactBags = area / 1000 * bagsPer1000;
+    var bags = Math.ceil(exactBags);
+    lines.push('Bags needed: ' + bags + ' bags (exact ' + fmt(exactBags, 2) + ', rounded up)');
+    if (price >= 0 && el.price.value !== '') {
+      lines.push('Bag cost at your price: ' + money(bags * price) + ' (' + bags + ' x ' + money(price) + ')');
+    } else {
+      lines.push('Enter your price per bag to see the bag cost.');
+    }
+  } else if (addInches > 0) {
+    lines.push('Bags needed: enter the bags-per-1,000-sq-ft value from your bag label coverage chart for about R-' + fmt(addR, 0) + ' of new material.');
+  }
+  result.innerHTML = '<span class="big">' + lines[2] + '</span><br>' + lines.filter(function (line, i) { return i !== 2; }).join('<br>');
+}
+el.material.addEventListener('change', function () {
+  el.rPerInch.value = el.material.value === 'cellulose' ? '3.2' : '2.5';
+  calc();
+});
+ids.forEach(function (id) {
+  if (id !== 'material') { el[id].addEventListener('input', calc); el[id].addEventListener('change', calc); }
+});
+document.getElementById('copy').onclick = function () {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(result.textContent);
+    statusEl.textContent = 'Result copied.';
+  }
+};
+calc();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Blown-In Insulation Calculator - Bags, Depth and R-Value", "url": "https://www.freetoolspedia.com/p/blown-in-insulation-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Estimate blown-in insulation bags, inches to add, final R-value and cost from your bag price and coverage chart. Free, no sign-up."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bags of blown-in insulation do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Scale the coverage-chart value to your area: bags = attic area divided by 1,000, multiplied by the bags per 1,000 square feet printed for the R-value layer you are adding, then round up. There is no single bag count for an R-value, because bag weight and coverage differ by brand."}}, {"@type": "Question", "name": "Should I use the chart row for my final R-value or the R-value I am adding?", "acceptedAnswer": {"@type": "Answer", "text": "Use the layer you are adding when you are topping up. If you already have R-15 and want R-49, look up about R-34 of new material. Using the R-49 row would buy insulation for depth you already own. For a bare attic, the added layer and the final total are the same."}}, {"@type": "Question", "name": "How many inches is R-49 in blown fiberglass or cellulose?", "acceptedAnswer": {"@type": "Answer", "text": "At the planning values used here, R-49 needs about 19.6 inches of blown fiberglass at R-2.5 per inch, or about 15.3 inches of cellulose at R-3.2 per inch, starting from zero. Your product chart may show a different depth because density differs, and that chart governs."}}, {"@type": "Question", "name": "Can I blow new insulation over old insulation?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes, if the old material is dry, clean and not compressed, and loose-fill can be added over batts or the reverse. Wet, moldy or pest-damaged insulation should be dealt with first, and air leaks in the ceiling should be sealed before they are buried."}}, {"@type": "Question", "name": "Why does the calculator ask for my price per bag?", "acceptedAnswer": {"@type": "Answer", "text": "Bag prices vary too much by brand, size, store and region for one honest default. Entering the shelf price you actually see gives a bag-only cost for your job. Machine rental, baffles, hatch insulation and labor, if you hire it out, are extra."}}]}</script>
