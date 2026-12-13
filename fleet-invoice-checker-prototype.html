@@ -1,0 +1,124 @@
+<!-- Fleet Repair Invoice Checker PROTOTYPE - not published. Suggested title: Truck Repair Invoice Checker for Owner-Operators | FreeToolsPedia. Search description: Check a truck repair invoice line by line: labor hours, parts markup, shop supplies, tax and duplicate lines. Free, no sign-up, runs in your browser. -->
+<style>
+.fic{font-family:Arial,sans-serif;color:#1f2937;max-width:900px;margin:0 auto;line-height:1.55}
+.fic h2{color:#14532d}.fic .box{background:#f0fdf4;border:2px solid #14532d;border-radius:12px;padding:16px;margin:14px 0}
+.fic label{display:block;font-weight:bold;margin:8px 0 3px}.fic input,.fic select{width:100%;padding:9px;border:1px solid #9ca3af;border-radius:8px;box-sizing:border-box}
+.fic .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fic .line{border:1px solid #d1d5db;border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+.fic button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer;margin:6px 6px 6px 0}
+.fic button.alt{background:#fff;color:#14532d;border:2px solid #14532d}
+.fic .flag{background:#fffbeb;border-left:5px solid #d97706;padding:10px;margin:8px 0;border-radius:6px}
+.fic .ok{background:#f0fdf4;border-left:5px solid #14532d;padding:10px;margin:8px 0;border-radius:6px}
+.fic .err{color:#b91c1c;font-weight:bold}.fic table{width:100%;border-collapse:collapse}.fic td,.fic th{border:1px solid #d1d5db;padding:7px;text-align:left}
+@media(max-width:600px){.fic button{width:100%}}
+</style>
+<div class="fic">
+<p><strong>Check a truck or fleet repair invoice line by line before you pay.</strong> Enter the parts, labor hours and rate, shop supplies, fees and tax from the bill. This free checker flags math errors, duplicate lines, labor time above your benchmark, high parts markup, shop supplies above your limit, tax questions and unexplained fees - and turns each flag into a polite question to ask the shop. Built for owner-operators and small fleets with 1 to 9 trucks. No sign-up. Your numbers stay in your browser; nothing is uploaded.</p>
+<div class="box">
+<h2>Enter the invoice</h2>
+<div class="grid">
+<div><label for="fic-supplies">Shop supplies charged ($)</label><input id="fic-supplies" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="fic-supplies-max">Your shop supplies limit (% of parts+labor)</label><input id="fic-supplies-max" type="number" min="0" step="0.1" value="10"></div>
+<div><label for="fic-misc">Misc / other fees ($)</label><input id="fic-misc" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="fic-misc-desc">What are the misc fees for?</label><input id="fic-misc-desc" type="text" placeholder="e.g. disposal, diagnostic"></div>
+<div><label for="fic-tax-rate">Tax rate (%)</label><input id="fic-tax-rate" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="fic-tax-base">Tax was charged on</label><select id="fic-tax-base"><option value="parts">Parts only</option><option value="parts-labor">Parts + labor</option><option value="all">Parts + labor + fees</option></select></div>
+<div><label for="fic-tax-exempt">In my state, repair labor is tax-exempt (check your state rule)</label><select id="fic-tax-exempt"><option value="unknown">Not sure</option><option value="yes">Yes, labor is exempt</option><option value="no">No, labor is taxed</option></select></div>
+<div><label for="fic-total">Invoice total on the bill ($)</label><input id="fic-total" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<h2>Repair lines</h2>
+<div id="fic-lines"></div>
+<button type="button" class="alt" id="fic-add">+ Add line</button>
+<button type="button" class="alt" id="fic-sample">Load sample invoice (3 planted issues)</button>
+<button type="button" id="fic-check">Check invoice</button>
+<p class="err" id="fic-error" role="alert"></p>
+<div id="fic-result" aria-live="polite"></div>
+</div>
+<h2>How the checks work</h2>
+<p>Parts + labor (hours x rate) for every line = subtotal. Shop supplies % = shop supplies / subtotal x 100. Tax = tax rate x the taxable base you select. Computed total = subtotal + shop supplies + misc fees + tax. The checker compares that with the total printed on your bill. It also compares labor hours with the benchmark hours you enter (from your estimate or a labor guide), parts charged with the list price you enter, and looks for duplicate line descriptions. A flag means "check and ask", never that a shop did anything wrong - there can be a good reason, and this tool has no price database.</p>
+<h2>Worked example</h2>
+<p>Alternator: parts $420, labor 2.5 hours x $140 = $350. Line total $770. Shop supplies $38.50 (5% of $770). Tax 7% on parts only = $29.40. Computed total = $770 + $38.50 + $29.40 = <strong>$837.90</strong>. If the bill total says $837.90 and benchmark hours are 2.5, no flags.</p>
+<h2>Common mistakes to check</h2>
+<p>The same job billed twice under slightly different names; shop supplies added as a percentage with no cap; tax charged on labor in a state where labor is exempt; core charges with no core-return credit; and a final total that does not match the lines. Tax rules for repair labor vary by state, so confirm your state rule with your state revenue department before questioning a tax line.</p>
+<h2>Honest limits</h2>
+<p>This is an arithmetic and record checker, not a fair-price verdict and not legal, tax or DOT compliance advice. It cannot tell you the right price for a part or job - benchmarks and list prices come from you. Keep repair records as required: federal rule 49 CFR 396.3 requires systematic inspection, repair and maintenance records for commercial vehicles (vehicle identification, nature and date of work), generally kept 1 year and 6 months after the vehicle leaves your control. Sources: 49 CFR 396.3 (eCFR/Cornell LII); your state revenue department for repair-labor tax rules. Last updated: December 14, 2026.</p>
+<h2>Questions</h2>
+<p><strong>Does it upload my invoice?</strong> No. You type numbers in; calculations run in your browser and nothing is sent or stored.</p>
+<p><strong>Can it prove I was overcharged?</strong> No, and it will not say that. It flags lines worth asking about, with the math shown.</p>
+<p><strong>What benchmark hours should I enter?</strong> The hours from your written estimate, or a labor-guide time if you have one. Leave blank to skip that check.</p>
+<p><strong>Is shop supplies % normal?</strong> Many shops charge it; the limit is yours to set. The flag only shows the percentage so you can ask how it was calculated.</p>
+<noscript><p>JavaScript is needed for the checker. The worked example above shows the math by hand.</p></noscript>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Truck Repair Invoice Checker","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can it prove I was overcharged?","acceptedAnswer":{"@type":"Answer","text":"No. It flags lines worth asking about, with the math shown."}},{"@type":"Question","name":"Does it upload my invoice?","acceptedAnswer":{"@type":"Answer","text":"No. Calculations run in your browser and nothing is sent or stored."}}]}</script>
+<script>
+function ficMoney(n){return "$"+n.toFixed(2);}
+function ficCheckInvoice(d){
+  var flags=[],parts=0,labor=0,i,line;
+  for(i=0;i<d.lines.length;i++){line=d.lines[i];parts+=line.parts;labor+=line.hours*line.rate;}
+  var subtotal=parts+labor;
+  var suppliesPct=subtotal>0?d.supplies/subtotal*100:0;
+  var taxBase=d.taxBase==="parts"?parts:(d.taxBase==="parts-labor"?parts+labor:subtotal+d.supplies+d.misc);
+  var tax=taxBase*d.taxRate/100;
+  var computed=subtotal+d.supplies+d.misc+tax;
+  if(Math.abs(computed-d.invoiceTotal)>0.01){flags.push({type:"math",msg:"Total check: lines add to "+ficMoney(computed)+" but the bill total is "+ficMoney(d.invoiceTotal)+" (difference "+ficMoney(Math.abs(computed-d.invoiceTotal))+"). Ask: can you walk me through how the total was calculated?"});}
+  var seen={};
+  for(i=0;i<d.lines.length;i++){line=d.lines[i];
+    var key=line.desc.toLowerCase().replace(/[^a-z0-9]/g,"");
+    if(key&&seen[key]){flags.push({type:"duplicate",msg:"Duplicate check: '"+line.desc+"' appears more than once. Ask: was this job done twice, or is one line a repeat?"});}
+    seen[key]=true;
+    if(line.benchmark>0&&line.hours>line.benchmark*1.25){flags.push({type:"labor",msg:"Labor check: '"+line.desc+"' billed "+line.hours+" hours vs your benchmark "+line.benchmark+" hours. Ask: what extra work took the added time?"});}
+    if(line.listPrice>0&&line.parts>line.listPrice*1.5){flags.push({type:"markup",msg:"Parts check: '"+line.desc+"' parts "+ficMoney(line.parts)+" vs your list price "+ficMoney(line.listPrice)+" ("+Math.round((line.parts/line.listPrice-1)*100)+"% above). Ask: is this OEM or aftermarket, and is there a core credit?"});}
+  }
+  if(suppliesPct>d.suppliesMax){flags.push({type:"supplies",msg:"Shop supplies check: "+ficMoney(d.supplies)+" is "+suppliesPct.toFixed(1)+"% of parts+labor, above your "+d.suppliesMax+"% limit. Ask: how is shop supplies calculated, and is there a cap?"});}
+  if(d.laborTaxExempt==="yes"&&d.taxBase!=="parts"&&labor>0){flags.push({type:"tax",msg:"Tax check: you marked repair labor tax-exempt in your state, but tax was charged on labor too. Ask: can you confirm the tax rule for repair labor in this state? (Rules vary by state - verify with your state revenue department.)"});}
+  if(d.misc>0&&d.miscDesc.trim().length<3){flags.push({type:"fees",msg:"Fees check: misc fees of "+ficMoney(d.misc)+" have no description. Ask: what does this fee cover?"});}
+  else if(subtotal>0&&d.misc>subtotal*0.05){flags.push({type:"fees",msg:"Fees check: misc fees "+ficMoney(d.misc)+" are over 5% of parts+labor. Ask: can you itemize these fees?"});}
+  return {parts:parts,labor:labor,subtotal:subtotal,suppliesPct:suppliesPct,tax:tax,computed:computed,flags:flags};
+}
+if(typeof module!=="undefined"){module.exports={ficCheckInvoice:ficCheckInvoice};}
+if(typeof document!=="undefined"){
+  var linesEl=document.getElementById("fic-lines");
+  function addLine(v){v=v||{desc:"",parts:0,hours:0,rate:0,benchmark:0,listPrice:0};
+    var div=document.createElement("div");div.className="line";
+    div.innerHTML='<div class="grid">'
+    +'<div><label>Job / part description</label><input class="l-desc" type="text" value="'+v.desc+'"></div>'
+    +'<div><label>Parts charged ($)</label><input class="l-parts" type="number" min="0" step="0.01" value="'+v.parts+'"></div>'
+    +'<div><label>Labor hours billed</label><input class="l-hours" type="number" min="0" step="0.1" value="'+v.hours+'"></div>'
+    +'<div><label>Labor rate ($/hour)</label><input class="l-rate" type="number" min="0" step="0.01" value="'+v.rate+'"></div>'
+    +'<div><label>Benchmark hours (estimate/guide, optional)</label><input class="l-bench" type="number" min="0" step="0.1" value="'+v.benchmark+'"></div>'
+    +'<div><label>Parts list price you found ($, optional)</label><input class="l-list" type="number" min="0" step="0.01" value="'+v.listPrice+'"></div></div>';
+    linesEl.appendChild(div);}
+  addLine();
+  document.getElementById("fic-add").onclick=function(){addLine();};
+  document.getElementById("fic-sample").onclick=function(){
+    linesEl.innerHTML="";
+    addLine({desc:"Alternator replacement",parts:420,hours:2.5,rate:140,benchmark:2.5,listPrice:420});
+    addLine({desc:"Alternator replacement",parts:420,hours:2.5,rate:140,benchmark:2.5,listPrice:420});
+    document.getElementById("fic-supplies").value=277.20;
+    document.getElementById("fic-supplies-max").value=10;
+    document.getElementById("fic-misc").value=0;document.getElementById("fic-misc-desc").value="";
+    document.getElementById("fic-tax-rate").value=7;document.getElementById("fic-tax-base").value="parts";
+    document.getElementById("fic-tax-exempt").value="unknown";
+    document.getElementById("fic-total").value=1900;
+  };
+  function num(id){return parseFloat(document.getElementById(id).value)||0;}
+  document.getElementById("fic-check").onclick=function(){
+    var err=document.getElementById("fic-error");err.textContent="";
+    var rows=linesEl.querySelectorAll(".line"),lines=[],i;
+    for(i=0;i<rows.length;i++){
+      var g=function(c){return rows[i].querySelector(c);};
+      var line={desc:g(".l-desc").value.trim(),parts:parseFloat(g(".l-parts").value)||0,hours:parseFloat(g(".l-hours").value)||0,rate:parseFloat(g(".l-rate").value)||0,benchmark:parseFloat(g(".l-bench").value)||0,listPrice:parseFloat(g(".l-list").value)||0};
+      if(line.parts<0||line.hours<0||line.rate<0){err.textContent="Numbers cannot be negative. Please check line "+(i+1)+".";return;}
+      if(line.desc||line.parts||line.hours)lines.push(line);
+    }
+    if(!lines.length){err.textContent="Add at least one repair line, or load the sample invoice.";return;}
+    var d={lines:lines,supplies:num("fic-supplies"),suppliesMax:num("fic-supplies-max"),misc:num("fic-misc"),miscDesc:document.getElementById("fic-misc-desc").value,taxRate:num("fic-tax-rate"),taxBase:document.getElementById("fic-tax-base").value,laborTaxExempt:document.getElementById("fic-tax-exempt").value,invoiceTotal:num("fic-total")};
+    if(d.supplies<0||d.misc<0||d.taxRate<0||d.invoiceTotal<0){err.textContent="Fees, tax and total cannot be negative.";return;}
+    var r=ficCheckInvoice(d),out="<h2>Result</h2><table><tr><th>Parts</th><th>Labor</th><th>Subtotal</th><th>Shop supplies</th><th>Tax</th><th>Computed total</th></tr><tr><td>"+ficMoney(r.parts)+"</td><td>"+ficMoney(r.labor)+"</td><td>"+ficMoney(r.subtotal)+"</td><td>"+ficMoney(d.supplies)+" ("+r.suppliesPct.toFixed(1)+"%)</td><td>"+ficMoney(r.tax)+"</td><td><strong>"+ficMoney(r.computed)+"</strong></td></tr></table>";
+    if(!r.flags.length){out+='<div class="ok">No flags. The math matches and nothing crossed your limits. Still keep the invoice with your maintenance records.</div>';}
+    else{out+="<p><strong>"+r.flags.length+" line(s) to check with the shop:</strong></p>";for(i=0;i<r.flags.length;i++){out+='<div class="flag">'+r.flags[i].msg+"</div>";}}
+    document.getElementById("fic-result").innerHTML=out;
+  };
+}
+</script>
