@@ -1,0 +1,108 @@
+<!-- Suggested title: Kitchen Cabinet Cost Calculator - Linear Feet and Budget | FreeToolsPedia -->
+<!-- Search description: Free kitchen cabinet cost calculator: enter linear feet and your own quotes for cabinets, hardware, install and contingency. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.btn{display:inline-block;padding:12px 22px;font-size:16px;font-weight:700;border:none;border-radius:10px;background:#14532d;color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn:hover{background:#1b6b3a}.btn.secondary{background:#fff;color:#14532d;border:1.5px solid #14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result strong{font-size:17px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}@media(max-width:640px){.controls{grid-template-columns:1fr}}
+</style>
+<p class="sub">How much will your kitchen cabinets cost? Measure each run in linear feet, enter prices from your own quotes, and this free calculator adds cabinets, tall units, hardware, installation and a contingency allowance into one clear budget total.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card">
+<h2>Kitchen Cabinet Cost Calculator</h2>
+<div class="controls">
+<div><label for="baseLF">Base cabinet linear feet</label><input id="baseLF" type="number" min="0" step="0.5" value="12" placeholder=""></div>
+<div><label for="wallLF">Wall cabinet linear feet</label><input id="wallLF" type="number" min="0" step="0.5" value="10" placeholder=""></div>
+<div><label for="islandLF">Island linear feet</label><input id="islandLF" type="number" min="0" step="0.5" value="6" placeholder=""></div>
+<div><label for="tallUnits">Tall / pantry units (count)</label><input id="tallUnits" type="number" min="0" step="1" value="1" placeholder=""></div>
+<div><label for="priceLF">Your quoted price per linear foot ($)</label><input id="priceLF" type="number" min="0" step="1" value="" placeholder="Enter your quote"></div>
+<div><label for="priceTall">Your quoted price per tall unit ($)</label><input id="priceTall" type="number" min="0" step="1" value="" placeholder="Enter your quote"></div>
+<div><label for="pulls">Hardware / pulls (count)</label><input id="pulls" type="number" min="0" step="1" value="24" placeholder=""></div>
+<div><label for="pricePull">Your quoted price per pull ($)</label><input id="pricePull" type="number" min="0" step="0.5" value="" placeholder="Enter your quote"></div>
+<div><label for="installPct">Installation (% of subtotal)</label><input id="installPct" type="number" min="0" step="0.5" value="" placeholder="Optional"></div>
+<div><label for="installFlat">Or flat installation cost ($)</label><input id="installFlat" type="number" min="0" step="1" value="" placeholder="Optional - overrides %"></div>
+<div><label for="contingency">Contingency (%)</label><input id="contingency" type="number" min="0" step="0.5" value="10" placeholder=""></div>
+</div>
+<p class="note">Measure along the front of each run. Base, wall and island cabinets count separately. Prices start blank: enter your own quotes. If both installation fields are filled, the flat cost is used.</p>
+<div class="result" id="result" aria-live="polite"></div>
+<button type="button" class="btn secondary" id="copyBtn">Copy result</button>
+<p class="note" id="status"></p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript turned on to work out the numbers. The formula and worked example below still show how to do the math by hand.</div></noscript>
+<h2 class="sec">How the calculator works</h2>
+<p>Cabinet quotes are often compared by the linear foot: one foot of cabinet run measured along its front. That only works when every quote covers the same things. Ask whether doors, drawers, shelves, fillers, toe-kick, trim, delivery and hardware are included or charged separately.</p>
+<p>Layout comes before pricing. The National Kitchen and Bath Association (NKBA) publishes kitchen planning guidance for work areas, clearances and cabinet runs. Settle where base, wall, island and tall cabinets go, then measure each run. Corners, appliances and fillers affect the final list, so treat linear feet as a planning quantity, not a purchase order.</p>
+<div class="formula">Total linear feet = base LF + wall LF + island LF<br>Cabinet cost = total LF x price per LF + tall units x price per tall unit<br>Hardware cost = pulls x price per pull<br>Subtotal = cabinet cost + hardware cost<br>Installation = flat cost, or subtotal x install %<br>Contingency = (subtotal + installation) x contingency %<br>Total = subtotal + installation + contingency</div>
+<p>If any needed price is blank, the calculator shows quantities only and asks for your quotes. It invents no market price, because construction, finish, fittings and labor vary too much. Enter competing quotes one at a time and compare totals on equal terms.</p>
+<h2 class="sec">Estimating how many cabinet boxes</h2>
+<p>Linear feet do not say how many cabinet boxes you will buy. Widths commonly run about 12 to 36 inches, and a real kitchen mixes them. Dividing total inches by a width gives a planning estimate. For 28 linear feet (336 inches):</p>
+<table><tr><th>If every box were this wide</th><th>Boxes for 28 linear feet</th></tr>
+<tr><td>12 inches</td><td>28 boxes</td></tr>
+<tr><td>18 inches</td><td>19 boxes</td></tr>
+<tr><td>24 inches</td><td>14 boxes</td></tr>
+<tr><td>30 inches</td><td>12 boxes</td></tr>
+<tr><td>36 inches</td><td>10 boxes</td></tr></table>
+<p>So 28 linear feet might be roughly 10 to 28 boxes. This is a planning estimate only: drawer bases, corner units, fillers, end panels and tall units are specified individually in a real design.</p>
+<h2 class="sec">Stock, semi-custom and custom cabinets</h2>
+<p><strong>Stock cabinets</strong> come in set sizes, styles and finishes, so they are simplest to price by the foot, but your layout must adapt to available widths, sometimes with fillers.</p>
+<p><strong>Semi-custom cabinets</strong> start from a catalog with more choices of size, finish, door style and storage. Each option must be in the quote before you compare totals.</p>
+<p><strong>Custom cabinets</strong> are built to your kitchen's dimensions and details and can use awkward space well, but the quote depends on materials, construction and workshop time. For all three, compare written quotes for the same layout and inclusions.</p>
+<h2 class="sec">Worked example with example prices</h2>
+<p>Suppose a kitchen has 12 linear feet of base cabinets, 10 of wall cabinets and 6 of island cabinets: 12 + 10 + 6 = <strong>28 linear feet</strong>. Using a clearly labeled <strong>EXAMPLE price of $250 per linear foot</strong> (not a market price), cabinets cost 28 x $250 = <strong>$7,000</strong>. Add one tall pantry unit at an <strong>EXAMPLE $900</strong>, plus 24 pulls at an <strong>EXAMPLE $8 each</strong>, which is $192. The subtotal is $7,000 + $900 + $192 = <strong>$8,092</strong>.</p>
+<p>With an <strong>EXAMPLE installation charge of 15 percent</strong> of the subtotal, installation is $8,092 x 0.15 = <strong>$1,213.80</strong>. A 10 percent contingency on subtotal plus installation is ($8,092 + $1,213.80) x 0.10 = <strong>$930.58</strong>. The total budget is $8,092 + $1,213.80 + $930.58 = <strong>$10,236.38</strong>. Replace every example price with your own written quotes before making a decision.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Counting a wall run only once.</strong> Base and wall cabinets on the same wall are two runs. Measure and enter both.</p>
+<p><strong>Comparing unlike quotes.</strong> Line up inclusions - drawers, trim, delivery - before comparing prices.</p>
+<p><strong>Forgetting hardware and tall units.</strong> Pulls add up across every door and drawer; pantry units are priced per unit.</p>
+<p><strong>Leaving no contingency.</strong> Changes, damage and extra fillers happen; contingency protects the budget.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>How do I measure linear feet for kitchen cabinets?</strong><br>Measure the length of each cabinet run along its front in feet, then add base, wall and island runs separately. A wall cabinet above a base cabinet counts as its own linear feet.</p><p><strong>Why are the price fields blank?</strong><br>So the total uses your real quotes instead of an invented market price. Enter the price per linear foot, tall unit and pull from a written quote, and the calculator builds the budget from those numbers.</p><p><strong>How many cabinet boxes are in 28 linear feet?</strong><br>It depends on box widths. At 24 inches wide it is about 14 boxes; across common 12 to 36 inch widths the planning range is roughly 10 to 28 boxes. A real layout mixes widths.</p><p><strong>Should installation be a percent or a flat cost?</strong><br>Use whichever your installer quoted. Enter a percentage of the subtotal or a flat dollar cost; if you enter both, this calculator uses the flat cost.</p></div>
+<div class="warn"><strong>Estimate only:</strong> This is a planning estimate based on prices you enter, not a quote or professional advice. Confirm measurements, inclusions, taxes, delivery and installation scope in writing before ordering. Last updated: December 13, 2026.</div>
+<p class="note">Sources: National Kitchen and Bath Association (NKBA) kitchen planning guidance for layout and measuring cabinet runs; your own written cabinet and installation quotes for all prices.</p>
+<h2 class="sec">More free home tools</h2><ul><li><a href="https://www.freetoolspedia.com/p/kitchen-remodel-cost-calculator.html">Kitchen Remodel Cost Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/attic-insulation-calculator.html">Attic Insulation Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/concrete-slab-cost-calculator.html">Concrete Slab Cost Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/deck-material-cost-calculator.html">Deck Material Cost Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/roof-shingle-bundle-calculator.html">Roof Shingle Bundle Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/spray-foam-insulation-calculator.html">Spray Foam Insulation Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/concrete-bag-calculator.html">Concrete Bag Calculator</a></li></ul>
+<script>
+function raw(id){var e=document.getElementById(id);if(!e||e.value==='')return null;var v=parseFloat(e.value);return isNaN(v)?null:v;}
+function num(id){var v=raw(id);return v===null?0:Math.max(0,v);}
+function money(v){return '$'+v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function calcCabinets(o){
+var totalLF=o.baseLF+o.wallLF+o.islandLF;
+var inches=totalLF*12;
+var boxesMin=totalLF>0?Math.ceil(inches/36):0;
+var boxesMax=totalLF>0?Math.ceil(inches/12):0;
+var boxes24=totalLF>0?Math.ceil(inches/24):0;
+var missing=[];
+if(totalLF>0&&o.priceLF===null)missing.push('price per linear foot');
+if(o.tallUnits>0&&o.priceTall===null)missing.push('price per tall unit');
+if(o.pulls>0&&o.pricePull===null)missing.push('price per pull');
+if(missing.length>0)return{totalLF:totalLF,boxesMin:boxesMin,boxesMax:boxesMax,boxes24:boxes24,missing:missing};
+var cabinetCost=totalLF*(o.priceLF||0)+o.tallUnits*(o.priceTall||0);
+var hardwareCost=o.pulls*(o.pricePull||0);
+var subtotal=cabinetCost+hardwareCost;
+var install=o.installFlat!==null?o.installFlat:subtotal*((o.installPct||0)/100);
+var contingency=(subtotal+install)*((o.contingencyPct||0)/100);
+var total=subtotal+install+contingency;
+return{totalLF:totalLF,boxesMin:boxesMin,boxesMax:boxesMax,boxes24:boxes24,missing:missing,cabinetCost:cabinetCost,hardwareCost:hardwareCost,subtotal:subtotal,install:install,contingency:contingency,total:total};
+}
+function render(){
+var o={baseLF:num('baseLF'),wallLF:num('wallLF'),islandLF:num('islandLF'),tallUnits:num('tallUnits'),priceLF:raw('priceLF'),priceTall:raw('priceTall'),pulls:num('pulls'),pricePull:raw('pricePull'),installPct:raw('installPct'),installFlat:raw('installFlat'),contingencyPct:num('contingency')};
+var r=calcCabinets(o);
+var h='<strong>Total cabinet run:</strong> '+r.totalLF.toFixed(1)+' linear feet<br>';
+h+='<strong>Estimated cabinet boxes:</strong> about '+r.boxesMin+' to '+r.boxesMax+' boxes (about '+r.boxes24+' at 24 inch widths) - planning estimate<br>';
+h+='<strong>Tall / pantry units:</strong> '+o.tallUnits+'<br>';
+h+='<strong>Hardware / pulls:</strong> '+o.pulls+'<br>';
+if(r.missing.length>0){
+h+='<strong>Enter your quotes to see costs:</strong> missing '+r.missing.join(', ')+'. Quantities only are shown until prices are entered.';
+}else{
+h+='<strong>Cabinet cost:</strong> '+money(r.cabinetCost)+'<br>';
+h+='<strong>Hardware cost:</strong> '+money(r.hardwareCost)+'<br>';
+h+='<strong>Subtotal:</strong> '+money(r.subtotal)+'<br>';
+h+='<strong>Installation:</strong> '+money(r.install)+'<br>';
+h+='<strong>Contingency:</strong> '+money(r.contingency)+'<br>';
+h+='<strong>Total budget:</strong> '+money(r.total);
+}
+document.getElementById('result').innerHTML=h;
+}
+var ids=["baseLF","wallLF","islandLF","tallUnits","priceLF","priceTall","pulls","pricePull","installPct","installFlat","contingency"];
+for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);el.addEventListener('input',render);el.addEventListener('change',render);}
+document.getElementById('copyBtn').addEventListener('click',function(){var t=document.getElementById('result').innerText;if(navigator.clipboard){navigator.clipboard.writeText(t);document.getElementById('status').textContent='Result copied.';}});
+render();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kitchen Cabinet Cost Calculator", "url": "https://www.freetoolspedia.com/p/kitchen-cabinet-cost-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free kitchen cabinet cost calculator: enter linear feet and your own quotes for cabinets, hardware, install and contingency."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure linear feet for kitchen cabinets?", "acceptedAnswer": {"@type": "Answer", "text": "Measure the length of each cabinet run along its front in feet, then add base, wall and island runs separately. A wall cabinet above a base cabinet counts as its own linear feet."}}, {"@type": "Question", "name": "Why are the price fields blank?", "acceptedAnswer": {"@type": "Answer", "text": "So the total uses your real quotes instead of an invented market price. Enter the price per linear foot, tall unit and pull from a written quote, and the calculator builds the budget from those numbers."}}, {"@type": "Question", "name": "How many cabinet boxes are in 28 linear feet?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on box widths. At 24 inches wide it is about 14 boxes; across common 12 to 36 inch widths the planning range is roughly 10 to 28 boxes. A real layout mixes widths."}}, {"@type": "Question", "name": "Should installation be a percent or a flat cost?", "acceptedAnswer": {"@type": "Answer", "text": "Use whichever your installer quoted. Enter a percentage of the subtotal or a flat dollar cost; if you enter both, this calculator uses the flat cost."}}]}</script>
