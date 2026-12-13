@@ -1,0 +1,304 @@
+<!-- Title: Kitchen Remodel Cost Calculator - Free Budget Planner | FreeToolsPedia -->
+<!-- Search description: Plan a kitchen remodel budget free: split your total by category or add your own quotes, with contingency and cost per sq ft. -->
+<!-- Kitchen Remodel Cost Calculator. Original clean-room code. Runs in browser, nothing uploaded. No H1: Blogger theme renders the title. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  h3 { font-size: 17px; margin: 22px 0 6px; color: #14532d; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.secondary:hover { background: #eaf7ee; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+  .chip { padding: 8px 16px; border: 1.5px solid #b9c9b9; border-radius: 999px; background: #fff; color: #14532d; font-weight: 600; cursor: pointer; font-size: 15px; }
+  .chip.active { background: #14532d; color: #fff; border-color: #14532d; }
+  .hidden { display: none; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-weight: 600; color: #14532d; font-size: 17px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid #dce5dc; padding: 9px 10px; text-align: left; }
+  th { background: #14532d; color: #fff; }
+  td.num, th.num { text-align: right; }
+  tr.total td { font-weight: 700; background: #eaf7ee; color: #14532d; }
+  .formula { background: #f0f7f0; border: 1px solid #dce5dc; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-weight: 600; color: #14532d; }
+  @media (max-width: 640px) {
+    .controls { grid-template-columns: 1fr; }
+    table { font-size: 14px; }
+    th, td { padding: 7px 6px; }
+  }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } .btn, .chips { display: none; } }
+</style>
+
+<p class="sub">Plan your kitchen remodel budget in two ways: split a total budget into categories, or add up your own quotes line by line. You get a category breakdown, a contingency reserve, a low-to-high range, and your cost per square foot - all from numbers you enter.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - nothing is uploaded. This is a budget planner, not a price quote: it never invents a national price for your kitchen.</div>
+
+<div class="card">
+  <div class="chips" role="tablist" aria-label="Calculator mode">
+    <button type="button" class="chip active" id="modeBudget">Split my total budget</button>
+    <button type="button" class="chip" id="modeItems">Add up my own quotes</button>
+  </div>
+
+  <div class="controls">
+    <div>
+      <label for="sqft">Kitchen size (square feet)</label>
+      <input type="number" id="sqft" value="150" min="1" step="1" inputmode="decimal">
+      <p class="note">Measure length x width of the kitchen area. Used only for your cost per square foot.</p>
+    </div>
+    <div>
+      <label for="scope">Remodel scope</label>
+      <select id="scope">
+        <option value="refresh">Refresh - paint, refacing, new hardware, keep layout</option>
+        <option value="minor">Minor remodel - some new cabinets and surfaces, keep layout</option>
+        <option value="major" selected>Major remodel - new cabinets, counters, appliances, flooring</option>
+        <option value="gut">Gut remodel - strip to studs, layout or systems may move</option>
+      </select>
+      <p class="note">Scope only changes the suggested percentage split and the example contingency below. It does not set any price.</p>
+    </div>
+  </div>
+
+  <div id="budgetBox">
+    <div class="controls" style="margin-top:14px">
+      <div>
+        <label for="budget">Budget for the work itself ($, before contingency)</label>
+        <input type="number" id="budget" value="40000" min="0" step="100" inputmode="decimal">
+        <p class="note">Enter the amount you plan to spend on cabinets, labor and materials. The contingency reserve is added on top, so you can see both numbers clearly.</p>
+      </div>
+      <div>
+        <label for="contingency">Contingency reserve (%)</label>
+        <input type="number" id="contingency" value="15" min="0" max="100" step="1" inputmode="decimal">
+        <p class="note" id="contNote">Example for a major remodel: 15%. Change it to match your home and risk comfort.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="itemsBox" class="hidden">
+    <p><strong>Enter your own quotes or estimates ($).</strong> Leave a line at 0 if it does not apply - for example, if you are keeping your appliances. The example amounts below are placeholders to show how it works, not price advice; replace them with your real quotes.</p>
+    <div class="controls">
+      <div><label for="iCabinets">Cabinets and hardware ($)</label><input type="number" id="iCabinets" value="12000" min="0" step="50" inputmode="decimal"></div>
+      <div><label for="iCounter">Countertops ($)</label><input type="number" id="iCounter" value="4500" min="0" step="50" inputmode="decimal"></div>
+      <div><label for="iAppliances">Appliances and ventilation ($)</label><input type="number" id="iAppliances" value="6000" min="0" step="50" inputmode="decimal"></div>
+      <div><label for="iFlooring">Flooring ($)</label><input type="number" id="iFlooring" value="3000" min="0" step="50" inputmode="decimal"></div>
+      <div><label for="iLabor">Labor and installation ($)</label><input type="number" id="iLabor" value="8000" min="0" step="50" inputmode="decimal"></div>
+      <div><label for="iPlumbing">Plumbing and electrical ($)</label><input type="number" id="iPlumbing" value="3500" min="0" step="50" inputmode="decimal"></div>
+      <div><label for="iPermits">Permits, design and other ($)</label><input type="number" id="iPermits" value="1500" min="0" step="50" inputmode="decimal"></div>
+      <div><label for="contingency2">Contingency reserve (%)</label><input type="number" id="contingency2" value="15" min="0" max="100" step="1" inputmode="decimal"></div>
+    </div>
+  </div>
+
+  <div class="result" id="result" aria-live="polite">Your budget summary will appear here.</div>
+  <div id="tableBox"></div>
+  <button type="button" class="btn secondary" id="copyBtn">Copy summary</button>
+  <button type="button" class="btn secondary" id="printBtn">Print</button>
+  <p class="status" id="status" aria-live="polite"></p>
+</div>
+
+<h2>How this kitchen budget planner works</h2>
+<p>Kitchen prices vary a lot by city, home age, materials, and whether walls, plumbing, or wiring move. A single "average cost per square foot" from the internet can mislead you, because it mixes small refreshes with full gut remodels in expensive and low-cost areas. So this calculator does something more honest and more useful: it works only with your numbers. If you have a total amount in mind, it splits that amount into categories using a suggested percentage allocation, so you can see roughly how much room each part of the project gets. If you already have quotes from a contractor, a cabinet shop, or an appliance store, switch to "Add up my own quotes" and enter each line. Either way, the tool adds a contingency reserve - money set aside for surprises behind walls, under floors, or in old wiring - and shows a low-to-high range, a category table with percentages, and your cost per square foot calculated from your own total and your own kitchen size.</p>
+
+<h3>Choosing your scope</h3>
+<ul>
+  <li><strong>Refresh:</strong> painting or refacing cabinets, new hardware, maybe a new countertop or backsplash. The layout, plumbing, and electrical stay where they are, so labor is a bigger share and permits are usually small or not needed - but always check your local rules.</li>
+  <li><strong>Minor remodel:</strong> some or all cabinets replaced in the same layout, new surfaces and flooring, appliances often replaced. Systems mostly stay put.</li>
+  <li><strong>Major remodel:</strong> new cabinets, countertops, appliances, and flooring, with some plumbing or electrical updates. This is the scope the classic industry budget-allocation percentages were designed for.</li>
+  <li><strong>Gut remodel:</strong> the kitchen is stripped back, and the layout, walls, plumbing, gas, or electrical may move. Labor and trade work take a larger share, permits matter more, and a bigger contingency is wise because more hidden conditions can appear.</li>
+</ul>
+<p>Scope in this tool only changes the suggested percentage split and the example contingency percentage. It never changes your total - that always comes from the budget or quotes you type in. Treat the split as a starting point for planning conversations, then adjust it to your real quotes. If one category comes in higher, the table in quote mode shows exactly what share of your subtotal it is taking, so you can decide where to trim.</p>
+
+<h2>About the suggested percentage split</h2>
+<p>For a major remodel, the split used here is adapted from the budget-allocation guidelines published by the National Kitchen &amp; Bath Association (NKBA), a long-standing industry reference. In those guidelines, cabinetry and hardware take about 29% of the budget, installation labor about 17%, appliances and ventilation about 14%, countertops about 10%, and flooring about 7%, with the rest spread across lighting, walls and ceilings, design fees, doors and windows, faucets and plumbing, and other items. This calculator groups those smaller lines into two buckets - "plumbing and electrical" and "permits, design and other" - so the table stays simple. The refresh, minor, and gut splits are editable planning examples built on the same idea: a refresh spends relatively more on labor and surfaces and less on new cabinets, while a gut remodel spends relatively more on labor, plumbing, electrical, and permits. None of these percentages is a price, a quote, or a promise about your project. They are a sanity check: if a bid puts, say, half your budget into one category, you can ask why before you sign.</p>
+<p>Contingency deserves the same honesty. NKBA guidance has long mentioned building in a cushion - a 20% cushion is described there as a common rule of thumb - and many planners use a smaller reserve for a simple refresh in a newer home and a larger one for a gut remodel in an older home. This tool starts with example values of 10% for a refresh or minor remodel, 15% for a major remodel, and 20% for a gut remodel. Change the percentage to fit your home's age, how much is being opened up, and how much surprise you can afford. Contingency is for unknown conditions - damaged subfloor, old plumbing, unsafe wiring - not for upgrades you choose along the way.</p>
+
+<h2>Formula</h2>
+<div class="formula">
+  Work subtotal = your budget, or the sum of your itemized quotes<br>
+  Contingency amount = work subtotal x contingency % / 100<br>
+  Total budget = work subtotal + contingency amount<br>
+  Cost per square foot = total budget / kitchen square feet<br>
+  Low-to-high range = work subtotal (no surprises) to total budget (full contingency used)
+</div>
+<p>In budget-split mode, each category amount is your work subtotal multiplied by that category's suggested percentage. In quote mode, each category percentage is that line divided by your work subtotal, multiplied by 100. Both modes use the same contingency, total, range, and per-square-foot math, so you can compare a top-down budget with bottom-up quotes on equal footing.</p>
+
+<h2>Worked example</h2>
+<p>Suppose your kitchen is 150 square feet, you are planning a major remodel, and you set a work budget of $40,000 with a 15% contingency. The contingency reserve is $40,000 x 15 / 100 = $6,000, so your total budget is $46,000 and your low-to-high range is $40,000 to $46,000. Your cost per square foot is $46,000 / 150 = about $306.67 per square foot including contingency, or about $266.67 before contingency. The suggested split gives cabinets and hardware 29% of $40,000 = $11,600, labor 17% = $6,800, appliances 14% = $5,600, countertops 10% = $4,000, flooring 7% = $2,800, plumbing and electrical 9% = $3,600, and permits, design and other 14% = $5,600. Those seven lines add back to exactly $40,000. Now imagine real quotes arrive: cabinets $12,000, countertops $4,500, appliances $6,000, flooring $3,000, labor $8,000, plumbing and electrical $3,500, and permits and other $1,500. The subtotal is $38,500. With a 10% contingency of $3,850, the total is $42,350 - inside the range you planned. Try both versions above by switching modes; the numbers update as you type.</p>
+
+<h2>What drives kitchen remodel cost, and where people save</h2>
+<p>Layout is usually the biggest lever. Keeping the sink, range, and refrigerator in the same places avoids moving plumbing, gas, and electrical lines, which keeps trade labor and permit scope smaller. Cabinet choices come next: stock cabinets generally cost less than semi-custom or custom, and refacing or painting sound existing cabinets can free money for counters or appliances. Countertop material and edge details, appliance level, and flooring type each move the total, and labor rates differ by region and by how busy good contractors are. Older homes add risk - knob-and-tube wiring, galvanized pipes, water damage, or a soft subfloor may only show up after demolition, which is exactly what contingency is for. Practical savings that do not hurt the result: keep the layout, choose stock cabinet sizes, limit custom inserts, pick one statement item instead of upgrading everything, get at least two or three written quotes for the same scope, and agree in writing on what is included, what is an allowance, and how change orders are priced. Also confirm permit requirements with your city or county building department before work starts; rules for electrical, plumbing, gas, and structural changes vary by place, and unpermitted work can cause problems when you sell.</p>
+
+<div class="warn"><strong>Estimates only:</strong> this planner does arithmetic on numbers you enter. It is not a contractor quote, an appraisal, or financial advice. Suggested percentages are planning examples (major-remodel split adapted from NKBA budget-allocation guidelines), not sourced prices for your area. Always confirm real costs with written local quotes and permit requirements with your local building department before committing to a project.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>Does this calculator know what a kitchen remodel costs in my city?</strong><br>No, and that is deliberate. Prices vary too much by location, materials, and scope for one national number to be honest. This tool plans with your budget or your own quotes, then shows the breakdown, contingency, range, and cost per square foot from those numbers.</p>
+  <p><strong>How much contingency should I set aside?</strong><br>It depends on scope and home age. This tool starts with examples of 10% for a refresh or minor remodel, 15% for a major remodel, and 20% for a gut remodel; NKBA guidance has described a 20% cushion as a common rule of thumb. Older homes and layout changes argue for the higher end. You can change the percentage at any time.</p>
+  <p><strong>What percentage of the budget goes to cabinets?</strong><br>In the NKBA budget-allocation guidelines used as the major-remodel example here, cabinetry and hardware are about 29% of the work budget - usually the largest single category. Your share may be lower with stock cabinets or refacing, and higher with custom cabinetry.</p>
+  <p><strong>How is cost per square foot calculated here?</strong><br>Your total budget, including contingency, divided by the kitchen square feet you entered. Because it comes from your own numbers, it describes your plan - it is not a market average and should not be compared directly with a different scope or city.</p>
+  <p><strong>What is the low-to-high range?</strong><br>The low end is your work subtotal if no surprises appear. The high end adds your full contingency reserve. Planning to the high end means a hidden problem uses reserve money instead of breaking the budget.</p>
+</div>
+
+<noscript><p><strong>Without JavaScript:</strong> this tool needs JavaScript because it works inside your browser, which keeps your data private. Enable JavaScript and try again. The formula above still works on paper: add your quotes, multiply by your contingency percentage, add the two, and divide by your kitchen square feet.</p></noscript>
+
+<p class="note"><strong>Sources and notes:</strong> suggested major-remodel allocation adapted from the National Kitchen &amp; Bath Association (NKBA) budget-allocation guidelines (cabinetry about 29%, installation about 17%, appliances about 14%, countertops about 10%, flooring about 7%, remainder grouped); NKBA guidance describing a 20% budget cushion as a common rule of thumb; permit rules vary - check your local building department. Refresh, minor, and gut splits and the starting contingency percentages are editable planning examples, not sourced prices. Last updated: December 13, 2026.</p>
+
+<div class="card"><h2 style="margin-top:0">More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/attic-insulation-calculator.html">Attic Insulation Calculator</a> - estimate insulation coverage for your attic.</p>
+<p><a href="https://www.freetoolspedia.com/p/blown-in-insulation-calculator.html">Blown-In Insulation Calculator</a> - bags and depth for blown-in insulation.</p>
+<p><a href="https://www.freetoolspedia.com/p/concrete-slab-calculator.html">Concrete Slab Calculator</a> - cubic yards and bags for a slab.</p>
+<p><a href="https://www.freetoolspedia.com/p/fence-post-concrete-calculator.html">Fence Post Calculator</a> - posts, spacing and concrete for a fence.</p>
+<p><a href="https://www.freetoolspedia.com/p/mortgage-calculator.html">Mortgage Calculator</a> - monthly payment, interest and amortization.</p>
+</div>
+
+<script>
+var mode = "budget";
+var CATS = ["Cabinets and hardware", "Countertops", "Appliances and ventilation", "Flooring", "Labor and installation", "Plumbing and electrical", "Permits, design and other"];
+var SPLITS = {
+  refresh: [20, 18, 10, 12, 25, 10, 5],
+  minor: [28, 12, 15, 8, 20, 10, 7],
+  major: [29, 10, 14, 7, 17, 9, 14],
+  gut: [27, 9, 12, 7, 22, 14, 9]
+};
+var CONT_EXAMPLE = { refresh: 10, minor: 10, major: 15, gut: 20 };
+var SCOPE_NAME = { refresh: "refresh", minor: "minor remodel", major: "major remodel", gut: "gut remodel" };
+var ITEM_IDS = ["iCabinets", "iCounter", "iAppliances", "iFlooring", "iLabor", "iPlumbing", "iPermits"];
+var summaryText = "";
+
+function el(id) { return document.getElementById(id); }
+function num(id) {
+  var v = parseFloat(el(id).value);
+  if (isNaN(v) || v < 0) { return 0; }
+  return v;
+}
+function money(v) {
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function money0(v) {
+  return "$" + Math.round(v).toLocaleString("en-US");
+}
+
+function setMode(m) {
+  mode = m;
+  el("modeBudget").className = "chip" + (m === "budget" ? " active" : "");
+  el("modeItems").className = "chip" + (m === "items" ? " active" : "");
+  el("budgetBox").className = (m === "budget" ? "" : "hidden");
+  el("itemsBox").className = (m === "items" ? "" : "hidden");
+  calc();
+}
+
+function onScope() {
+  var scope = el("scope").value;
+  var ex = CONT_EXAMPLE[scope];
+  el("contingency").value = ex;
+  el("contingency2").value = ex;
+  el("contNote").textContent = "Example for a " + SCOPE_NAME[scope] + ": " + ex + "%. Change it to match your home and risk comfort.";
+  calc();
+}
+
+function calc() {
+  var sqft = num("sqft");
+  var scope = el("scope").value;
+  var amounts = [];
+  var subtotal = 0;
+  var contPct = 0;
+  var i;
+  if (mode === "budget") {
+    subtotal = num("budget");
+    contPct = num("contingency");
+    var split = SPLITS[scope];
+    for (i = 0; i < CATS.length; i++) {
+      amounts.push(subtotal * split[i] / 100);
+    }
+  } else {
+    contPct = num("contingency2");
+    for (i = 0; i < ITEM_IDS.length; i++) {
+      var a = num(ITEM_IDS[i]);
+      amounts.push(a);
+      subtotal += a;
+    }
+  }
+  if (contPct > 100) { contPct = 100; }
+  var contAmt = subtotal * contPct / 100;
+  var total = subtotal + contAmt;
+  var perSqft = sqft > 0 ? total / sqft : 0;
+  var perSqftWork = sqft > 0 ? subtotal / sqft : 0;
+
+  if (subtotal <= 0) {
+    el("result").textContent = "Enter a budget or at least one quote amount to see your breakdown.";
+    el("tableBox").innerHTML = "";
+    summaryText = "";
+    return;
+  }
+
+  el("result").textContent = "Total budget: " + money0(total) + "  |  Range: " + money0(subtotal) + " to " + money0(total) +
+    "  |  Contingency (" + contPct + "%): " + money0(contAmt) +
+    (sqft > 0 ? "  |  Cost per sq ft: " + money(perSqft) : "  |  Add kitchen size for cost per sq ft");
+
+  var html = "<table><thead><tr><th>Category</th><th class=\"num\">Amount</th><th class=\"num\">Share of work subtotal</th></tr></thead><tbody>";
+  var lines = [];
+  lines.push("Kitchen remodel budget (" + SCOPE_NAME[scope] + (sqft > 0 ? ", " + sqft + " sq ft" : "") + ")");
+  for (i = 0; i < CATS.length; i++) {
+    var pct = subtotal > 0 ? amounts[i] / subtotal * 100 : 0;
+    html += "<tr><td>" + CATS[i] + "</td><td class=\"num\">" + money(amounts[i]) + "</td><td class=\"num\">" + pct.toFixed(1) + "%</td></tr>";
+    lines.push(CATS[i] + ": " + money(amounts[i]) + " (" + pct.toFixed(1) + "%)");
+  }
+  html += "<tr><td><strong>Work subtotal</strong></td><td class=\"num\"><strong>" + money(subtotal) + "</strong></td><td class=\"num\"><strong>100.0%</strong></td></tr>";
+  html += "<tr><td>Contingency reserve (" + contPct + "%)</td><td class=\"num\">" + money(contAmt) + "</td><td class=\"num\">-</td></tr>";
+  html += "<tr class=\"total\"><td>Total budget</td><td class=\"num\">" + money(total) + "</td><td class=\"num\">-</td></tr>";
+  html += "</tbody></table>";
+  html += "<p class=\"note\">Low-to-high range: " + money(subtotal) + " (no surprises) to " + money(total) + " (full contingency used).";
+  if (sqft > 0) {
+    html += " Cost per square foot: " + money(perSqftWork) + " before contingency, " + money(perSqft) + " including contingency, based on your " + sqft + " sq ft kitchen.";
+  }
+  html += "</p>";
+  el("tableBox").innerHTML = html;
+
+  lines.push("Work subtotal: " + money(subtotal));
+  lines.push("Contingency (" + contPct + "%): " + money(contAmt));
+  lines.push("Total budget: " + money(total));
+  lines.push("Range: " + money(subtotal) + " to " + money(total));
+  if (sqft > 0) { lines.push("Cost per sq ft (incl. contingency): " + money(perSqft)); }
+  summaryText = lines.join("\n");
+}
+
+el("modeBudget").addEventListener("click", function () { setMode("budget"); });
+el("modeItems").addEventListener("click", function () { setMode("items"); });
+el("scope").addEventListener("change", onScope);
+var watch = ["sqft", "budget", "contingency", "contingency2"].concat(ITEM_IDS);
+for (var w = 0; w < watch.length; w++) {
+  el(watch[w]).addEventListener("input", calc);
+}
+el("copyBtn").addEventListener("click", function () {
+  var s = el("status");
+  if (!summaryText) { s.textContent = "Nothing to copy yet - enter your numbers first."; s.className = "status error"; return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(summaryText).then(function () {
+      s.textContent = "Summary copied."; s.className = "status";
+    }, function () {
+      s.textContent = "Copy was blocked by the browser. You can select the table text manually."; s.className = "status error";
+    });
+  } else {
+    s.textContent = "Copy is not available in this browser. You can select the table text manually."; s.className = "status error";
+  }
+});
+el("printBtn").addEventListener("click", function () { window.print(); });
+calc();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kitchen Remodel Cost Calculator - Free Budget Planner", "url": "https://www.freetoolspedia.com/p/kitchen-remodel-cost-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Plan a kitchen remodel budget free: split your total by category or add your own quotes, with contingency and cost per sq ft."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this calculator know what a kitchen remodel costs in my city?", "acceptedAnswer": {"@type": "Answer", "text": "No, and that is deliberate. Prices vary too much by location, materials, and scope for one national number to be honest. This tool plans with your budget or your own quotes, then shows the breakdown, contingency, range, and cost per square foot from those numbers."}}, {"@type": "Question", "name": "How much contingency should I set aside?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on scope and home age. This tool starts with examples of 10% for a refresh or minor remodel, 15% for a major remodel, and 20% for a gut remodel; NKBA guidance has described a 20% cushion as a common rule of thumb. Older homes and layout changes argue for the higher end. You can change the percentage at any time."}}, {"@type": "Question", "name": "What percentage of the budget goes to cabinets?", "acceptedAnswer": {"@type": "Answer", "text": "In the NKBA budget-allocation guidelines used as the major-remodel example here, cabinetry and hardware are about 29% of the work budget - usually the largest single category. Your share may be lower with stock cabinets or refacing, and higher with custom cabinetry."}}, {"@type": "Question", "name": "How is cost per square foot calculated here?", "acceptedAnswer": {"@type": "Answer", "text": "Your total budget, including contingency, divided by the kitchen square feet you entered. Because it comes from your own numbers, it describes your plan - it is not a market average and should not be compared directly with a different scope or city."}}, {"@type": "Question", "name": "What is the low-to-high range?", "acceptedAnswer": {"@type": "Answer", "text": "The low end is your work subtotal if no surprises appear. The high end adds your full contingency reserve. Planning to the high end means a hidden problem uses reserve money instead of breaking the budget."}}]}</script>
