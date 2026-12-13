@@ -1,0 +1,83 @@
+<!-- Sleep Calculator - Best Bedtime and Wake-Up Time Free - FreeToolsPedia. Original clean-room code. Runs in browser, nothing uploaded. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .controls input[type=range] { padding: 0; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .drop { border: 2px dashed #8fbc8f; border-radius: 12px; padding: 28px 16px; text-align: center; background: #f7fbf7; cursor: pointer; }
+  .drop:hover, .drop.over { background: #eaf7ee; border-color: #14532d; }
+  .drop .big { font-size: 17px; font-weight: 700; color: #14532d; }
+  .filelist { list-style: none; margin: 14px 0 0; padding: 0; }
+  .filelist li { display: flex; align-items: center; gap: 8px; border: 1px solid #dce5dc; border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #fff; }
+  .filelist img.thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; border: 1px solid #dce5dc; }
+  .filelist .fname { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 15px; }
+  .filelist .fmeta { display: block; font-weight: 400; font-size: 13px; color: #6b7a6b; }
+  .smallbtn { padding: 6px 10px; font-size: 14px; border: 1.5px solid #b9c9b9; border-radius: 8px; background: #f0f7f0; color: #14532d; cursor: pointer; white-space: nowrap; }
+  .smallbtn:hover { background: #eaf7ee; }
+  .smallbtn:disabled { opacity: .45; cursor: default; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.secondary:hover { background: #eaf7ee; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .chip { padding: 7px 14px; border: 1.5px solid #b9c9b9; border-radius: 999px; background: #fff; color: #14532d; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .chip.active { background: #14532d; color: #fff; border-color: #14532d; }
+  .hidden { display: none; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-weight: 600; color: #14532d; }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .controls { grid-template-columns: 1fr; }
+    .filelist li { flex-wrap: wrap; }
+  }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<p class="sub">Sleep in full 90-minute cycles and wake up fresher. Roman Urdu: uthne ka time likho, sone ka best time milega.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - nothing is uploaded.</div>
+<div class="card"><div class="controls">
+<div><label for="mode">I want to...</label><select id="mode"><option value="wake">Wake up at</option><option value="bed">Go to bed at</option></select></div>
+<div><label for="time">Time</label><input type="time" id="time" value="07:00"></div>
+<div><label for="fall">Minutes to fall asleep</label><input type="number" id="fall" value="15" min="0" max="120"></div></div>
+<button type="button" class="btn" id="go">Calculate</button><div class="result" id="r"></div>
+<p class="note">General information only, not medical advice. Most adults need 7 to 9 hours of sleep.</p></div>
+<h2>How sleep cycles work</h2><p>One sleep cycle lasts about 90 minutes. Waking at the end of a cycle usually feels easier than waking in the middle of deep sleep. This calculator counts back (or forward) in 90-minute cycles and adds your fall-asleep time, then shows options for 4, 5 and 6 cycles - about 6, 7.5 and 9 hours of sleep.</p>
+<h2>Frequently asked questions</h2><div class="faq"><p><strong>What time should I sleep to wake up at 7 AM?</strong><br>For 5 cycles (7.5 hours) with 15 minutes to fall asleep, go to bed at 11:15 PM. The calculator shows 4, 5 and 6 cycle options.</p><p><strong>How long is one sleep cycle?</strong><br>About 90 minutes on average, though it varies by person and through the night.</p><p><strong>How much sleep do adults need?</strong><br>Most adults need 7 to 9 hours. This tool is general information, not medical advice.</p><p><strong>Is it free?</strong><br>Yes, free with no sign-up. It runs in your browser.</p></div>
+<noscript><p><strong>Without JavaScript:</strong> this tool needs JavaScript because it works inside your browser, which keeps your data private. Enable JavaScript and try again.</p></noscript>
+<div class="card"><h2 style="margin-top:0">More free tools</h2>
+<p><a href="/p/word-counter.html">Word Counter</a> - words, characters, sentences and reading time.</p>
+<p><a href="/p/percentage-calculator.html">Percentage Calculator</a> - percent of, percent change and more.</p>
+<p><a href="/p/unit-converter.html">Unit Converter</a> - length, weight, temperature and more.</p>
+<p><a href="/p/sleep-calculator.html">Sleep Calculator</a> - best bedtime and wake-up times.</p>
+<p><a href="/p/lcm-hcf-calculator.html">LCM and HCF Calculator</a> - with steps shown.</p>
+<p><a href="/p/jpg-to-pdf.html">JPG to PDF</a> - photos to PDF, even under 100 KB.</p>
+<p><a href="/p/compress-pdf.html">Compress PDF</a> - shrink a PDF to 100 KB, 200 KB or 500 KB.</p>
+<p><a href="/p/image-converter.html">Image Converter</a> - JPG, PNG and WebP, batch and resize.</p>
+<p><a href="/p/ai-image-generator.html">AI Image Generator</a> - create images from text, free.</p>
+<p><a href="/p/qr-code-generator.html">QR Code Generator</a> - free QR code for a link, text or Wi-Fi.</p></div>
+<script>function fmt(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mm=m%60;var ap=h>=12?'PM':'AM';var h12=h%12;if(h12===0)h12=12;return h12+':'+(mm<10?'0':'')+mm+' '+ap;}
+document.getElementById('go').onclick=function(){var mode=document.getElementById('mode').value;var tv=document.getElementById('time').value;var fall=parseInt(document.getElementById('fall').value)||0;var r=document.getElementById('r');
+if(!tv){r.textContent='Please pick a time.';return;}var p=tv.split(':');var base=parseInt(p[0])*60+parseInt(p[1]);var out=[];
+[6,5,4].forEach(function(c){var t=mode==='wake'?base-c*90-fall:base+fall+c*90;out.push(c+' cycles ('+(c*1.5)+' hours sleep): '+fmt(t));});
+r.innerHTML=(mode==='wake'?'Go to bed at one of these times:<br>':'Wake up at one of these times:<br>')+out.join('<br>');};
+document.getElementById('go').click();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sleep Calculator - Best Bedtime and Wake-Up Time Free", "url": "https://www.freetoolspedia.com/p/sleep-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find the best bedtime or wake-up time from 90-minute sleep cycles, free. No sign-up, works in your browser."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What time should I sleep to wake up at 7 AM?", "acceptedAnswer": {"@type": "Answer", "text": "For 5 cycles (7.5 hours) with 15 minutes to fall asleep, go to bed at 11:15 PM. The calculator shows 4, 5 and 6 cycle options."}}, {"@type": "Question", "name": "How long is one sleep cycle?", "acceptedAnswer": {"@type": "Answer", "text": "About 90 minutes on average, though it varies by person and through the night."}}, {"@type": "Question", "name": "How much sleep do adults need?", "acceptedAnswer": {"@type": "Answer", "text": "Most adults need 7 to 9 hours. This tool is general information, not medical advice."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, free with no sign-up. It runs in your browser."}}]}</script>

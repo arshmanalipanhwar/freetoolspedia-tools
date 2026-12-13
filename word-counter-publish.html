@@ -1,0 +1,82 @@
+<!-- Word Counter - Count Words and Characters Free - FreeToolsPedia. Original clean-room code. Runs in browser, nothing uploaded. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .controls input[type=range] { padding: 0; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .drop { border: 2px dashed #8fbc8f; border-radius: 12px; padding: 28px 16px; text-align: center; background: #f7fbf7; cursor: pointer; }
+  .drop:hover, .drop.over { background: #eaf7ee; border-color: #14532d; }
+  .drop .big { font-size: 17px; font-weight: 700; color: #14532d; }
+  .filelist { list-style: none; margin: 14px 0 0; padding: 0; }
+  .filelist li { display: flex; align-items: center; gap: 8px; border: 1px solid #dce5dc; border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #fff; }
+  .filelist img.thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; border: 1px solid #dce5dc; }
+  .filelist .fname { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 15px; }
+  .filelist .fmeta { display: block; font-weight: 400; font-size: 13px; color: #6b7a6b; }
+  .smallbtn { padding: 6px 10px; font-size: 14px; border: 1.5px solid #b9c9b9; border-radius: 8px; background: #f0f7f0; color: #14532d; cursor: pointer; white-space: nowrap; }
+  .smallbtn:hover { background: #eaf7ee; }
+  .smallbtn:disabled { opacity: .45; cursor: default; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.secondary:hover { background: #eaf7ee; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .chip { padding: 7px 14px; border: 1.5px solid #b9c9b9; border-radius: 999px; background: #fff; color: #14532d; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .chip.active { background: #14532d; color: #fff; border-color: #14532d; }
+  .hidden { display: none; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-weight: 600; color: #14532d; }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .controls { grid-template-columns: 1fr; }
+    .filelist li { flex-wrap: wrap; }
+  }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<p class="sub">Type or paste your text. Words, characters, sentences, paragraphs, reading and speaking time update as you type. Roman Urdu: text likho ya paste karo, count khud ajayega.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - nothing is uploaded.</div>
+<div class="card"><label for="t"><strong>Your text</strong></label>
+<textarea id="t" rows="10" style="width:100%;padding:12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:10px" placeholder="Type or paste your essay, caption or article here..."></textarea>
+<div class="result" id="r">Words: 0 | Characters: 0 | Without spaces: 0 | Sentences: 0 | Paragraphs: 0 | Reading time: 0 min | Speaking time: 0 min</div>
+<button type="button" class="btn secondary" id="clear">Clear</button><button type="button" class="btn secondary" id="copy">Copy counts</button>
+<p class="status" id="s" aria-live="polite"></p></div>
+<h2>How to count words for an essay or caption</h2><p>Paste your essay, assignment, caption or article above. The counter shows words, characters with and without spaces, sentences, paragraphs, and estimated reading time (200 words per minute) and speaking time (130 words per minute). It is handy for school word limits, social media character limits and speech practice. Your text never leaves your device.</p>
+<h2>Frequently asked questions</h2><div class="faq"><p><strong>Is this word counter free and unlimited?</strong><br>Yes. There is no word limit, no account and no watermark. Very long text is limited only by your device memory.</p><p><strong>Is my text uploaded or saved?</strong><br>No. Counting happens in this browser tab. Closing the tab removes your text.</p><p><strong>How is reading time calculated?</strong><br>Reading time uses 200 words per minute and speaking time uses 130 words per minute, common averages. Your own pace may differ.</p><p><strong>Does it count Urdu or Roman Urdu words?</strong><br>Yes. Words are separated by spaces, so Roman Urdu and Urdu script text are counted the same way.</p></div>
+<noscript><p><strong>Without JavaScript:</strong> this tool needs JavaScript because it works inside your browser, which keeps your data private. Enable JavaScript and try again.</p></noscript>
+<div class="card"><h2 style="margin-top:0">More free tools</h2>
+<p><a href="/p/word-counter.html">Word Counter</a> - words, characters, sentences and reading time.</p>
+<p><a href="/p/percentage-calculator.html">Percentage Calculator</a> - percent of, percent change and more.</p>
+<p><a href="/p/unit-converter.html">Unit Converter</a> - length, weight, temperature and more.</p>
+<p><a href="/p/sleep-calculator.html">Sleep Calculator</a> - best bedtime and wake-up times.</p>
+<p><a href="/p/lcm-hcf-calculator.html">LCM and HCF Calculator</a> - with steps shown.</p>
+<p><a href="/p/jpg-to-pdf.html">JPG to PDF</a> - photos to PDF, even under 100 KB.</p>
+<p><a href="/p/compress-pdf.html">Compress PDF</a> - shrink a PDF to 100 KB, 200 KB or 500 KB.</p>
+<p><a href="/p/image-converter.html">Image Converter</a> - JPG, PNG and WebP, batch and resize.</p>
+<p><a href="/p/ai-image-generator.html">AI Image Generator</a> - create images from text, free.</p>
+<p><a href="/p/qr-code-generator.html">QR Code Generator</a> - free QR code for a link, text or Wi-Fi.</p></div>
+<script>var t=document.getElementById('t'),r=document.getElementById('r'),s=document.getElementById('s');
+function count(){var v=t.value;var words=v.trim()?v.trim().split(/\s+/).length:0;var chars=v.length;var nospace=v.replace(/\s/g,'').length;var sent=(v.match(/[.!?]+/g)||[]).length;var para=v.trim()?v.trim().split(/\n\s*\n/).length:0;
+r.textContent='Words: '+words+' | Characters: '+chars+' | Without spaces: '+nospace+' | Sentences: '+sent+' | Paragraphs: '+para+' | Reading time: '+(words/200).toFixed(1)+' min | Speaking time: '+(words/130).toFixed(1)+' min';}
+t.addEventListener('input',count);count();
+document.getElementById('clear').onclick=function(){t.value='';count();s.textContent='Cleared.';};
+document.getElementById('copy').onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(r.textContent);s.textContent='Counts copied.';}};</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Counter - Count Words and Characters Free", "url": "https://www.freetoolspedia.com/p/word-counter.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Count words, characters, sentences, paragraphs and reading time free. No sign-up, no limit, text stays in your browser."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this word counter free and unlimited?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no word limit, no account and no watermark. Very long text is limited only by your device memory."}}, {"@type": "Question", "name": "Is my text uploaded or saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. Counting happens in this browser tab. Closing the tab removes your text."}}, {"@type": "Question", "name": "How is reading time calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Reading time uses 200 words per minute and speaking time uses 130 words per minute, common averages. Your own pace may differ."}}, {"@type": "Question", "name": "Does it count Urdu or Roman Urdu words?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Words are separated by spaces, so Roman Urdu and Urdu script text are counted the same way."}}]}</script>
