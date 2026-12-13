@@ -1,0 +1,78 @@
+<!-- Suggested title: Spray Foam Insulation Calculator - Board Feet, R-Value and Kits | FreeToolsPedia -->
+<!-- Search description: Free spray foam calculator: board feet, R-value, thickness for target R, kits needed with waste and optional cost. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.btn{display:inline-block;padding:12px 22px;font-size:16px;font-weight:700;border:none;border-radius:10px;background:#14532d;color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn:hover{background:#1b6b3a}.btn.secondary{background:#fff;color:#14532d;border:1.5px solid #14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result strong{font-size:17px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}@media(max-width:640px){.controls{grid-template-columns:1fr}}
+</style>
+<p class="sub">How much spray foam do you need, and what R-value will it give? Enter the area to cover, choose open-cell or closed-cell foam, and set a thickness or a target R-value. This free calculator works out board feet, the R-value achieved, the thickness needed for your target, and how many kits to buy after waste.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card">
+<h2>Spray Foam Insulation Calculator</h2>
+<div class="controls">
+<div><label for="area">Area to cover (square feet)</label><input id="area" type="number" min="0" step="10" value="1000"></div>
+<div><label for="foam">Foam type</label><select id="foam"><option value="open">Open-cell spray foam</option><option value="closed" selected>Closed-cell spray foam</option></select></div>
+<div><label for="rper">R-value per inch (editable)</label><input id="rper" type="number" min="0" step="0.1" value="6.5"></div>
+<div><label for="thick">Foam thickness (inches)</label><input id="thick" type="number" min="0" step="0.25" value="2"></div>
+<div><label for="target">Target R-value (optional)</label><input id="target" type="number" min="0" step="1" value="13"></div>
+<div><label for="kit">Example kit size - check your kit (board feet per kit)</label><input id="kit" type="number" min="0" step="10" value="600"></div>
+<div><label for="waste">Waste allowance (%)</label><input id="waste" type="number" min="0" step="1" value="10"></div>
+<div><label for="price">Price per kit (optional, your price)</label><input id="price" type="number" min="0" step="0.01" value="" placeholder="Enter your price"></div>
+</div>
+<p class="note">Defaults: open-cell is set to R-3.6 per inch and closed-cell to R-6.5 per inch. Change the R per inch field to match the product data sheet for the exact foam you are buying, because products vary. The 600 board foot kit size is only an example - check your kit label for its stated yield before ordering.</p>
+<div class="result" id="result" aria-live="polite"></div>
+<button type="button" class="btn secondary" id="copyBtn">Copy result</button>
+<p class="note" id="status"></p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript turned on to work out the numbers. The formula and worked example below still show how to do the math by hand.</div></noscript>
+<h2 class="sec">How the calculator works</h2>
+<p>Spray foam is sold and quoted by the board foot. One board foot is one square foot of foam one inch thick. That single definition drives every number on this page: double the thickness and you double the board feet, even though the wall or roof area has not changed at all.</p>
+<div class="formula">Board feet = area (sq ft) x thickness (inches)<br>R-value achieved = thickness (inches) x R per inch<br>Thickness needed = target R / R per inch<br>Kits needed = round up [ board feet x (1 + waste %) / board feet per kit ]</div>
+<p>Open-cell and closed-cell foam differ mainly in density and R-value per inch. Open-cell foam is lighter, expands more, and is often used inside wall cavities and roof decks where space is not tight. Closed-cell foam is denser, gives roughly double the R-value per inch, and adds rigidity, so it is often chosen where depth is limited, such as rim joists, crawl spaces and thin wall assemblies. Use the R per inch from your product data sheet, not a generic number.</p>
+<p>The waste allowance covers overspray, trimming, uneven cavities and foam left in hoses and kits. Ten percent is a reasonable starting point for a simple area; complicated framing can push usage higher.</p>
+<h2 class="sec">Worked example</h2>
+<p>Say you are insulating <strong>1,000 square feet</strong> with <strong>closed-cell foam at 2 inches</strong> thick, using the default R-6.5 per inch. The R-value achieved is 2 x 6.5 = <strong>R-13</strong>. Board feet needed are 1,000 x 2 = <strong>2,000 board feet</strong>. With an example kit size of 600 board feet per kit and a 10 percent waste allowance, the adjusted need is 2,000 x 1.10 = 2,200 board feet. Dividing by 600 gives 3.67 kits, which rounds up to <strong>4 kits</strong>, because you cannot buy part of a kit. Enter your own price per kit and the calculator multiplies it by the rounded-up kit count.</p>
+<table><tr><th>Foam type</th><th>Default R per inch here</th><th>Thickness for R-13</th><th>Thickness for R-30</th></tr>
+<tr><td>Open-cell</td><td>R-3.6</td><td>About 3.6 inches</td><td>About 8.3 inches</td></tr>
+<tr><td>Closed-cell</td><td>R-6.5</td><td>2.0 inches</td><td>About 4.6 inches</td></tr></table>
+<p>Closed-cell reaches a given R-value in roughly half the depth. Check your local energy code for the minimum R required by climate zone and assembly before picking a target.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Comparing prices per kit without board feet.</strong> Kits differ in yield. Compare cost per board foot at the thickness you actually need, not the sticker price of the box.</p>
+<p><strong>Using square feet as board feet.</strong> A 1,000 square foot area at 3 inches needs 3,000 board feet, not 1,000. Forgetting thickness is the most common under-order.</p>
+<p><strong>Trusting a generic R per inch.</strong> Formulations vary, and aged R-value can differ from initial values. Edit the R per inch field to your product data sheet.</p>
+<p><strong>Skipping waste and trimming.</strong> Foam that is trimmed off, oversprayed or left in the kit still came out of a kit you paid for. Keep a waste allowance.</p>
+<p><strong>Ignoring air sealing and code details.</strong> R-value is only part of performance. Thermal barriers, ignition barriers, ventilation and moisture design all have code requirements.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is a board foot of spray foam?</strong><br>One board foot is one square foot of foam one inch thick. Board feet equal area in square feet multiplied by thickness in inches.</p>
+<p><strong>What R-value per inch should I use?</strong><br>This calculator defaults to R-3.6 per inch for open-cell and R-6.5 per inch for closed-cell foam. Edit the field to match your product data sheet, since formulations vary.</p>
+<p><strong>How many kits do I need for 1,000 square feet at 2 inches?</strong><br>That is 2,000 board feet. With a 600 board foot example kit and 10 percent waste, you need 2,200 board feet, which rounds up to 4 kits.</p>
+<p><strong>How thick should spray foam be for a target R-value?</strong><br>Divide the target R by the R per inch. For R-13 closed-cell at R-6.5 per inch, that is 2 inches. For R-13 open-cell at R-3.6 per inch, about 3.6 inches.</p>
+<p><strong>Why is there no default price per kit?</strong><br>Kit prices and yields vary by brand, size and retailer, so the price field is left blank for your own quote. Cost appears only when you enter a price.</p>
+</div>
+<div class="warn"><strong>Estimate and safety note:</strong> Results are planning estimates only, not installation or code advice. Spray foam is normally a professional install: follow manufacturer instructions for ventilation, protective equipment, curing and re-entry times, and check local code for thermal and ignition barriers. This page is not DIY application advice. Last updated: December 13, 2026.</div>
+<p class="note">Sources: U.S. Department of Energy, Energy Saver insulation guidance on R-value and insulation types (R per inch ranges vary by product); manufacturer kit yield and product data sheets for your exact foam - kit yield varies, check the label.</p>
+<h2 class="sec">More free home tools</h2>
+<ul>
+<li><a href="https://www.freetoolspedia.com/p/attic-insulation-calculator.html">Attic Insulation Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/blown-in-insulation-calculator.html">Blown-In Insulation Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/kitchen-remodel-cost-calculator.html">Kitchen Remodel Cost Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/concrete-slab-cost-calculator.html">Concrete Slab Cost Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/roof-pitch-calculator.html">Roof Pitch Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/kitchen-cabinet-cost-calculator.html">Kitchen Cabinet Cost Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/concrete-bag-calculator.html">Concrete Bag Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/deck-material-cost-calculator.html">Deck Material Cost Calculator</a></li>
+<li><a href="https://www.freetoolspedia.com/p/roof-shingle-bundle-calculator.html">Roof Shingle Bundle Calculator</a></li>
+</ul>
+<script>
+function num(id){var e=document.getElementById(id);var v=parseFloat(e.value);return isNaN(v)?0:v;}
+function hasVal(id){return document.getElementById(id).value.trim()!=='';}
+function money(v){return '$'+v.toFixed(2);}
+function calcFoam(o){var bf=o.area*o.thick;var r=o.thick*o.rper;var thickNeeded=o.rper>0?o.target/o.rper:0;var bfTarget=o.area*thickNeeded;var adj=bf*(1+o.waste/100);var kits=o.kit>0?Math.ceil(adj/o.kit):0;var adjTarget=bfTarget*(1+o.waste/100);var kitsTarget=o.kit>0?Math.ceil(adjTarget/o.kit):0;return{bf:bf,r:r,thickNeeded:thickNeeded,bfTarget:bfTarget,adj:adj,kits:kits,kitsTarget:kitsTarget,cost:kits*o.price};}
+function render(){var o={area:num('area'),rper:num('rper'),thick:num('thick'),target:num('target'),kit:num('kit'),waste:num('waste'),price:num('price')};var el=document.getElementById('result');if(o.area<=0||o.thick<=0||o.rper<=0){el.innerHTML='Enter an area, thickness and R per inch greater than zero to see the result.';return;}var r=calcFoam(o);var h='<strong>Board feet needed:</strong> '+r.bf.toFixed(0)+' board ft ('+o.area.toFixed(0)+' sq ft x '+o.thick.toFixed(2)+' in)<br>';h+='<strong>R-value achieved:</strong> R-'+r.r.toFixed(1)+' at '+o.thick.toFixed(2)+' inches<br>';if(o.target>0){h+='<strong>Thickness for target R-'+o.target.toFixed(0)+':</strong> '+r.thickNeeded.toFixed(2)+' inches ('+r.bfTarget.toFixed(0)+' board ft before waste)<br>';}h+='<strong>With '+o.waste.toFixed(0)+'% waste:</strong> '+r.adj.toFixed(0)+' board ft<br>';if(o.kit>0){h+='<strong>Kits needed:</strong> '+r.kits+' kit(s) at '+o.kit.toFixed(0)+' board ft per kit<br>';if(o.target>0){h+='<strong>Kits for target R:</strong> '+r.kitsTarget+' kit(s)<br>';}}if(hasVal('price')&&o.price>0&&o.kit>0){h+='<strong>Estimated kit cost:</strong> '+money(r.cost)+' ('+r.kits+' x '+money(o.price)+')';}el.innerHTML=h;}
+document.getElementById('foam').addEventListener('change',function(){document.getElementById('rper').value=this.value==='open'?'3.6':'6.5';render();});
+var ids=["area","rper","thick","target","kit","waste","price"];
+for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);el.addEventListener('input',render);el.addEventListener('change',render);}
+document.getElementById('copyBtn').addEventListener('click',function(){var t=document.getElementById('result').innerText;if(navigator.clipboard){navigator.clipboard.writeText(t);document.getElementById('status').textContent='Result copied.';}});
+render();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Spray Foam Insulation Calculator", "url": "https://www.freetoolspedia.com/p/spray-foam-insulation-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free spray foam calculator: board feet, R-value, thickness for target R, kits needed with waste and optional cost."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a board foot of spray foam?", "acceptedAnswer": {"@type": "Answer", "text": "One board foot is one square foot of foam one inch thick. Board feet equal area in square feet multiplied by thickness in inches."}}, {"@type": "Question", "name": "What R-value per inch should I use?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator defaults to R-3.6 per inch for open-cell and R-6.5 per inch for closed-cell foam. Edit the field to match your product data sheet, since formulations vary."}}, {"@type": "Question", "name": "How many kits do I need for 1,000 square feet at 2 inches?", "acceptedAnswer": {"@type": "Answer", "text": "That is 2,000 board feet. With a 600 board foot example kit and 10 percent waste, you need 2,200 board feet, which rounds up to 4 kits."}}, {"@type": "Question", "name": "How thick should spray foam be for a target R-value?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the target R by the R per inch. For R-13 closed-cell at R-6.5 per inch, that is 2 inches. For R-13 open-cell at R-3.6 per inch, about 3.6 inches."}}, {"@type": "Question", "name": "Why is there no default price per kit?", "acceptedAnswer": {"@type": "Answer", "text": "Kit prices and yields vary by brand, size and retailer, so the price field is left blank for your own quote. Cost appears only when you enter a price."}}]}</script>
