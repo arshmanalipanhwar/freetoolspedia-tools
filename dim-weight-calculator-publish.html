@@ -1,0 +1,292 @@
+<!-- DIM Weight Calculator - USPS, UPS and FedEx Billable Weight - FreeToolsPedia. Original clean-room code. Runs in your browser; nothing is uploaded. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  h3 { font-size: 17px; margin: 18px 0 6px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .controls label, .controls3 label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select, .controls3 input, .controls3 select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus, .controls3 input:focus, .controls3 select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.secondary:hover { background: #eaf7ee; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-weight: 600; color: #14532d; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .plat { border: 1.5px solid #dce5dc; border-radius: 12px; padding: 16px; background: #fff; }
+  .plat.best { border-color: #14532d; background: #f2faf4; box-shadow: 0 1px 6px rgba(20,83,45,.15); }
+  .plat h3 { margin-top: 0; }
+  .big { font-size: 26px; font-weight: 800; color: #14532d; line-height: 1.2; }
+  .badge { display: inline-block; background: #14532d; color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid #dce5dc; padding: 8px 10px; text-align: left; }
+  th { background: #eaf7ee; color: #14532d; }
+  td.num, th.num { text-align: right; }
+  .lines { font-size: 14px; margin: 10px 0; }
+  .lines div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dotted #dce5dc; }
+  details { margin: 12px 0; }
+  summary { font-weight: 700; color: #14532d; cursor: pointer; padding: 6px 0; }
+  @media (max-width: 700px) { h1 { font-size: 23px; } .controls, .controls3, .grid3 { grid-template-columns: 1fr; } }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<div class="wrap">
+<p class="sub">A big light box is billed for its size, not its weight. Enter your box once and see the <strong>billable weight on USPS, UPS and FedEx</strong> side by side - with the <strong>2026 divisor 139</strong> (USPS changed from 166 on July 12, 2026, so old calculators are wrong) - plus a <strong>box-shrink saver</strong> that shows what a smaller box saves. Free, no sign-up. Rules checked on <strong>December 13, 2026</strong>.</p>
+<div class="privacy"><strong>Private by design:</strong> your box sizes are calculated in your browser and never uploaded. No account and no limit.</div>
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">1</span>Your packed box</h2>
+  <div class="controls3">
+    <div><label for="len">Length (inches)</label><input type="number" id="len" min="0" step="0.1" value="18"></div>
+    <div><label for="wid">Width (inches)</label><input type="number" id="wid" min="0" step="0.1" value="14"></div>
+    <div><label for="hei">Height (inches)</label><input type="number" id="hei" min="0" step="0.1" value="10"></div>
+    <div><label for="actual">Actual weight (lb)</label><input type="number" id="actual" min="0" step="0.1" value="5"></div>
+    <div><label for="qty">Number of boxes</label><input type="number" id="qty" min="1" step="1" value="1"></div>
+    <div><label for="ratePerLb">Your rate per lb ($, optional)</label><input type="number" id="ratePerLb" min="0" step="0.01" value="0"></div>
+  </div>
+  <div class="controls">
+    <div><label for="shape">Box shape</label>
+      <select id="shape"><option value="rect">Rectangular box</option><option value="nonrect">Nonrectangular (USPS x 0.785)</option></select></div>
+    <div><label for="customDivisor">Custom / contract divisor (optional)</label><input type="number" id="customDivisor" min="0" step="1" value="0"></div>
+  </div>
+  <p class="note">Measure the outside of the packed box at its longest points, bulges included. Every fraction of an inch rounds up: 12.1 inches counts as 13. Add your rate per pound and the saver will estimate the money saved, not just the pounds.</p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">2</span>Billable weight by carrier</h2>
+  <div id="carrierTable"></div>
+  <div class="result" id="verdict"></div>
+  <p class="status" id="status" aria-live="polite"></p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">3</span>Box-shrink saver</h2>
+  <p>What if the box were smaller on every side? Same contents, same actual weight - only the air is removed.</p>
+  <div id="saverTable"></div>
+  <div class="result" id="saverVerdict"></div>
+</div>
+<div class="card">
+  <h2 style="margin-top:0">Common box sizes at divisor 139</h2>
+  <table>
+    <tr><th>Box (inches)</th><th class="num">Cubic inches</th><th class="num">DIM weight (lb)</th><th>USPS</th></tr>
+    <tr><td>12 x 9 x 6</td><td class="num">648</td><td class="num">5</td><td>Actual weight (under 1,728)</td></tr>
+    <tr><td>12 x 12 x 12</td><td class="num">1,728</td><td class="num">13</td><td>Actual weight (not over 1,728)</td></tr>
+    <tr><td>16 x 12 x 8</td><td class="num">1,536</td><td class="num">12</td><td>Actual weight (under 1,728)</td></tr>
+    <tr><td>18 x 14 x 10</td><td class="num">2,520</td><td class="num">19</td><td>DIM weight applies</td></tr>
+    <tr><td>24 x 18 x 12</td><td class="num">5,184</td><td class="num">38</td><td>DIM weight applies</td></tr>
+  </table>
+  <p class="note">DIM weight = cubic inches / 139, rounded up. UPS and FedEx apply DIM weight at any box size; USPS only above 1,728 cubic inches. Official sources, checked December 13, 2026:
+  <a href="https://about.usps.com/postal-bulletin/2026/pb22705/html/updt_001.htm" rel="nofollow noopener" target="_blank">USPS Postal Bulletin (divisor 139 from July 12, 2026)</a>,
+  <a href="https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight" rel="nofollow noopener" target="_blank">UPS dimensions and weight</a>,
+  <a href="https://www.fedex.com/en-ca/resources-tools/dimensional-weight.html" rel="nofollow noopener" target="_blank">FedEx dimensional weight</a>.</p>
+</div>
+<h2>How DIM weight is calculated</h2>
+<p>Round each side of the packed box up to the next whole inch, multiply length x width x height, divide by the carrier's divisor and round up to the next pound. That is the dimensional weight. Round the scale weight up too, then compare: the greater number is the billable weight, and your shipping rate is looked up by that number and the zone.</p>
+<p>Worked example: an 18 x 14 x 10 inch box that weighs 5 lb. The cube is 2,520 cubic inches. At divisor 139 that is 18.1, rounded up to a 19 lb DIM weight - so UPS Daily Rates, FedEx and USPS all bill it as 19 lb, nearly four times the scale weight. At the old USPS divisor of 166 it would have been 16 lb, which is why the July 12, 2026 USPS change raised prices on bulky light parcels. Shrink the same box by 2 inches a side to 16 x 12 x 8 and the cube falls to 1,536: DIM weight 12 lb on UPS and FedEx, and USPS drops back to the actual 5 lb because the box is no longer over 1,728 cubic inches. That one smaller box is the whole point of the saver above.</p>
+<div class="warn"><strong>Estimate only:</strong> billable weight is not a price quote. Zone, service level, fuel surcharges, additional-handling and oversize fees, minimum billable weights on very large boxes and your negotiated contract divisor can all change the final charge. Confirm on the carrier's own rate tool before buying the label.</div>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>What is dimensional (DIM) weight?</strong><br>DIM weight is the weight a carrier charges for the space your box takes up: length x width x height in inches, divided by a divisor, rounded up to the next pound. The carrier bills the greater of the actual scale weight and the DIM weight - that greater number is the billable weight your rate is based on.</p>
+  <p><strong>What divisor do USPS, UPS and FedEx use in 2026?</strong><br>139 for FedEx, for UPS Daily Rates, and for USPS since July 12, 2026, when USPS changed its divisor from 166 to 139. UPS Retail Rates (counter / no account) still divide by 166. Rules checked on December 13, 2026 against the carriers' own pages. Negotiated contract rates can use a different divisor.</p>
+  <p><strong>When does USPS apply DIM weight?</strong><br>Only when the parcel is over 1 cubic foot - more than 1,728 cubic inches - on Priority Mail Express, Priority Mail, USPS Ground Advantage and Parcel Select. Each side is rounded up to the next whole inch first, the cube is divided by 139 and rounded up, and a DIM weight over 70 lb pays the 70 lb price. A box at or under 1,728 cubic inches is billed on actual weight, which is why shrinking under that line can save a lot.</p>
+  <p><strong>How do I lower my billable weight?</strong><br>Use the smallest box that protects the item. Every inch you cut lowers the cube, and the saver above shows the billable weight if each side were 1, 2 or 3 inches smaller. The biggest wins are getting a USPS parcel to 1,728 cubic inches or under, and getting DIM weight at or below the actual weight so you pay for weight, not air.</p>
+  <p><strong>Why was my shipping charge higher than the scale weight?</strong><br>Because the box was light for its size, so DIM weight beat actual weight. Carriers also round every fraction of an inch up (a 12.1 inch side counts as 13) and round the weight up to the next pound, and bulging sides are measured at their longest point. Measure the packed box, not the product, and include padding.</p>
+  <p><strong>Is this a shipping quote?</strong><br>No. It calculates billable weight only, using published US domestic rules checked on December 13, 2026. The price also depends on zone, service, fuel and other surcharges, oversize rules and your contract. Confirm with the carrier's own rate tool before you buy the label.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> this calculator needs JavaScript because your box sizes are worked out in your browser and never uploaded. Enable JavaScript, then enter your box dimensions and weight. The formula is length x width x height in inches, divided by 139, rounded up; carriers bill the greater of that and the actual weight.</p></noscript>
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - compare Etsy, Amazon and eBay fees and find your target price.</p>
+  <p><a href="https://www.freetoolspedia.com/p/dim-weight-calculator.html">DIM Weight Calculator</a> - USPS, UPS and FedEx billable weight plus a box-shrink saver.</p>
+  <p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB, 200 KB or 500 KB for forms.</p>
+  <p><a href="https://www.freetoolspedia.com/p/image-compressor.html">Image Compressor</a> - compress, resize and convert JPG, PNG and WebP in batches, or shrink a photo to 100 KB.</p>
+  <p><a href="https://www.freetoolspedia.com/p/ai-background-remover.html">AI Background Remover</a> - remove a photo background at full size, free.</p>
+  <p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+</div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /*PURE-START*/
+  function ceilSide(n) { return Math.max(1, Math.ceil(n)); }
+  function carrierResult(divisor, l, w, h, actualLb, opts) {
+    opts = opts || {};
+    var cl = ceilSide(l), cw = ceilSide(w), ch = ceilSide(h);
+    var cube = cl * cw * ch;
+    var adjCube = opts.nonrect ? cube * 0.785 : cube;
+    var actualCeil = Math.max(1, Math.ceil(actualLb));
+    var applies = opts.usps ? adjCube > 1728 : true;
+    var dim = Math.ceil(adjCube / divisor);
+    var dimBilled = opts.usps ? Math.min(dim, 70) : dim;
+    var billable = applies ? Math.max(actualCeil, dimBilled) : actualCeil;
+    return { sides: [cl, cw, ch], cube: cube, adjCube: adjCube, divisor: divisor,
+             dim: dim, applies: applies, actualCeil: actualCeil, billable: billable,
+             pricedOn: (applies && dimBilled > actualCeil) ? 'DIM weight' : 'Actual weight' };
+  }
+  function shrinkRows(l, w, h, actualLb, nonrect) {
+    var rows = [];
+    [0, 1, 2, 3].forEach(function (cut) {
+      var nl = Math.max(1, ceilSide(l) - cut), nw = Math.max(1, ceilSide(w) - cut), nh = Math.max(1, ceilSide(h) - cut);
+      rows.push({ cut: cut, dims: [nl, nw, nh],
+        usps: carrierResult(139, nl, nw, nh, actualLb, { usps: true, nonrect: nonrect }),
+        std: carrierResult(139, nl, nw, nh, actualLb, { nonrect: nonrect }) });
+    });
+    return rows;
+  }
+  /*PURE-END*/
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function render() {
+    var l = num('len'), w = num('wid'), h = num('hei'), actual = num('actual');
+    var qty = Math.max(1, Math.round(num('qty') || 1));
+    var rate = num('ratePerLb'), custom = num('customDivisor');
+    var nonrect = $('shape').value === 'nonrect';
+    if (!l || !w || !h || !actual) {
+      $('status').textContent = 'Enter the box length, width, height and actual weight to see billable weight.';
+      $('carrierTable').innerHTML = ''; $('saverTable').innerHTML = '';
+      $('verdict').textContent = ''; $('saverVerdict').textContent = '';
+      return;
+    }
+    $('status').textContent = '';
+    var carriers = [
+      ['USPS Priority / Ground Advantage (139, over 1,728 cu in)', carrierResult(139, l, w, h, actual, { usps: true, nonrect: nonrect })],
+      ['UPS Daily Rates (139)', carrierResult(139, l, w, h, actual, { nonrect: nonrect })],
+      ['UPS Retail Rates (166)', carrierResult(166, l, w, h, actual, { nonrect: nonrect })],
+      ['FedEx (139)', carrierResult(139, l, w, h, actual, { nonrect: nonrect })]
+    ];
+    if (custom > 0) carriers.push(['Custom divisor ' + custom, carrierResult(custom, l, w, h, actual, { nonrect: nonrect })]);
+    var first = carriers[0][1];
+    var html = '<p class="note">Billed size ' + first.sides.join(' x ') + ' inches = ' + first.cube.toLocaleString('en-US') + ' cubic inches' +
+      (nonrect ? ' (USPS nonrectangular adjustment: ' + Math.round(first.adjCube).toLocaleString('en-US') + ')' : '') +
+      '. Actual weight rounds up to ' + first.actualCeil + ' lb.</p>';
+    html += '<table><tr><th>Carrier</th><th class="num">DIM weight</th><th class="num">Billable / box</th><th class="num">Total (' + qty + ')</th><th>Priced on</th></tr>';
+    var lowest = null;
+    carriers.forEach(function (c) {
+      var r = c[1];
+      if (lowest === null || r.billable < lowest) lowest = r.billable;
+      html += '<tr><td>' + c[0] + '</td><td class="num">' + (r.applies ? r.dim + ' lb' : 'Not applied') +
+        '</td><td class="num"><strong>' + r.billable + ' lb</strong></td><td class="num">' + (r.billable * qty) +
+        ' lb</td><td>' + r.pricedOn + '</td></tr>';
+    });
+    html += '</table>';
+    $('carrierTable').innerHTML = html;
+    var usps = carriers[0][1];
+    $('verdict').textContent = usps.applies
+      ? 'This box is over 1,728 cubic inches, so DIM weight applies everywhere. Lowest billable weight: ' + lowest + ' lb per box.'
+      : 'Good news: at ' + usps.cube.toLocaleString('en-US') + ' cubic inches this box is not over the USPS 1,728 limit, so USPS bills the actual ' + usps.actualCeil + ' lb. UPS and FedEx still apply DIM weight at any size.';
+    var rows = shrinkRows(l, w, h, actual, nonrect);
+    var base = rows[0];
+    var sh = '<table><tr><th>Box</th><th class="num">Cubic inches</th><th class="num">USPS billable</th><th class="num">UPS Daily / FedEx billable</th><th class="num">Saved vs now</th></tr>';
+    rows.forEach(function (row) {
+      var savedStd = base.std.billable - row.std.billable;
+      var savedUsps = base.usps.billable - row.usps.billable;
+      var label = row.cut === 0 ? row.dims.join(' x ') + ' (now)' : row.dims.join(' x ') + ' (-' + row.cut + ' in/side)';
+      var saved = row.cut === 0 ? '-' : ('USPS ' + savedUsps + ' lb, UPS/FedEx ' + savedStd + ' lb' +
+        (rate > 0 ? ' (about $' + (Math.max(savedUsps, savedStd) * rate * qty).toFixed(2) + ' at your rate)' : ''));
+      sh += '<tr><td>' + label + '</td><td class="num">' + row.std.cube.toLocaleString('en-US') +
+        '</td><td class="num">' + row.usps.billable + ' lb</td><td class="num">' + row.std.billable +
+        ' lb</td><td class="num">' + saved + '</td></tr>';
+    });
+    sh += '</table>';
+    $('saverTable').innerHTML = sh;
+    var bestRow = rows[rows.length - 1];
+    var escapeNote = '';
+    if (base.usps.applies) {
+      var esc = null;
+      rows.forEach(function (row) { if (!row.usps.applies && esc === null) esc = row; });
+      escapeNote = esc ? ' Cutting ' + esc.cut + ' inch(es) per side also gets you under the USPS 1,728 cubic inch limit, so USPS falls back to actual weight.'
+                       : ' Even 3 inches smaller per side stays over the USPS 1,728 cubic inch limit - a much smaller box is needed for that jump.';
+    }
+    $('saverVerdict').textContent = 'Shrinking 3 inches per side takes UPS Daily / FedEx billable weight from ' +
+      base.std.billable + ' lb to ' + bestRow.std.billable + ' lb per box.' + escapeNote +
+      ' Only shrink as far as your padding and protection allow.';
+  }
+  ['len','wid','hei','actual','qty','ratePerLb','customDivisor','shape']
+    .forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  render();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is dimensional (DIM) weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DIM weight is the weight a carrier charges for the space your box takes up: length x width x height in inches, divided by a divisor, rounded up to the next pound. The carrier bills the greater of the actual scale weight and the DIM weight - that greater number is the billable weight your rate is based on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What divisor do USPS, UPS and FedEx use in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "139 for FedEx, for UPS Daily Rates, and for USPS since July 12, 2026, when USPS changed its divisor from 166 to 139. UPS Retail Rates (counter / no account) still divide by 166. Rules checked on December 13, 2026 against the carriers' own pages. Negotiated contract rates can use a different divisor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does USPS apply DIM weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only when the parcel is over 1 cubic foot - more than 1,728 cubic inches - on Priority Mail Express, Priority Mail, USPS Ground Advantage and Parcel Select. Each side is rounded up to the next whole inch first, the cube is divided by 139 and rounded up, and a DIM weight over 70 lb pays the 70 lb price. A box at or under 1,728 cubic inches is billed on actual weight, which is why shrinking under that line can save a lot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I lower my billable weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the smallest box that protects the item. Every inch you cut lowers the cube, and the saver above shows the billable weight if each side were 1, 2 or 3 inches smaller. The biggest wins are getting a USPS parcel to 1,728 cubic inches or under, and getting DIM weight at or below the actual weight so you pay for weight, not air."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why was my shipping charge higher than the scale weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the box was light for its size, so DIM weight beat actual weight. Carriers also round every fraction of an inch up (a 12.1 inch side counts as 13) and round the weight up to the next pound, and bulging sides are measured at their longest point. Measure the packed box, not the product, and include padding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a shipping quote?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It calculates billable weight only, using published US domestic rules checked on December 13, 2026. The price also depends on zone, service, fuel and other surcharges, oversize rules and your contract. Confirm with the carrier's own rate tool before you buy the label."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DIM Weight Calculator",
+  "url": "https://www.freetoolspedia.com/p/dim-weight-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Calculate dimensional and billable weight for USPS, UPS and FedEx with the 2026 divisor 139, compare carriers and see how a smaller box saves pounds. Free, no sign-up."
+}
+</script>

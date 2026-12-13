@@ -1,0 +1,345 @@
+<!-- Childcare vs Working Calculator - FreeToolsPedia. Slug: childcare-vs-working-calculator. 2026 FSA/credit figures checked Dec 13, 2026 (IRS). Simplified estimate, not tax advice. All math in browser. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 16px; margin: 14px 0; color: #14532d; }
+  .result .big { font-size: 30px; font-weight: 800; line-height: 1.2; }
+  .result.bad { background: #fff8e6; border-color: #f0d48a; color: #5c4700; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #dce5dc; }
+  th { color: #14532d; }
+  td.num, th.num { text-align: right; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  @media (max-width: 640px) { .controls { grid-template-columns: 1fr; } .result .big { font-size: 25px; } }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<div class="wrap">
+
+<p class="sub">Is it worth working after childcare costs? This <strong>childcare vs working calculator</strong> takes the pay from one job, subtracts taxes, daycare, commuting and other work costs, adds back the 2026 Dependent Care FSA and Child and Dependent Care Credit savings, and shows the one number that matters: <strong>what the job really adds each month, and your effective hourly rate</strong>. Free, no sign-up, and your numbers never leave your browser.</p>
+<div class="privacy"><strong>Just the numbers:</strong> families make this choice for many reasons - money, career, health coverage, time at home, and what feels right. This page does not judge any of them. It only makes the money part clear, including a part-time comparison, so you can weigh it alongside everything else.</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">1</span>The job and its costs</h2>
+  <div class="controls">
+    <div>
+      <label for="gross">Gross pay from this job ($/year, before tax)</label>
+      <input type="number" id="gross" min="0" step="100" value="55000">
+    </div>
+    <div>
+      <label for="taxRate">Tax on this pay (%)</label>
+      <input type="number" id="taxRate" min="0" max="60" step="0.5" value="25">
+      <p class="note">One simple rate for federal + state + Social Security/Medicare on this job pay. Many second incomes land near 20-30%. Not sure? Try 25%, then try 20% and 30% to see the range.</p>
+    </div>
+    <div>
+      <label for="hours">Hours worked per week</label>
+      <input type="number" id="hours" min="1" max="80" step="1" value="40">
+    </div>
+    <div>
+      <label for="weeks">Weeks worked per year</label>
+      <input type="number" id="weeks" min="1" max="52" step="1" value="50">
+    </div>
+    <div>
+      <label for="childcare">Childcare for this job ($/month)</label>
+      <input type="number" id="childcare" min="0" step="10" value="1400">
+      <p class="note">Only the extra care you pay for because of this job - daycare, after-school care, a sitter for work hours.</p>
+    </div>
+    <div>
+      <label for="commute">Commute and parking ($/month)</label>
+      <input type="number" id="commute" min="0" step="10" value="200">
+    </div>
+    <div>
+      <label for="otherCosts">Other work costs ($/month)</label>
+      <input type="number" id="otherCosts" min="0" step="10" value="100">
+      <p class="note">Work clothes, lunches, extra convenience food, cleaning help - whatever this job adds.</p>
+    </div>
+    <div>
+      <label for="benefits">Value of job benefits ($/month)</label>
+      <input type="number" id="benefits" min="0" step="10" value="0">
+      <p class="note">Employer health coverage you would otherwise buy, retirement match, paid leave value. Leave 0 if you only want cash.</p>
+    </div>
+    <div>
+      <label for="lostBenefits">Credits or benefits this income could reduce ($/year)</label>
+      <input type="number" id="lostBenefits" min="0" step="50" value="0">
+      <p class="note">For example a smaller Earned Income Credit, SNAP or a childcare subsidy. Enter your best estimate, or 0 - this page does not guess it for you.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">2</span>Childcare tax breaks (2026, simplified)</h2>
+  <div class="controls">
+    <div>
+      <label for="children">Children in paid care (under 13)</label>
+      <select id="children">
+        <option value="1" selected>1 child</option>
+        <option value="2">2 or more children</option>
+      </select>
+    </div>
+    <div>
+      <label for="filing">Tax filing status</label>
+      <select id="filing">
+        <option value="joint" selected>Married filing jointly</option>
+        <option value="other">Single / head of household / other</option>
+      </select>
+    </div>
+    <div>
+      <label for="otherIncome">Other household income ($/year)</label>
+      <input type="number" id="otherIncome" min="0" step="100" value="70000">
+      <p class="note">A partner pay and other income. Used only to estimate the care credit percentage.</p>
+    </div>
+    <div>
+      <label for="fsa">Dependent Care FSA you would use ($/year)</label>
+      <input type="number" id="fsa" min="0" max="7500" step="50" value="0">
+      <p class="note">2026 limit $7,500 per household if your employer offers it and has adopted the new limit. FSA dollars skip income and payroll tax, but they reduce the expenses left for the credit - the calculator handles that. Try 0 and 7500 to compare.</p>
+    </div>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+  <div id="breakdown"></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">3</span>Compare part-time</h2>
+  <div class="controls">
+    <div>
+      <label for="ptHours">Part-time hours per week</label>
+      <input type="number" id="ptHours" min="0" max="60" step="1" value="24">
+    </div>
+    <div>
+      <label for="ptChildcare">Part-time childcare ($/month)</label>
+      <input type="number" id="ptChildcare" min="0" step="10" value="900">
+      <p class="note">Part-time care is often not priced by the hour, so enter the real quote. Pay is scaled by hours; commute and other costs scale too, benefits and FSA stay as entered - adjust above if part-time changes them.</p>
+    </div>
+  </div>
+  <div id="ptResult"></div>
+</div>
+
+<h2>How this calculator works</h2>
+<p>It starts with gross pay, subtracts tax at the single rate you entered (FSA dollars are taken out before tax, so they save tax at that rate), then subtracts a year of childcare, commuting and other work costs. It adds the Child and Dependent Care Credit and the value of job benefits, and subtracts any credits or benefits you said this income could reduce. What is left is the <strong>net gain from working</strong>. Divide by hours worked and you get the <strong>effective hourly rate</strong> - the honest answer to "what am I really earning per hour after daycare?"</p>
+<p><strong>2026 tax break figures (checked December 13, 2026, against IRS guidance):</strong> the Dependent Care FSA limit is $7,500 per household ($3,750 if married filing separately). The Child and Dependent Care Credit is 20% to 50% of up to $3,000 of care costs for one child or $6,000 for two or more, so up to $1,500 or $3,000 - the percentage is highest at lower incomes and 35% for many middle-income families. FSA money reduces the expenses counted for the credit dollar for dollar, so a full $7,500 FSA usually leaves no credit; which one wins depends on your tax rate and income, which is why you can try both above. See the <a href="https://www.irs.gov/credits-deductions/individuals/child-and-dependent-care-credit-information" rel="noopener">IRS Child and Dependent Care Credit page</a> for the official rules.</p>
+
+<h2>The break-even point, and what the numbers leave out</h2>
+<p>The result shows your <strong>break-even childcare price</strong>: the monthly childcare cost at which this job would add exactly $0 in cash. If your real quote is well under it, the job adds money even after daycare; if it is over it, the job costs money this year - which some families still choose for career, coverage or future pay reasons, and some do not. Either way, childcare usually gets cheaper as children reach school age, while pay often rises, so a tight year now is not always a tight year later. Try the part-time comparison too: fewer hours sometimes keep most of the net gain if part-time care is much cheaper.</p>
+<p>Money is only part of the decision. This page cannot price time with your children, rest, career growth, retirement savings beyond what you entered, Social Security credits, job security, or how you feel about each option. Those count just as much - the calculator is here so the money part is at least clear.</p>
+
+<div class="warn"><strong>Honest limits:</strong> this is a simplified planning estimate, not tax advice. It uses one flat tax rate instead of real brackets, assumes the care credit can be used in full (it is non-refundable, so it cannot exceed your federal income tax), and does not model state credits, subsidies, the Earned Income Credit or benefit phase-outs beyond what you enter yourself. Check your FSA plan limit with your employer, and confirm tax figures with the IRS or a tax professional before filing.</div>
+<div class="privacy"><strong>Private by design:</strong> your pay and childcare numbers are calculated in this browser tab only. Nothing is uploaded, stored or sent anywhere, and there is no sign-up.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>Is it worth working with childcare costs?</strong><br>Compare what the job really adds, not the salary. Subtract taxes, childcare, commuting and other work costs from gross pay, add back FSA and care credit savings, and divide by hours worked. If the effective hourly rate and monthly net gain work for your family - alongside career, coverage and time at home - then it is worth it for you. There is no single right answer.</p>
+  <p><strong>What is an effective hourly rate after daycare?</strong><br>It is your net gain from working for a year, divided by the hours you work that year. A $55,000 job can come out near $11 an hour after tax, $1,400 a month of childcare and commuting - or much higher with cheaper care, an FSA, or valuable benefits. This calculator works it out from your numbers.</p>
+  <p><strong>Dependent Care FSA or Child and Dependent Care Credit - which is better in 2026?</strong><br>It depends. The FSA lets up to $7,500 skip income and payroll tax, saving your tax rate on every dollar. The credit pays 20% to 50% of up to $3,000 (one child) or $6,000 (two or more) of costs, but FSA money reduces those expenses first. Enter an FSA amount above, then try 0, and keep whichever gives the higher net gain.</p>
+  <p><strong>What if my salary just covers daycare?</strong><br>Look at the break-even childcare price and the effective hourly rate, and try the part-time comparison. Even a small cash gain can come with health coverage, retirement match and future raises; even a cash loss can be a deliberate short-term choice. The numbers inform the decision - they do not make it.</p>
+  <p><strong>Does this calculator include the Earned Income Credit or SNAP?</strong><br>Not automatically, because they depend on your full household situation. If extra income would reduce a credit or benefit, enter your estimate in the "credits or benefits this income could reduce" box and it will be subtracted. Our SNAP Benefits Calculator can help estimate that part.</p>
+  <p><strong>Are my numbers uploaded anywhere?</strong><br>No. Everything is calculated in your browser tab. Closing the tab removes your numbers, and there is no account or sign-up.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> the calculator needs JavaScript because your numbers are worked out privately in your browser. As a rough check by hand: take-home pay, minus childcare, minus commuting and other work costs, plus FSA and care credit savings, divided by hours worked, gives your effective hourly rate.</p></noscript>
+
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://www.freetoolspedia.com/p/snap-benefits-calculator.html">SNAP Benefits Calculator</a> - estimate monthly food stamps with USDA 2026-27 figures.</p>
+  <p><a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split your pay into needs, wants and savings.</p>
+  <p><a href="https://www.freetoolspedia.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - compare your weekly grocery spending with the USDA benchmark.</p>
+  <p><a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - find how much to save for 3 to 6 months of expenses.</p>
+  <p><a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator with Withdrawals</a> - see how long your savings last while you take money out each month.</p>
+  <p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://www.freetoolspedia.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate your monthly mortgage payment and total cost.</p>
+  <p><a href="https://www.freetoolspedia.com/p/52-week-savings-challenge-calculator.html">52-Week Savings Challenge Calculator 2027</a> - save $1,378 in a year, one week at a time.</p>
+  <p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB, 200 KB or 500 KB for forms.</p>
+  <p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+  <p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+</div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /*PURE-START*/
+  function creditRate(agi, joint) {
+    agi = Math.max(0, agi || 0);
+    if (agi <= 15000) return 50;
+    var rate = 50 - Math.ceil((agi - 15000) / 2000);
+    if (rate < 35) rate = 35;
+    var threshold = joint ? 150000 : 75000;
+    var step = joint ? 4000 : 2000;
+    if (agi > threshold) {
+      rate = 35 - Math.ceil((agi - threshold) / step);
+      if (rate < 20) rate = 20;
+    }
+    return rate;
+  }
+  function childcareEstimate(o) {
+    var gross = Math.max(0, o.gross || 0);
+    var taxRate = Math.max(0, Math.min(60, o.taxRate || 0)) / 100;
+    var childcareYear = Math.max(0, o.childcare || 0) * 12;
+    var fsa = Math.max(0, Math.min(7500, o.fsa || 0, childcareYear, gross));
+    var tax = (gross - fsa) * taxRate;
+    var takeHome = gross - tax;
+    var expenseCap = (o.children >= 2 ? 6000 : 3000);
+    var creditExpenses = Math.max(0, Math.min(childcareYear, expenseCap) - fsa);
+    var agi = Math.max(0, o.otherIncome || 0) + gross - fsa;
+    var rate = creditRate(agi, !!o.joint);
+    var credit = creditExpenses * rate / 100;
+    var commuteYear = Math.max(0, o.commute || 0) * 12;
+    var otherYear = Math.max(0, o.otherCosts || 0) * 12;
+    var benefitsYear = Math.max(0, o.benefits || 0) * 12;
+    var lost = Math.max(0, o.lostBenefits || 0);
+    var netYear = takeHome - childcareYear - commuteYear - otherYear + credit + benefitsYear - lost;
+    var hoursYear = Math.max(0, o.hours || 0) * Math.max(0, o.weeks || 0);
+    var effectiveHourly = hoursYear > 0 ? netYear / hoursYear : 0;
+    var breakEvenChildcareMonthly = (takeHome - commuteYear - otherYear + credit + benefitsYear - lost) / 12;
+    return { gross: gross, fsa: fsa, fsaSaving: fsa * taxRate, tax: tax, takeHome: takeHome,
+      childcareYear: childcareYear, credit: credit, creditRate: rate, creditExpenses: creditExpenses,
+      agi: agi, commuteYear: commuteYear, otherYear: otherYear, benefitsYear: benefitsYear, lost: lost,
+      netYear: netYear, netMonth: netYear / 12, hoursYear: hoursYear, effectiveHourly: effectiveHourly,
+      breakEvenChildcareMonthly: breakEvenChildcareMonthly };
+  }
+  /*PURE-END*/
+  function money(n) {
+    var sign = n < 0 ? '-' : '';
+    return sign + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+  }
+  function money2(n) {
+    var sign = n < 0 ? '-' : '';
+    return sign + '$' + Math.abs(n).toFixed(2);
+  }
+  function readInputs() {
+    return {
+      gross: parseFloat($('gross').value) || 0,
+      taxRate: parseFloat($('taxRate').value) || 0,
+      hours: parseFloat($('hours').value) || 0,
+      weeks: parseFloat($('weeks').value) || 0,
+      childcare: parseFloat($('childcare').value) || 0,
+      commute: parseFloat($('commute').value) || 0,
+      otherCosts: parseFloat($('otherCosts').value) || 0,
+      benefits: parseFloat($('benefits').value) || 0,
+      lostBenefits: parseFloat($('lostBenefits').value) || 0,
+      children: parseFloat($('children').value) || 1,
+      joint: $('filing').value === 'joint',
+      otherIncome: parseFloat($('otherIncome').value) || 0,
+      fsa: parseFloat($('fsa').value) || 0
+    };
+  }
+  function render() {
+    var o = readInputs();
+    var r = childcareEstimate(o);
+    var box = $('result');
+    box.className = 'result' + (r.netYear < 0 ? ' bad' : '');
+    box.innerHTML = 'What this job really adds<div class="big">' + money(r.netMonth) + ' a month</div>' +
+      money(r.netYear) + ' a year - an effective ' + money2(r.effectiveHourly) + ' per hour worked (' +
+      Math.round(r.hoursYear).toLocaleString('en-US') + ' hours a year). ' +
+      (r.netYear >= 0
+        ? 'Break-even childcare for this job is about ' + money(r.breakEvenChildcareMonthly) + ' a month; you entered ' + money(o.childcare) + '.'
+        : 'At these numbers the job costs money in cash terms this year. Break-even childcare would be about ' + money(r.breakEvenChildcareMonthly) + ' a month; you entered ' + money(o.childcare) + '. Families still weigh career, coverage and future pay alongside this.');
+    var rows = [
+      ['Gross pay', money(r.gross)],
+      ['Minus tax at ' + o.taxRate + '%' + (r.fsa > 0 ? ' (after ' + money(r.fsa) + ' FSA, saving about ' + money(r.fsaSaving) + ' tax)' : ''), '-' + money(r.tax)],
+      ['Take-home pay', money(r.takeHome)],
+      ['Minus childcare (' + money(o.childcare) + ' x 12)', '-' + money(r.childcareYear)],
+      ['Minus commute and parking', '-' + money(r.commuteYear)],
+      ['Minus other work costs', '-' + money(r.otherYear)],
+      ['Plus Child and Dependent Care Credit (' + r.creditRate + '% of ' + money(r.creditExpenses) + ')', '+' + money(r.credit)],
+      ['Plus value of job benefits', '+' + money(r.benefitsYear)],
+      ['Minus credits or benefits reduced', '-' + money(r.lost)],
+      ['Net gain from working, per year', money(r.netYear)],
+      ['Net gain per month', money(r.netMonth)],
+      ['Effective hourly rate', money2(r.effectiveHourly)]
+    ];
+    var html = '<table><tr><th>Step</th><th class="num">Per year</th></tr>';
+    rows.forEach(function (row) { html += '<tr><td>' + row[0] + '</td><td class="num">' + row[1] + '</td></tr>'; });
+    html += '</table><p class="note">Credit percentage estimated from household income of about ' + money(r.agi) + '. The credit is non-refundable and FSA money reduces credit expenses - simplified, see honest limits below.</p>';
+    $('breakdown').innerHTML = html;
+    var ptHours = parseFloat($('ptHours').value) || 0;
+    var ptChildcare = parseFloat($('ptChildcare').value) || 0;
+    if (ptHours > 0 && o.hours > 0) {
+      var scale = ptHours / o.hours;
+      var pt = readInputs();
+      pt.gross = o.gross * scale;
+      pt.hours = ptHours;
+      pt.childcare = ptChildcare;
+      pt.commute = o.commute * scale;
+      pt.otherCosts = o.otherCosts * scale;
+      var rp = childcareEstimate(pt);
+      $('ptResult').innerHTML = '<table><tr><th>Option</th><th class="num">Net per month</th><th class="num">Net per year</th><th class="num">Effective hourly</th></tr>' +
+        '<tr><td>As entered (' + o.hours + ' hrs/week, childcare ' + money(o.childcare) + '/month)</td><td class="num">' + money(r.netMonth) + '</td><td class="num">' + money(r.netYear) + '</td><td class="num">' + money2(r.effectiveHourly) + '</td></tr>' +
+        '<tr><td>Part-time (' + ptHours + ' hrs/week, childcare ' + money(ptChildcare) + '/month)</td><td class="num">' + money(rp.netMonth) + '</td><td class="num">' + money(rp.netYear) + '</td><td class="num">' + money2(rp.effectiveHourly) + '</td></tr></table>' +
+        '<p class="note">Part-time pay, commute and other costs are scaled by hours. If part-time changes benefits, FSA access or your tax rate, adjust those inputs above and compare again.</p>';
+    } else {
+      $('ptResult').innerHTML = '<p class="note">Enter part-time hours to compare.</p>';
+    }
+  }
+  ['gross','taxRate','hours','weeks','childcare','commute','otherCosts','benefits','lostBenefits','children','filing','otherIncome','fsa','ptHours','ptChildcare'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  render();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it worth working with childcare costs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Compare what the job really adds, not the salary. Subtract taxes, childcare, commuting and other work costs from gross pay, add back FSA and care credit savings, and divide by hours worked. If the effective hourly rate and monthly net gain work for your family - alongside career, coverage and time at home - then it is worth it for you." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an effective hourly rate after daycare?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is your net gain from working for a year, divided by the hours you work that year. A $55,000 job can come out near $11 an hour after tax, $1,400 a month of childcare and commuting - or much higher with cheaper care, an FSA, or valuable benefits." }
+    },
+    {
+      "@type": "Question",
+      "name": "Dependent Care FSA or Child and Dependent Care Credit - which is better in 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends. The FSA lets up to $7,500 skip income and payroll tax, saving your tax rate on every dollar. The credit pays 20% to 50% of up to $3,000 (one child) or $6,000 (two or more) of costs, but FSA money reduces those expenses first." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my salary just covers daycare?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Look at the break-even childcare price and the effective hourly rate, and try the part-time comparison. Even a small cash gain can come with health coverage, retirement match and future raises; even a cash loss can be a deliberate short-term choice." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include the Earned Income Credit or SNAP?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not automatically, because they depend on your full household situation. If extra income would reduce a credit or benefit, enter your estimate in the credits or benefits reduced box and it will be subtracted." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my numbers uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Everything is calculated in your browser tab. Closing the tab removes your numbers, and there is no account or sign-up." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Childcare vs Working Calculator",
+  "url": "https://www.freetoolspedia.com/p/childcare-vs-working-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free childcare vs working calculator: what a job really adds after daycare, commute and taxes, with effective hourly rate, break-even childcare, 2026 FSA and care credit, and a part-time comparison. No sign-up."
+}
+</script>

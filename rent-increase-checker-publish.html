@@ -1,0 +1,397 @@
+<!-- Rent Increase Checker - FreeToolsPedia. Original clean-room code. General information only, not legal advice. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select, .controls textarea { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; font-family: inherit; }
+  .controls input:focus, .controls select:focus, .controls textarea:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.secondary:hover { background: #eaf7ee; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  .hidden { display: none; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; color: #14532d; }
+  .result.bad { background: #fdecec; border-color: #f3b8b8; color: #7a1414; }
+  .result.mid { background: #fff8e6; border-color: #f0d48a; color: #6b5200; }
+  .verdict { font-size: 20px; font-weight: 800; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid #dce5dc; padding: 8px 10px; text-align: left; }
+  th { background: #eaf7ee; color: #14532d; }
+  @media (max-width: 640px) { h1 { font-size: 23px; } .controls { grid-template-columns: 1fr; } }
+</style>
+<div class="wrap">
+<p class="sub">Is your rent increase legal? Check it against the <strong>California, Oregon and Washington rent caps for 2026-2027</strong>, see the earliest legal start date from the notice period, and generate a tenant reply letter or landlord notice letter - free, no sign-up, and your numbers never leave your browser.</p>
+<div class="warn"><strong>Not legal advice:</strong> this checker is general information based on official state sources checked on 13 December 2026. Exemptions, city rent-control ordinances (for example New York City and San Francisco), your lease, and subsidized-housing rules can change the answer. For a real dispute, check the official source linked below or talk to a local tenant legal aid office or attorney.</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">1</span>Your rent increase</h2>
+  <div class="controls">
+    <div>
+      <label for="state">State</label>
+      <select id="state">
+        <option value="CA">California</option>
+        <option value="OR">Oregon</option>
+        <option value="WA">Washington</option>
+        <option value="OTHER">Another state (general guidance)</option>
+      </select>
+    </div>
+    <div id="regionWrap">
+      <label for="region">California area (for the CPI cap)</label>
+      <select id="region">
+        <option value="la">Los Angeles / Orange County</option>
+        <option value="sf">San Francisco area (Alameda, Contra Costa, Marin, San Francisco, San Mateo)</option>
+        <option value="sd">San Diego County</option>
+        <option value="riv">Riverside / San Bernardino</option>
+        <option value="other">All other California counties</option>
+      </select>
+    </div>
+    <div>
+      <label for="currentRent">Lowest monthly rent charged in the last 12 months ($)</label>
+      <input type="number" id="currentRent" min="0" step="1" value="2000">
+    </div>
+    <div>
+      <label for="newRent">Proposed new monthly rent ($)</label>
+      <input type="number" id="newRent" min="0" step="1" value="2150">
+    </div>
+    <div>
+      <label for="noticeDate">Date notice was / will be given</label>
+      <input type="date" id="noticeDate">
+    </div>
+    <div>
+      <label for="effectiveDate">Date the increase starts</label>
+      <input type="date" id="effectiveDate">
+    </div>
+    <div>
+      <label for="covered">Is the home covered by the state cap?</label>
+      <select id="covered">
+        <option value="unsure">Not sure (most older rentals are covered)</option>
+        <option value="yes">Yes, covered</option>
+        <option value="no">No / exempt (for example built in the last 15 years)</option>
+      </select>
+    </div>
+    <div>
+      <label for="months">Months the tenant has lived there</label>
+      <input type="number" id="months" min="0" step="1" value="24">
+    </div>
+  </div>
+  <label style="display:block;margin:10px 0" id="mailWrap"><input type="checkbox" id="byMail"> California notice sent by mail within California (adds 5 days)</label>
+  <button type="button" class="btn" id="checkBtn">Check this increase</button>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="result hidden" id="result" aria-live="polite"></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">2</span>Letter generator</h2>
+  <div class="controls">
+    <div>
+      <label for="letterType">Letter type</label>
+      <select id="letterType">
+        <option value="tenant">Tenant reply to landlord</option>
+        <option value="landlord">Landlord rent increase notice</option>
+      </select>
+    </div>
+    <div>
+      <label for="yourName">Your name</label>
+      <input type="text" id="yourName" placeholder="Your full name">
+    </div>
+    <div>
+      <label for="otherName">Other party name</label>
+      <input type="text" id="otherName" placeholder="Landlord or tenant name">
+    </div>
+    <div>
+      <label for="address">Rental address</label>
+      <input type="text" id="address" placeholder="Street, unit, city, state ZIP">
+    </div>
+  </div>
+  <div class="controls" style="grid-template-columns:1fr;margin-top:14px">
+    <div>
+      <label for="letter">Your letter (edit before sending)</label>
+      <textarea id="letter" rows="14"></textarea>
+    </div>
+  </div>
+  <button type="button" class="btn" id="letterBtn">Generate letter</button>
+  <button type="button" class="btn secondary" id="copyBtn">Copy letter</button>
+  <button type="button" class="btn secondary" id="downloadBtn">Download .txt</button>
+  <p class="note">A generated letter is a starting template, not legal advice. Check your state and city delivery rules (some states require a specific statutory form, for example Washington) and keep proof of delivery.</p>
+</div>
+
+<h2>Rent caps and notice rules used by this checker (checked 13 December 2026)</h2>
+<table>
+  <tr><th>State</th><th>Cap</th><th>Notice</th><th>Official source</th></tr>
+  <tr><td>California</td><td>5% plus regional cost-of-living change, max 10%, in any 12 months (Tenant Protection Act). For increases starting 1 Aug 2026 - 31 Jul 2027: Los Angeles area 8.7%, San Francisco area 8.8%, San Diego 8.2%, Riverside area 8.1%, all other counties 8.6%. Prior year (1 Aug 2025 - 31 Jul 2026): 8.0%, 6.3%, 8.8%, 7.5%, 7.7%.</td><td>30 days written notice if the increase is 10% or less over 12 months; 90 days if more than 10%; add 5 days if mailed within California.</td><td><a href="https://oag.ca.gov/rentcaps" rel="nofollow">California Attorney General - Limits on Rent Increases</a></td></tr>
+  <tr><td>Oregon</td><td>Lesser of 10% or 7% plus CPI: 9.5% for increases in 2026, 10% in 2027. No increase in the first year of a tenancy, and only once in 12 months. Manufactured-home parks with more than 30 spaces have a separate 6% cap for 2026.</td><td>At least 90 days written notice.</td><td><a href="https://apps.oregon.gov/oregon-newsroom/OR/DAS/Posts/Post/2026-Rent-Stabilization-Percentages" rel="nofollow">Oregon DAS - 2026 Rent Stabilization Percentages</a></td></tr>
+  <tr><td>Washington</td><td>7% plus CPI or 10%, whichever is less: 9.683% for 2026, 10% for 2027. No increase in the first 12 months of a tenancy.</td><td>At least 90 days written notice on the state form.</td><td><a href="https://www.atg.wa.gov/landlord-tenant" rel="nofollow">Washington Attorney General - Landlord-Tenant</a></td></tr>
+  <tr><td>Other states</td><td>No verified statewide cap in this checker. Some cities have rent control (for example New York City) and some states limit increases for certain housing - this tool does not claim to cover them.</td><td>General guidance only: your lease and state/city law control. Notice periods commonly run 30 to 60 days for month-to-month tenancies, and longer in some places, but they vary - verify before relying on a date.</td><td>Your state legislature / attorney general tenant page</td></tr>
+</table>
+<p>Exemptions matter: in California and Oregon, homes whose first certificate of occupancy was issued less than 15 years before the notice are generally exempt from the state cap, and other exemptions exist (certain single-family homes and condos in California, regulated affordable housing, and more). City ordinances can be stricter than the state cap - the lower limit usually protects the tenant.</p>
+
+<h2>How much can a landlord raise rent in California?</h2>
+<p>For most California rentals covered by the Tenant Protection Act, the increase over any 12 months cannot exceed 5% plus the regional cost-of-living change, and never more than 10%, measured from the lowest rent charged in the prior 12 months. For an increase starting between 1 August 2026 and 31 July 2027 that works out to 8.1% to 8.8% depending on the county area - on $2,000 rent in Los Angeles, the maximum new rent is $2,174. The landlord must also give at least 30 days written notice (90 days if the increase is over 10%, which mainly affects exempt homes).</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>How much can my landlord raise my rent?</strong><br>It depends on the state and whether your home is covered. California caps most increases at 5% plus inflation, max 10% (8.1-8.8% for increases starting Aug 2026-Jul 2027). Oregon caps 2026 increases at 9.5% and Washington at 9.683%. Many other states have no statewide cap, but your lease, city rent control and notice law still apply.</p>
+  <p><strong>How many days notice for a rent increase?</strong><br>California: at least 30 days, or 90 days if the increase is more than 10% over 12 months (add 5 days if mailed within California). Oregon and Washington: at least 90 days. Other states vary - 30 to 60 days is common for month-to-month tenancies, so check your lease and state law.</p>
+  <p><strong>What if the increase is over the cap?</strong><br>Do not just ignore it. Reply in writing before the start date, cite the cap and your calculation, keep paying the lawful rent, and keep copies of everything. Use the tenant letter above as a starting point, and get free help from local legal aid or your city rent board if the landlord insists. This page is general information, not legal advice.</p>
+  <p><strong>Does the cap apply to my home?</strong><br>Often not if the building is less than 15 years old, and other exemptions exist in each state. City rent stabilization can also apply instead of or in addition to the state cap. If you are not sure, choose "Not sure" above and verify with the official source for your state.</p>
+  <p><strong>Can rent go up during a fixed-term lease?</strong><br>Generally no, unless your lease itself allows an increase during the term. Caps and notice rules mainly govern increases at renewal or in month-to-month tenancies. Read your lease first.</p>
+  <p><strong>Is this rent increase checker free and private?</strong><br>Yes. It runs entirely in your browser - no sign-up, and your rent, names and address are never uploaded.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> this checker needs JavaScript to calculate in your browser. The rules in short: California caps most increases at 5% plus inflation, max 10% (8.1-8.8% for increases starting Aug 2026-Jul 2027), with 30 days notice (90 if over 10%). Oregon: 9.5% cap in 2026, 90 days notice. Washington: 9.683% cap in 2026, 90 days notice. This is general information, not legal advice.</p></noscript>
+
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://www.freetoolspedia.com/p/us-passport-photo-maker.html">US Passport Photo Maker</a> - free 2x2 passport and DS-160 600x600 photo with a pass/fail checker.</p>
+  <p><a href="https://www.freetoolspedia.com/p/no-tax-on-tips-calculator.html">No Tax on Tips Calculator</a> - estimate the new tips and overtime deduction and check if you qualify.</p>
+  <p><a href="https://www.freetoolspedia.com/p/side-hustle-tax-calculator.html">Side Hustle Tax Calculator</a> - how much of your 1099 income to set aside for taxes each quarter.</p>
+  <p><a href="https://www.freetoolspedia.com/p/medical-bill-calculator.html">Medical Bill Calculator</a> - deductible, coinsurance and out-of-pocket cost before a procedure.</p>
+  <p><a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a> - estimate your Student Aid Index and Pell Grant.</p>
+  <p><a href="https://www.freetoolspedia.com/p/snap-benefits-calculator.html">SNAP Benefits Calculator</a> - estimate monthly food stamp benefits by household and state.</p>
+  <p><a href="https://www.freetoolspedia.com/p/childcare-vs-working-calculator.html">Childcare vs Working Calculator</a> - is a second income worth it after daycare costs?</p>
+  <p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - compare Etsy, Amazon and eBay fees and find your target price.</p>
+  <p><a href="https://www.freetoolspedia.com/p/dim-weight-calculator.html">DIM Weight Calculator</a> - dimensional and billable weight for USPS, UPS and FedEx.</p>
+  <p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB, 200 KB or 500 KB for forms.</p>
+  <p><a href="https://www.freetoolspedia.com/p/compress-pdf.html">Compress PDF</a> - shrink a PDF to 100 KB, 200 KB, 500 KB or 1 MB, free with no upload.</p>
+  <p><a href="https://www.freetoolspedia.com/p/image-converter.html">Image Converter and Resizer</a> - convert JPG, PNG and WebP in batches and resize to exact pixels.</p>
+  <p><a href="https://www.freetoolspedia.com/p/merge-split-rotate-pdf.html">Merge, Split and Rotate PDF</a> - combine PDFs, extract pages or fix sideways pages, with no upload.</p>
+  <p><a href="https://www.freetoolspedia.com/p/image-compressor.html">Image Compressor</a> - compress, resize and convert JPG, PNG and WebP in batches, or shrink a photo to 100 KB.</p>
+  <p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/ai-image-generator.html">AI Image Generator</a> - create images from text, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/ai-background-remover.html">AI Background Remover</a> - remove a photo background at full size, free.</p>
+  <p><a href="https://www.freetoolspedia.com/p/speech-to-text.html">Speech to Text</a> - turn your voice or an audio file into text in your browser.</p>
+  <p><a href="https://www.freetoolspedia.com/p/ai-caption-generator.html">AI Caption Generator</a> - captions and hashtags for your posts in seconds.</p>
+  <p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://www.freetoolspedia.com/p/password-generator.html">Password Generator</a> - create a strong random password in one click.</p>
+  <p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+</div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /*PURE-START*/
+  var CA_CAPS = {
+    '2025': { la: 8.0, sf: 6.3, sd: 8.8, riv: 7.5, other: 7.7 },
+    '2026': { la: 8.7, sf: 8.8, sd: 8.2, riv: 8.1, other: 8.6 }
+  };
+  function capFor(state, region, effectiveISO) {
+    if (!effectiveISO) return null;
+    var d = new Date(effectiveISO + 'T00:00:00Z');
+    if (isNaN(d)) return null;
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+    if (state === 'CA') {
+      var period = (y === 2025 && m >= 8) || (y === 2026 && m <= 7) ? '2025' :
+        (y === 2026 && m >= 8) || (y === 2027 && m <= 7) ? '2026' : null;
+      return period ? CA_CAPS[period][region] : null;
+    }
+    if (state === 'OR') return y === 2026 ? 9.5 : y === 2027 ? 10 : null;
+    if (state === 'WA') return y === 2026 ? 9.683 : y === 2027 ? 10 : null;
+    return null;
+  }
+  function noticeDaysFor(state, pctIncrease, byMail) {
+    if (state === 'CA') return (pctIncrease > 10 ? 90 : 30) + (byMail ? 5 : 0);
+    if (state === 'OR' || state === 'WA') return 90;
+    return null;
+  }
+  function addDaysISO(iso, days) {
+    var d = new Date(iso + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function daysBetween(aISO, bISO) {
+    return Math.round((new Date(bISO + 'T00:00:00Z') - new Date(aISO + 'T00:00:00Z')) / 86400000);
+  }
+  function money(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function evaluateRent(o) {
+    var increase = o.newRent - o.currentRent;
+    var pct = o.currentRent > 0 ? increase / o.currentRent * 100 : 0;
+    var cap = capFor(o.state, o.region, o.effectiveDate);
+    var noticeDays = noticeDaysFor(o.state, pct, o.byMail);
+    var earliest = (o.noticeDate && noticeDays !== null) ? addDaysISO(o.noticeDate, noticeDays) : null;
+    var noticeGiven = (o.noticeDate && o.effectiveDate) ? daysBetween(o.noticeDate, o.effectiveDate) : null;
+    var noticeOk = (noticeDays === null || noticeGiven === null) ? null : noticeGiven >= noticeDays;
+    var maxRent = cap === null ? null : o.currentRent * (1 + cap / 100);
+    var capOk = null;
+    if (cap !== null && o.covered !== 'no') capOk = pct <= cap + 0.0001;
+    var firstYearBlock = (o.state === 'OR' || o.state === 'WA') && o.months < 12 && increase > 0;
+    var verdict, reasons = [];
+    if (increase <= 0) { verdict = 'pass'; reasons.push('This is not an increase, so no cap or notice issue.'); }
+    else if (firstYearBlock) { verdict = 'fail'; reasons.push('No rent increase is allowed in the first 12 months of the tenancy in ' + (o.state === 'OR' ? 'Oregon' : 'Washington') + '.'); }
+    else if (capOk === false) { verdict = 'fail'; reasons.push('The increase is over the state cap for a covered home.'); }
+    else if (noticeOk === false) { verdict = 'fail'; reasons.push('The notice period is too short for that start date.'); }
+    else if (o.state === 'OTHER' || cap === null || o.covered === 'no' || o.covered === 'unsure') {
+      verdict = 'warn';
+      if (o.state === 'OTHER') reasons.push('No verified statewide cap for this state in this checker - check your lease and city/state law.');
+      else if (o.covered === 'no') reasons.push('You marked the home exempt, so the state cap may not apply - notice rules and city law still can.');
+      else if (cap === null) reasons.push('No published cap figure in this checker for that start date - check the official source.');
+      else reasons.push('Within the cap if the home is covered - confirm coverage and any stricter city limit.');
+    } else { verdict = 'pass'; reasons.push('Within the state cap and the notice period looks long enough.'); }
+    if (cap !== null) reasons.push('State cap for this start date: ' + cap + '% - maximum rent on ' + money(o.currentRent) + ' is ' + money(maxRent) + '.');
+    if (noticeDays !== null) reasons.push('Notice required: at least ' + noticeDays + ' days' + (earliest ? ' - earliest legal start from your notice date is ' + earliest + '.' : '.'));
+    else reasons.push('Notice: general guidance only - commonly 30 to 60 days for month-to-month, but your lease and state/city law control.');
+    return { increase: increase, pct: pct, cap: cap, maxRent: maxRent, noticeDays: noticeDays,
+      earliest: earliest, noticeGiven: noticeGiven, noticeOk: noticeOk, capOk: capOk,
+      firstYearBlock: firstYearBlock, verdict: verdict, reasons: reasons };
+  }
+  /*PURE-END*/
+  function todayISO(offsetDays) {
+    var d = new Date();
+    d.setDate(d.getDate() + (offsetDays || 0));
+    return d.toISOString().slice(0, 10);
+  }
+  function readInputs() {
+    return {
+      state: $('state').value, region: $('region').value,
+      currentRent: parseFloat($('currentRent').value) || 0,
+      newRent: parseFloat($('newRent').value) || 0,
+      noticeDate: $('noticeDate').value, effectiveDate: $('effectiveDate').value,
+      covered: $('covered').value, months: parseFloat($('months').value) || 0,
+      byMail: $('byMail').checked
+    };
+  }
+  var lastResult = null, lastInputs = null;
+  function check() {
+    var o = readInputs();
+    var status = $('status');
+    if (o.currentRent <= 0 || o.newRent <= 0) { status.textContent = 'Enter both rent amounts.'; status.className = 'status error'; return null; }
+    if (!o.noticeDate || !o.effectiveDate) { status.textContent = 'Enter the notice date and the increase start date.'; status.className = 'status error'; return null; }
+    status.textContent = ''; status.className = 'status';
+    var r = evaluateRent(o);
+    lastResult = r; lastInputs = o;
+    var box = $('result');
+    box.className = 'result' + (r.verdict === 'fail' ? ' bad' : r.verdict === 'warn' ? ' mid' : '');
+    var head = r.verdict === 'fail' ? 'FAIL - this increase looks over the limit or short on notice' :
+      r.verdict === 'warn' ? 'CHECK - cannot fully pass this without confirming coverage and local law' :
+      'PASS - within the cap and notice period on these facts';
+    box.innerHTML = '';
+    var v = document.createElement('div'); v.className = 'verdict'; v.textContent = head; box.appendChild(v);
+    var p = document.createElement('p');
+    p.textContent = 'Increase: ' + money(r.increase) + ' per month (' + r.pct.toFixed(2) + '%), from ' + money(o.currentRent) + ' to ' + money(o.newRent) + ' - ' + money(r.increase * 12) + ' more per year.';
+    box.appendChild(p);
+    r.reasons.forEach(function (reason) {
+      var rp = document.createElement('p'); rp.textContent = reason; box.appendChild(rp);
+    });
+    var note = document.createElement('p');
+    note.textContent = 'General information only, not legal advice. Exemptions and stricter city rent control can change this result.';
+    box.appendChild(note);
+    return r;
+  }
+  function stateName(code) {
+    return { CA: 'California', OR: 'Oregon', WA: 'Washington' }[code] || 'my state';
+  }
+  function makeLetter() {
+    var r = check();
+    if (!r) return;
+    var o = lastInputs;
+    var type = $('letterType').value;
+    var your = $('yourName').value || '[Your name]';
+    var other = $('otherName').value || (type === 'tenant' ? '[Landlord name]' : '[Tenant name]');
+    var addr = $('address').value || '[Rental address]';
+    var capLine = r.cap !== null
+      ? 'The ' + stateName(o.state) + ' cap for an increase starting ' + o.effectiveDate + ' is ' + r.cap + '%, so on a current rent of ' + money(o.currentRent) + ' the maximum is ' + money(r.maxRent) + ' per month.'
+      : 'Please confirm the legal basis and notice period for this increase under state and city law.';
+    var noticeLine = r.noticeDays !== null
+      ? 'The required notice period is at least ' + r.noticeDays + ' days' + (r.earliest ? ', so from a notice date of ' + o.noticeDate + ' the earliest start date is ' + r.earliest : '') + '.'
+      : 'Please confirm that the notice period required by our lease and state/city law has been met.';
+    var lines;
+    if (type === 'tenant') {
+      lines = [
+        todayISO(0), '', 'Dear ' + other + ',', '',
+        'I am writing about the proposed rent increase for ' + addr + ', from ' + money(o.currentRent) + ' to ' + money(o.newRent) + ' per month (' + r.pct.toFixed(2) + '%) starting ' + o.effectiveDate + '.',
+        '', capLine, noticeLine, '',
+        r.verdict === 'fail'
+          ? 'Based on this, the proposed increase appears to exceed what is allowed and/or the notice appears too short. Please withdraw or correct the notice to a lawful amount and start date. I will continue paying the lawful rent on time.'
+          : 'Please confirm in writing that this increase complies with the applicable state cap, any city rent-control ordinance, and the notice requirements, so we both have it on record.',
+        '', 'Thank you for your attention. Please reply in writing.', '', 'Sincerely,', your
+      ];
+    } else {
+      lines = [
+        todayISO(0), '', 'Dear ' + other + ',', '',
+        'This letter is notice of a rent increase for ' + addr + '. Your monthly rent will change from ' + money(o.currentRent) + ' to ' + money(o.newRent) + ' (' + r.pct.toFixed(2) + '%) effective ' + o.effectiveDate + '. All other lease terms remain unchanged.',
+        '', capLine, noticeLine, '',
+        'Please contact me in writing if you believe this notice does not comply with applicable law, or if you have questions about the new amount.',
+        '', 'Sincerely,', your
+      ];
+    }
+    $('letter').value = lines.join('\n');
+    $('status').textContent = 'Letter generated - edit it, check delivery rules for your state/city, and keep proof of delivery.';
+    $('status').className = 'status';
+  }
+  function syncState() {
+    var isCA = $('state').value === 'CA';
+    $('regionWrap').className = isCA ? '' : 'hidden';
+    $('mailWrap').className = isCA ? '' : 'hidden';
+    if (isCA) $('mailWrap').style.display = 'block'; else $('mailWrap').style.display = 'none';
+  }
+  $('noticeDate').value = todayISO(0);
+  $('effectiveDate').value = todayISO(60);
+  $('state').addEventListener('change', syncState);
+  $('checkBtn').addEventListener('click', check);
+  ['state', 'region', 'currentRent', 'newRent', 'noticeDate', 'effectiveDate', 'covered', 'months', 'byMail'].forEach(function (id) {
+    $(id).addEventListener('change', function () { if (lastResult) check(); });
+  });
+  $('letterBtn').addEventListener('click', makeLetter);
+  $('copyBtn').addEventListener('click', function () {
+    if (!$('letter').value) makeLetter();
+    $('letter').select();
+    if (navigator.clipboard) navigator.clipboard.writeText($('letter').value);
+    $('status').textContent = 'Letter copied.';
+  });
+  $('downloadBtn').addEventListener('click', function () {
+    if (!$('letter').value) makeLetter();
+    var blob = new Blob([$('letter').value], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'rent-increase-letter.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  });
+  syncState();
+  check();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How much can my landlord raise my rent?", "acceptedAnswer": {"@type": "Answer", "text": "California caps most increases at 5% plus inflation, max 10% (8.1-8.8% for increases starting Aug 2026-Jul 2027). Oregon caps 2026 increases at 9.5% and Washington at 9.683%. Many other states have no statewide cap, but your lease, city rent control and notice law still apply."}},
+    {"@type": "Question", "name": "How many days notice for a rent increase?", "acceptedAnswer": {"@type": "Answer", "text": "California: at least 30 days, or 90 days if the increase is more than 10% over 12 months (add 5 days if mailed within California). Oregon and Washington: at least 90 days. Other states vary - 30 to 60 days is common for month-to-month tenancies."}},
+    {"@type": "Question", "name": "What if the increase is over the cap?", "acceptedAnswer": {"@type": "Answer", "text": "Reply in writing before the start date, cite the cap and your calculation, keep paying the lawful rent, and keep copies. Get free help from local legal aid or your city rent board if the landlord insists. This page is general information, not legal advice."}},
+    {"@type": "Question", "name": "Does the rent cap apply to my home?", "acceptedAnswer": {"@type": "Answer", "text": "Often not if the building is less than 15 years old, and other exemptions exist. City rent stabilization can also apply. Verify with the official source for your state."}},
+    {"@type": "Question", "name": "Can rent go up during a fixed-term lease?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no, unless your lease itself allows an increase during the term. Caps and notice rules mainly govern increases at renewal or in month-to-month tenancies."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rent Increase Checker",
+  "url": "https://www.freetoolspedia.com/p/rent-increase-checker.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free rent increase checker for California, Oregon and Washington caps 2026-2027, with notice dates and a tenant/landlord letter generator. General information, not legal advice."
+}
+</script>

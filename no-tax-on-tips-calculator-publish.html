@@ -1,0 +1,297 @@
+<!-- No Tax on Tips and Overtime Calculator - FreeToolsPedia. Original clean-room code. Runs in the browser; numbers are never uploaded. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  h3 { font-size: 17px; margin: 20px 0 6px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 16px; margin: 16px 0; color: #14532d; }
+  .result .big { font-size: 26px; font-weight: 800; line-height: 1.3; }
+  .result table { width: 100%; border-collapse: collapse; margin: 10px 0; color: #1c2b1c; }
+  .result td { padding: 6px 4px; border-bottom: 1px solid #cfe3d2; }
+  .result td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .flag { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 10px; padding: 10px 12px; margin: 10px 0; color: #5c4700; }
+  table.plain { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  table.plain th, table.plain td { border: 1px solid #dce5dc; padding: 8px; text-align: left; }
+  table.plain th { background: #14532d; color: #fff; }
+  a { color: #14532d; }
+  @media (max-width: 640px) { h1 { font-size: 23px; } .controls { grid-template-columns: 1fr; } }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<div class="wrap">
+<p class="sub">Use this <strong>no tax on tips calculator</strong> to estimate your 2026 deduction and federal tax saved - and check the <strong>no tax on overtime</strong> rules at the same time. Deduct up to <strong>$25,000 of qualified tips</strong> and up to <strong>$12,500 of qualified overtime premium</strong> ($25,000 joint). Free, no sign-up, and your numbers never leave your browser.</p>
+<div class="privacy"><strong>Private by design:</strong> your income and tips are calculated on this page only. Nothing is uploaded, saved or sent anywhere.</div>
+<div class="card">
+  <h2 style="margin-top:0">Calculator and eligibility checker (tax year 2026)</h2>
+  <div class="controls">
+    <div><label for="filing">Filing status</label>
+      <select id="filing">
+        <option value="single" selected>Single</option>
+        <option value="mfj">Married filing jointly</option>
+        <option value="hoh">Head of household</option>
+        <option value="mfs">Married filing separately</option>
+      </select></div>
+    <div><label for="agi">Total income / AGI for 2026 ($) - include tips and overtime</label>
+      <input type="number" id="agi" min="0" step="100" value="55000"></div>
+    <div><label for="tips">Qualified tips for the year ($)</label>
+      <input type="number" id="tips" min="0" step="100" value="15000"></div>
+    <div><label for="occupation">Is your job on the IRS tipped occupations list?</label>
+      <select id="occupation">
+        <option value="yes" selected>Yes - for example server, bartender, salon worker, driver</option>
+        <option value="unsure">Not sure - I need to check the official list</option>
+        <option value="no">No - my job is not on the list</option>
+      </select></div>
+    <div><label for="tiptype">What kind of tips are they?</label>
+      <select id="tiptype">
+        <option value="voluntary" selected>Voluntary cash or card tips, including shared tips</option>
+        <option value="service">Mandatory service charges added to the bill</option>
+        <option value="mixed">A mix - I entered only the voluntary part above</option>
+      </select></div>
+    <div><label for="sstb">Specified service trade or business (SSTB)?</label>
+      <select id="sstb">
+        <option value="no" selected>No</option>
+        <option value="unsure">Not sure</option>
+        <option value="yes">Yes - I, or my employer, am in an SSTB</option>
+      </select></div>
+    <div><label for="otmode">Overtime: how do you want to enter it?</label>
+      <select id="otmode">
+        <option value="premium" selected>I know the qualified premium (W-2 box 12, code TT)</option>
+        <option value="hours">Work it out from overtime hours and my regular rate</option>
+      </select></div>
+    <div><label for="otpremium">Qualified overtime premium for the year ($)</label>
+      <input type="number" id="otpremium" min="0" step="100" value="3000"></div>
+    <div><label for="othours">Overtime hours in the year (hours mode)</label>
+      <input type="number" id="othours" min="0" step="1" value="200"></div>
+    <div><label for="otrate">Regular hourly rate ($) (hours mode)</label>
+      <input type="number" id="otrate" min="0" step="0.25" value="20"></div>
+    <div><label for="otmult">Overtime pay rate (hours mode)</label>
+      <select id="otmult">
+        <option value="1.5" selected>Time-and-a-half (1.5x)</option>
+        <option value="2">Double time (2x)</option>
+      </select></div>
+    <div><label for="ssn">Social Security number valid for employment?</label>
+      <select id="ssn">
+        <option value="yes" selected>Yes</option>
+        <option value="no">No</option>
+      </select></div>
+  </div>
+  <p class="note">Enter total income including your tips and overtime pay. For most people modified AGI is simply AGI; this tool treats your entry as both. Self-employed tip earners: the tips deduction also cannot exceed net income from that business, which this simplified tool does not check.</p>
+  <div class="result" id="result" aria-live="polite"></div>
+</div>
+<h2>How the deduction really works</h2>
+<p>"No tax on tips" and "no tax on overtime" are <strong>deductions, not exemptions</strong>, for tax years <strong>2025 through 2028</strong>. You still report every dollar of tips and overtime as income. Then, on <strong>Schedule 1-A</strong> of Form 1040, you subtract up to $25,000 of qualified tips and up to $12,500 of qualified overtime premium ($25,000 on a joint return) from taxable income - whether or not you itemize. A $10,000 deduction in the 12% bracket saves about $1,200, not $10,000.</p>
+<p>Only the <strong>premium part</strong> of overtime counts: the extra "half" in time-and-a-half that the Fair Labor Standards Act requires. If you earn $20 an hour and work 10 overtime hours at time-and-a-half, you are paid $300, but the qualified premium is 10 x $10 = $100. At <strong>double time</strong> you are paid $400, yet only that same required half - $100 - counts in this estimate; the rest is extra pay your employer chose, or state law required, not the federal premium. Social Security and Medicare tax still apply to tips and overtime, and your state may still tax them.</p>
+<h3>Worked example</h3>
+<p>A single server with $55,000 of total income including $15,000 of qualified tips and a $3,000 overtime premium (the defaults above): taxable income before the new deductions is $55,000 - $16,100 standard deduction = $38,900. After deducting $18,000 it is $20,900. Federal tax falls from about $4,420 to about $2,260 - a saving of about <strong>$2,160</strong>. Try your own numbers above.</p>
+<h2>Eligibility checklist</h2>
+<table class="plain">
+  <tr><th>Rule</th><th>Tips</th><th>Overtime</th></tr>
+  <tr><td>Maximum deduction</td><td>$25,000 per return</td><td>$12,500, or $25,000 joint</td></tr>
+  <tr><td>Phase-out</td><td colspan="2">Minus $100 for each full $1,000 of modified AGI over $150,000 ($300,000 joint)</td></tr>
+  <tr><td>What counts</td><td>Voluntary cash or charged tips in an IRS-listed tipped occupation; no mandatory service charges; no SSTB tips</td><td>FLSA-required premium only (the "half" in time-and-a-half)</td></tr>
+  <tr><td>2026 W-2</td><td>Box 12 code TP; occupation code in box 14b</td><td>Box 12 code TT</td></tr>
+  <tr><td>Other conditions</td><td colspan="2">SSN valid for employment; if married, file jointly; claim on Schedule 1-A; tax years 2025-2028</td></tr>
+</table>
+<div class="warn"><strong>Estimate only - not tax advice.</strong> Rules checked on December 13, 2026 against IRS sources below. This simplified estimate uses 2026 standard deductions ($16,100 single, $32,200 joint, $24,150 head of household) and ordinary-income brackets. It ignores credits, itemized deductions, the senior and car-loan deductions, capital gains, the self-employed net-income limit on tips, and state tax. Confirm your occupation on the official IRS list before claiming. Official sources: <a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers">IRS - tips and overtime deductions</a>, <a href="https://www.irs.gov/newsroom/schedule-1-a-additional-deductions-what-to-know-about-the-new-form">IRS - Schedule 1-A</a>, <a href="https://www.irs.gov/faqs/interest-dividends-other-types-of-income/tips">IRS - qualified tips FAQ</a>, <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill?product-updates=july-2024">IRS - 2026 brackets and standard deduction</a>.</div>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>How much is the no tax on tips deduction in 2026?</strong><br>Up to $25,000 of qualified tips per tax return for tax years 2025 through 2028, whether you take the standard deduction or itemize. It is a deduction from taxable income, not tax-free tips: you still report the tips, and Social Security and Medicare tax still apply.</p>
+  <p><strong>How much overtime can I deduct?</strong><br>Up to $12,500 of qualified overtime compensation, or $25,000 on a joint return. Only the premium part counts - the extra half in time-and-a-half that the Fair Labor Standards Act requires - not your whole overtime paycheck. At double time, only that required half counts in this estimate, not the full extra amount.</p>
+  <p><strong>Who qualifies for the tips deduction?</strong><br>Your tips must be voluntary cash or charged tips (including shared tips, not mandatory service charges) in an occupation the IRS lists as customarily and regularly receiving tips on or before December 31, 2024. You need a Social Security number valid for employment, married couples must file jointly, and tips received in a specified service trade or business do not qualify.</p>
+  <p><strong>What is the income limit?</strong><br>Each deduction is reduced by $100 for every full $1,000 of modified adjusted gross income over $150,000, or $300,000 on a joint return. So a single filer with $160,000 of modified AGI loses $1,000 from each deduction claimed.</p>
+  <p><strong>Where do I claim it, and what are W-2 codes TP and TT?</strong><br>Claim both deductions on Schedule 1-A of Form 1040. For 2026, your W-2 should show cash tips reported to your employer in box 12 with code TP, qualified overtime in box 12 with code TT, and your Treasury Tipped Occupation Code in box 14b.</p>
+  <p><strong>Does this calculator cover state tax?</strong><br>No. This is a simplified federal estimate for tax year 2026 using the standard deduction and ordinary-income brackets. It ignores credits, itemized deductions, capital gains rates and state tax, and it is not tax advice.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> the calculator needs JavaScript because your numbers are worked out in your browser and never uploaded. The rules in short: deduct up to $25,000 of qualified tips and $12,500 of overtime premium ($25,000 joint) on Schedule 1-A for 2025-2028, reduced by $100 per full $1,000 of modified AGI over $150,000 ($300,000 joint). Enable JavaScript to estimate your saving.</p></noscript>
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://www.freetoolspedia.com/p/side-hustle-tax-calculator.html">Side Hustle Tax Set-Aside Calculator</a> - how much to set aside for taxes on 1099 income, per $100.</p>
+  <p><a href="https://www.freetoolspedia.com/p/us-passport-photo-maker.html">US Passport Photo Maker</a> - make a 2x2 passport or visa photo with a pass/fail checker.</p>
+  <p><a href="https://www.freetoolspedia.com/p/rent-increase-checker.html">Rent Increase Checker</a> - check a rent increase against your state cap and notice rules.</p>
+  <p><a href="https://www.freetoolspedia.com/p/medical-bill-calculator.html">Medical Bill Calculator</a> - estimate what you pay after deductible, coinsurance and out-of-pocket max.</p>
+  <p><a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a> - estimate your Student Aid Index and Pell Grant.</p>
+  <p><a href="https://www.freetoolspedia.com/p/snap-benefits-calculator.html">SNAP Benefits Calculator</a> - estimate food stamp eligibility and monthly benefit by state.</p>
+  <p><a href="https://www.freetoolspedia.com/p/childcare-vs-working-calculator.html">Childcare vs Working Calculator</a> - compare daycare costs with a second income, after tax and credits.</p>
+  <p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - compare Etsy, Amazon and eBay fees and find your target price.</p>
+  <p><a href="https://www.freetoolspedia.com/p/dim-weight-calculator.html">DIM Weight Calculator</a> - billable weight for USPS, UPS and FedEx, and box-shrink savings.</p>
+  <p><a href="https://www.freetoolspedia.com/p/tip-calculator.html">Tip Calculator</a> - split a restaurant bill and tip in seconds.</p>
+  <p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://www.freetoolspedia.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate a monthly mortgage payment with taxes and insurance.</p>
+  <p><a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator</a> - see how savings grow with regular deposits.</p>
+  <p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB for forms.</p>
+  <p><a href="https://www.freetoolspedia.com/p/compress-pdf.html">Compress PDF</a> - shrink a PDF to 100 KB, 200 KB, 500 KB or 1 MB, with no upload.</p>
+  <p><a href="https://www.freetoolspedia.com/p/image-converter.html">Image Converter and Resizer</a> - convert JPG, PNG and WebP in batches and resize to exact pixels.</p>
+  <p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://www.freetoolspedia.com/p/password-generator.html">Password Generator</a> - create a strong random password in one click.</p>
+  <p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+  <p><a href="https://www.freetoolspedia.com/p/age-calculator.html">Age Calculator</a> - exact age in years, months and days.</p>
+</div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /*PURE-START*/
+  var STD = { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 };
+  var BRACKETS = {
+    single: [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],
+    mfs: [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[384350,0.35],[Infinity,0.37]],
+    mfj: [[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]],
+    hoh: [[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]]
+  };
+  function fedTax(taxable, filing) {
+    var tax = 0, prev = 0, bands = BRACKETS[filing] || BRACKETS.single;
+    taxable = Math.max(0, taxable);
+    for (var i = 0; i < bands.length; i++) {
+      if (taxable <= prev) break;
+      tax += (Math.min(taxable, bands[i][0]) - prev) * bands[i][1];
+      prev = bands[i][0];
+    }
+    return tax;
+  }
+  function phaseOut(magi, filing) {
+    var threshold = filing === 'mfj' ? 300000 : 150000;
+    if (magi <= threshold) return 0;
+    return Math.floor((magi - threshold) / 1000) * 100;
+  }
+  function overtimePremium(hours, rate) { return Math.max(0, hours) * Math.max(0, rate) * 0.5; }
+  function tipsOvertime(o) {
+    var eligible = o.filing !== 'mfs' && o.ssn === 'yes';
+    var tipsOk = eligible && o.occupation === 'yes' && o.tiptype !== 'service' && o.sstb !== 'yes';
+    var cut = phaseOut(o.agi, o.filing);
+    var tipsDed = tipsOk ? Math.max(0, Math.min(o.tips, 25000) - cut) : 0;
+    var otCap = o.filing === 'mfj' ? 25000 : 12500;
+    var otDed = eligible ? Math.max(0, Math.min(o.otPremium, otCap) - cut) : 0;
+    var total = tipsDed + otDed;
+    var taxableBefore = Math.max(0, o.agi - STD[o.filing]);
+    var taxableAfter = Math.max(0, taxableBefore - total);
+    var taxBefore = fedTax(taxableBefore, o.filing);
+    var taxAfter = fedTax(taxableAfter, o.filing);
+    return { tipsDed: tipsDed, otDed: otDed, total: total, cut: cut, otCap: otCap,
+      taxableBefore: taxableBefore, taxableAfter: taxableAfter,
+      taxBefore: taxBefore, taxAfter: taxAfter, saved: taxBefore - taxAfter,
+      eligible: eligible, tipsOk: tipsOk };
+  }
+  /*PURE-END*/
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+  function calc() {
+    var mode = $('otmode').value;
+    var premium = mode === 'hours' ? overtimePremium(num('othours'), num('otrate')) : num('otpremium');
+    var o = { filing: $('filing').value, agi: num('agi'), tips: num('tips'),
+      occupation: $('occupation').value, tiptype: $('tiptype').value, sstb: $('sstb').value,
+      ssn: $('ssn').value, otPremium: premium };
+    var r = tipsOvertime(o);
+    var flags = '';
+    if (o.filing === 'mfs') flags += '<div class="flag"><strong>Married filing separately:</strong> neither deduction can be claimed. Married couples must file jointly.</div>';
+    if (o.ssn !== 'yes') flags += '<div class="flag"><strong>SSN:</strong> a Social Security number valid for employment is required to claim either deduction.</div>';
+    if (o.occupation === 'no' && o.tips > 0) flags += '<div class="flag"><strong>Occupation:</strong> tips only qualify in an occupation on the official IRS list, so the tips deduction is shown as $0.</div>';
+    if (o.occupation === 'unsure' && o.tips > 0) flags += '<div class="flag"><strong>Check first:</strong> the tips deduction below assumes your job is on the official IRS tipped occupations list. Confirm before claiming.</div>';
+    if (o.tiptype === 'service' && o.tips > 0) flags += '<div class="flag"><strong>Service charges:</strong> mandatory service charges are not qualified tips, so the tips deduction is shown as $0.</div>';
+    if (o.sstb === 'yes' && o.tips > 0) flags += '<div class="flag"><strong>SSTB:</strong> tips received in a specified service trade or business do not qualify, so the tips deduction is shown as $0.</div>';
+    if (o.sstb === 'unsure' && o.tips > 0) flags += '<div class="flag"><strong>SSTB check:</strong> if you or your employer are in a specified service trade or business, the tips may not qualify.</div>';
+    if (mode === 'hours' && $('otmult').value === '2') flags += '<div class="flag"><strong>Double time:</strong> only the FLSA-required half (' + money(premium) + ') counts, not the full extra amount you were paid.</div>';
+    if (r.cut > 0) flags += '<div class="flag"><strong>Phase-out:</strong> your income is over the limit, so each deduction is reduced by ' + money(r.cut) + '.</div>';
+    $('result').innerHTML =
+      '<div class="big">Estimated federal tax saved: ' + money(r.saved) + '</div>' +
+      '<p>From a total deduction of <strong>' + money(r.total) + '</strong> on Schedule 1-A. That is about ' + money(r.saved / 12) + ' a month.</p>' +
+      '<table>' +
+      '<tr><td>Qualified overtime premium used</td><td>' + money(premium) + '</td></tr>' +
+      '<tr><td>Tips deduction (cap $25,000)</td><td>' + money(r.tipsDed) + '</td></tr>' +
+      '<tr><td>Overtime deduction (cap ' + money(r.otCap) + ')</td><td>' + money(r.otDed) + '</td></tr>' +
+      '<tr><td>Taxable income before / after</td><td>' + money(r.taxableBefore) + ' / ' + money(r.taxableAfter) + '</td></tr>' +
+      '<tr><td>Federal income tax before / after</td><td>' + money(r.taxBefore) + ' / ' + money(r.taxAfter) + '</td></tr>' +
+      '</table>' + flags +
+      '<p class="note">Social Security and Medicare tax still apply to tips and overtime, and state tax may still apply. Simplified 2026 federal estimate - not tax advice.</p>';
+  }
+  ['filing','agi','tips','occupation','tiptype','sstb','otmode','otpremium','othours','otrate','otmult','ssn'].forEach(function (id) {
+    $(id).addEventListener('input', calc); $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much is the no tax on tips deduction in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to $25,000 of qualified tips per tax return for tax years 2025 through 2028, whether you take the standard deduction or itemize. It is a deduction from taxable income, not tax-free tips: you still report the tips, and Social Security and Medicare tax still apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much overtime can I deduct?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to $12,500 of qualified overtime compensation, or $25,000 on a joint return. Only the premium part counts - the extra half in time-and-a-half that the Fair Labor Standards Act requires - not your whole overtime paycheck. At double time, only that required half counts in this estimate, not the full extra amount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who qualifies for the tips deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your tips must be voluntary cash or charged tips (including shared tips, not mandatory service charges) in an occupation the IRS lists as customarily and regularly receiving tips on or before December 31, 2024. You need a Social Security number valid for employment, married couples must file jointly, and tips received in a specified service trade or business do not qualify."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the income limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each deduction is reduced by $100 for every full $1,000 of modified adjusted gross income over $150,000, or $300,000 on a joint return. So a single filer with $160,000 of modified AGI loses $1,000 from each deduction claimed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I claim it, and what are W-2 codes TP and TT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claim both deductions on Schedule 1-A of Form 1040. For 2026, your W-2 should show cash tips reported to your employer in box 12 with code TP, qualified overtime in box 12 with code TT, and your Treasury Tipped Occupation Code in box 14b."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator cover state tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is a simplified federal estimate for tax year 2026 using the standard deduction and ordinary-income brackets. It ignores credits, itemized deductions, capital gains rates and state tax, and it is not tax advice."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "No Tax on Tips and Overtime Calculator",
+  "url": "https://www.freetoolspedia.com/p/no-tax-on-tips-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Estimate your 2026 no tax on tips and overtime deduction, eligibility and federal tax saved. Free, no sign-up, numbers stay in your browser."
+}
+</script>

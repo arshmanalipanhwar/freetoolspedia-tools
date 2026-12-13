@@ -1,0 +1,293 @@
+<!-- Side Hustle Tax Set-Aside Calculator - FreeToolsPedia. Original clean-room code. Runs in the browser; numbers are never uploaded. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  h3 { font-size: 17px; margin: 20px 0 6px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 16px; margin: 16px 0; color: #14532d; }
+  .result .big { font-size: 26px; font-weight: 800; line-height: 1.3; }
+  .result table { width: 100%; border-collapse: collapse; margin: 10px 0; color: #1c2b1c; }
+  .result td { padding: 6px 4px; border-bottom: 1px solid #cfe3d2; }
+  .result td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .flag { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 10px; padding: 10px 12px; margin: 10px 0; color: #5c4700; }
+  table.plain { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  table.plain th, table.plain td { border: 1px solid #dce5dc; padding: 8px; text-align: left; }
+  table.plain th { background: #14532d; color: #fff; }
+  a { color: #14532d; }
+  @media (max-width: 640px) { h1 { font-size: 23px; } .controls { grid-template-columns: 1fr; } }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<div class="wrap">
+<p class="sub"><strong>How much to set aside for taxes on 1099 income?</strong> This side hustle tax calculator gives you one number - and the amount to move to savings from <strong>every $100 of profit</strong> - for Uber, DoorDash, Etsy, freelance and other gig income, with or without a W-2 job. Free, no sign-up, and your numbers never leave your browser.</p>
+<div class="privacy"><strong>Private by design:</strong> your income is calculated on this page only. Nothing is uploaded, saved or sent anywhere.</div>
+<div class="card">
+  <h2 style="margin-top:0">Set-aside calculator (tax year 2026)</h2>
+  <div class="controls">
+    <div><label for="filing">Filing status</label>
+      <select id="filing">
+        <option value="single" selected>Single</option>
+        <option value="mfj">Married filing jointly</option>
+        <option value="hoh">Head of household</option>
+        <option value="mfs">Married filing separately</option>
+      </select></div>
+    <div><label for="w2">W-2 wages / other job income for 2026 ($)</label>
+      <input type="number" id="w2" min="0" step="500" value="40000"></div>
+    <div><label for="gross">Side hustle income before expenses ($)</label>
+      <input type="number" id="gross" min="0" step="100" value="15000"></div>
+    <div><label for="expenses">Business expenses, not counting mileage ($)</label>
+      <input type="number" id="expenses" min="0" step="100" value="2000"></div>
+    <div><label for="miles1">Business miles Jan 1 - Jun 30, 2026 (72.5 cents/mile)</label>
+      <input type="number" id="miles1" min="0" step="10" value="1000"></div>
+    <div><label for="miles2">Business miles Jul 1 - Dec 31, 2026 (76 cents/mile)</label>
+      <input type="number" id="miles2" min="0" step="10" value="1000"></div>
+    <div><label for="state">State income tax rate (%) - 0 if none</label>
+      <input type="number" id="state" min="0" max="15" step="0.1" value="5"></div>
+    <div><label for="qbi">20% qualified business income (QBI) deduction?</label>
+      <select id="qbi">
+        <option value="no" selected>Do not assume it (safer set-aside)</option>
+        <option value="yes">Assume I qualify for the full 20%</option>
+      </select></div>
+  </div>
+  <p class="note">Profit is income minus expenses and mileage. Enter W-2 wages so side profit stacks in the right tax bracket. State tax is a flat estimate on profit - your state may tax differently or not at all.</p>
+  <div class="result" id="result" aria-live="polite"></div>
+  <button type="button" class="btn" id="icsBtn">Download quarterly reminder calendar (.ics)</button>
+  <p class="note">2026 estimated tax due dates: April 15, June 15 and September 15, 2026, and January 15, 2027. The calendar file adds the next four due dates from today; always confirm dates with the IRS, as weekends and holidays can shift them.</p>
+</div>
+<h2>Why the set-aside is bigger than you expect</h2>
+<p>Nothing is withheld from 1099 and gig pay, so two taxes land at once. First, <strong>self-employment tax</strong>: 15.3% (12.4% Social Security plus 2.9% Medicare) on 92.35% of profit - about 14.1 cents of every profit dollar - once net earnings reach $400. For 2026 the Social Security part stops at $184,500 of combined wages and net earnings. Second, <strong>federal income tax</strong> on the profit, stacked on top of your W-2 wages at your marginal bracket, after deducting half of self-employment tax. State tax may add a third layer.</p>
+<p>That is why a flat "save 15%" rule leaves many gig workers short in April, while "save 30%" over-saves for someone with no other job and low profit. This tool works out your actual stack and turns it into a per-$100 habit: every time profit comes in, move that many dollars to a separate savings account the same day.</p>
+<h3>Worked example</h3>
+<p>Single, $40,000 W-2 wages, $15,000 side income, $2,000 expenses and 2,000 business miles (the defaults above): mileage is worth $1,485, so profit is $11,515. Self-employment tax is about $1,627 and the extra federal income tax about $1,284, plus about $576 at a 5% state rate - roughly <strong>$3,487 to set aside, about $30 of every $100 of profit</strong>, or about $872 per quarter.</p>
+<h2>Quarterly payments, in plain words</h2>
+<p>If you expect to owe <strong>$1,000 or more</strong> for the year after withholding, the IRS generally expects estimated payments during the year (Form 1040-ES), not one payment in April. For 2026 the due dates are <strong>April 15, June 15 and September 15, 2026, and January 15, 2027</strong>. Paying the smaller of 90% of this year's tax or 100% of last year's tax (110% if last year's AGI was over $150,000), in four timely parts, is the usual safe harbor against the underpayment penalty. Increasing W-2 withholding is an alternative some people find easier.</p>
+<div class="warn"><strong>Estimate only - not tax advice.</strong> Rules checked on December 13, 2026 against IRS sources below. Simplified 2026 federal estimate: standard deduction, ordinary-income brackets, self-employment tax with the $184,500 Social Security wage base, half of SE tax deducted, 2026 mileage at 72.5 cents (Jan-Jun) and 76 cents (Jul-Dec). It ignores credits, retirement and health-insurance deductions, local tax, loss rules and detailed QBI limits. Official sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS - self-employment tax</a>, <a href="https://www.irs.gov/faqs/estimated-tax">IRS - estimated tax due dates</a>, <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS - standard mileage rates</a>, <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill?product-updates=july-2024">IRS - 2026 brackets and standard deduction</a>.</div>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>How much should I set aside for taxes on 1099 income?</strong><br>It depends on your profit, your other income and your state. Self-employment tax alone is about 14.1% of profit (15.3% on 92.35% of profit), then federal income tax at your bracket stacks on top, plus state tax. Many people with a W-2 job end up near 25% to 30% of profit; use the calculator for your own number per $100.</p>
+  <p><strong>Do I owe tax if I never got a 1099?</strong><br>Yes. Side income is taxable whether or not a form arrives, and you generally owe self-employment tax once net earnings from self-employment reach $400 for the year. Report profit on Schedule C and self-employment tax on Schedule SE.</p>
+  <p><strong>How does the mileage deduction work in 2026?</strong><br>Business miles driven January 1 to June 30, 2026 count at 72.5 cents a mile, and miles from July 1 to December 31, 2026 at 76 cents a mile, under the IRS standard mileage rates. Enter the two halves separately above. Keep a mileage log with dates, miles and business purpose.</p>
+  <p><strong>When are quarterly estimated taxes due for 2026?</strong><br>April 15, June 15 and September 15, 2026, and January 15, 2027. If you expect to owe $1,000 or more after withholding, the IRS generally expects payment during the year with Form 1040-ES, not only at filing time.</p>
+  <p><strong>What if I also have a W-2 job?</strong><br>Enter your W-2 wages above. The calculator stacks side profit on top of your wages, so it uses your real marginal bracket, and your W-2 Social Security wages count toward the $184,500 wage base for 2026. Extra withholding from your paycheck is another way to cover the bill.</p>
+  <p><strong>What does this estimate leave out?</strong><br>Credits, retirement and health-insurance deductions, home-office rules, local taxes, and the detailed limits on the 20% qualified business income deduction. The QBI toggle is a rough assumption only. This is a planning estimate, not tax advice.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> the calculator needs JavaScript because your numbers are worked out in your browser and never uploaded. Rule of thumb until then: self-employment tax alone is about $14 of every $100 of profit, federal income tax at your bracket and state tax come on top, and 2026 quarterly payments are due April 15, June 15, September 15, 2026 and January 15, 2027. Enable JavaScript for your own number.</p></noscript>
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://www.freetoolspedia.com/p/no-tax-on-tips-calculator.html">No Tax on Tips and Overtime Calculator</a> - check the 2026 tips and overtime deduction and tax saved.</p>
+  <p><a href="https://www.freetoolspedia.com/p/us-passport-photo-maker.html">US Passport Photo Maker</a> - make a 2x2 passport or visa photo with a pass/fail checker.</p>
+  <p><a href="https://www.freetoolspedia.com/p/rent-increase-checker.html">Rent Increase Checker</a> - check a rent increase against your state cap and notice rules.</p>
+  <p><a href="https://www.freetoolspedia.com/p/medical-bill-calculator.html">Medical Bill Calculator</a> - estimate what you pay after deductible, coinsurance and out-of-pocket max.</p>
+  <p><a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a> - estimate your Student Aid Index and Pell Grant.</p>
+  <p><a href="https://www.freetoolspedia.com/p/snap-benefits-calculator.html">SNAP Benefits Calculator</a> - estimate food stamp eligibility and monthly benefit by state.</p>
+  <p><a href="https://www.freetoolspedia.com/p/childcare-vs-working-calculator.html">Childcare vs Working Calculator</a> - compare daycare costs with a second income, after tax and credits.</p>
+  <p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - compare Etsy, Amazon and eBay fees and find your target price.</p>
+  <p><a href="https://www.freetoolspedia.com/p/dim-weight-calculator.html">DIM Weight Calculator</a> - billable weight for USPS, UPS and FedEx, and box-shrink savings.</p>
+  <p><a href="https://www.freetoolspedia.com/p/tip-calculator.html">Tip Calculator</a> - split a restaurant bill and tip in seconds.</p>
+  <p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://www.freetoolspedia.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate a monthly mortgage payment with taxes and insurance.</p>
+  <p><a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator</a> - see how savings grow with regular deposits.</p>
+  <p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB for forms.</p>
+  <p><a href="https://www.freetoolspedia.com/p/compress-pdf.html">Compress PDF</a> - shrink a PDF to 100 KB, 200 KB, 500 KB or 1 MB, with no upload.</p>
+  <p><a href="https://www.freetoolspedia.com/p/image-converter.html">Image Converter and Resizer</a> - convert JPG, PNG and WebP in batches and resize to exact pixels.</p>
+  <p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://www.freetoolspedia.com/p/password-generator.html">Password Generator</a> - create a strong random password in one click.</p>
+  <p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+  <p><a href="https://www.freetoolspedia.com/p/age-calculator.html">Age Calculator</a> - exact age in years, months and days.</p>
+</div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /*PURE-START*/
+  var STD = { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 };
+  var BRACKETS = {
+    single: [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],
+    mfs: [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[384350,0.35],[Infinity,0.37]],
+    mfj: [[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]],
+    hoh: [[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]]
+  };
+  function fedTax(taxable, filing) {
+    var tax = 0, prev = 0, bands = BRACKETS[filing] || BRACKETS.single;
+    taxable = Math.max(0, taxable);
+    for (var i = 0; i < bands.length; i++) {
+      if (taxable <= prev) break;
+      tax += (Math.min(taxable, bands[i][0]) - prev) * bands[i][1];
+      prev = bands[i][0];
+    }
+    return tax;
+  }
+  function mileageDeduction(miles1, miles2) {
+    return Math.max(0, miles1) * 0.725 + Math.max(0, miles2) * 0.76;
+  }
+  function sideHustle(o) {
+    var mileage = mileageDeduction(o.miles1, o.miles2);
+    var profit = o.gross - o.expenses - mileage;
+    if (profit <= 0) return { mileage: mileage, profit: profit, seTax: 0, fedTax: 0, stateTax: 0,
+      total: 0, per100: 0, quarterly: 0, monthly: 0, halfSe: 0, qbi: 0, netEarnings: 0 };
+    var netEarnings = profit * 0.9235;
+    var seTax = 0;
+    if (netEarnings >= 400) {
+      var ssRoom = Math.max(0, 184500 - Math.max(0, o.w2));
+      seTax = Math.min(netEarnings, ssRoom) * 0.124 + netEarnings * 0.029;
+      var addlThreshold = o.filing === 'mfj' ? 250000 : (o.filing === 'mfs' ? 125000 : 200000);
+      var addlBase = Math.min(netEarnings, Math.max(0, o.w2 + netEarnings - addlThreshold));
+      seTax += addlBase * 0.009;
+    }
+    var halfSe = seTax / 2;
+    var qbi = o.qbi === 'yes' ? Math.max(0, (profit - halfSe) * 0.20) : 0;
+    var taxableWith = Math.max(0, o.w2 + profit - halfSe - qbi - STD[o.filing]);
+    var taxableWithout = Math.max(0, o.w2 - STD[o.filing]);
+    var fed = Math.max(0, fedTax(taxableWith, o.filing) - fedTax(taxableWithout, o.filing));
+    var state = profit * Math.max(0, o.stateRate) / 100;
+    var total = seTax + fed + state;
+    return { mileage: mileage, profit: profit, seTax: seTax, fedTax: fed, stateTax: state,
+      total: total, per100: total / profit * 100, quarterly: total / 4, monthly: total / 12,
+      halfSe: halfSe, qbi: qbi, netEarnings: netEarnings };
+  }
+  var DUE_DATES = ['2026-04-15','2026-06-15','2026-09-15','2027-01-15','2027-04-15','2027-06-15','2027-09-15','2028-01-18'];
+  function nextDueDates(todayISO, count) {
+    var out = [];
+    for (var i = 0; i < DUE_DATES.length && out.length < count; i++) {
+      if (DUE_DATES[i] >= todayISO) out.push(DUE_DATES[i]);
+    }
+    return out;
+  }
+  /*PURE-END*/
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+  function calc() {
+    var r = sideHustle({ filing: $('filing').value, w2: num('w2'), gross: num('gross'),
+      expenses: num('expenses'), miles1: num('miles1'), miles2: num('miles2'),
+      stateRate: num('state'), qbi: $('qbi').value });
+    if (r.profit <= 0) {
+      $('result').innerHTML = '<div class="big">Set aside: $0 for now</div>' +
+        '<p>Expenses and mileage (' + money(r.mileage) + ') wipe out the side income, so there is no profit to tax in this estimate. Loss rules are not covered here - keep records and check with a tax professional if losses continue.</p>';
+      return;
+    }
+    $('result').innerHTML =
+      '<div class="big">Set aside ' + money(r.total) + ' - about $' + r.per100.toFixed(0) + ' of every $100 of profit</div>' +
+      '<p>That is about <strong>' + money(r.quarterly) + ' per quarter</strong> or ' + money(r.monthly) + ' a month.</p>' +
+      '<table>' +
+      '<tr><td>Mileage deduction</td><td>' + money(r.mileage) + '</td></tr>' +
+      '<tr><td>Side hustle profit</td><td>' + money(r.profit) + '</td></tr>' +
+      '<tr><td>Self-employment tax (15.3% on 92.35% of profit)</td><td>' + money(r.seTax) + '</td></tr>' +
+      '<tr><td>Extra federal income tax from the side income</td><td>' + money(r.fedTax) + '</td></tr>' +
+      '<tr><td>State income tax estimate</td><td>' + money(r.stateTax) + '</td></tr>' +
+      '<tr><td>Total to set aside (' + (r.total / r.profit * 100).toFixed(1) + '% of profit)</td><td>' + money(r.total) + '</td></tr>' +
+      '</table>' +
+      '<p class="note">Move the per-$100 amount to a separate savings account each time you are paid. Simplified 2026 estimate - not tax advice.</p>';
+  }
+  ['filing','w2','gross','expenses','miles1','miles2','state','qbi'].forEach(function (id) {
+    $(id).addEventListener('input', calc); $(id).addEventListener('change', calc);
+  });
+  $('icsBtn').addEventListener('click', function () {
+    var now = new Date();
+    var todayISO = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var dates = nextDueDates(todayISO, 4);
+    var lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FreeToolsPedia//Side Hustle Tax//EN'];
+    dates.forEach(function (d, i) {
+      var ymd = d.replace(/-/g, '');
+      lines.push('BEGIN:VEVENT','UID:ftp-estimated-tax-' + ymd + '@freetoolspedia.com',
+        'DTSTAMP:' + ymd + 'T120000Z','DTSTART;VALUE=DATE:' + ymd,
+        'SUMMARY:IRS estimated tax payment due',
+        'DESCRIPTION:Quarterly estimated tax due date. Confirm the date and amount with the IRS (Form 1040-ES) before paying.',
+        'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:Estimated tax due in 3 days','END:VALARM',
+        'END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'estimated-tax-reminders.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  });
+  calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should I set aside for taxes on 1099 income?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your profit, your other income and your state. Self-employment tax alone is about 14.1% of profit (15.3% on 92.35% of profit), then federal income tax at your bracket stacks on top, plus state tax. Many people with a W-2 job end up near 25% to 30% of profit; use the calculator for your own number per $100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I owe tax if I never got a 1099?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Side income is taxable whether or not a form arrives, and you generally owe self-employment tax once net earnings from self-employment reach $400 for the year. Report profit on Schedule C and self-employment tax on Schedule SE."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the mileage deduction work in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Business miles driven January 1 to June 30, 2026 count at 72.5 cents a mile, and miles from July 1 to December 31, 2026 at 76 cents a mile, under the IRS standard mileage rates. Enter the two halves separately above. Keep a mileage log with dates, miles and business purpose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When are quarterly estimated taxes due for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "April 15, June 15 and September 15, 2026, and January 15, 2027. If you expect to owe $1,000 or more after withholding, the IRS generally expects payment during the year with Form 1040-ES, not only at filing time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I also have a W-2 job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your W-2 wages above. The calculator stacks side profit on top of your wages, so it uses your real marginal bracket, and your W-2 Social Security wages count toward the $184,500 wage base for 2026. Extra withholding from your paycheck is another way to cover the bill."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does this estimate leave out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Credits, retirement and health-insurance deductions, home-office rules, local taxes, and the detailed limits on the 20% qualified business income deduction. The QBI toggle is a rough assumption only. This is a planning estimate, not tax advice."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Side Hustle Tax Set-Aside Calculator",
+  "url": "https://www.freetoolspedia.com/p/side-hustle-tax-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "See how much to set aside for taxes on 1099 side hustle income: SE tax, federal and state estimate, mileage and quarterly dates. Free, no sign-up."
+}
+</script>

@@ -1,0 +1,349 @@
+<!-- SNAP Benefits Calculator - FreeToolsPedia. Slug: snap-benefits-calculator. Figures: USDA FY2027 (Oct 1, 2026-Sep 30, 2027), checked Dec 13, 2026. Independent estimate, not a government site. All math in browser. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .controls input[type=range] { padding: 0; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 15px; }
+  .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; text-decoration: none; }
+  .btn:hover { background: #1b6b3a; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 16px; margin: 14px 0; color: #14532d; }
+  .result .big { font-size: 30px; font-weight: 800; line-height: 1.2; }
+  .result.bad { background: #fff8e6; border-color: #f0d48a; color: #5c4700; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #dce5dc; }
+  th { color: #14532d; }
+  td.num, th.num { text-align: right; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  @media (max-width: 640px) { .controls { grid-template-columns: 1fr; } .result .big { font-size: 25px; } }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } .btn { display: none; } }
+</style>
+<div class="wrap">
+
+<p class="sub">How much food stamps (SNAP) could you get each month? Enter your household size, income and housing costs and this <strong>SNAP benefits calculator</strong> estimates your monthly benefit using the official USDA figures for <strong>October 1, 2026 to September 30, 2027</strong> - free, with no sign-up, and your numbers never leave your browser.</p>
+<div class="warn"><strong>Not a government website:</strong> FreeToolsPedia is independent. This page cannot take applications, check a case or decide eligibility - it is an estimate only. Only your state SNAP agency decides. Applying is free, and you apply through your state: find its official site, phone number and local offices in the <a href="https://www.fns.usda.gov/snap/state-directory" rel="noopener">USDA SNAP State Directory</a>. Never pay anyone to apply, and never enter an EBT card number or PIN on a site like this one.</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">1</span>Your household and income (per month)</h2>
+  <div class="controls">
+    <div>
+      <label for="region">Where do you live?</label>
+      <select id="region">
+        <option value="conus" selected>48 states or Washington, DC</option>
+        <option value="akUrban">Alaska - Urban</option>
+        <option value="akRural1">Alaska - Rural 1</option>
+        <option value="akRural2">Alaska - Rural 2</option>
+        <option value="hawaii">Hawaii</option>
+        <option value="guam">Guam</option>
+        <option value="vi">U.S. Virgin Islands</option>
+      </select>
+    </div>
+    <div>
+      <label for="size">People who buy and prepare food together</label>
+      <input type="number" id="size" min="1" max="30" step="1" value="4">
+    </div>
+    <div>
+      <label for="earned">Earned income before taxes ($/month)</label>
+      <input type="number" id="earned" min="0" step="1" value="2000">
+    </div>
+    <div>
+      <label for="unearned">Other income ($/month)</label>
+      <input type="number" id="unearned" min="0" step="1" value="0">
+      <p class="note">Social Security, SSI, unemployment, child support received, pension, etc.</p>
+    </div>
+    <div>
+      <label for="depcare">Dependent care you pay so you can work ($/month)</label>
+      <input type="number" id="depcare" min="0" step="1" value="0">
+    </div>
+    <div>
+      <label for="childsupport">Legally owed child support you pay ($/month)</label>
+      <input type="number" id="childsupport" min="0" step="1" value="0">
+    </div>
+    <div>
+      <label for="medical">Medical costs, member 60+ or disabled ($/month)</label>
+      <input type="number" id="medical" min="0" step="1" value="0">
+      <p class="note">Only the part over $35 a month is deducted, and only for members who are 60 or older or disabled.</p>
+    </div>
+    <div>
+      <label for="grossPct">Your state gross income limit</label>
+      <select id="grossPct">
+        <option value="130" selected>Federal standard - 130% of poverty</option>
+        <option value="150">My state allows 150% of poverty</option>
+        <option value="185">My state allows 185% of poverty</option>
+        <option value="200">My state allows 200% of poverty</option>
+        <option value="0">My state has no gross income test</option>
+      </select>
+      <p class="note">Many states use broad-based categorical eligibility (BBCE) with a higher limit. If you are not sure, keep 130% - your estimate will be cautious, not inflated.</p>
+    </div>
+  </div>
+  <label class="check"><input type="checkbox" id="elderly"> <span>Someone in the household is <strong>60 or older, or disabled</strong> (no gross income test, and no cap on the shelter deduction)</span></label>
+  <label class="check"><input type="checkbox" id="netWaived"> <span>My state also <strong>waives the net income test</strong> under categorical eligibility (only tick this if your state agency says so)</span></label>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">2</span>Housing costs (per month)</h2>
+  <div class="controls">
+    <div>
+      <label for="shelter">Rent or mortgage + property tax + home insurance ($)</label>
+      <input type="number" id="shelter" min="0" step="1" value="1200">
+    </div>
+    <div>
+      <label for="utilities">Utilities / state utility allowance ($)</label>
+      <input type="number" id="utilities" min="0" step="1" value="200">
+      <p class="note">Most states use a standard utility allowance instead of your real bills - it is often higher than what you pay, which only helps. Enter your real utility cost if you do not know your state allowance.</p>
+    </div>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+  <div id="breakdown"></div>
+  <div class="controls" style="margin-top:10px">
+    <div>
+      <label for="extraEarned">What if you earned more? Extra pay ($/month): <span id="extraLabel">$100</span></label>
+      <input type="range" id="extraEarned" min="0" max="1000" step="50" value="100">
+    </div>
+  </div>
+  <p id="sliderNote" class="note"></p>
+</div>
+
+<h2>How the SNAP benefit is calculated</h2>
+<p>SNAP starts from the <strong>maximum allotment</strong> for your household size, then subtracts 30% of your <strong>net income</strong>, because households are expected to spend about 30% of their own money on food. Net income is what is left after deductions: 20% of earned income, the standard deduction, dependent care, legally owed child support you pay, medical costs over $35 for members 60 or older or disabled, and part of your housing costs (the amount over half of your adjusted income, up to a cap unless someone is 60+ or disabled). Before that, most households must pass two income tests: <strong>gross income at or below 130% of the poverty level</strong> and <strong>net income at or below 100%</strong> - though many states raise or waive these tests, which is why the calculator above lets you change them.</p>
+
+<h2>Maximum SNAP benefits and income limits, Oct 2026 - Sep 2027</h2>
+<p>For the 48 states and DC, USDA set these monthly figures for fiscal year 2027 (checked December 13, 2026, against the <a href="https://fns-prod.azureedge.us/snap/allotment/cola" rel="noopener">official USDA SNAP cost-of-living tables</a>). Alaska, Hawaii, Guam and the U.S. Virgin Islands have higher amounts - pick your area in the calculator.</p>
+<table>
+  <tr><th>Household size</th><th class="num">Maximum benefit</th><th class="num">Gross income limit (130%)</th><th class="num">Net income limit (100%)</th></tr>
+  <tr><td>1 person</td><td class="num">$306</td><td class="num">$1,729</td><td class="num">$1,330</td></tr>
+  <tr><td>2 people</td><td class="num">$562</td><td class="num">$2,345</td><td class="num">$1,804</td></tr>
+  <tr><td>3 people</td><td class="num">$808</td><td class="num">$2,960</td><td class="num">$2,277</td></tr>
+  <tr><td>4 people</td><td class="num">$1,023</td><td class="num">$3,575</td><td class="num">$2,750</td></tr>
+  <tr><td>5 people</td><td class="num">$1,217</td><td class="num">$4,191</td><td class="num">$3,224</td></tr>
+  <tr><td>6 people</td><td class="num">$1,463</td><td class="num">$4,806</td><td class="num">$3,697</td></tr>
+  <tr><td>7 people</td><td class="num">$1,616</td><td class="num">$5,421</td><td class="num">$4,170</td></tr>
+  <tr><td>8 people</td><td class="num">$1,841</td><td class="num">$6,037</td><td class="num">$4,644</td></tr>
+  <tr><td>Each extra person</td><td class="num">+$225</td><td class="num">+$616</td><td class="num">+$474</td></tr>
+</table>
+<p>The standard deduction is $217 a month for households of 1 to 3, $229 for 4, $268 for 5 and $308 for 6 or more. The excess shelter deduction is capped at $769 (no cap if a member is 60+ or disabled), the homeless shelter deduction is $205.66, and eligible 1- and 2-person households get at least $25 a month. The asset limit is $3,000, or $4,750 if a member is 60+ or disabled - many states waive the asset test too. For comparison, in fiscal year 2026 (Oct 2025 - Sep 2026) the maximum was $298 for one person and $994 for four.</p>
+
+<h2>How to apply, and what to have ready</h2>
+<p>You apply through the state where you live - online on the state agency site, in person, by phone or by mail, depending on the state. Start from the <a href="https://www.fns.usda.gov/snap/state-directory" rel="noopener">USDA SNAP State Directory</a> so you land on the real government site. There is usually an interview (often by phone), and the state generally decides within 30 days. Have ready, as your state asks: proof of identity and address, income proof such as pay stubs or benefit letters, rent and utility bills, dependent care and medical receipts, and bank statements if your state checks assets. Keep copies, not originals. If money for food is urgent, ask your state office about expedited processing.</p>
+<button type="button" class="btn secondary" id="printBtn">Print this estimate and checklist</button>
+
+<div class="warn"><strong>Honest limits:</strong> this estimator uses the federal formula and the figures above. It does not know your state utility allowance, categorical eligibility rules, student rules, work requirements, immigration rules, sanctions, or how your state counts irregular income - any of those can change the real answer. Treat the result as a planning estimate, then apply and let your state agency decide. Figures checked December 13, 2026; USDA updates them every October 1.</div>
+<div class="privacy"><strong>Private by design:</strong> your income and housing numbers are calculated in this browser tab only. Nothing is uploaded, stored or sent anywhere, and there is no sign-up.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>How much food stamps will I get?</strong><br>It depends on household size, income and housing costs. SNAP takes the maximum for your household size ($306 for one person, $1,023 for four, in the 48 states and DC from October 2026 to September 2027) and subtracts 30% of your net income after deductions. Enter your numbers above for an estimate, line by line.</p>
+  <p><strong>What is the SNAP income limit for 2026-27?</strong><br>Under federal rules in the 48 states and DC, gross monthly income must be at or below 130% of poverty ($1,729 for one person, $3,575 for four) and net income at or below 100% ($1,330 for one, $2,750 for four). Many states allow higher gross income or waive a test, and households with a member 60 or older or disabled have no gross test.</p>
+  <p><strong>Is this an official government calculator?</strong><br>No. FreeToolsPedia is an independent site, not the government. This page uses USDA published figures to estimate, but it cannot take applications or decide eligibility. Only your state SNAP agency can do that, and applying through your state is free.</p>
+  <p><strong>Why is my estimate different from what my state approved?</strong><br>Your state may use a standard utility allowance higher than your real bills, count income differently, or apply categorical eligibility, student, work or immigration rules this page does not model. The state decision letter is the real answer; you can ask the agency to explain or appeal it.</p>
+  <p><strong>If I earn more, how much SNAP do I lose?</strong><br>As a rough guide, each extra $100 of earned income usually lowers the benefit by about $24 to $36, because 20% of earnings is deducted first, then 30% of net income is subtracted, and higher income can also shrink the shelter deduction. Use the slider above to see the effect on your own numbers. Earning more still leaves you ahead overall in almost every case.</p>
+  <p><strong>Where do I apply for SNAP?</strong><br>Through the SNAP agency in the state where you live. The USDA SNAP State Directory links to every state official site, hotline and local offices. Apply as soon as you can - if you qualify, benefits generally count from the date you applied.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> the calculator needs JavaScript because your numbers are worked out privately in your browser. The tables above still show the maximum benefits and income limits, and you can apply free through your state agency via the USDA SNAP State Directory.</p></noscript>
+
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://www.freetoolspedia.com/p/childcare-vs-working-calculator.html">Childcare vs Working Calculator</a> - what a job really adds after daycare, commute and taxes.</p>
+  <p><a href="https://www.freetoolspedia.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - compare your weekly grocery spending with the USDA benchmark.</p>
+  <p><a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split your pay into needs, wants and savings.</p>
+  <p><a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - find how much to save for 3 to 6 months of expenses.</p>
+  <p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+  <p><a href="https://www.freetoolspedia.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate your monthly mortgage payment and total cost.</p>
+  <p><a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator with Withdrawals</a> - see how long your savings last while you take money out each month.</p>
+  <p><a href="https://www.freetoolspedia.com/p/52-week-savings-challenge-calculator.html">52-Week Savings Challenge Calculator 2027</a> - save $1,378 in a year, one week at a time.</p>
+  <p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB, 200 KB or 500 KB for forms.</p>
+  <p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+  <p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+</div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /*PURE-START*/
+  var REGIONS = {
+    conus:    { max: [306,562,808,1023,1217,1463,1616,1841], perExtra: 225, cap18: 3887, gross: [1729,2345,2960,3575,4191,4806,5421,6037], grossExtra: 616, net: [1330,1804,2277,2750,3224,3697,4170,4644], netExtra: 474, std: [217,217,217,229,268,308], shelterCap: 769, minBenefit: 25 },
+    akUrban:  { max: [392,718,1032,1306,1555,1868,2064,2352], perExtra: 287, cap18: 4965, gross: [2162,2931,3700,4469,5238,6008,6777,7546], grossExtra: 770, net: [1663,2255,2846,3438,4030,4621,5213,5805], netExtra: 592, std: [371,371,371,371,371,385], shelterCap: 1229, minBenefit: 31 },
+    akRural1: { max: [499,916,1316,1666,1982,2382,2632,2999], perExtra: 366, cap18: 6331, gross: [2162,2931,3700,4469,5238,6008,6777,7546], grossExtra: 770, net: [1663,2255,2846,3438,4030,4621,5213,5805], netExtra: 592, std: [371,371,371,371,371,385], shelterCap: 1229, minBenefit: 40 },
+    akRural2: { max: [608,1115,1602,2027,2413,2900,3204,3650], perExtra: 446, cap18: 7705, gross: [2162,2931,3700,4469,5238,6008,6777,7546], grossExtra: 770, net: [1663,2255,2846,3438,4030,4621,5213,5805], netExtra: 592, std: [371,371,371,371,371,385], shelterCap: 1229, minBenefit: 49 },
+    hawaii:   { max: [496,910,1307,1655,1969,2367,2615,2979], perExtra: 364, cap18: 6289, gross: [1989,2697,3404,4112,4819,5527,6234,6941], grossExtra: 708, net: [1530,2075,2619,3163,3707,4251,4795,5340], netExtra: 545, std: [306,306,306,306,309,354], shelterCap: 1306, minBenefit: 40 },
+    guam:     { max: [452,829,1191,1507,1794,2156,2382,2714], perExtra: 331, cap18: 5729, gross: [1729,2345,2960,3575,4191,4806,5421,6037], grossExtra: 616, net: [1330,1804,2277,2750,3224,3697,4170,4644], netExtra: 474, std: [435,435,435,457,536,614], shelterCap: 903, minBenefit: 36 },
+    vi:       { max: [394,723,1039,1315,1565,1880,2078,2367], perExtra: 289, cap18: 4997, gross: [1729,2345,2960,3575,4191,4806,5421,6037], grossExtra: 616, net: [1330,1804,2277,2750,3224,3697,4170,4644], netExtra: 474, std: [191,191,191,229,268,308], shelterCap: 606, minBenefit: 32 }
+  };
+  function tableValue(arr, extra, size) {
+    if (size <= 8) return arr[size - 1];
+    return arr[7] + (size - 8) * extra;
+  }
+  function maxAllotment(r, size) {
+    if (size >= 18) return r.cap18;
+    return tableValue(r.max, r.perExtra, size);
+  }
+  function snapEstimate(o) {
+    var r = REGIONS[o.region] || REGIONS.conus;
+    var size = Math.max(1, Math.min(30, Math.round(o.size) || 1));
+    var earned = Math.max(0, o.earned || 0), unearned = Math.max(0, o.unearned || 0);
+    var gross = earned + unearned;
+    var grossLimit130 = tableValue(r.gross, r.grossExtra, size);
+    var netLimit = tableValue(r.net, r.netExtra, size);
+    var grossLimit = o.grossPct > 0 ? Math.ceil(grossLimit130 * o.grossPct / 130) : Infinity;
+    var grossPass = o.elderly || gross <= grossLimit;
+    var std = r.std[Math.min(size, 6) - 1];
+    var medicalDed = o.elderly ? Math.max(0, (o.medical || 0) - 35) : 0;
+    var earnedDed = 0.20 * earned;
+    var adjusted = gross - earnedDed - std - Math.max(0, o.depcare || 0) - Math.max(0, o.childsupport || 0) - medicalDed;
+    if (adjusted < 0) adjusted = 0;
+    var shelterCosts = Math.max(0, o.shelter || 0) + Math.max(0, o.utilities || 0);
+    var shelterDed = Math.max(0, shelterCosts - adjusted / 2);
+    if (!o.elderly) shelterDed = Math.min(shelterDed, r.shelterCap);
+    var net = Math.max(0, adjusted - shelterDed);
+    var netPass = o.netWaived || net <= netLimit;
+    var maxAllot = maxAllotment(r, size);
+    var benefit = maxAllot - Math.ceil(0.30 * net);
+    var eligible = grossPass && netPass && benefit > 0;
+    if (eligible && size <= 2) benefit = Math.max(benefit, r.minBenefit);
+    if (!eligible) benefit = 0;
+    return { size: size, gross: gross, grossLimit: grossLimit, grossPass: grossPass, std: std,
+      earnedDed: earnedDed, medicalDed: medicalDed, adjusted: adjusted, shelterCosts: shelterCosts,
+      shelterDed: shelterDed, shelterCap: r.shelterCap, net: net, netLimit: netLimit, netPass: netPass,
+      maxAllot: maxAllot, benefit: benefit, eligible: eligible, minBenefit: r.minBenefit };
+  }
+  /*PURE-END*/
+  function money(n) {
+    if (!isFinite(n)) return 'no limit';
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function readInputs() {
+    return {
+      region: $('region').value,
+      size: parseFloat($('size').value) || 1,
+      earned: parseFloat($('earned').value) || 0,
+      unearned: parseFloat($('unearned').value) || 0,
+      depcare: parseFloat($('depcare').value) || 0,
+      childsupport: parseFloat($('childsupport').value) || 0,
+      medical: parseFloat($('medical').value) || 0,
+      grossPct: parseFloat($('grossPct').value) || 0,
+      elderly: $('elderly').checked,
+      netWaived: $('netWaived').checked,
+      shelter: parseFloat($('shelter').value) || 0,
+      utilities: parseFloat($('utilities').value) || 0
+    };
+  }
+  function render() {
+    var o = readInputs();
+    var r = snapEstimate(o);
+    var box = $('result');
+    if (r.eligible) {
+      box.className = 'result';
+      box.innerHTML = 'Estimated SNAP benefit<div class="big">' + money(r.benefit) + ' a month</div>' +
+        money(r.benefit * 12) + ' a year, out of a maximum of ' + money(r.maxAllot) + ' for ' + r.size + (r.size === 1 ? ' person' : ' people') + '. Estimate only - your state agency decides.';
+    } else {
+      box.className = 'result bad';
+      var why = !r.grossPass ? 'Gross income ' + money(r.gross) + ' is over the limit of ' + money(r.grossLimit) + ' you selected. Many states allow more - check the state limit option above, and still ask your state agency.'
+        : (!r.netPass ? 'Net income ' + money(r.net) + ' is over the limit of ' + money(r.netLimit) + '. Some states waive this test - only tick that box if your state says so.'
+        : 'The formula gives $0 at this income, because 30% of net income covers the maximum allotment.');
+      box.innerHTML = 'Estimated SNAP benefit<div class="big">$0 a month</div>' + why;
+    }
+    var rows = [
+      ['Gross monthly income', money(r.gross)],
+      ['Gross income limit selected', o.elderly ? 'No gross test (60+ / disabled member)' : money(r.grossLimit) + (r.grossPass ? ' - pass' : ' - over')],
+      ['Minus 20% of earned income', '-' + money(r.earnedDed)],
+      ['Minus standard deduction', '-' + money(r.std)],
+      ['Minus dependent care, child support paid, medical over $35', '-' + money(Math.max(0, o.depcare) + Math.max(0, o.childsupport) + r.medicalDed)],
+      ['Adjusted income', money(r.adjusted)],
+      ['Housing costs (shelter + utilities)', money(r.shelterCosts)],
+      ['Minus excess shelter deduction' + (o.elderly ? ' (no cap)' : ' (cap ' + money(r.shelterCap) + ')'), '-' + money(r.shelterDed)],
+      ['Net monthly income', money(r.net)],
+      ['Net income limit', money(r.netLimit) + (o.netWaived ? ' - waived by your state' : (r.netPass ? ' - pass' : ' - over'))],
+      ['Maximum allotment for ' + r.size + (r.size === 1 ? ' person' : ' people'), money(r.maxAllot)],
+      ['Minus 30% of net income', '-' + money(Math.ceil(0.30 * r.net))],
+      ['Estimated monthly benefit', money(r.benefit)]
+    ];
+    var html = '<table><tr><th>Step</th><th class="num">Amount</th></tr>';
+    rows.forEach(function (row) { html += '<tr><td>' + row[0] + '</td><td class="num">' + row[1] + '</td></tr>'; });
+    html += '</table>';
+    $('breakdown').innerHTML = html;
+    var extra = parseFloat($('extraEarned').value) || 0;
+    $('extraLabel').textContent = money(extra);
+    var o2 = readInputs(); o2.earned += extra;
+    var r2 = snapEstimate(o2);
+    var diff = r.benefit - r2.benefit;
+    $('sliderNote').textContent = extra === 0 ? 'Move the slider to see how extra earnings change the estimate.'
+      : 'Earning ' + money(extra) + ' more a month: estimated benefit ' + money(r2.benefit) + ' (' + (diff > 0 ? money(diff) + ' less SNAP' : 'no SNAP change') + '), so total income plus SNAP changes by ' + money(extra - diff) + ' a month. Work requirements and state rules can also apply - ask your state agency.';
+  }
+  ['region','size','earned','unearned','depcare','childsupport','medical','grossPct','elderly','netWaived','shelter','utilities','extraEarned'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('printBtn').addEventListener('click', function () { window.print(); });
+  render();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much food stamps will I get?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on household size, income and housing costs. SNAP takes the maximum for your household size ($306 for one person, $1,023 for four, in the 48 states and DC from October 2026 to September 2027) and subtracts 30% of your net income after deductions." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the SNAP income limit for 2026-27?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Under federal rules in the 48 states and DC, gross monthly income must be at or below 130% of poverty ($1,729 for one person, $3,575 for four) and net income at or below 100% ($1,330 for one, $2,750 for four). Many states allow higher gross income or waive a test, and households with a member 60 or older or disabled have no gross test." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this an official government calculator?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. FreeToolsPedia is an independent site, not the government. This page uses USDA published figures to estimate, but it cannot take applications or decide eligibility. Only your state SNAP agency can do that, and applying through your state is free." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my estimate different from what my state approved?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Your state may use a standard utility allowance higher than your real bills, count income differently, or apply categorical eligibility, student, work or immigration rules this page does not model. The state decision letter is the real answer." }
+    },
+    {
+      "@type": "Question",
+      "name": "If I earn more, how much SNAP do I lose?",
+      "acceptedAnswer": { "@type": "Answer", "text": "As a rough guide, each extra $100 of earned income usually lowers the benefit by about $24 to $36, because 20% of earnings is deducted first, then 30% of net income is subtracted, and higher income can also shrink the shelter deduction. Earning more still leaves you ahead overall in almost every case." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I apply for SNAP?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Through the SNAP agency in the state where you live. The USDA SNAP State Directory links to every state official site, hotline and local offices. Apply as soon as you can - if you qualify, benefits generally count from the date you applied." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SNAP Benefits Calculator",
+  "url": "https://www.freetoolspedia.com/p/snap-benefits-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free SNAP benefits calculator: estimate monthly food stamps for Oct 2026-Sep 2027 with USDA maximum allotments, income limits and deductions. Independent estimate, not a government site. No sign-up."
+}
+</script>

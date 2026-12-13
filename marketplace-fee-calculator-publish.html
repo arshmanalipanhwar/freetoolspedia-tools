@@ -1,0 +1,319 @@
+<!-- Marketplace Fee Calculator - Etsy, Amazon and eBay Profit Compare - FreeToolsPedia. Original clean-room code. Runs in your browser; nothing is uploaded. -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f4; color: #1c2b1c; line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; color: #14532d; }
+  h2 { font-size: 21px; margin: 34px 0 8px; color: #14532d; }
+  h3 { font-size: 17px; margin: 18px 0 6px; color: #14532d; }
+  p { margin: 8px 0; }
+  .sub { color: #4b5b4b; font-size: 16px; }
+  .card { background: #fff; border: 1px solid #dce5dc; border-radius: 14px; padding: 20px; margin: 18px 0; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .controls3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .controls label, .controls3 label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .controls input, .controls select, .controls3 input, .controls3 select { width: 100%; padding: 10px 12px; font-size: 16px; border: 1.5px solid #b9c9b9; border-radius: 9px; background: #fff; }
+  .controls input:focus, .controls select:focus, .controls3 input:focus, .controls3 select:focus { outline: 2px solid #22a35a; border-color: #22a35a; }
+  .note { font-size: 13px; color: #6b7a6b; }
+  .faq p { margin: 4px 0 14px; }
+  .faq strong { color: #14532d; }
+  .warn { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .warn strong { color: #7a5b00; }
+  .privacy { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  .privacy strong { color: #14532d; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; background: #14532d; color: #fff; cursor: pointer; margin: 6px 8px 6px 0; }
+  .btn:hover { background: #1b6b3a; }
+  .btn.secondary { background: #fff; color: #14532d; border: 1.5px solid #14532d; }
+  .btn.secondary:hover { background: #eaf7ee; }
+  .status { min-height: 24px; font-weight: 600; color: #14532d; margin: 12px 0 0; }
+  .status.error { color: #a11; }
+  .stepnum { display: inline-block; background: #14532d; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; text-align: center; font-size: 15px; margin-right: 8px; }
+  .result { background: #eaf7ee; border: 1px solid #bfe6c8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-weight: 600; color: #14532d; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .plat { border: 1.5px solid #dce5dc; border-radius: 12px; padding: 16px; background: #fff; }
+  .plat.best { border-color: #14532d; background: #f2faf4; box-shadow: 0 1px 6px rgba(20,83,45,.15); }
+  .plat h3 { margin-top: 0; }
+  .big { font-size: 26px; font-weight: 800; color: #14532d; line-height: 1.2; }
+  .badge { display: inline-block; background: #14532d; color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid #dce5dc; padding: 8px 10px; text-align: left; }
+  th { background: #eaf7ee; color: #14532d; }
+  td.num, th.num { text-align: right; }
+  .lines { font-size: 14px; margin: 10px 0; }
+  .lines div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dotted #dce5dc; }
+  details { margin: 12px 0; }
+  summary { font-weight: 700; color: #14532d; cursor: pointer; padding: 6px 0; }
+  @media (max-width: 700px) { h1 { font-size: 23px; } .controls, .controls3, .grid3 { grid-template-columns: 1fr; } }
+  @media print { body { background: #fff; } .card { border: 1px solid #ccc; box-shadow: none; } }
+</style>
+<div class="wrap">
+<p class="sub">One product, three marketplaces: see what <strong>Etsy, Amazon and eBay</strong> really take from the same sale, where you keep the most, and the <strong>price you need for your target profit</strong>. Free, no sign-up, and every fee rate is editable. Rates checked on <strong>December 13, 2026</strong> against the official fee pages.</p>
+<div class="privacy"><strong>Private by design:</strong> your prices and costs are calculated in your browser and never uploaded. No account, no watermark, no limit.</div>
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">1</span>Your sale</h2>
+  <div class="controls">
+    <div><label for="price">Item price ($)</label><input type="number" id="price" min="0" step="0.01" value="30"></div>
+    <div><label for="shipCharged">Shipping charged to buyer ($)</label><input type="number" id="shipCharged" min="0" step="0.01" value="5"></div>
+    <div><label for="cost">Product cost ($)</label><input type="number" id="cost" min="0" step="0.01" value="12"></div>
+    <div><label for="shipCost">Shipping you pay ($)</label><input type="number" id="shipCost" min="0" step="0.01" value="4"></div>
+    <div><label for="other">Packaging and other costs ($)</label><input type="number" id="other" min="0" step="0.01" value="0"></div>
+    <div><label for="taxRate">Sales tax charged to buyer (%, optional)</label><input type="number" id="taxRate" min="0" step="0.1" value="0"></div>
+  </div>
+  <p class="note">Sales tax is collected for the state, so it is not your profit - but eBay charges its fee on the tax too, and Etsy payment processing includes it. Leave it at 0 if you do not want that effect. Amazon's referral fee excludes sales tax.</p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">2</span>Where you keep the most</h2>
+  <div class="grid3" id="cards"></div>
+  <p class="status" id="status" aria-live="polite"></p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0"><span class="stepnum">3</span>Target price - work backwards</h2>
+  <div class="controls">
+    <div><label for="targetMode">I want</label>
+      <select id="targetMode"><option value="profit">A target profit ($)</option><option value="margin">A target margin (% of revenue)</option><option value="breakeven">Break-even price</option></select></div>
+    <div><label for="targetValue">Target amount</label><input type="number" id="targetValue" min="0" step="0.01" value="10"></div>
+  </div>
+  <div class="result" id="targetResult"></div>
+  <p class="note">The target price keeps your shipping charged and costs the same and solves for the item price after that platform's fees, including flat fees. If a platform's percentage fees add up to 100% or more, no price can reach the target.</p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0">Fee rates (editable)</h2>
+  <p class="note">US rates checked on December 13, 2026. Change any rate to match your category, country or seller dashboard - the results update instantly.</p>
+  <h3>Etsy</h3>
+  <div class="controls3">
+    <div><label for="etsyListing">Listing fee ($)</label><input type="number" id="etsyListing" min="0" step="0.01" value="0.20"></div>
+    <div><label for="etsyTrans">Transaction fee (%)</label><input type="number" id="etsyTrans" min="0" step="0.1" value="6.5"></div>
+    <div><label for="etsyPayPct">Payment processing (%)</label><input type="number" id="etsyPayPct" min="0" step="0.1" value="3"></div>
+    <div><label for="etsyPayFlat">Payment flat fee ($)</label><input type="number" id="etsyPayFlat" min="0" step="0.01" value="0.25"></div>
+    <div><label for="etsyOffsite">Offsite Ads</label>
+      <select id="etsyOffsite"><option value="0">Off / not from an ad</option><option value="15">On - 15% (under $10k / 365 days)</option><option value="12">On - 12% ($10k or more)</option></select></div>
+    <div><label for="etsyOffsiteCap">Offsite Ads cap ($)</label><input type="number" id="etsyOffsiteCap" min="0" step="1" value="100"></div>
+  </div>
+  <h3>Amazon</h3>
+  <div class="controls3">
+    <div><label for="amzPreset">Category preset</label>
+      <select id="amzPreset"><option value="15">Most categories - 15%</option><option value="8">Consumer Electronics / Computers - 8%</option><option value="12">Automotive and Powersports - 12%</option><option value="custom">Custom rate below</option></select></div>
+    <div><label for="amzRef">Referral fee (%)</label><input type="number" id="amzRef" min="0" step="0.1" value="15"></div>
+    <div><label for="amzMin">Minimum referral fee ($)</label><input type="number" id="amzMin" min="0" step="0.01" value="0.30"></div>
+    <div><label for="amzPerItem">Per-item fee ($, Individual plan)</label><input type="number" id="amzPerItem" min="0" step="0.01" value="0"></div>
+    <div><label for="amzFba">FBA fulfillment fee ($, your size/weight)</label><input type="number" id="amzFba" min="0" step="0.01" value="0"></div>
+    <div><label for="amzClosing">Closing fee ($, media categories)</label><input type="number" id="amzClosing" min="0" step="0.01" value="0"></div>
+  </div>
+  <p class="note">Professional plan is $39.99 a month with no per-item fee; Individual is $0.99 per item sold. Clothing, jewelry, watches and some other categories use tiered referral rates - set the custom rate for your price. FBA fees vary by size tier, weight and season, so type the fee from your Amazon revenue calculator.</p>
+  <h3>eBay</h3>
+  <div class="controls3">
+    <div><label for="ebayPreset">Category preset</label>
+      <select id="ebayPreset"><option value="13.6">Most categories - 13.6%</option><option value="15.3">Books / Movies / Music - 15.3%</option><option value="13.25">Trading Cards / Coins - 13.25%</option><option value="15">Jewelry and Watches - 15%</option><option value="6.7">Guitars and Basses - 6.7%</option><option value="custom">Custom rate below</option></select></div>
+    <div><label for="ebayFvf">Final value fee (%)</label><input type="number" id="ebayFvf" min="0" step="0.05" value="13.6"></div>
+    <div><label for="ebayFvf2">Rate above $7,500 (%)</label><input type="number" id="ebayFvf2" min="0" step="0.05" value="2.35"></div>
+    <div><label for="ebayInsertion">Insertion / listing fee ($)</label><input type="number" id="ebayInsertion" min="0" step="0.01" value="0"></div>
+    <div><label for="ebayPromoted">Promoted Listings ad rate (%)</label><input type="number" id="ebayPromoted" min="0" step="0.1" value="0"></div>
+  </div>
+  <p class="note">Per-order fee is added automatically: $0.30 when the total sale is $10 or less, $0.40 above $10. Store subscribers pay lower final value fees in many categories - set the custom rate if that is you.</p>
+  <p class="note">Official sources, checked December 13, 2026:
+  <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" rel="nofollow noopener" target="_blank">Etsy fees and taxes</a>,
+  <a href="https://help.etsy.com/hc/articles/360000338367" rel="nofollow noopener" target="_blank">Etsy Offsite Ads</a>,
+  <a href="https://sellercentral.amazon.com/help/hub/reference/external/G6F7CN3EQS7MEGCN" rel="nofollow noopener" target="_blank">Amazon selling fees guide</a>,
+  <a href="https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees" rel="nofollow noopener" target="_blank">eBay seller fees</a>.</p>
+</div>
+<h2>How marketplace fees really work</h2>
+<p>Every platform takes its cut from more than the item price. Etsy charges 6.5% on the item plus the shipping you charge, then 3% + $0.25 payment processing in the US, plus $0.20 to list. Amazon takes a referral percentage - 15% in most categories, 8% for Consumer Electronics and Computers - on the total price including shipping. eBay takes 13.6% in most categories on the total sale including shipping and sales tax, plus $0.30 or $0.40 per order. That is why "free shipping" does not dodge fees: the fee simply moves onto the higher item price.</p>
+<p>Worked example: a $30 item with $5 shipping charged, $12 product cost and $4 shipping you pay. Revenue is $35. On Etsy the fees are $0.20 + $2.28 + $1.30 = $3.78, leaving $15.22 profit. On Amazon at 15% the referral fee is $5.25, leaving $13.75 before any FBA fee. On eBay at 13.6% the final value fee is $4.76 plus $0.40, leaving $13.84. Same product, same price - Etsy keeps the most here, until an Offsite Ads order adds 12% or 15% and flips the answer. Try the Offsite Ads setting above and watch the winner change.</p>
+<div class="warn"><strong>Estimate only:</strong> this is a pricing estimate, not tax or financial advice. Category rates, store discounts, ads, returns, currency conversion (Etsy charges 2.5% when conversion is required), regulatory fees and FBA storage can all change your real payout. Confirm your rates on the official fee pages before you commit to a price.</div>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <p><strong>How much does Etsy take from a $30 sale?</strong><br>With US rates checked on December 13, 2026: a $0.20 listing fee, 6.5% transaction fee ($1.95 on $30) and 3% + $0.25 payment processing ($1.15). Total fees are $3.30 before product and shipping costs, and before any Offsite Ads fee. Fees also apply to the shipping you charge the buyer.</p>
+  <p><strong>What are Amazon seller fees in most categories?</strong><br>A referral fee of 15% of the total price (item plus shipping and gift wrap, excluding sales tax) in most categories, with a $0.30 minimum per item. Consumer Electronics and Computers are 8%. Individual plan sellers also pay $0.99 per item; Professional sellers pay $39.99 a month instead. FBA fulfillment and storage are extra and depend on size and weight, so enter your own FBA fee in this calculator.</p>
+  <p><strong>What is the eBay final value fee?</strong><br>In most categories it is 13.6% of the total amount of the sale (item, shipping charged, handling and sales tax) on the first $7,500 per item and 2.35% above that, plus a per-order fee of $0.30 for orders of $10 or less and $0.40 above $10. Books, Movies and Music are 15.3%, Trading Cards and Coins 13.25%, and Guitars and Basses 6.7%. Rates checked on December 13, 2026.</p>
+  <p><strong>How do I work out the price for a target profit?</strong><br>Enter your product cost, shipping cost and the profit or margin you want, then read the target price under each platform. The calculator works backwards through that platform's fees, including flat fees like Etsy's $0.20 listing fee, so the price it shows really leaves your target after fees. Round up to a clean price like $24.99 and check the profit again.</p>
+  <p><strong>Does the Etsy Offsite Ads fee apply to every sale?</strong><br>No. It applies only to orders attributed to an Offsite Ad. The fee is 15% of the order total if your shop has always made under $10,000 in any 365-day period, or 12% once it has made $10,000 or more, and it never exceeds $100 per order. Use the Offsite Ads setting above to see your profit with and without it.</p>
+  <p><strong>Are these fees exact for my shop?</strong><br>They are an estimate using published US rates checked on December 13, 2026. Your category, country, store subscription, ads, returns, currency conversion and regulatory fees can change the real amount. Every fee rate in this tool is editable, so set it to the rate on your own seller dashboard and confirm on the official fee pages linked above before you price.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> this calculator needs JavaScript because your numbers are worked out in your browser and never uploaded. Enable JavaScript, then enter your price and costs to compare Etsy, Amazon and eBay.</p></noscript>
+<div class="card">
+  <h2 style="margin-top:0">More free tools</h2>
+  <p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - compare Etsy, Amazon and eBay fees and find your target price.</p>
+  <p><a href="https://www.freetoolspedia.com/p/dim-weight-calculator.html">DIM Weight Calculator</a> - USPS, UPS and FedEx billable weight plus a box-shrink saver.</p>
+  <p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF, free with no sign-up.</p>
+  <p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB, 200 KB or 500 KB for forms.</p>
+  <p><a href="https://www.freetoolspedia.com/p/image-compressor.html">Image Compressor</a> - compress, resize and convert JPG, PNG and WebP in batches, or shrink a photo to 100 KB.</p>
+  <p><a href="https://www.freetoolspedia.com/p/ai-background-remover.html">AI Background Remover</a> - remove a photo background at full size, free.</p>
+  <p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - make a free QR code for a link, text or Wi-Fi.</p>
+  <p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - work out your monthly loan payment, total interest and payoff date.</p>
+</div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /*PURE-START*/
+  function money(n) { return (n < 0 ? '-$' : '$') + Math.abs(n).toFixed(2); }
+  function feesFor(platform, inp, fee) {
+    var revenue = inp.price + inp.shipCharged;
+    var taxAmt = revenue * (inp.taxRate || 0) / 100;
+    var lines = [];
+    if (platform === 'etsy') {
+      lines.push(['Listing fee', fee.listing]);
+      lines.push(['Transaction fee ' + fee.trans + '%', revenue * fee.trans / 100]);
+      lines.push(['Payment processing ' + fee.payPct + '% + ' + money(fee.payFlat), (revenue + taxAmt) * fee.payPct / 100 + fee.payFlat]);
+      if (fee.offsite > 0) lines.push(['Offsite Ads ' + fee.offsite + '% (capped)', Math.min(fee.offsiteCap, revenue * fee.offsite / 100)]);
+    } else if (platform === 'amazon') {
+      lines.push(['Referral fee ' + fee.ref + '% (min ' + money(fee.min) + ')', Math.max(fee.min, revenue * fee.ref / 100)]);
+      if (fee.perItem > 0) lines.push(['Per-item fee (Individual plan)', fee.perItem]);
+      if (fee.fba > 0) lines.push(['FBA fulfillment fee', fee.fba]);
+      if (fee.closing > 0) lines.push(['Closing fee', fee.closing]);
+    } else {
+      var base = revenue + taxAmt;
+      var first = Math.min(base, 7500), rest = Math.max(0, base - 7500);
+      lines.push(['Final value fee ' + fee.fvf + '%', first * fee.fvf / 100 + rest * fee.fvf2 / 100]);
+      lines.push(['Per-order fee', base <= 10 ? 0.30 : 0.40]);
+      if (fee.insertion > 0) lines.push(['Insertion fee', fee.insertion]);
+      if (fee.promoted > 0) lines.push(['Promoted Listings ' + fee.promoted + '%', base * fee.promoted / 100]);
+    }
+    var total = 0;
+    lines.forEach(function (l) { l[1] = Math.round(l[1] * 100) / 100; total += l[1]; });
+    total = Math.round(total * 100) / 100;
+    var profit = revenue - total - inp.cost - inp.shipCost - inp.other;
+    return { lines: lines, totalFees: total, revenue: revenue, taxAmt: taxAmt,
+             profit: profit, margin: revenue > 0 ? profit / revenue * 100 : 0,
+             feePct: revenue > 0 ? total / revenue * 100 : 0 };
+  }
+  function solvePrice(platform, inp, fee, mode, target) {
+    function gap(price) {
+      var copy = {}; for (var k in inp) copy[k] = inp[k]; copy.price = price;
+      var r = feesFor(platform, copy, fee);
+      if (mode === 'margin') return r.profit - target / 100 * r.revenue;
+      if (mode === 'breakeven') return r.profit;
+      return r.profit - target;
+    }
+    if (gap(0) >= 0) return 0;
+    var lo = 0, hi = 10;
+    while (gap(hi) < 0) { hi *= 2; if (hi > 1000000) return null; }
+    for (var i = 0; i < 90; i++) { var mid = (lo + hi) / 2; if (gap(mid) < 0) lo = mid; else hi = mid; }
+    return hi;
+  }
+  /*PURE-END*/
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function readAll() {
+    var inp = { price: num('price'), shipCharged: num('shipCharged'), cost: num('cost'),
+                shipCost: num('shipCost'), other: num('other'), taxRate: num('taxRate') };
+    var fees = {
+      etsy: { listing: num('etsyListing'), trans: num('etsyTrans'), payPct: num('etsyPayPct'),
+              payFlat: num('etsyPayFlat'), offsite: parseFloat($('etsyOffsite').value) || 0, offsiteCap: num('etsyOffsiteCap') },
+      amazon: { ref: num('amzRef'), min: num('amzMin'), perItem: num('amzPerItem'), fba: num('amzFba'), closing: num('amzClosing') },
+      ebay: { fvf: num('ebayFvf'), fvf2: num('ebayFvf2'), insertion: num('ebayInsertion'), promoted: num('ebayPromoted') }
+    };
+    return { inp: inp, fees: fees };
+  }
+  var NAMES = { etsy: 'Etsy', amazon: 'Amazon', ebay: 'eBay' };
+  function render() {
+    var data = readAll(), inp = data.inp, fees = data.fees;
+    var results = {};
+    ['etsy', 'amazon', 'ebay'].forEach(function (p) { results[p] = feesFor(p, inp, fees[p]); });
+    var best = 'etsy';
+    ['amazon', 'ebay'].forEach(function (p) { if (results[p].profit > results[best].profit) best = p; });
+    var html = '';
+    ['etsy', 'amazon', 'ebay'].forEach(function (p) {
+      var r = results[p];
+      html += '<div class="plat' + (p === best ? ' best' : '') + '"><h3>' + NAMES[p] +
+        (p === best ? '<span class="badge">You keep most</span>' : '') + '</h3>' +
+        '<div class="big">' + money(r.profit) + ' profit</div>' +
+        '<p class="note" style="margin:2px 0">Margin ' + r.margin.toFixed(1) + '% of ' + money(r.revenue) + ' revenue<br>' +
+        'Total fees ' + money(r.totalFees) + ' (' + r.feePct.toFixed(1) + '%)</p><div class="lines">';
+      r.lines.forEach(function (l) { html += '<div><span>' + l[0] + '</span><span>' + money(l[1]) + '</span></div>'; });
+      html += '<div><span>Product + shipping + other costs</span><span>' + money(inp.cost + inp.shipCost + inp.other) + '</span></div>';
+      html += '</div></div>';
+    });
+    $('cards').innerHTML = html;
+    var mode = $('targetMode').value, target = num('targetValue');
+    var label = mode === 'margin' ? target + '% margin' : (mode === 'breakeven' ? 'break-even' : money(target) + ' profit');
+    var parts = [];
+    ['etsy', 'amazon', 'ebay'].forEach(function (p) {
+      var price = solvePrice(p, inp, fees[p], mode, target);
+      parts.push(NAMES[p] + ': ' + (price === null ? 'not reachable at these fee rates' : 'price it at ' + money(price)));
+    });
+    $('targetResult').textContent = 'For ' + label + ' (same shipping charged and costs): ' + parts.join('  |  ') + '.';
+    $('status').textContent = inp.price > 0 ? '' : 'Enter an item price above to compare the three marketplaces.';
+  }
+  function preset(selectId, inputId) {
+    $(selectId).addEventListener('change', function () {
+      if (this.value !== 'custom') $(inputId).value = this.value;
+      render();
+    });
+  }
+  preset('amzPreset', 'amzRef');
+  preset('ebayPreset', 'ebayFvf');
+  ['price','shipCharged','cost','shipCost','other','taxRate','targetValue','targetMode','etsyListing','etsyTrans','etsyPayPct','etsyPayFlat','etsyOffsite','etsyOffsiteCap','amzRef','amzMin','amzPerItem','amzFba','amzClosing','ebayFvf','ebayFvf2','ebayInsertion','ebayPromoted']
+    .forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  render();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Etsy take from a $30 sale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With US rates checked on December 13, 2026: a $0.20 listing fee, 6.5% transaction fee ($1.95 on $30) and 3% + $0.25 payment processing ($1.15). Total fees are $3.30 before product and shipping costs, and before any Offsite Ads fee. Fees also apply to the shipping you charge the buyer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are Amazon seller fees in most categories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A referral fee of 15% of the total price (item plus shipping and gift wrap, excluding sales tax) in most categories, with a $0.30 minimum per item. Consumer Electronics and Computers are 8%. Individual plan sellers also pay $0.99 per item; Professional sellers pay $39.99 a month instead. FBA fulfillment and storage are extra and depend on size and weight, so enter your own FBA fee in this calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the eBay final value fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In most categories it is 13.6% of the total amount of the sale (item, shipping charged, handling and sales tax) on the first $7,500 per item and 2.35% above that, plus a per-order fee of $0.30 for orders of $10 or less and $0.40 above $10. Books, Movies and Music are 15.3%, Trading Cards and Coins 13.25%, and Guitars and Basses 6.7%. Rates checked on December 13, 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out the price for a target profit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your product cost, shipping cost and the profit or margin you want, then read the target price under each platform. The calculator works backwards through that platform's fees, including flat fees like Etsy's $0.20 listing fee, so the price it shows really leaves your target after fees. Round up to a clean price like $24.99 and check the profit again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Etsy Offsite Ads fee apply to every sale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It applies only to orders attributed to an Offsite Ad. The fee is 15% of the order total if your shop has always made under $10,000 in any 365-day period, or 12% once it has made $10,000 or more, and it never exceeds $100 per order. Use the Offsite Ads setting above to see your profit with and without it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these fees exact for my shop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are an estimate using published US rates checked on December 13, 2026. Your category, country, store subscription, ads, returns, currency conversion and regulatory fees can change the real amount. Every fee rate in this tool is editable, so set it to the rate on your own seller dashboard and confirm on the official fee pages linked above before you price."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Marketplace Fee Calculator",
+  "url": "https://www.freetoolspedia.com/p/marketplace-fee-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Compare Etsy, Amazon and eBay fees on one sale, see profit and margin, and work out the price you need for your target profit. Free, editable fees, no sign-up."
+}
+</script>

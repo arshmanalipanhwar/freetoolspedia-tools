@@ -1,0 +1,147 @@
+<!-- FAFSA SAI Calculator 2026-27 - Pell Grant Estimator - FreeToolsPedia. Original clean-room code. Runs in browser, nothing uploaded. -->
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;margin:0;padding:0;background:#f4f7f4;color:#1c2b1c;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}h1{font-size:28px;line-height:1.25;margin:8px 0 6px;color:#14532d}h2{font-size:21px;margin:34px 0 8px;color:#14532d}h3{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0}.sub{color:#4b5b4b;font-size:16px}
+.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}
+.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}
+.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}.warn strong{color:#7a5b00}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d}.result .big{font-size:26px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #dce5dc;padding:9px 10px;text-align:left}th{background:#eaf7ee;color:#14532d}td.num,th.num{text-align:right}
+.stepnum{display:inline-block;background:#14532d;color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:15px;margin-right:8px}
+@media(max-width:640px){h1{font-size:23px}.controls{grid-template-columns:1fr}table{font-size:13px}}
+@media print{body{background:#fff}.card{border:1px solid #ccc;box-shadow:none}}
+</style>
+<div class="wrap">
+<p class="sub">Estimate your <strong>Student Aid Index (SAI)</strong> and <strong>Pell Grant for 2026-27</strong> before you file the FAFSA - a simple dependent-student version with every step shown, so you can see which number moves your aid. Free, no sign-up, and your family finances never leave your browser.</p>
+<div class="privacy"><strong>Private by design:</strong> income and savings are sensitive. This estimator runs entirely in your browser - nothing you type is uploaded, stored or shared.</div>
+<div class="card"><h2 style="margin-top:0"><span class="stepnum">1</span>Your family, in a few numbers</h2>
+<div class="controls">
+<div><label for="agi">Parents' adjusted gross income, 2024 tax year ($)</label><input type="number" id="agi" min="0" step="any" value="85000"></div>
+<div><label for="taxPaid">Parents' federal income tax paid ($)</label><input type="number" id="taxPaid" min="0" step="any" value="7200"></div>
+<div><label for="familySize">Family size, including the student</label><select id="familySize"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+<div><label for="singleParent">Parents on the FAFSA</label><select id="singleParent"><option value="0" selected>Two parents</option><option value="1">Single parent</option></select></div>
+<div><label for="parentAssets">Parents' savings and investments, not retirement or home ($)</label><input type="number" id="parentAssets" min="0" step="any" value="60000"></div>
+<div><label for="studentIncome">Student income, 2024 ($)</label><input type="number" id="studentIncome" min="0" step="any" value="5000"></div>
+<div><label for="studentAssets">Student savings and investments ($)</label><input type="number" id="studentAssets" min="0" step="any" value="2500"></div>
+<div><label for="coa">College cost of attendance per year, optional ($)</label><input type="number" id="coa" min="0" step="any" value="30000"></div>
+<div><label for="enrollment">Enrollment</label><select id="enrollment"><option value="100" selected>Full time</option><option value="75">Three-quarter time</option><option value="50">Half time</option><option value="25">Less than half time</option></select></div>
+</div>
+<p class="note">The 2026-27 FAFSA reads the <strong>2024</strong> tax return. Parent assets exclude retirement accounts and the home you live in; include bank accounts, investments and 529 plans owned by a parent. This simplified version is for a dependent student in the 48 contiguous states and DC.</p>
+<div class="result" id="fafResult" aria-live="polite"></div>
+<table><thead><tr><th>Line by line - simplified 2026-27 formula</th><th class="num">Amount</th></tr></thead><tbody id="fafTable"></tbody></table>
+</div>
+<h2>What the Student Aid Index is - and is not</h2>
+<p>The SAI replaced the Expected Family Contribution in 2024-25. It is an index of financial strength, not a bill and not the amount your family must pay. Colleges subtract the SAI from their cost of attendance to find financial need, and the SAI also sets the Pell Grant: for 2026-27 the maximum Pell Grant is <strong>$7,395</strong> and the minimum is <strong>$740</strong> for a full-time student, per Federal Student Aid (checked 13 Dec 2026). An SAI of 0 or less generally means the maximum Pell; an SAI of <strong>$14,790 or more</strong> - twice the maximum - means no Pell Grant for 2026-27. Source: <a href="https://studentaid.gov/understand-aid/types/grants">Federal Student Aid - grants, including the 2026-27 Pell maximum</a>.</p>
+<h2>How this simplified estimate works</h2>
+<p>Parents' available income is AGI minus federal tax paid, an estimated payroll-tax allowance, the 2026-27 income protection allowance for your family size ($44,880 for a family of four) and an employment expense allowance capped at $5,000. Then 12% of parent assets is added, and the total is assessed at 22% to 47% using the published 2026-27 parent contribution table. The student adds 50% of income above an $11,770 allowance plus 20% of student assets. The SAI is floored at -1,500. Low-income families can also qualify for the maximum or minimum Pell through income tests tied to the federal poverty guideline - 175% of the guideline for two parents, 225% for a single parent, for the maximum - and this tool checks those too.</p>
+<p>What is simplified: untaxed income, business and farm net worth, state tax allowances, exact payroll tax per earner, Alaska and Hawaii guidelines, and independent-student formulas are not included. Treat the result as a planning range, then confirm with the official Federal Student Aid Estimator and your real FAFSA.</p>
+<h2>Legal ways families lower the SAI</h2>
+<p>Student savings count at 20% while parent assets effectively count far less, so spending student savings on real college costs, or holding college savings in a parent-owned 529, usually helps - never hide assets, the FAFSA asks directly. Retirement contributions and paying down consumer debt before filing reduce reportable assets legitimately. The old sibling discount is gone: two children in college no longer split the SAI. If income has fallen since 2024 through job loss or illness, file the FAFSA anyway and ask each college for a professional judgment review with documentation.</p>
+<div class="warn"><strong>Estimate only - not an official aid determination.</strong> This is an independent educational tool, not the U.S. Department of Education or Federal Student Aid. Your official SAI comes from filing the free FAFSA at StudentAid.gov, and each college sets your actual aid package. Pell amounts above are the published 2026-27 figures; the 2027-28 maximum had not been published when this page was checked on 13 Dec 2026.</div>
+<h2>Frequently asked questions</h2><div class="faq">
+<p><strong>What is a good SAI for financial aid?</strong><br>Lower is better. For 2026-27 an SAI of 0 or less generally means the maximum $7,395 Pell Grant, an SAI up to about $6,655 still leaves at least the $740 minimum by the SAI calculation, and $14,790 or more means no Pell Grant. Need-based aid also depends on each college's cost of attendance.</p>
+<p><strong>Is the SAI what my family has to pay?</strong><br>No. The SAI is an index colleges use to measure need: cost of attendance minus SAI equals financial need. What you actually pay is the cost minus grants and scholarships, which can be far above or below the SAI.</p>
+<p><strong>How is the Pell Grant calculated from the SAI?</strong><br>For 2026-27, roughly the $7,395 maximum minus the SAI, rounded to the nearest $5, with a $740 minimum for those who qualify and no Pell at an SAI of $14,790 or more. Low-income families can qualify for the maximum or minimum through separate income tests, and part-time enrollment reduces the award.</p>
+<p><strong>Does having two kids in college lower the SAI?</strong><br>Not any more. The old EFC split the parents' contribution between siblings in college at once; the SAI does not, so each student gets the full index.</p>
+<p><strong>Do parent savings hurt aid more than student savings?</strong><br>The opposite. Student assets add 20% straight to the SAI, while parent assets add 12% to available income and are then assessed at 22% to 47%, an effective rate of roughly 3% to 6%. A parent-owned 529 is a parent asset on the FAFSA.</p>
+<p><strong>Are my numbers uploaded anywhere?</strong><br>No. The estimate runs in your browser tab only. Nothing is sent to a server, there is no sign-up, and closing the tab clears the page.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> this estimator needs JavaScript because the math runs privately in your browser. As a rough guide for 2026-27: an SAI of 0 or less generally means the maximum $7,395 Pell Grant, and an SAI of $14,790 or more means no Pell Grant. File the free FAFSA at StudentAid.gov for your official SAI.</p></noscript>
+<div class="card"><h2 style="margin-top:0">More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/medical-bill-calculator.html">Medical Bill Calculator</a> - deductible, coinsurance and out-of-pocket maximum, plus a two-plan compare.</p>
+<p><a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI + Pell Grant Estimator 2026-27</a> - estimate your Student Aid Index and Pell Grant before you file.</p>
+<p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
+<p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - monthly payment, total interest and payoff date.</p>
+<p><a href="https://www.freetoolspedia.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate a monthly mortgage payment.</p>
+<p><a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split take-home pay into needs, wants and savings.</p>
+<p><a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - how much to save and how long it takes.</p>
+<p><a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> - weighted and unweighted GPA from your grades.</p>
+<p><a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a> - the score you need on the final exam.</p>
+<p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB for forms.</p>
+<p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF.</p>
+<p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - free QR code for a link, text or Wi-Fi.</p>
+</div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v;}
+function money(n){var s=n<0?'-$':'$';return s+Math.abs(Math.round(n)).toLocaleString('en-US');}
+/*PURE-START*/
+var PELL_MAX=7395,PELL_MIN=740,SAI_CUTOFF=14790;
+function ipaFor(size){var t={2:29190,3:36330,4:44880,5:52950,6:61930};if(size<=6)return t[Math.max(2,size)];return 61930+(size-6)*6990;}
+function povertyFor(size){return 15060+(Math.max(1,size)-1)*5380;}
+function parentContribution(aai){
+  if(aai<-8500)return -1870;
+  if(aai<=21800)return 0.22*aai;
+  if(aai<=27300)return 4796+0.25*(aai-21800);
+  if(aai<=32800)return 6171+0.29*(aai-27300);
+  if(aai<=38400)return 7766+0.34*(aai-32800);
+  if(aai<=43900)return 9670+0.40*(aai-38400);
+  return 11870+0.47*(aai-43900);
+}
+function estimateSai(agi,taxPaid,familySize,singleParent,parentAssets,studentIncome,studentAssets){
+  var payroll=0.0145*agi+0.062*Math.min(agi,168600);
+  var ipa=ipaFor(familySize);
+  var employment=Math.min(5000,0.35*agi);
+  var available=agi-taxPaid-payroll-ipa-employment;
+  var assetAdd=0.12*Math.max(0,parentAssets);
+  var aai=available+assetAdd;
+  var parent=parentContribution(aai);
+  var studentIncomePart=0.5*Math.max(0,studentIncome-11770);
+  var studentAssetPart=0.20*Math.max(0,studentAssets);
+  var sai=Math.max(-1500,Math.round(parent+studentIncomePart+studentAssetPart));
+  var poverty=povertyFor(familySize);
+  var maxPct=singleParent?2.25:1.75,minPct=singleParent?3.25:2.75;
+  var pell=0,route='none';
+  if(agi>0&&agi<=maxPct*poverty){pell=PELL_MAX;route='maximum by income test';sai=Math.min(sai,0);}
+  else if(sai>=SAI_CUTOFF){pell=0;route='none - SAI at or above 14790';}
+  else{
+    var calc=Math.round((PELL_MAX-Math.max(0,sai))/5)*5;
+    if(calc>=PELL_MIN){pell=Math.min(PELL_MAX,calc);route='maximum minus SAI';}
+    else if(agi>0&&agi<=minPct*poverty){pell=PELL_MIN;route='minimum by income test';}
+  }
+  return {payroll:payroll,ipa:ipa,employment:employment,available:available,assetAdd:assetAdd,aai:aai,parent:parent,studentIncomePart:studentIncomePart,studentAssetPart:studentAssetPart,sai:sai,pell:pell,route:route,poverty:poverty};
+}
+/*PURE-END*/
+function row(label,val){return '<tr><td>'+label+'</td><td class="num">'+val+'</td></tr>';}
+function calc(){
+  var agi=num('agi'),size=parseInt($('familySize').value,10),single=$('singleParent').value==='1';
+  var r=estimateSai(agi,num('taxPaid'),size,single,num('parentAssets'),num('studentIncome'),num('studentAssets'));
+  var enroll=parseFloat($('enrollment').value)/100;
+  var pellAdj=Math.round(r.pell*enroll/5)*5;
+  var coa=num('coa'),need=Math.max(0,coa-Math.max(0,r.sai));
+  $('fafResult').innerHTML='Estimated SAI <span class="big">'+r.sai.toLocaleString('en-US')+'</span> &nbsp; Estimated Pell Grant <strong>'+money(pellAdj)+' / year</strong> ('+r.route+')'+(coa>0?' &nbsp; Financial need at a '+money(coa)+' college: <strong>'+money(need)+'</strong>':'');
+  var html='';
+  html+=row("Parents' adjusted gross income (2024)",money(agi));
+  html+=row('Minus federal income tax paid','-'+money(num('taxPaid')));
+  html+=row('Minus estimated payroll tax allowance','-'+money(r.payroll));
+  html+=row('Minus income protection allowance, family of '+size,'-'+money(r.ipa));
+  html+=row('Minus employment expense allowance (capped)','-'+money(r.employment));
+  html+=row("Parents' available income",money(r.available));
+  html+=row('Plus 12% of parent assets',money(r.assetAdd));
+  html+=row('Adjusted available income',money(r.aai));
+  html+=row("Parents' contribution (assessed 22% to 47%)",money(r.parent));
+  html+=row('Student income contribution (50% above $11,770)',money(r.studentIncomePart));
+  html+=row('Student asset contribution (20%)',money(r.studentAssetPart));
+  html+=row('Estimated Student Aid Index (floored at -1,500)',r.sai.toLocaleString('en-US'));
+  html+=row('Estimated Pell Grant, full time 2026-27',money(r.pell));
+  html+=row('Estimated Pell at your enrollment level',money(pellAdj));
+  if(coa>0)html+=row('Financial need (cost of attendance minus SAI)',money(need));
+  $('fafTable').innerHTML=html;
+}
+['agi','taxPaid','familySize','singleParent','parentAssets','studentIncome','studentAssets','coa','enrollment'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+calc();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a good SAI for financial aid?","acceptedAnswer":{"@type":"Answer","text":"Lower is better. For 2026-27 an SAI of 0 or less generally means the maximum 7395 dollar Pell Grant, an SAI up to about 6655 still leaves at least the 740 dollar minimum by the SAI calculation, and 14790 or more means no Pell Grant."}},
+{"@type":"Question","name":"Is the SAI what my family has to pay?","acceptedAnswer":{"@type":"Answer","text":"No. The SAI is an index colleges use to measure need: cost of attendance minus SAI equals financial need. What you pay is the cost minus grants and scholarships."}},
+{"@type":"Question","name":"How is the Pell Grant calculated from the SAI?","acceptedAnswer":{"@type":"Answer","text":"For 2026-27, roughly the 7395 dollar maximum minus the SAI, rounded to the nearest 5 dollars, with a 740 dollar minimum for those who qualify and no Pell at an SAI of 14790 or more. Part-time enrollment reduces the award."}},
+{"@type":"Question","name":"Does having two kids in college lower the SAI?","acceptedAnswer":{"@type":"Answer","text":"Not any more. The old EFC split the parents contribution between siblings in college at once; the SAI does not, so each student gets the full index."}},
+{"@type":"Question","name":"Do parent savings hurt aid more than student savings?","acceptedAnswer":{"@type":"Answer","text":"The opposite. Student assets add 20 percent straight to the SAI, while parent assets are assessed at an effective rate of roughly 3 to 6 percent. A parent-owned 529 is a parent asset on the FAFSA."}},
+{"@type":"Question","name":"Are my numbers uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The estimate runs in your browser tab only. Nothing is sent to a server and there is no sign-up."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FAFSA SAI + Pell Grant Estimator 2026-27","url":"https://www.freetoolspedia.com/p/fafsa-sai-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Free FAFSA calculator for 2026-27: simplified Student Aid Index and Pell Grant estimate with every step shown. No sign-up, no upload, estimate only."}</script>
