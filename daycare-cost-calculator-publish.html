@@ -1,0 +1,104 @@
+<!-- Suggested title: Daycare Cost Calculator - Monthly and Yearly | FreeToolsPedia -->
+<!-- Search description: Free daycare cost calculator: enter local weekly quotes for two children, sibling discount and days. See monthly, yearly and income share. -->
+<!-- Slug: daycare-cost-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>How much will daycare really cost your family each month and year?</strong> Enter weekly prices quoted near you - for one child, or two of different ages - plus any sibling discount and part-time days, and see the monthly and yearly total and its share of your income.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Daycare Cost Calculator</h2><div class="controls">
+<div><label for="age1">Child 1 age (years, for reference)</label><input id="age1" type="number" min="0" max="17" step="1" value="1"></div>
+<div><label for="cost1">Child 1 full-time weekly cost ($)</label><input id="cost1" type="number" min="0" step="1" value="280"></div>
+<div><label for="age2">Child 2 age (years, for reference)</label><input id="age2" type="number" min="0" max="17" step="1" value="4"></div>
+<div><label for="cost2">Child 2 full-time weekly cost ($, 0 if none)</label><input id="cost2" type="number" min="0" step="1" value="220"></div>
+<div><label for="disc">Sibling discount on child 2 (%)</label><input id="disc" type="number" min="0" max="100" step="0.5" value="10"></div>
+<div><label for="weeks">Paid weeks per year</label><input id="weeks" type="number" min="1" max="52" step="1" value="52"></div>
+<div><label for="days1">Child 1 days per week</label><select id="days1"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5" selected>5 days (full-time)</option></select></div>
+<div><label for="days2">Child 2 days per week</label><select id="days2"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5" selected>5 days (full-time)</option></select></div>
+<div><label for="income">Household income per year ($, before tax)</label><input id="income" type="number" min="0" step="100" value="85000"></div>
+</div><div id="out"></div><p class="note">Enter each child's full-time (5-day) weekly quote. Part-time days scale in proportion (days / 5) - check your provider prorates that way; many charge more per part-time day.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+function scaledWeekly(fullWeekly,daysPerWeek,discountPct){
+  return fullWeekly*daysPerWeek/5*(1-discountPct/100);
+}
+function daycareCalc(cost1,cost2,discountPct,days1,days2,income,weeks){
+  var w1=scaledWeekly(cost1,days1,0);
+  var w2=scaledWeekly(cost2,days2,discountPct);
+  var weekly=w1+w2;
+  var yearly=weekly*weeks;
+  var monthly=yearly/12;
+  var pctIncome=income>0?yearly/income*100:0;
+  var benchYear=income*0.07;
+  return{child1Weekly:w1,child2Weekly:w2,weekly:weekly,monthly:monthly,yearly:yearly,
+    pctIncome:pctIncome,benchYear:benchYear,benchMonth:benchYear/12,
+    overBench:yearly-benchYear,benchMultiple:pctIncome/7};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+  var age1=+document.getElementById("age1").value,age2=+document.getElementById("age2").value,
+  c1=+document.getElementById("cost1").value,c2=+document.getElementById("cost2").value,
+  disc=+document.getElementById("disc").value,weeks=+document.getElementById("weeks").value,
+  d1=+document.getElementById("days1").value,d2=+document.getElementById("days2").value,
+  income=+document.getElementById("income").value,out=document.getElementById("out");
+  if(!(c1>=0)||c1>5000||!(c2>=0)||c2>5000||(c1===0&&c2===0)||!(disc>=0)||disc>100||
+     !(weeks>=1)||weeks>52||!(income>=0)||income>10000000||
+     !(age1>=0)||age1>17||!(age2>=0)||age2>17){
+    out.innerHTML="<div class='warn'>Enter a weekly cost above $0 for at least one child (up to $5,000 each), a sibling discount between 0 and 100%, 1 to 52 paid weeks, and ages between 0 and 17.</div>";return;
+  }
+  var r=daycareCalc(c1,c2,disc,d1,d2,income,weeks);
+  var benchRows="",warn="";
+  if(income>0){
+    benchRows="<tr><td>Share of household income</td><td>"+r.pctIncome.toFixed(1)+"%</td></tr>"+
+    "<tr><td>7% HHS affordability benchmark</td><td>"+fmt(r.benchMonth)+" / month ("+fmt(r.benchYear)+" / year)</td></tr>"+
+    "<tr><td>"+(r.overBench>0?"Amount above the 7% benchmark":"Amount below the 7% benchmark")+"</td><td>"+fmt(Math.abs(r.overBench))+" / year</td></tr>";
+    if(r.pctIncome>7){
+      warn="<div class='warn'><strong>Above the 7% benchmark:</strong> at "+r.pctIncome.toFixed(1)+"% of income, this is about "+r.benchMultiple.toFixed(1)+" times the 7% level the U.S. Department of Health and Human Services (HHS) uses as an affordability benchmark. That benchmark is not a price cap for private daycare, and many families paying full price are above it - it is a comparison point, explained below, not a pass or fail grade.</div>";
+    }else{
+      warn="<div class='warn'><strong>Within the 7% benchmark:</strong> at "+r.pctIncome.toFixed(1)+"% of income, this sits at or below the 7% level HHS uses as an affordability benchmark. Still budget for fees and price increases, which this estimate does not include.</div>";
+    }
+  }else{
+    benchRows="<tr><td>Share of household income</td><td>Enter income to see this</td></tr>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>"+fmt(r.monthly)+" per month</div>"+
+  "That is "+fmt(r.weekly)+" per week and "+fmt(r.yearly)+" per year over "+weeks+" paid weeks."+
+  "<table>"+
+  "<tr><td>Child 1 (age "+age1+", "+d1+" day"+(d1===1?"":"s")+" / week)</td><td>"+fmt(r.child1Weekly)+" / week</td></tr>"+
+  (c2>0?"<tr><td>Child 2 (age "+age2+", "+d2+" day"+(d2===1?"":"s")+" / week, after "+disc+"% sibling discount)</td><td>"+fmt(r.child2Weekly)+" / week</td></tr>":"")+
+  "<tr><td>Combined weekly cost</td><td>"+fmt(r.weekly)+"</td></tr>"+
+  "<tr><td>Monthly cost (yearly / 12)</td><td>"+fmt(r.monthly)+"</td></tr>"+
+  "<tr><td>Yearly cost ("+weeks+" weeks)</td><td>"+fmt(r.yearly)+"</td></tr>"+
+  benchRows+"</table></div>"+warn;
+}
+["age1","age2","cost1","cost2","disc","weeks","days1","days2","income"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">Why you enter your own local quote</h2>
+<p>This tool does not guess a price from your state. Prices vary within one state - by city, age (infant rooms need more staff, so they usually cost more than preschool), setting, hours and meals. A state average can be far from your street's quote. Get weekly quotes from providers you would use and enter them here. Ages are for reference only; each price is your provider's quote for that age group.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter each child's full-time weekly quote. The sibling discount applies to child 2, so put the discounted child there (providers differ: older child, cheaper place, or neither). Part-time days scale in proportion (3 days = 3/5 of the 5-day price) - an estimate only, since many providers charge more per part-time day. Lower paid weeks below 52 only if closures and vacations are truly free. Enter income before tax for the income share.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Child weekly cost = full-time weekly quote x (days per week / 5)
+Child 2 weekly cost = quote x (days / 5) x (1 - sibling discount %)
+Yearly cost = combined weekly cost x paid weeks
+Monthly cost = yearly cost / 12
+Share of income = yearly cost / household income x 100
+7% benchmark = household income x 7%</div>
+<p>Monthly cost is the yearly total divided by 12, not the weekly price times 4 - a year has 52 weeks, so four-week budgeting undercounts by about a month of care. If your provider bills a flat monthly rate, budget that figure; use this tool to compare options on equal terms.</p>
+<h2 class="sec">Worked example</h2>
+<p>Child 1 is $280 per week, child 2 is $220, both 5 days, with a 10% sibling discount on child 2 and income of $85,000. Child 2 after discount: $220 x 0.90 = $198. Combined: $280 + $198 = <strong>$478 per week</strong>, $478 x 52 = <strong>$24,856 per year</strong>, $24,856 / 12 = <strong>$2,071.33 per month</strong>. Income share: $24,856 / $85,000 = <strong>29.2%</strong>. The 7% HHS benchmark on $85,000 is $5,950 a year ($495.83 a month), so this is $18,906 a year above it - about 4.2 times the benchmark. At 3 days each, fully prorated, it would be $286.80 per week ($168 + $118.80), $1,242.80 a month - if the provider prorates.</p>
+<h2 class="sec">What the 7% benchmark means</h2>
+<p>The U.S. Department of Health and Human Services (HHS), which oversees the federal Child Care and Development Fund (CCDF), uses 7% of family income as its affordability benchmark, and CCDF copayments are capped at that level. It is a policy benchmark, not a limit on private prices or a promise that 7% care exists near you. Judge affordability against your whole budget, not this number alone.</p>
+<h2 class="sec">Where to find state and local averages</h2>
+<p>For context, the U.S. Department of Labor's National Database of Childcare Prices (NDCP) reports prices by county, age and setting, and Child Care Aware of America publishes annual reports and state fact sheets. Check the data year first: published prices lag the market, sometimes by a year or more. Also check median vs mean, age group, setting and period. An average helps spot an odd quote - it never replaces the quote.</p>
+<h2 class="sec">Help paying for care</h2>
+<p>Lower-income families may qualify for CCDF subsidies, run by each state. Eligibility, limits, copayments and waiting lists vary by state, so this page lists none that might be wrong for you. Start with your state agency or ChildCare.gov state resources; apply through official channels only. Ask your employer about dependent care accounts and a tax professional about tax benefits.</p>
+<h2 class="sec">Common mistakes and limits</h2>
+<p><strong>Four weeks per month</strong> undercounts the year; divide yearly by 12. <strong>Extras:</strong> registration, deposits, meals, supplies, late and holiday fees are not in a quote unless stated - ask for the full schedule. <strong>Part-time</strong> is often not proportional. <strong>Rates rise</strong> yearly, and older classrooms can change price. <strong>Compare like with like:</strong> hours, meals, ratios, licensing. This tool only does arithmetic on your quotes; it is not financial advice.</p>
+<p>Sources: HHS / Administration for Children and Families, CCDF affordability benchmark and copayment cap (acf.gov); U.S. Department of Labor, National Database of Childcare Prices (dol.gov); Child Care Aware of America price reports (childcareaware.org); ChildCare.gov. Confirm current prices and rules locally.</p>
+<p>Related tools: <a href="/p/childcare-vs-working-calculator.html">Childcare vs Working Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/rent-affordability-calculator.html">Rent Affordability Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>How much does daycare cost per month?</strong><br>It depends on your local quotes, age and schedule, so this tool uses your numbers, not a guessed average. In the example, $280 plus $220 per week with a 10% sibling discount is $478 per week, $2,071.33 per month, $24,856 per year.</p><p><strong>How do I convert a weekly daycare price to monthly?</strong><br>Multiply by 52 paid weeks, then divide by 12: $478 per week is $24,856 per year and $2,071.33 per month. Multiplying by 4 undercounts the year.</p><p><strong>What is the 7% childcare affordability benchmark?</strong><br>HHS uses 7% of family income as an affordability benchmark, and CCDF subsidy copayments are capped at that level. It is not a cap on private prices.</p><p><strong>Where can I find average daycare prices for my state?</strong><br>The U.S. Department of Labor National Database of Childcare Prices (county, age, setting) and Child Care Aware of America annual reports. Check the data year - published prices lag the market.</p><p><strong>Does part-time daycare cost proportionally less?</strong><br>Not always. This tool scales by days as an estimate, but many providers charge more per part-time day. Confirm the real price.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, based on the quotes you enter - not financial advice. Confirm prices, discounts and program rules with your provider and state agency.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daycare Cost Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does daycare cost per month?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your local quotes, age and schedule, so this tool uses your numbers, not a guessed average. In the example, $280 plus $220 per week with a 10% sibling discount is $478 per week, $2,071.33 per month, $24,856 per year."}}, {"@type": "Question", "name": "How do I convert a weekly daycare price to monthly?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 52 paid weeks, then divide by 12: $478 per week is $24,856 per year and $2,071.33 per month. Multiplying by 4 undercounts the year."}}, {"@type": "Question", "name": "What is the 7% childcare affordability benchmark?", "acceptedAnswer": {"@type": "Answer", "text": "HHS uses 7% of family income as an affordability benchmark, and CCDF subsidy copayments are capped at that level. It is not a cap on private prices."}}, {"@type": "Question", "name": "Where can I find average daycare prices for my state?", "acceptedAnswer": {"@type": "Answer", "text": "The U.S. Department of Labor National Database of Childcare Prices (county, age, setting) and Child Care Aware of America annual reports. Check the data year - published prices lag the market."}}, {"@type": "Question", "name": "Does part-time daycare cost proportionally less?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. This tool scales by days as an estimate, but many providers charge more per part-time day. Confirm the real price."}}]}</script>

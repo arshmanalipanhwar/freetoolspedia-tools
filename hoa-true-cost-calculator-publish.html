@@ -1,0 +1,127 @@
+<!-- Suggested title: HOA True Cost Calculator - Dues + Assessments | FreeToolsPedia -->
+<!-- Search description: Free HOA true cost calculator: dues with growth, special assessments, 5 and 10 year totals, and mortgage equivalent. No sign-up. -->
+<!-- Slug: hoa-true-cost-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}.check label{display:block;padding:7px 0;border-bottom:1px solid #e3ece3;cursor:pointer;line-height:1.5}.check input{width:18px;height:18px;vertical-align:-3px;margin-right:8px;accent-color:#14532d}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>What will this HOA really cost you over 5 and 10 years?</strong> Enter the monthly dues, a dues-growth assumption, and any special assessment to see the true monthly cost, long-term totals, and how much extra mortgage the dues alone would equal.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>HOA True Cost Calculator</h2><div class="controls">
+<div><label for="dues">Monthly HOA dues ($)</label><input id="dues" type="number" min="0" step="1" value="350"></div>
+<div><label for="growth">Annual dues growth assumption (%)</label><input id="growth" type="number" min="0" step="0.1" value="3"></div>
+<div><label for="assess">Special assessment total ($, 0 if none)</label><input id="assess" type="number" min="0" step="1" value="6000"></div>
+<div><label for="amonths">Assessment paid over (months)</label><input id="amonths" type="number" min="1" step="1" value="24"></div>
+<div><label for="rate">Mortgage rate for comparison (%)</label><input id="rate" type="number" min="0" step="0.01" value="6.5"></div>
+<div><label for="term">Mortgage term (years)</label><select id="term"><option value="15">15 years</option><option value="20">20 years</option><option value="30" selected>30 years</option></select></div>
+</div><div id="out"></div><p class="note">Use the dues and any assessment from the listing, resale certificate, or HOA documents for the specific home. The growth percent is your own what-if assumption, not a prediction or a typical rate.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+function mortgageEquiv(monthly,ratePct,termYears){
+  var n=termYears*12,r=ratePct/100/12;
+  if(monthly<=0){return 0;}
+  if(r===0){return monthly*n;}
+  return monthly*(1-Math.pow(1+r,-n))/r;
+}
+function hoaCalc(dues,growthPct,assessTotal,assessMonths,ratePct,termYears){
+  var monthlyAssess=assessTotal>0?assessTotal/assessMonths:0;
+  var years=[],cum=0,dues5=0,dues10=0,total5=0,total10=0;
+  for(var y=1;y<=10;y++){
+    var md=dues*Math.pow(1+growthPct/100,y-1);
+    var annualDues=md*12;
+    var assessMonthsThisYear=Math.max(0,Math.min(12,assessMonths-(y-1)*12));
+    var assessThisYear=monthlyAssess*assessMonthsThisYear;
+    var yearTotal=annualDues+assessThisYear;
+    cum+=yearTotal;dues10+=annualDues;total10+=yearTotal;
+    if(y<=5){dues5+=annualDues;total5+=yearTotal;}
+    years.push({year:y,monthlyDues:md,annualDues:annualDues,assessment:assessThisYear,yearTotal:yearTotal,cumulative:cum});
+  }
+  return{monthlyAssess:monthlyAssess,trueMonthly:dues+monthlyAssess,
+    dues5:dues5,total5:total5,dues10:dues10,total10:total10,
+    mortgageEquivDues:mortgageEquiv(dues,ratePct,termYears),
+    mortgageEquivTrue:mortgageEquiv(dues+monthlyAssess,ratePct,termYears),
+    duesMonthYear5:years[4].monthlyDues,duesMonthYear10:years[9].monthlyDues,
+    years:years};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function calc(){
+  var dues=+document.getElementById("dues").value,g=+document.getElementById("growth").value,
+  assess=+document.getElementById("assess").value,am=+document.getElementById("amonths").value,
+  rate=+document.getElementById("rate").value,term=+document.getElementById("term").value,
+  out=document.getElementById("out");
+  if(!(dues>=0)||dues>100000||!(g>=0)||g>50||!(assess>=0)||assess>10000000||
+     !(am>=1)||am>600||Math.floor(am)!==am||!(rate>=0)||rate>30||(dues===0&&assess===0)){
+    out.innerHTML="<div class='warn'>Enter dues or an assessment above $0, growth between 0 and 50%, assessment months as a whole number from 1 to 600, and a mortgage rate between 0 and 30%.</div>";return;
+  }
+  var r=hoaCalc(dues,g,assess,am,rate,term);
+  var tbl="<div class='tblwrap'><table class='sched'><tr><th>Year</th><th>Monthly dues</th><th>Dues for year</th><th>Assessment</th><th>Year total</th><th>Cumulative</th></tr>";
+  r.years.forEach(function(y){
+    tbl+="<tr><td>"+y.year+"</td><td>"+fmt(y.monthlyDues)+"</td><td>"+fmt(y.annualDues)+"</td><td>"+fmt(y.assessment)+"</td><td>"+fmt(y.yearTotal)+"</td><td>"+fmt(y.cumulative)+"</td></tr>";
+  });
+  tbl+="</table></div>";
+  var assessRow=assess>0?
+    "<tr><td>Special assessment, spread monthly</td><td>"+fmt(r.monthlyAssess)+" / month for "+am+" months</td></tr>":"";
+  out.innerHTML="<div class='result'><div class='big'>True monthly cost now: "+fmt(r.trueMonthly)+"</div>"+
+  fmt(dues)+" dues"+(assess>0?" + "+fmt(r.monthlyAssess)+" assessment installment":"")+
+  ". At "+g+"% yearly growth, dues reach "+fmt(r.duesMonthYear5)+"/month in year 5 and "+fmt(r.duesMonthYear10)+"/month in year 10."+
+  "<table>"+assessRow+
+  "<tr><td>Total cost, first 5 years (dues + assessment)</td><td>"+fmt(r.total5)+"</td></tr>"+
+  "<tr><td>of which dues alone, 5 years</td><td>"+fmt(r.dues5)+"</td></tr>"+
+  "<tr><td>Total cost, first 10 years (dues + assessment)</td><td>"+fmt(r.total10)+"</td></tr>"+
+  "<tr><td>of which dues alone, 10 years</td><td>"+fmt(r.dues10)+"</td></tr>"+
+  "<tr><td>HOA dues equal this much extra mortgage</td><td>"+fmt0(r.mortgageEquivDues)+"</td></tr>"+
+  (assess>0?"<tr><td>True monthly cost equals this much mortgage</td><td>"+fmt0(r.mortgageEquivTrue)+"</td></tr>":"")+
+  "</table>"+
+  "The mortgage figure is the loan amount whose principal-and-interest payment at "+rate+"% over "+term+" years equals the dues. In other words, choosing this home over an identical no-HOA home is like borrowing about "+fmt0(r.mortgageEquivDues)+" more - except dues can keep rising and never build equity."+
+  "<br><strong>Year by year</strong>"+tbl+"</div>";
+}
+["dues","growth","assess","amonths","rate","term"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+function checkFlags(){
+  var boxes=document.querySelectorAll(".flag"),n=0;
+  boxes.forEach(function(b){if(b.checked){n++;}});
+  var el=document.getElementById("flagout");
+  if(n===0){el.innerHTML="No red flags ticked. Still read the budget, reserve study, and meeting minutes before you commit.";}
+  else if(n<=2){el.innerHTML="<strong>"+n+" red flag(s) ticked.</strong> Ask the seller or HOA for documents that answer each one, and price the risk into your offer.";}
+  else{el.innerHTML="<strong>"+n+" red flags ticked.</strong> Treat future dues increases or another special assessment as likely, budget for them above, and consider professional review of the HOA documents before buying.";}
+}
+document.querySelectorAll(".flag").forEach(function(b){b.addEventListener("change",checkFlags);});
+</script>
+<h2 class="sec">Why dues are only the starting point</h2>
+<p>A homeowners association (HOA) charge is a second housing payment that never pays off: dues build no equity, can rise every year, and a special assessment can be added for a roof, elevators, insurance, or a lawsuit. The Consumer Financial Protection Bureau (CFPB) advises factoring HOA fees into affordability, since lenders count them in monthly housing cost and debt-to-income ratio, and reviewing association documents before buying.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter dues from the listing or resale certificate. Pick a growth assumption to stress-test the future: use recent increases from the HOA budget if you have them, and test a higher number too. Enter any planned special assessment and its payment months; it is spread monthly and added to the years it falls in. Enter a mortgage rate and term to translate dues into an equivalent extra loan amount.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Monthly assessment = assessment total / months
+True monthly cost now = dues + monthly assessment
+Dues in year Y = dues x (1 + growth)^(Y-1), charged for 12 months
+5 / 10 year total = sum of yearly dues + assessment paid in those years
+Mortgage equivalent = dues x (1 - (1 + r)^-n) / r
+  where r = rate / 12 and n = term years x 12</div>
+<p>Dues step up once a year, matching an annual budget. The assessment is spread evenly with no interest; installment interest or fees would raise your real cost.</p>
+<h2 class="sec">Worked example</h2>
+<p>Dues of $350 a month, growing 3% a year, plus a $6,000 special assessment paid over 24 months, compared with a 6.5% 30-year mortgage. The assessment adds $6,000 / 24 = $250 a month, so the true monthly cost now is <strong>$600</strong>, not $350. Dues rise to $371.31 a month in year 3, $393.93 in year 5, and $456.67 in year 10. Over the first 5 years you pay $22,298.37 in dues plus the $6,000 assessment, a total of <strong>$28,298.37</strong>. Over 10 years dues alone reach $48,148.29, for a total of <strong>$54,148.29</strong>. And the $350 dues equal the principal-and-interest payment on about a <strong>$55,374</strong> loan at 6.5% over 30 years, while the full $600 true monthly cost equals about $94,926 of mortgage. That is the comparison to carry into a house hunt: this HOA costs roughly like borrowing $55,374 more, with payments that can rise.</p>
+<h2 class="sec">Reserve and red-flag checklist</h2>
+<p>Request the budget, reserve study, CC&amp;Rs, bylaws, meeting minutes, and resale certificate. Tick anything you find.</p>
+<div class="card check">
+<label><input type="checkbox" class="flag">No recent reserve study, or reserves look far below what the study recommends</label>
+<label><input type="checkbox" class="flag">A special assessment is planned, discussed in minutes, or was needed recently</label>
+<label><input type="checkbox" class="flag">Dues have risen sharply, or the budget runs a deficit</label>
+<label><input type="checkbox" class="flag">Big repairs are due soon (roof, elevators, siding, paving) with no funding plan</label>
+<label><input type="checkbox" class="flag">Many owners are behind on dues, or the HOA is involved in litigation</label>
+<label><input type="checkbox" class="flag">Insurance is thin, the deductible is large, or premiums are jumping</label>
+<label><input type="checkbox" class="flag">Rental caps, investor ownership, or rules that could affect financing or resale</label>
+<label><input type="checkbox" class="flag">You cannot get the budget, minutes, or reserve study before your deadline</label>
+<p id="flagout" class="note">No red flags ticked. Still read the budget, reserve study, and meeting minutes before you commit.</p>
+</div>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Comparing on price alone.</strong> A cheaper condo with high dues can cost more monthly than a pricier no-HOA house. <strong>Assuming dues stay flat.</strong> Modest growth compounds. <strong>Ignoring a known assessment.</strong> Check who pays it in the contract. <strong>Forgetting what dues cover.</strong> They may include insurance or maintenance you would otherwise pay yourself, so compare total housing cost.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is a scenario tool, not a forecast. Real dues follow the association budget and state law; new assessments, fines, or fees are not modeled. The mortgage equivalent is principal and interest only, excluding taxes and insurance. HOA rules and disclosure duties vary by state; consider a local attorney or housing counselor before buying.</p>
+<p>Sources: Consumer Financial Protection Bureau homebuying guidance on HOA fees, affordability, and reviewing association documents (consumerfinance.gov). Your HOA budget, reserve study, and resale certificate control the actual figures for a specific home.</p>
+<p>Related tools: <a href="/p/mortgage-calculator.html">Mortgage Calculator</a>, <a href="/p/home-affordability-calculator.html">Home Affordability Calculator</a>, <a href="/p/rent-affordability-calculator.html">Rent Affordability Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>How do I calculate the true cost of an HOA?</strong><br>Add the monthly dues, any special assessment spread over its payment months, and yearly dues growth. Then total those amounts over 5 and 10 years, as this calculator does.</p><p><strong>What does $350 a month in HOA dues cost over 10 years?</strong><br>With 3% yearly growth, dues alone total $48,148.29 over 10 years. Adding a $6,000 special assessment brings the 10-year total to $54,148.29.</p><p><strong>How much mortgage do HOA dues equal?</strong><br>At 6.5% over 30 years, $350 a month equals the principal-and-interest payment on about a $55,374 loan. Enter your own rate and term to recalculate.</p><p><strong>What HOA documents should I check before buying?</strong><br>The budget, reserve study, CC&amp;Rs, bylaws, meeting minutes, and resale certificate. Look for low reserves, planned assessments, litigation, delinquencies, and deferred repairs.</p><p><strong>Is this financial advice?</strong><br>No. It is an educational estimate using your own dues, growth, and assessment assumptions. Review the HOA documents and consider qualified local advice before buying.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check the HOA documents for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HOA True Cost Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate the true cost of an HOA?", "acceptedAnswer": {"@type": "Answer", "text": "Add the monthly dues, any special assessment spread over its payment months, and yearly dues growth. Then total those amounts over 5 and 10 years, as this calculator does."}}, {"@type": "Question", "name": "What does $350 a month in HOA dues cost over 10 years?", "acceptedAnswer": {"@type": "Answer", "text": "With 3% yearly growth, dues alone total $48,148.29 over 10 years. Adding a $6,000 special assessment brings the 10-year total to $54,148.29."}}, {"@type": "Question", "name": "How much mortgage do HOA dues equal?", "acceptedAnswer": {"@type": "Answer", "text": "At 6.5% over 30 years, $350 a month equals the principal-and-interest payment on about a $55,374 loan. Enter your own rate and term to recalculate."}}, {"@type": "Question", "name": "What HOA documents should I check before buying?", "acceptedAnswer": {"@type": "Answer", "text": "The budget, reserve study, CC&Rs, bylaws, meeting minutes, and resale certificate. Look for low reserves, planned assessments, litigation, delinquencies, and deferred repairs."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate using your own dues, growth, and assessment assumptions. Review the HOA documents and consider qualified local advice before buying."}}]}</script>

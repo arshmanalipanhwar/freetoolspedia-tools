@@ -1,0 +1,326 @@
+<!-- Suggested title: Subscription Audit Calculator - Yearly Cost | FreeToolsPedia -->
+<!-- Search description: Free subscription audit calculator: paste statement lines to spot repeats, total yearly cost, see renewals and cancel savings. No sign-up. -->
+<!-- Slug: subscription-audit-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label,.rowgrid label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.controls input,.controls select,.rowgrid input,.rowgrid select,textarea.paste{width:100%;padding:9px 11px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}textarea.paste{min-height:130px;font-family:monospace;font-size:13px}.controls input:focus,.rowgrid input:focus,.rowgrid select:focus,textarea.paste:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.alt{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.mini{background:#14532d;color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer}button.del{background:#fff;color:#8a1f1f;border:1.5px solid #d9a3a3;border-radius:7px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer}.rowgrid{display:grid;grid-template-columns:2fr 1fr 1.1fr 1.2fr 1fr .8fr auto;gap:8px;align-items:end;border:1px solid #dce5dc;border-radius:10px;padding:10px;margin:10px 0}.rowgrid .chk{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding-bottom:10px}.rowgrid .chk input{width:18px;height:18px}a{color:#14532d}@media(max-width:760px){.controls{grid-template-columns:1fr}.rowgrid{grid-template-columns:1fr 1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>How much do your subscriptions really cost per year - and which ones repeat on your statement?</strong> Paste statement lines to spot repeating charges, or list subscriptions by hand, to see the yearly total, upcoming renewals, cost per use, and what cancelling would save.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Anything you paste stays in your browser - this tool runs on your device and your statement lines are not uploaded. Still, never paste account numbers, card numbers, passwords, or PINs; copy only the date, merchant name, and amount lines.</div>
+<div class="card"><h2>1. Paste statement lines (optional)</h2>
+<label for="paste" style="font-weight:600;font-size:14px">One charge per line, for example: 2026-12-01 SAMPLE MUSIC APP $12.00</label>
+<textarea class="paste" id="paste" placeholder="Paste lines here. Remove account numbers and passwords first."></textarea>
+<button class="act" id="detectbtn" type="button">Detect repeating charges</button>
+<button class="alt" id="samplebtn" type="button">Load sample data (fake example lines)</button>
+<div id="detectout"></div>
+<p class="note">Detection is pattern-based and can miss renamed or repriced charges, or flag regular shopping. Always check your real statement before cancelling.</p></div>
+<div class="card"><h2>2. Your subscriptions</h2>
+<p class="note">Edit the examples or add your own. Uses per month is optional (0 = never used). Tick Cancel to see the yearly saving.</p>
+<div id="rows"></div>
+<button class="alt" id="addbtn" type="button">Add subscription</button>
+<div id="out"></div></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+function parseISODate(s){
+  if(!s||typeof s!=="string"){return null;}
+  var m=s.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m){return null;}
+  var y=+m[1],mo=+m[2],d=+m[3];
+  var ms=Date.UTC(y,mo-1,d);
+  var dt=new Date(ms);
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d){return null;}
+  return ms;
+}
+function isoFromMs(ms){
+  var d=new Date(ms);
+  function p(n){return (n<10?"0":"")+n;}
+  return d.getUTCFullYear()+"-"+p(d.getUTCMonth()+1)+"-"+p(d.getUTCDate());
+}
+function addInterval(ms,freq){
+  var d=new Date(ms);
+  if(freq==="weekly"){return ms+7*86400000;}
+  var months=(freq==="yearly")?12:1;
+  var day=d.getUTCDate();
+  var target=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+months,1));
+  var lastDay=new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth()+1,0)).getUTCDate();
+  target.setUTCDate(Math.min(day,lastDay));
+  return target.getTime();
+}
+function yearlyCost(amount,freq){
+  if(freq==="weekly"){return amount*52;}
+  if(freq==="yearly"){return amount;}
+  return amount*12;
+}
+function costPerUse(amount,freq,usesPerMonth){
+  if(!(usesPerMonth>0)){return null;}
+  return yearlyCost(amount,freq)/(usesPerMonth*12);
+}
+function validateSub(s){
+  var e=[];
+  if(!s.name||!String(s.name).trim()){e.push("name");}
+  if(!(s.amount>0)||s.amount>100000){e.push("amount");}
+  if(["weekly","monthly","yearly"].indexOf(s.freq)<0){e.push("frequency");}
+  if(s.renewal&&parseISODate(s.renewal)===null){e.push("renewal date");}
+  if(s.uses!==null&&s.uses!==undefined&&s.uses!==""&&(!(s.uses>=0)||s.uses>10000)){e.push("uses");}
+  return e;
+}
+function auditTotals(subs){
+  var t={count:0,yearly:0,monthlyEq:0,cancelYearly:0,keepYearly:0,unusedYearly:0,invalid:0};
+  subs.forEach(function(s){
+    if(validateSub(s).length){t.invalid++;return;}
+    var y=yearlyCost(s.amount,s.freq);
+    t.count++;t.yearly+=y;
+    if(s.cancel){t.cancelYearly+=y;}else{t.keepYearly+=y;}
+    if(s.uses===0){t.unusedYearly+=y;}
+  });
+  t.monthlyEq=t.yearly/12;
+  return t;
+}
+function renewalList(subs,todayISO,days){
+  var today=parseISODate(todayISO);
+  if(today===null){return [];}
+  var end=today+days*86400000,out=[];
+  subs.forEach(function(s){
+    if(validateSub(s).length||!s.renewal){return;}
+    var ms=parseISODate(s.renewal),guard=0;
+    while(ms<today&&guard<600){ms=addInterval(ms,s.freq);guard++;}
+    while(ms<=end&&guard<700){
+      out.push({name:String(s.name).trim(),date:isoFromMs(ms),amount:s.amount,freq:s.freq,cancel:!!s.cancel});
+      ms=addInterval(ms,s.freq);guard++;
+    }
+  });
+  out.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:(a.name<b.name?-1:1));});
+  return out;
+}
+function normalizeMerchant(name){
+  var s=String(name||"").toUpperCase().replace(/[^A-Z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+  var drop={COM:1,INC:1,LLC:1,LTD:1,CO:1,USA:1,US:1};
+  var parts=s.split(" ").filter(function(w){return w&&!drop[w]&&!/^\d+$/.test(w);});
+  return parts.join(" ");
+}
+function parseLine(line){
+  var raw=String(line||"").trim();
+  if(!raw){return null;}
+  var amounts=[],re=/-?\$?\s*\d{1,3}(?:,\d{3})+(?:\.\d{2})?|-?\$?\s*\d+\.\d{2}|\$\s*\d+/g,m;
+  while((m=re.exec(raw))!==null){
+    var val=parseFloat(m[0].replace(/[$, ]/g,""));
+    if(isFinite(val)){amounts.push({value:val,index:m.index,text:m[0]});}
+  }
+  if(!amounts.length){return null;}
+  var amt=amounts[amounts.length-1];
+  var dateISO=null,dateText="";
+  var dm=raw.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+  if(dm){dateISO=dm[1]+"-"+(dm[2].length<2?"0":"")+dm[2]+"-"+(dm[3].length<2?"0":"")+dm[3];dateText=dm[0];}
+  else{
+    dm=raw.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/);
+    if(dm){
+      var yr=+dm[3];if(yr<100){yr+=2000;}
+      dateISO=yr+"-"+(dm[1].length<2?"0":"")+dm[1]+"-"+(dm[2].length<2?"0":"")+dm[2];dateText=dm[0];
+    }
+  }
+  if(dateISO&&parseISODate(dateISO)===null){dateISO=null;}
+  var name=raw;
+  if(dateText){name=name.replace(dateText," ");}
+  name=name.replace(amt.text," ");
+  name=name.replace(/[*#]/g," ").replace(/\s+/g," ").replace(/^[\s\-:;|]+|[\s\-:;|]+$/g,"").trim();
+  if(!name){return null;}
+  return{name:name,key:normalizeMerchant(name),amount:Math.abs(amt.value),credit:amt.value<0,date:dateISO};
+}
+function inferFreq(dates){
+  var ms=dates.map(parseISODate).filter(function(x){return x!==null;}).sort(function(a,b){return a-b;});
+  if(ms.length<2){return{freq:"monthly",assumed:true};}
+  var gaps=[];
+  for(var i=1;i<ms.length;i++){gaps.push((ms[i]-ms[i-1])/86400000);}
+  gaps.sort(function(a,b){return a-b;});
+  var med=gaps[Math.floor(gaps.length/2)];
+  if(med<=10){return{freq:"weekly",assumed:false};}
+  if(med>=20&&med<=45){return{freq:"monthly",assumed:false};}
+  if(med>=300&&med<=400){return{freq:"yearly",assumed:false};}
+  return{freq:"monthly",assumed:true};
+}
+function detectRecurring(text){
+  var groups={},order=[],parsed=0,skipped=0;
+  String(text||"").split(/\r?\n/).forEach(function(line){
+    if(!line.trim()){return;}
+    var p=parseLine(line);
+    if(!p||p.credit||!(p.amount>0)){skipped++;return;}
+    parsed++;
+    var k=p.key+"|"+p.amount.toFixed(2);
+    if(!groups[k]){
+      groups[k]={name:p.name,key:p.key,amount:p.amount,count:0,dates:[]};
+      order.push(k);
+    }
+    groups[k].count++;
+    if(p.date){groups[k].dates.push(p.date);}
+  });
+  var out=order.map(function(k){
+    var g=groups[k],inf=inferFreq(g.dates);
+    var sorted=g.dates.slice().sort();
+    g.freq=inf.freq;g.freqAssumed=inf.assumed;
+    g.likely=g.count>=2;
+    g.yearlyEst=yearlyCost(g.amount,g.freq);
+    g.lastDate=sorted.length?sorted[sorted.length-1]:null;
+    g.nextDate=g.lastDate?isoFromMs(addInterval(parseISODate(g.lastDate),g.freq)):null;
+    return g;
+  });
+  out.sort(function(a,b){
+    if(a.likely!==b.likely){return a.likely?-1:1;}
+    return b.yearlyEst-a.yearlyEst;
+  });
+  return{groups:out,parsed:parsed,skipped:skipped};
+}
+//PURE END
+var subs=[
+  {name:"Music app (example)",amount:12,freq:"monthly",renewal:"2026-12-20",uses:12,cancel:false},
+  {name:"Gym (example)",amount:40,freq:"monthly",renewal:"2027-01-05",uses:4,cancel:false},
+  {name:"Cloud storage (example)",amount:120,freq:"yearly",renewal:"2027-02-01",uses:"",cancel:false},
+  {name:"Meal kit (example)",amount:60,freq:"weekly",renewal:"2026-12-18",uses:16,cancel:false}
+];
+var detected=[];
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function todayISO(){var d=new Date();function p(n){return (n<10?"0":"")+n;}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
+function prettyDate(iso){
+  var ms=parseISODate(iso);if(ms===null){return iso;}
+  return new Date(ms).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+}
+function renderRows(){
+  var h="";
+  subs.forEach(function(s,i){
+    h+="<div class='rowgrid'>"+
+    "<div><label>Name</label><input data-i='"+i+"' data-f='name' type='text' value=\""+esc(s.name)+"\"></div>"+
+    "<div><label>Amount ($)</label><input data-i='"+i+"' data-f='amount' type='number' min='0' step='0.01' value='"+esc(s.amount)+"'></div>"+
+    "<div><label>How often</label><select data-i='"+i+"' data-f='freq'>"+
+      ["weekly","monthly","yearly"].map(function(f){return "<option value='"+f+"'"+(s.freq===f?" selected":"")+">"+f+"</option>";}).join("")+
+    "</select></div>"+
+    "<div><label>Next renewal</label><input data-i='"+i+"' data-f='renewal' type='date' value='"+esc(s.renewal||"")+"'></div>"+
+    "<div><label>Uses / month</label><input data-i='"+i+"' data-f='uses' type='number' min='0' step='1' placeholder='optional' value='"+esc(s.uses)+"'></div>"+
+    "<label class='chk'><input data-i='"+i+"' data-f='cancel' type='checkbox'"+(s.cancel?" checked":"")+"> Cancel</label>"+
+    "<button class='del' type='button' data-del='"+i+"'>Remove</button></div>";
+  });
+  document.getElementById("rows").innerHTML=h||"<p class='note'>No subscriptions yet. Add one below or add a detected charge.</p>";
+  Array.prototype.forEach.call(document.querySelectorAll("#rows input,#rows select"),function(el){
+    el.addEventListener("input",function(){
+      var i=+el.getAttribute("data-i"),f=el.getAttribute("data-f");
+      if(f==="cancel"){subs[i].cancel=el.checked;}
+      else if(f==="amount"){subs[i].amount=el.value===""?"":+el.value;}
+      else if(f==="uses"){subs[i].uses=el.value===""?"":+el.value;}
+      else{subs[i][f]=el.value;}
+      renderSummary();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(btn){
+    btn.addEventListener("click",function(){subs.splice(+btn.getAttribute("data-del"),1);renderRows();renderSummary();});
+  });
+}
+function renderSummary(){
+  var out=document.getElementById("out");
+  var t=auditTotals(subs);
+  if(!t.count){
+    out.innerHTML="<div class='warn'>Add at least one subscription with a name and an amount above $0 (up to $100,000) to see totals."+(t.invalid?" "+t.invalid+" row(s) are incomplete and were left out.":"")+"</div>";
+    return;
+  }
+  var rows="";
+  subs.forEach(function(s){
+    if(validateSub(s).length){return;}
+    var cpu=costPerUse(s.amount,s.freq,s.uses);
+    var cpuTxt=(s.uses===0)?"unused":(cpu===null?"-":fmt(cpu)+" / use");
+    rows+="<tr><td>"+esc(s.name)+(s.cancel?" (cancel)":"")+"</td><td>"+fmt(s.amount)+" / "+s.freq+"</td><td>"+fmt(yearlyCost(s.amount,s.freq))+" / yr</td><td>"+cpuTxt+"</td></tr>";
+  });
+  var renewals=renewalList(subs,todayISO(),90);
+  var due=0;renewals.forEach(function(r){if(!r.cancel){due+=r.amount;}});
+  var renHtml="";
+  if(renewals.length){
+    renHtml="<strong>Renewal calendar: next 90 days</strong> ("+renewals.length+" charge(s), "+fmt(due)+" due from subscriptions you keep)"+
+    "<div class='tblwrap'><table class='sched'><tr><th>Date</th><th>Subscription</th><th>Amount</th><th>Status</th></tr>"+
+    renewals.slice(0,60).map(function(r){
+      return "<tr><td>"+prettyDate(r.date)+"</td><td>"+esc(r.name)+"</td><td>"+fmt(r.amount)+"</td><td>"+(r.cancel?"marked cancel":"keeping")+"</td></tr>";
+    }).join("")+"</table></div>"+
+    (renewals.length>60?"<p class='note'>Showing the first 60 renewals.</p>":"")+
+    "<p class='note'>Dates roll forward from the renewal date you entered, so check them against each provider account. A charge marked cancel still appears until you actually cancel it.</p>";
+  }else{
+    renHtml="<p class='note'>No renewals in the next 90 days from the dates entered. Add a next renewal date to build the calendar.</p>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>Yearly total: "+fmt(t.yearly)+"</div>"+
+  "That is "+fmt(t.monthlyEq)+" per month on average across "+t.count+" subscription(s)."+
+  "<table>"+
+  "<tr><td>If you cancel the ticked ones, you save</td><td>"+fmt(t.cancelYearly)+" / year</td></tr>"+
+  "<tr><td>Yearly cost of what you keep</td><td>"+fmt(t.keepYearly)+"</td></tr>"+
+  (t.unusedYearly>0?"<tr><td>Paying for subscriptions used 0 times a month</td><td>"+fmt(t.unusedYearly)+" / year</td></tr>":"")+
+  "</table>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Subscription</th><th>Price</th><th>Yearly</th><th>Cost per use</th></tr>"+rows+"</table></div>"+
+  renHtml+"</div>"+
+  (t.invalid?"<div class='warn'>"+t.invalid+" incomplete row(s) were left out of the totals. Check name, amount, frequency, renewal date, and uses.</div>":"");
+}
+function runDetect(){
+  var text=document.getElementById("paste").value;
+  var out=document.getElementById("detectout");
+  if(!text.trim()){
+    out.innerHTML="<div class='warn'>Paste at least one statement line with a merchant name and amount, or load the sample data.</div>";return;
+  }
+  var res=detectRecurring(text);
+  detected=res.groups;
+  if(!res.groups.length){
+    out.innerHTML="<div class='warn'>No charges with an amount were found in those lines. Use one charge per line with the amount at the end, like: 2026-12-01 SAMPLE MUSIC APP $12.00. Check the lines against your statement.</div>";return;
+  }
+  var rows=res.groups.map(function(g,i){
+    return "<tr><td>"+esc(g.name)+"</td><td>"+fmt(g.amount)+"</td><td>"+g.count+(g.likely?" (repeat)":" (seen once)")+"</td><td>"+g.freq+(g.freqAssumed?" (assumed)":"")+"</td><td>"+fmt(g.yearlyEst)+" / yr"+(g.freqAssumed?" (if monthly)":"")+"</td><td>"+(g.lastDate?prettyDate(g.lastDate):"-")+"</td><td><button class='mini' type='button' data-add='"+i+"'>Add to list</button></td></tr>";
+  }).join("");
+  out.innerHTML="<div class='result'><strong>Detected charges</strong>: "+res.parsed+" line(s) read"+(res.skipped?", "+res.skipped+" line(s) skipped (no amount, or a credit/payment)":"")+". Repeats are listed first."+
+  "<div class='tblwrap'><table class='sched'><tr><th>Merchant</th><th>Amount</th><th>Times seen</th><th>Guessed frequency</th><th>Est. yearly</th><th>Last seen</th><th></th></tr>"+rows+"</table></div>"+
+  "<p class='note'>A charge seen once can still be a yearly subscription, and a repeat can be ordinary shopping. Frequency is guessed from the gap between dates, or assumed monthly when there are not enough dates. Verify each one on your statement and in the provider account before cancelling.</p></div>";
+  Array.prototype.forEach.call(out.querySelectorAll("[data-add]"),function(btn){
+    btn.addEventListener("click",function(){
+      var g=detected[+btn.getAttribute("data-add")];
+      subs.push({name:g.name,amount:g.amount,freq:g.freq,renewal:g.nextDate||"",uses:"",cancel:false});
+      renderRows();renderSummary();
+      btn.textContent="Added";btn.disabled=true;
+    });
+  });
+}
+document.getElementById("detectbtn").addEventListener("click",runDetect);
+document.getElementById("samplebtn").addEventListener("click",function(){
+  document.getElementById("paste").value=[
+    "2026-10-10 SAMPLE MUSIC APP $12.00",
+    "2026-11-10 SAMPLE MUSIC APP $12.00",
+    "2026-12-10 SAMPLE MUSIC APP $12.00",
+    "2026-11-01 SAMPLE GYM CLUB $40.00",
+    "2026-12-01 SAMPLE GYM CLUB $40.00",
+    "2026-11-23 SAMPLE MEAL KIT $60.00",
+    "2026-11-30 SAMPLE MEAL KIT $60.00",
+    "2026-12-07 SAMPLE MEAL KIT $60.00",
+    "2026-12-03 SAMPLE CLOUD STORAGE $120.00",
+    "2026-11-20 SAMPLE COFFEE SHOP $6.50"
+  ].join("\n");
+  runDetect();
+});
+document.getElementById("addbtn").addEventListener("click",function(){
+  subs.push({name:"",amount:"",freq:"monthly",renewal:"",uses:"",cancel:false});
+  renderRows();renderSummary();
+});
+renderRows();renderSummary();
+</script>
+<h2 class="sec">Why small subscriptions add up</h2>
+<p>A single monthly charge feels minor, but subscriptions bill quietly and renew automatically, so the real question is the yearly total. A $12 monthly app is $144 a year, and a $60 weekly service is $3,120 a year, before price rises. Converted free trials, forgotten annual plans, and duplicate services are the usual leaks. This audit puts every recurring charge on one page: what repeats, what it costs per year, when it renews, what each use costs, and what cancelling the weak ones would save.</p>
+<h2 class="sec">How to use it</h2>
+<p><strong>Option 1: paste statement lines.</strong> Copy a few months of charges, one per line, keeping only date, merchant name, and amount; remove anything sensitive first. The tool groups the same merchant and amount, flags repeats, guesses frequency from the gap between dates, and estimates yearly cost. Click Add to list for real subscriptions. <strong>Option 2: add rows by hand</strong> with name, amount, billing frequency, next renewal date, and uses per month. Tick Cancel on anything you plan to drop and the saving updates instantly. The sample button loads fake lines so you can see detection first.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Yearly cost = weekly amount x 52, monthly amount x 12, yearly amount x 1
+Monthly average = yearly total / 12
+Cost per use = yearly cost / (uses per month x 12)
+Cancel saving = yearly cost of every subscription ticked Cancel
+Renewals = renewal date rolled forward by its frequency, next 90 days</div>
+<p>Detection normalizes merchant names (case, punctuation, and suffixes like COM or INC ignored), then groups by merchant plus exact amount; two or more matches flag a repeat. Frequency is guessed from the gap between dates, or assumed monthly with fewer than two dates.</p>
+<h2 class="sec">Worked example</h2>
+<p>The example rows are a $12 monthly music app used 12 times a month, a $40 monthly gym used 4 times a month, $120 yearly cloud storage, and a $60 weekly meal kit used 16 times a month. Yearly costs are $144, $480, $120, and $3,120, for a total of <strong>$3,864 a year</strong>, or $322 a month on average. Cost per use is $1.00 for the music app, $10.00 for each gym visit, and $16.25 for each meal-kit use. Ticking Cancel on the gym shows a saving of <strong>$480 a year</strong> and a keep total of $3,384. From December 14, 2026, the next-90-days calendar lists 20 charges totalling $1,056, mostly the weekly meal kit. In the sample statement lines, detection flags the music app (3 times, monthly), gym club (2 times, monthly), and meal kit (3 times, weekly) as repeats, while cloud storage and the coffee shop appear once and need a manual check.</p>
+<h2 class="sec">Cancelling without surprises</h2>
+<p>Cancel with the provider, not just by deleting an app or blocking the charge, and keep the confirmation. Note whether access runs to the end of the paid period and whether an annual plan refunds anything. U.S. Federal Trade Commission (FTC) consumer guidance on subscriptions and negative-option offers stresses checking statements for charges you did not agree to, and its click-to-cancel rulemaking materials describe how hard cancellation can be; rules and state laws change, so check the FTC and your state consumer protection office for current rights. Dispute truly unauthorized charges with your issuer promptly.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Auditing only one month.</strong> Yearly plans hide outside a single statement; paste several months, ideally a full year. <strong>Trusting detection blindly.</strong> A price rise splits one subscription into two groups, a renamed merchant looks new, and weekly groceries can look recurring. <strong>Forgetting app-store billing,</strong> which may show the store name, not the service. <strong>Counting a saving before cancelling</strong> - it is real only after the provider confirms. <strong>Ignoring cost per use:</strong> a cheap subscription used zero times is pure waste.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This tool cannot see your accounts and does not know trial end dates, price rises, taxes, or refunds. Yearly figures assume current price and frequency continue, and renewal dates are only as accurate as the date entered. Detection is pattern matching, not proof a charge is a subscription or unauthorized. It is a budgeting aid, not financial advice.</p>
+<p>Sources: Federal Trade Commission consumer guidance on subscriptions, negative-option offers, and click-to-cancel (consumer.ftc.gov and ftc.gov); Consumer Financial Protection Bureau guidance on checking statements and disputing charges (consumerfinance.gov). Your provider terms and current law control your cancellation rights.</p>
+<p>Related tools: <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/minimum-payment-calculator.html">Minimum Payment Calculator</a>, <a href="/p/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>Is it safe to paste my statement lines?</strong><br>The paste stays in your browser and is not uploaded. Even so, paste only date, merchant, and amount lines, and never account numbers, card numbers, passwords, or PINs.</p><p><strong>How does detection spot a subscription?</strong><br>It groups the same normalized merchant name with the same amount. Two or more matches are flagged as a repeat, and frequency is guessed from the gap between dates. It is pattern-based, so check each result against your statement.</p><p><strong>Why did a real subscription show only once?</strong><br>It may bill yearly, its price may have changed, or its merchant name may differ between statements. Paste more months and check single charges by hand.</p><p><strong>How much do the example subscriptions cost per year?</strong><br>The four examples total $3,864 a year ($322 a month on average). Cancelling the $40 monthly gym alone would save $480 a year.</p><p><strong>What does cost per use tell me?</strong><br>It divides the yearly cost by your yearly uses. In the example the music app costs $1.00 per use and the gym $10.00 per visit, which makes value easy to compare. Zero uses means the full yearly cost is wasted.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check your own statements and provider accounts for exact charges and renewal dates.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Subscription Audit Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to paste my statement lines?", "acceptedAnswer": {"@type": "Answer", "text": "The paste stays in your browser and is not uploaded. Even so, paste only date, merchant, and amount lines, and never account numbers, card numbers, passwords, or PINs."}}, {"@type": "Question", "name": "How does detection spot a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "It groups the same normalized merchant name with the same amount. Two or more matches are flagged as a repeat, and frequency is guessed from the gap between dates. It is pattern-based, so check each result against your statement."}}, {"@type": "Question", "name": "Why did a real subscription show only once?", "acceptedAnswer": {"@type": "Answer", "text": "It may bill yearly, its price may have changed, or its merchant name may differ between statements. Paste more months and check single charges by hand."}}, {"@type": "Question", "name": "How much do the example subscriptions cost per year?", "acceptedAnswer": {"@type": "Answer", "text": "The four examples total $3,864 a year ($322 a month on average). Cancelling the $40 monthly gym alone would save $480 a year."}}, {"@type": "Question", "name": "What does cost per use tell me?", "acceptedAnswer": {"@type": "Answer", "text": "It divides the yearly cost by your yearly uses. In the example the music app costs $1.00 per use and the gym $10.00 per visit, which makes value easy to compare. Zero uses means the full yearly cost is wasted."}}]}</script>
