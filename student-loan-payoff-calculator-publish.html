@@ -1,0 +1,143 @@
+<!-- Suggested title: Student Loan Payoff Calculator: Extra Payment | FreeToolsPedia -->
+<!-- Search description: Compare extra monthly vs lump sum student loan payoff across up to 4 loans, with PSLF warning and servicer instruction text. Free. -->
+<!-- Slug: student-loan-payoff-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.loanhead{font-weight:800;color:#14532d;margin:16px 0 6px}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.danger{background:#fdf0ec;border:1.5px solid #d98a6a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.danger strong{color:#8a2f14}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:23px;font-weight:800}.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;min-width:600px;background:#fff}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:right;white-space:nowrap}table.plain th:first-child,table.plain td:first-child{text-align:left;white-space:normal}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}textarea{width:100%;min-height:150px;padding:12px;font-size:15px;line-height:1.55;border:1.5px solid #b9c9b9;border-radius:9px;font-family:inherit;background:#fff}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:8px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}}</style>
+<p class="sub"><strong>Should you pay extra each month, or send a lump sum now?</strong> Enter up to four student loans and compare both plans side by side. Extra money attacks your highest-rate loan first (the avalanche method), and you get copy-ready text telling your servicer exactly where to put it.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your loan numbers are not uploaded.</div>
+<div class="danger"><strong>Stop and check first if you expect loan forgiveness.</strong> If you are working toward Public Service Loan Forgiveness (PSLF) or forgiveness under an income-driven repayment (IDR) plan, extra payments may simply shrink the balance that would have been forgiven - money you did not need to pay. Paying extra also does not make you qualify for PSLF sooner. Read the warning below the calculator before sending extra money.</div>
+<div class="card"><h2>Student Loan Payoff Calculator - Extra Payment</h2>
+<div class="loanhead">Loan 1</div><div class="controls">
+<div><label for="b1">Balance ($)</label><input id="b1" type="number" min="0" step="0.01" value="18000"></div>
+<div><label for="r1">Interest rate (%)</label><input id="r1" type="number" min="0" max="50" step="0.01" value="6.8"></div>
+<div><label for="m1">Minimum payment ($/month)</label><input id="m1" type="number" min="0" step="0.01" value="210"></div></div>
+<div class="loanhead">Loan 2</div><div class="controls">
+<div><label for="b2">Balance ($)</label><input id="b2" type="number" min="0" step="0.01" value="9500"></div>
+<div><label for="r2">Interest rate (%)</label><input id="r2" type="number" min="0" max="50" step="0.01" value="5.5"></div>
+<div><label for="m2">Minimum payment ($/month)</label><input id="m2" type="number" min="0" step="0.01" value="105"></div></div>
+<div class="loanhead">Loan 3</div><div class="controls">
+<div><label for="b3">Balance ($)</label><input id="b3" type="number" min="0" step="0.01" value="6200"></div>
+<div><label for="r3">Interest rate (%)</label><input id="r3" type="number" min="0" max="50" step="0.01" value="4.5"></div>
+<div><label for="m3">Minimum payment ($/month)</label><input id="m3" type="number" min="0" step="0.01" value="65"></div></div>
+<div class="loanhead">Loan 4 (leave balance at 0 if unused)</div><div class="controls">
+<div><label for="b4">Balance ($)</label><input id="b4" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="r4">Interest rate (%)</label><input id="r4" type="number" min="0" max="50" step="0.01" value="0"></div>
+<div><label for="m4">Minimum payment ($/month)</label><input id="m4" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="loanhead">Your extra payment plan</div><div class="controls">
+<div><label for="extra">Extra payment each month ($)</label><input id="extra" type="number" min="0" step="1" value="200"></div>
+<div><label for="lump">Lump sum paid now ($)</label><input id="lump" type="number" min="0" step="1" value="3000"></div>
+<div><label for="flag">Are you aiming for PSLF or IDR forgiveness?</label><select id="flag"><option value="none">No - I plan to repay in full</option><option value="pslf">Yes - PSLF (public service)</option><option value="idr">Yes - IDR plan forgiveness</option><option value="unsure">Not sure</option></select></div></div>
+<div class="result" id="out"></div>
+<p class="note">Use each loan's current balance, rate and required minimum from your servicer account. When a loan is paid off, its freed minimum rolls into the highest-rate loan still open - that rollover is included in every plan, including the minimums-only row.</p>
+<h3 class="sec">Copy-ready servicer instruction</h3>
+<p>Extra money only saves the interest shown if your servicer applies it to principal on the right loan instead of advancing your due date. Copy this text into your servicer's secure message center or payment instructions, replacing the bracketed part with the loan sequence or group ID from your account:</p>
+<textarea id="servicer" readonly></textarea>
+<button class="act" type="button" id="copy">Copy instruction text</button><span class="note" id="copied"></span>
+<p class="note">Add account details only inside your servicer's own secure channel, never in ordinary email. Keep a copy and check your next statement to confirm the extra amount reduced principal on the loan you named.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method and typical results.</div></noscript>
+<script>
+//PURE START
+function simulate(loans,extra,lump){
+  var L=loans.map(function(l){return{name:l.name,bal:l.bal,rate:l.rate,min:l.min,paidMonth:l.bal<=0?0:null};});
+  var totalMin=0;L.forEach(function(l){if(l.bal>0)totalMin+=l.min;});
+  var order=L.slice().sort(function(a,b){return b.rate-a.rate;});
+  var left=lump,lumpUsed=0;
+  order.forEach(function(l){var p=Math.min(l.bal,left);l.bal-=p;left-=p;lumpUsed+=p;
+    if(l.bal<=0.005&&l.paidMonth===null){l.bal=0;l.paidMonth=0;}});
+  var interest=0,totalPaid=lumpUsed,extraCash=lumpUsed,month=0;
+  function allPaid(){return L.every(function(l){return l.bal<=0;});}
+  if(allPaid())return{months:0,interest:0,totalPaid:totalPaid,extraCash:extraCash,paid:true,loans:L};
+  if(totalMin+extra<=0)return{months:null,interest:0,totalPaid:totalPaid,extraCash:extraCash,paid:false,loans:L};
+  while(month<600){
+    month++;
+    L.forEach(function(l){if(l.bal>0){var i=l.bal*l.rate/1200;interest+=i;l.bal+=i;}});
+    var budget=totalMin+extra,paidThisMonth=0;
+    L.forEach(function(l){if(l.bal>0&&budget>0){var p=Math.min(l.min,l.bal,budget);l.bal-=p;budget-=p;totalPaid+=p;paidThisMonth+=p;}});
+    order.forEach(function(l){if(l.bal>0&&budget>0){var p=Math.min(l.bal,budget);l.bal-=p;budget-=p;totalPaid+=p;paidThisMonth+=p;}});
+    extraCash+=Math.max(0,paidThisMonth-totalMin);
+    L.forEach(function(l){if(l.bal<=0.005&&l.paidMonth===null){l.bal=0;l.paidMonth=month;}});
+    if(allPaid())break;
+  }
+  var paid=allPaid();
+  return{months:paid?month:null,interest:interest,totalPaid:totalPaid,extraCash:extraCash,paid:paid,loans:L};
+}
+function dailyInterest(loans){var s=0;loans.forEach(function(l){s+=l.bal*l.rate/100/365;});return s;}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function dateAfterMonths(m){var d=new Date();d.setMonth(d.getMonth()+m);return d.toLocaleDateString("en-US",{month:"long",year:"numeric"});}
+function calc(){
+  var loans=[],out=document.getElementById("out"),box=document.getElementById("servicer");
+  for(var i=1;i<=4;i++){loans.push({name:"Loan "+i,bal:+document.getElementById("b"+i).value,rate:+document.getElementById("r"+i).value,min:+document.getElementById("m"+i).value});}
+  var extra=+document.getElementById("extra").value,lump=+document.getElementById("lump").value,flag=document.getElementById("flag").value;
+  function bad(msg){out.innerHTML="<strong>"+msg+"</strong>";box.value="";}
+  var active=loans.filter(function(l){return l.bal>0;});
+  if(loans.some(function(l){return !(l.bal>=0)||!(l.min>=0)||!(l.rate>=0&&l.rate<=50);}))return bad("Balances and minimums cannot be negative, and rates must be between 0% and 50%.");
+  if(!active.length)return bad("Enter a balance above $0 for at least one loan.");
+  if(!(extra>=0)||!(lump>=0))return bad("Extra and lump sum amounts cannot be negative.");
+  var totalBal=active.reduce(function(s,l){return s+l.bal;},0);
+  var totalMin=active.reduce(function(s,l){return s+l.min;},0);
+  if(lump>totalBal)return bad("The lump sum is larger than your total balance of "+fmt(totalBal)+". Lower it, and ask your servicer for a payoff quote before paying a loan off in full.");
+  var order=active.slice().sort(function(a,b){return b.rate-a.rate;});
+  var base=simulate(loans,0,0),monthly=simulate(loans,extra,0),lumpPlan=simulate(loans,0,lump),both=simulate(loans,extra,lump);
+  function row(name,p){
+    var when=p.paid?(p.months===0?"Paid off now":dateAfterMonths(p.months)+" ("+p.months+" months)"):"Not paid off within 50 years";
+    var saved=(base.paid&&p.paid)?fmt(base.interest-p.interest):"n/a";
+    return "<tr><td>"+name+"</td><td>"+when+"</td><td>"+fmt(p.interest)+"</td><td>"+saved+"</td><td>"+fmt(p.extraCash)+"</td></tr>";
+  }
+  var warn="";
+  if(flag==="pslf")warn="<div class='danger'><strong>PSLF warning:</strong> Federal Student Aid requires 120 qualifying monthly payments, and paying extra will not help you qualify sooner. If a balance will be forgiven, every extra dollar mainly reduces the amount forgiven. Check your qualifying payment count and employer certification before paying extra.</div>";
+  else if(flag==="idr")warn="<div class='danger'><strong>IDR warning:</strong> if your income-driven plan will forgive a remaining balance, extra payments may reduce that forgiveness instead of saving you money. Compare what you would pay in total with and without extra, under your current plan rules, before paying more.</div>";
+  else if(flag==="unsure")warn="<div class='danger'><strong>Not sure about forgiveness?</strong> Check on StudentAid.gov whether PSLF or IDR forgiveness could apply to you before paying extra. If it does, extra payments may reduce the amount forgiven rather than save you money.</div>";
+  var growNote="";
+  if(!base.paid)growNote="<br><strong>Note:</strong> on minimums alone these loans are not paid off within 50 years - the minimums may not cover the interest, so the balance can grow. That is common on income-driven plans, where forgiveness, not payoff, may be the real endpoint.";
+  var payoffLine=monthly.loans.filter(function(l){return l.paidMonth!==null&&l.paidMonth>0;}).sort(function(a,b){return a.paidMonth-b.paidMonth;}).map(function(l){return l.name+" in month "+l.paidMonth;}).join(", ");
+  out.innerHTML=warn+"<div class='big'>Total balance "+fmt(totalBal)+" - minimums "+fmt(totalMin)+"/month</div>"+
+  "Avalanche order (highest rate first): "+order.map(function(l){return l.name+" at "+l.rate+"%";}).join(", ")+". Interest is currently accruing at about <strong>"+fmt(dailyInterest(active))+" per day</strong>."+
+  "<div class='scroll'><table class='plain'><tr><th>Plan</th><th>Debt-free around</th><th>Total interest</th><th>Interest saved vs minimums</th><th>Extra cash paid in</th></tr>"+
+  row("Minimums only (freed minimums roll over)",base)+
+  row("Extra "+fmt(extra)+" every month",monthly)+
+  row("Lump sum "+fmt(lump)+" now",lumpPlan)+
+  row("Lump sum now + extra monthly",both)+
+  "</table></div>"+
+  (payoffLine?"With the monthly-extra plan, loans finish in this order: "+payoffLine+". ":"")+
+  "Compare the last two columns together: a monthly plan usually saves more interest than a single lump sum because it puts in far more extra cash over time, not because monthly money is magic. A lump sum paid now beats the same dollars spread over future months, because it stops interest sooner."+growNote;
+  var top=order[0];
+  box.value="Standing payment instruction for my student loan account:\n\n"+
+  "Please apply my regular monthly payment as billed. Apply any amount above the amount due - including my extra "+fmt(extra)+" per month"+(lump>0?" and a one-time lump sum of "+fmt(lump):"")+" - first to any accrued interest and fees, then to principal on [replace with loan sequence/group ID for "+top.name+", my highest-rate loan at "+top.rate+"%], and after that loan is paid in full, to principal on my next highest-rate loan.\n\n"+
+  "Do not advance my due date and do not place my account in paid-ahead status because of these extra payments. Please confirm this instruction in writing, and tell me how to change or cancel it.";
+}
+["b1","r1","m1","b2","r2","m2","b3","r3","m3","b4","r4","m4","extra","lump","flag"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+document.getElementById("copy").addEventListener("click",function(){
+  var box=document.getElementById("servicer"),note=document.getElementById("copied");
+  function done(){note.textContent="Copied. Paste it into your servicer's secure message center.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.value).then(done,function(){box.select();document.execCommand("copy");done();});}
+  else{box.select();document.execCommand("copy");done();}
+});
+calc();
+</script>
+<h2 class="sec">How the avalanche method works</h2>
+<p>Pay the required minimum on every loan so none falls behind, then send every spare dollar to the loan with the highest interest rate. That loan costs you the most per dollar owed, so killing it first saves the most interest. When it is gone, its old minimum joins your extra amount and attacks the next highest rate. This calculator does exactly that across up to four loans, and shows the order your loans finish under the monthly-extra plan.</p>
+<h2 class="sec">Lump sum now vs extra every month</h2>
+<p>These are different amounts of money, so read the "extra cash paid in" column before declaring a winner. In the example below, $200 a month saves more interest than a $3,000 lump sum, but it also puts in $13,600 of extra cash over 69 months. Dollar for dollar, money paid today wins: it cuts the principal that interest is charged on from day one, while future monthly extras have not arrived yet. If you already have a lump sum sitting in savings, paying it now (after keeping an emergency cushion) usually beats drip-feeding the same amount. If you do not have a lump sum, a steady monthly extra you can sustain is the practical winner - and you can do both.</p>
+<h2 class="sec">PSLF and IDR: when extra payments can hurt</h2>
+<p>Federal Student Aid states that PSLF forgives the remaining balance on Direct Loans after <strong>120 qualifying monthly payments</strong> under a qualifying repayment plan while working full-time for a qualifying employer - and that <strong>paying extra will not help you qualify sooner</strong>, because you must cover 120 separate monthly obligations. So if you are on track for PSLF with a balance left to forgive, extra payments mostly reduce the amount forgiven. The same logic can apply to IDR plans that forgive a remaining balance after a set number of years: if you will not repay in full before forgiveness, extra money may buy you nothing. Extra payments make clear sense when you expect to repay every dollar yourself. If you are unsure which group you are in, check your loan details and PSLF payment count on StudentAid.gov before paying extra.</p>
+<h2 class="sec">Daily interest and telling your servicer</h2>
+<p>Federal student loans accrue simple interest daily: roughly balance x rate / 365 each day, which is why the calculator shows your current daily interest. It also means your servicer's exact figures will differ slightly from any monthly estimate, depending on the day each payment lands, and a payoff quote is only good through a stated date. Payments are applied to fees and accrued interest before principal. The Consumer Financial Protection Bureau (CFPB) advises borrowers to give the servicer clear instructions for extra payments; without them, extra money may advance your due date ("paid-ahead" status) instead of cutting principal, which shrinks the saving and can complicate PSLF counting. Use the copy-ready instruction above, send it through the servicer's secure channel, and verify on the next statement.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Each month, for each loan: interest = balance x annual rate / 12
+Monthly budget = sum of all minimums + extra payment
+Pay each loan its minimum first, then send the rest of the
+budget to the highest-rate loan still open (avalanche).
+A lump sum is applied to the highest-rate loan immediately,
+before the first month. Freed minimums roll into the budget.
+Daily interest shown = sum of (balance x rate / 365).</div>
+<h2 class="sec">Worked example</h2>
+<p>Three loans totaling $33,700 - $18,000 at 6.8% (minimum $210), $9,500 at 5.5% ($105) and $6,200 at 4.5% ($65) - cost $380 a month in minimums and accrue about $5.55 of interest per day. On minimums alone (with freed minimums rolling over) they take <strong>118 months</strong> and <strong>$10,998.97</strong> in interest. Adding <strong>$200 extra a month</strong> to the 6.8% loan first finishes everything in <strong>69 months</strong> with $5,930.19 interest, saving <strong>$5,068.78</strong> - but that is $13,600 of extra cash. A single <strong>$3,000 lump sum now</strong> finishes in 103 months and saves <strong>$2,567.39</strong>. Doing both finishes in 62 months and saves $6,296.24. The lump sum saves about 86 cents of interest per extra dollar; the monthly plan about 37 cents per extra dollar, because much of it arrives years later.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This tool assumes fixed rates, on-time payments, monthly interest, no fees, and extra money applied to principal as instructed. Real federal loans accrue interest daily, minimums can change when income-driven plans recertify, and forgiveness rules and plan names change over time - so treat the dates and totals as estimates, not promises. It does not model employer payments, tax effects of forgiveness, or refinancing into a private loan, which can remove federal protections. This is education, not financial advice.</p>
+<p>Sources: Federal Student Aid (StudentAid.gov) - PSLF requirements, 120 qualifying payments, and paying extra not qualifying you sooner; Consumer Financial Protection Bureau (consumerfinance.gov) - guidance on directing extra student loan payments to principal. Check your servicer account for your exact balances, rates, minimums and loan IDs.</p>
+<p>Related tools: <a href="/p/debt-snowball-avalanche-calculator.html">Debt Snowball vs Avalanche Calculator</a>, <a href="/p/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>, <a href="/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>Which student loan should extra payments go to first?</strong><br>The highest interest rate loan, after paying every minimum. In the example that is the $18,000 loan at 6.8%, and attacking it first is what saves $5,068.78 with $200 extra a month.</p><p><strong>Is a lump sum or extra monthly payments better?</strong><br>Dollar for dollar, a lump sum now wins because it stops interest sooner. In the example a $3,000 lump sum saves $2,567.39, while $200 a month saves $5,068.78 only because it adds $13,600 over time. Compare interest saved against extra cash paid in.</p><p><strong>Should I pay extra if I am going for PSLF?</strong><br>Usually not, if a balance will be forgiven. Federal Student Aid requires 120 qualifying monthly payments and paying extra will not help you qualify sooner; it mainly reduces the amount forgiven. Check your payment count first.</p><p><strong>Why did my extra payment not reduce my principal?</strong><br>Payments cover fees and accrued interest first, and without instructions a servicer may advance your due date instead of applying the excess to principal. Send a written instruction naming the loan, like the copy-ready text above, and check the next statement.</p><p><strong>Why do my servicer's numbers differ from this calculator?</strong><br>Federal loans accrue interest daily (about balance x rate / 365 per day), so exact amounts depend on payment dates. This tool uses monthly interest for a clear estimate; your servicer statement and payoff quote are the exact figures.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Forgiveness and repayment plan rules change - confirm your situation on StudentAid.gov.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Student Loan Payoff Calculator - Extra Payment", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which student loan should extra payments go to first?", "acceptedAnswer": {"@type": "Answer", "text": "The highest interest rate loan, after paying every minimum. In the example that is the $18,000 loan at 6.8%, and attacking it first is what saves $5,068.78 with $200 extra a month."}}, {"@type": "Question", "name": "Is a lump sum or extra monthly payments better?", "acceptedAnswer": {"@type": "Answer", "text": "Dollar for dollar, a lump sum now wins because it stops interest sooner. In the example a $3,000 lump sum saves $2,567.39, while $200 a month saves $5,068.78 only because it adds $13,600 over time. Compare interest saved against extra cash paid in."}}, {"@type": "Question", "name": "Should I pay extra if I am going for PSLF?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not, if a balance will be forgiven. Federal Student Aid requires 120 qualifying monthly payments and paying extra will not help you qualify sooner; it mainly reduces the amount forgiven. Check your payment count first."}}, {"@type": "Question", "name": "Why did my extra payment not reduce my principal?", "acceptedAnswer": {"@type": "Answer", "text": "Payments cover fees and accrued interest first, and without instructions a servicer may advance your due date instead of applying the excess to principal. Send a written instruction naming the loan, like the copy-ready text above, and check the next statement."}}, {"@type": "Question", "name": "Why do my servicer's numbers differ from this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Federal loans accrue interest daily (about balance x rate / 365 per day), so exact amounts depend on payment dates. This tool uses monthly interest for a clear estimate; your servicer statement and payoff quote are the exact figures."}}]}</script>

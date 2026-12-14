@@ -1,0 +1,172 @@
+<!-- Suggested title: True Hourly Pay Calculator - Compare Two Jobs | FreeToolsPedia -->
+<!-- Search description: Compare two jobs by true hourly pay: salary, hybrid commute, unpaid hours, PTO, 401(k) match and health premiums, plus break-even salary. -->
+<!-- Slug: job-worth-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>A higher salary is not always a better-paid job.</strong> Compare two jobs side by side by true hourly pay: salary plus the 401(k) match you actually get, minus health premiums and commuting costs, divided by every hour the job really takes - scheduled hours, unpaid extra hours and hybrid or daily commute time. The tool also works out the break-even salary Job B would need to match Job A per hour.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your salary numbers are not uploaded.</div>
+<div class="card"><h2>Job Worth Calculator: Compare Two Jobs</h2>
+<h3>Job A - your current job or first offer</h3>
+<div class="controls">
+<div><label for="aSal">Job A annual salary ($)</label><input id="aSal" type="number" min="0" step="500" value="75000"></div>
+<div><label for="aHrs">Job A scheduled hours per week</label><input id="aHrs" type="number" min="0" step="0.5" value="40"></div>
+<div><label for="aDays">Job A scheduled workdays per week</label><input id="aDays" type="number" min="0" step="0.5" value="5"></div>
+<div><label for="aExtra">Job A unpaid extra hours per week</label><input id="aExtra" type="number" min="0" step="0.5" value="2"></div>
+<div><label for="aCDays">Job A commute days per week (hybrid: office days)</label><input id="aCDays" type="number" min="0" step="0.5" value="2"></div>
+<div><label for="aCMin">Job A round-trip commute (minutes per commute day)</label><input id="aCMin" type="number" min="0" step="5" value="60"></div>
+<div><label for="aCCost">Job A commute cost per commute day ($)</label><input id="aCCost" type="number" min="0" step="0.5" value="12"></div>
+<div><label for="aPto">Job A paid days off taken per year (PTO + holidays)</label><input id="aPto" type="number" min="0" step="1" value="20"></div>
+<div><label for="aMatch">Job A employer 401(k) match (% of salary you actually get)</label><input id="aMatch" type="number" min="0" step="0.25" value="4"></div>
+<div><label for="aHealth">Job A health premium you pay ($ per month)</label><input id="aHealth" type="number" min="0" step="10" value="180"></div>
+</div>
+<h3>Job B - the offer you are weighing</h3>
+<div class="controls">
+<div><label for="bSal">Job B annual salary ($)</label><input id="bSal" type="number" min="0" step="500" value="85000"></div>
+<div><label for="bHrs">Job B scheduled hours per week</label><input id="bHrs" type="number" min="0" step="0.5" value="40"></div>
+<div><label for="bDays">Job B scheduled workdays per week</label><input id="bDays" type="number" min="0" step="0.5" value="5"></div>
+<div><label for="bExtra">Job B unpaid extra hours per week</label><input id="bExtra" type="number" min="0" step="0.5" value="6"></div>
+<div><label for="bCDays">Job B commute days per week (hybrid: office days)</label><input id="bCDays" type="number" min="0" step="0.5" value="5"></div>
+<div><label for="bCMin">Job B round-trip commute (minutes per commute day)</label><input id="bCMin" type="number" min="0" step="5" value="90"></div>
+<div><label for="bCCost">Job B commute cost per commute day ($)</label><input id="bCCost" type="number" min="0" step="0.5" value="18"></div>
+<div><label for="bPto">Job B paid days off taken per year (PTO + holidays)</label><input id="bPto" type="number" min="0" step="1" value="10"></div>
+<div><label for="bMatch">Job B employer 401(k) match (% of salary you actually get)</label><input id="bMatch" type="number" min="0" step="0.25" value="2"></div>
+<div><label for="bHealth">Job B health premium you pay ($ per month)</label><input id="bHealth" type="number" min="0" step="10" value="320"></div>
+</div>
+<div id="out"></div>
+<p class="note">Match tip: enter the match as a percent of salary, not the match formula. If an employer matches 50% of the first 6% you contribute and you contribute 6%, you get 3% of salary - enter 3. If you contribute nothing, enter 0. Commute cost is your real out-of-pocket cost per office day: fuel or transit fare, tolls and parking. Remote jobs: commute days 0.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+function analyzeJob(j){
+  var weeksWorked=52-j.pto/j.days;
+  var schedHours=j.hrs*weeksWorked;
+  var extraHours=j.extra*weeksWorked;
+  var commuteDays=j.cDays*weeksWorked;
+  var commuteHours=commuteDays*j.cMin/60;
+  var commuteCost=commuteDays*j.cCost;
+  var matchDollars=j.sal*j.match/100;
+  var healthYear=j.health*12;
+  var comp=j.sal+matchDollars-healthYear-commuteCost;
+  var totalTime=schedHours+extraHours+commuteHours;
+  return{weeksWorked:weeksWorked,schedHours:schedHours,extraHours:extraHours,
+    commuteDays:commuteDays,commuteHours:commuteHours,commuteCost:commuteCost,
+    matchDollars:matchDollars,healthYear:healthYear,comp:comp,totalTime:totalTime,
+    trueHourly:comp/totalTime,nominalHourly:j.sal/(j.hrs*52),
+    ptoValue:j.sal*(j.pto*j.hrs/j.days)/(j.hrs*52),
+    commuteWorkweeks:commuteHours/j.hrs,extraWorkweeks:extraHours/j.hrs};
+}
+function breakEvenSalaryB(aRes,bJob,bRes){
+  return (aRes.trueHourly*bRes.totalTime+bRes.healthYear+bRes.commuteCost)/(1+bJob.match/100);
+}
+function compareJobs(aJob,bJob){
+  var a=analyzeJob(aJob),b=analyzeJob(bJob);
+  var be=breakEvenSalaryB(a,bJob,b);
+  return{a:a,b:b,breakEvenB:be,breakEvenGap:be-bJob.sal,
+    trueDiff:a.trueHourly-b.trueHourly,compDiff:a.comp-b.comp,
+    timeDiff:a.totalTime-b.totalTime,
+    winner:(Math.abs(a.trueHourly-b.trueHourly)<0.005?"tie":(a.trueHourly>b.trueHourly?"A":"B"))};
+}
+function validJob(j){
+  return j.sal>0&&j.sal<=10000000&&j.hrs>0&&j.hrs<=80&&j.days>0&&j.days<=7&&
+    j.extra>=0&&j.extra<=80&&j.cDays>=0&&j.cDays<=j.days&&j.cMin>=0&&j.cMin<=600&&
+    j.cCost>=0&&j.cCost<=500&&j.pto>=0&&j.pto<j.days*52&&
+    j.match>=0&&j.match<=50&&j.health>=0&&j.health<=10000;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function num(n){return Math.round(n).toLocaleString("en-US");}
+function readJob(p){
+  function v(id){return +document.getElementById(p+id).value;}
+  return{sal:v("Sal"),hrs:v("Hrs"),days:v("Days"),extra:v("Extra"),cDays:v("CDays"),
+    cMin:v("CMin"),cCost:v("CCost"),pto:v("Pto"),match:v("Match"),health:v("Health")};
+}
+function calc(){
+  var aJob=readJob("a"),bJob=readJob("b"),out=document.getElementById("out");
+  if(!validJob(aJob)||!validJob(bJob)){
+    out.innerHTML="<div class='warn'>Check both jobs: salary above $0, scheduled hours above 0, commute days no more than scheduled workdays, paid days off less than a full year of workdays, and no negative numbers.</div>";return;
+  }
+  var r=compareJobs(aJob,bJob),a=r.a,b=r.b;
+  function row(label,av,bv,best){
+    return "<tr><td>"+label+"</td><td"+(best==="A"?" class='best'":"")+">"+av+"</td><td"+(best==="B"?" class='best'":"")+">"+bv+"</td></tr>";
+  }
+  var big,verdict;
+  if(r.winner==="tie"){
+    big="Dead heat: both jobs pay about "+fmt(a.trueHourly)+" per true hour";
+    verdict="On these numbers neither job wins per hour. Decide on the things this tool cannot price: the work itself, growth, manager, security and how the commute feels.";
+  }else{
+    var w=r.winner==="A"?a:b,l=r.winner==="A"?b:a;
+    big="Job "+r.winner+" wins: "+fmt(w.trueHourly)+" vs "+fmt(l.trueHourly)+" per true hour";
+    verdict="Job "+r.winner+" pays "+fmt(Math.abs(r.trueDiff))+" more for every hour it takes ("+
+      (Math.abs(r.trueDiff)/l.trueHourly*100).toFixed(1)+"% more per hour), even though "+
+      (r.compDiff===0?"both jobs have the same total compensation value":
+        "Job "+(r.compDiff>0?"A":"B")+" has "+fmt0(Math.abs(r.compDiff))+" more total compensation value a year")+
+      " and Job "+(r.timeDiff>0?"A":"B")+" takes "+num(Math.abs(r.timeDiff))+" more hours a year all-in.";
+  }
+  var beLine;
+  if(r.breakEvenB<=0){
+    beLine="Job B would match Job A per hour even at a $0 salary on these inputs - check the numbers, because that usually means an entry error.";
+  }else if(r.breakEvenGap>0){
+    beLine="<strong>Break-even salary for Job B: "+fmt0(r.breakEvenB)+".</strong> Job B would need to pay "+fmt0(r.breakEvenGap)+" more than the "+fmt0(bJob.sal)+" entered to match Job A's "+fmt(a.trueHourly)+" per true hour, given Job B's commute, unpaid hours, PTO, match and health premium. That is your negotiation target if you want the move to be worth it per hour.";
+  }else{
+    beLine="<strong>Break-even salary for Job B: "+fmt0(r.breakEvenB)+".</strong> Job B at "+fmt0(bJob.sal)+" already beats Job A per true hour - it could pay "+fmt0(-r.breakEvenGap)+" less and still match Job A's "+fmt(a.trueHourly)+" per hour on these inputs.";
+  }
+  var salaryTrap="";
+  if(bJob.sal>aJob.sal&&r.winner==="A"){
+    salaryTrap="<div class='warn'><strong>Salary trap:</strong> Job B's salary is "+fmt0(bJob.sal-aJob.sal)+" higher, but its true hourly pay is lower. The extra salary is bought with more unpaid hours, more commuting, less paid time off, or weaker benefits - see the table rows that differ most.</div>";
+  }else if(aJob.sal>bJob.sal&&r.winner==="B"){
+    salaryTrap="<div class='warn'><strong>Salary trap in reverse:</strong> Job A's salary is "+fmt0(aJob.sal-bJob.sal)+" higher, but Job B pays more per true hour once time and benefits are counted.</div>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>"+big+"</div><p>"+verdict+"</p><p>"+beLine+"</p>"+
+  "<p>In plain terms: Job A's commute adds up to "+num(a.commuteHours)+" hours a year - <strong>"+a.commuteWorkweeks.toFixed(1)+" of its scheduled workweeks</strong> spent travelling. Job B's commute is "+num(b.commuteHours)+" hours, or <strong>"+b.commuteWorkweeks.toFixed(1)+" workweeks</strong>. Unpaid extra hours add another "+a.extraWorkweeks.toFixed(1)+" workweeks at Job A and "+b.extraWorkweeks.toFixed(1)+" at Job B.</p>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Per year</th><th>Job A</th><th>Job B</th></tr>"+
+  row("Annual salary",fmt0(aJob.sal),fmt0(bJob.sal),"")+
+  row("Plus employer 401(k) match",fmt0(a.matchDollars),fmt0(b.matchDollars),"")+
+  row("Minus health premiums you pay",fmt0(-a.healthYear),fmt0(-b.healthYear),"")+
+  row("Minus commuting costs",fmt0(-a.commuteCost),fmt0(-b.commuteCost),"")+
+  row("Total compensation value",fmt0(a.comp),fmt0(b.comp),r.compDiff>0?"A":(r.compDiff<0?"B":""))+
+  row("Scheduled hours actually worked (after PTO)",num(a.schedHours),num(b.schedHours),"")+
+  row("Plus unpaid extra hours",num(a.extraHours),num(b.extraHours),"")+
+  row("Plus commute hours ("+num(a.commuteDays)+" vs "+num(b.commuteDays)+" commute days)",num(a.commuteHours),num(b.commuteHours),"")+
+  row("Total time the job takes",num(a.totalTime)+" hrs",num(b.totalTime)+" hrs","")+
+  row("Nominal hourly (salary / scheduled hours)",fmt(a.nominalHourly),fmt(b.nominalHourly),"")+
+  row("True hourly pay",fmt(a.trueHourly),fmt(b.trueHourly),r.winner==="tie"?"":r.winner)+
+  row("Paid time off included in salary (approx. value)",fmt0(a.ptoValue),fmt0(b.ptoValue),"")+
+  "</table></div></div>"+salaryTrap;
+}
+["aSal","aHrs","aDays","aExtra","aCDays","aCMin","aCCost","aPto","aMatch","aHealth",
+ "bSal","bHrs","bDays","bExtra","bCDays","bCMin","bCCost","bPto","bMatch","bHealth"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">Why salary alone misleads</h2>
+<p>Two offers with the same salary can be very different jobs. One is hybrid with two office days, twenty paid days off, a 4% retirement match and cheap health premiums. The other wants five office days after a long commute, six unpaid extra hours a week, ten days off, a 2% match and premiums three times higher. The second job takes hundreds more hours of your year and quietly hands some salary back through commuting costs and premiums. This is the same idea behind official total-compensation statistics: the U.S. Bureau of Labor Statistics (BLS), in its Employer Costs for Employee Compensation releases, counts wages and salaries together with benefits such as paid leave, insurance and retirement as total compensation, because the paycheck alone is not the whole package. True hourly pay goes one step further and divides that package by all the time the job consumes, including the commute nobody pays you for.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter your current job as Job A and the offer as Job B, or compare two offers. Be honest about unpaid extra hours - the evenings and weekends a salaried role really takes - and use door-to-door round-trip commute minutes on office days only, so hybrid schedules get full credit. Paid days off means days you actually take, including holidays you get off; if you never use your PTO, enter what you use, not what the handbook promises. For the match, enter what you actually receive as a percent of salary (see the tip under the calculator). Then read three numbers: true hourly pay for each job, the break-even salary for Job B, and the commute measured in whole workweeks, which is often the figure that makes the trade-off impossible to ignore.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Weeks worked = 52 - PTO days / workdays per week
+Total compensation value = salary + salary x match %
+  - health premium x 12 - commute days x cost per day
+Total time = scheduled hours worked + unpaid extra hours
+  + commute hours (commute days x round-trip minutes / 60)
+True hourly pay = total compensation value / total time
+Break-even salary B = (true hourly A x total time B
+  + health premiums B + commute costs B) / (1 + match % B)</div>
+<p>PTO is not added as extra money, because your salary already pays for those days; instead, paid days off reduce the hours worked, which raises true hourly pay. The table still shows the approximate dollar value of that paid time so you can see what an extra week off is worth. Commute days and unpaid extra hours are scaled down for weeks you are on PTO, since you neither commute nor work late from the beach.</p>
+<h2 class="sec">Worked example: the $10,000 raise that pays less</h2>
+<p>The pre-filled numbers show the trap. Job A pays $75,000, hybrid at 2 office days with a 60-minute round trip costing $12 a day, 2 unpaid extra hours a week, 20 paid days off, a 4% match and $180 a month in health premiums. Job B pays $85,000 but is 5 office days with a 90-minute round trip at $18 a day, 6 unpaid extra hours, 10 days off, a 2% match and $320 premiums. Job B's total compensation value is higher - $78,360 against $74,688 - but it takes 2,675 hours a year against Job A's 2,112, a difference of 563 hours. True hourly pay is therefore <strong>$35.36 at Job A against $29.29 at Job B</strong>, and Job B would need a salary of about <strong>$100,919</strong> to match Job A per hour. Its commute alone is 375 hours a year, or 9.4 scheduled workweeks spent travelling, against 96 hours (2.4 workweeks) for the hybrid job. None of that makes Job B automatically wrong - it may offer growth Job A cannot - but now the price of the move is a number, not a feeling.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Comparing salaries, not packages.</strong> A weaker match and pricier premiums can erase a raise before the commute is even counted. <strong>Entering the match formula instead of the match received:</strong> "50% match" usually means 50% of part of your contribution, often worth 2-4% of salary. <strong>Counting promised PTO you will not take,</strong> or forgetting holidays one employer gives and the other does not. <strong>Pricing the commute at fuel only:</strong> parking, tolls, transit passes and extra car wear are real; even a rough per-day figure beats zero. <strong>Ignoring unpaid hours</strong> because they are "just part of the job" - they are exactly what true hourly pay exists to expose. <strong>Forgetting taxes and plan quality:</strong> this tool compares pre-tax value, and a cheap premium with a huge deductible is not the same product as a pricier, richer plan.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is a comparison aid, not career or financial advice. It does not model income tax, bonuses, equity, overtime pay, pension value, employer health contributions beyond the premium you pay, deductibles, job security, promotion paths, or the value of working from home beyond saved commute time and cost. It assumes 52 weeks, steady schedules, and that you take the PTO entered. Figures in the example are illustrative; your offers control the result. General background: U.S. Bureau of Labor Statistics, Employer Costs for Employee Compensation (<a href="https://www.bls.gov/news.release/ecec.htm">bls.gov/news.release/ecec.htm</a>), which treats paid leave, insurance and retirement benefits as part of total compensation alongside wages and salaries.</p>
+<p>Related tools: <a href="/p/salary-calculator.html">Salary Calculator</a>, <a href="/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/ats-keyword-checker.html">ATS Resume Keyword Checker</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is true hourly pay?</strong><br>It is everything a job pays you - salary plus employer 401(k) match, minus health premiums and commuting costs - divided by every hour it takes, including unpaid extra hours and commute time. In the example, an $85,000 job works out to $29.29 per true hour while a $75,000 hybrid job pays $35.36.</p>
+<p><strong>How do I compare a hybrid job with an office job?</strong><br>Enter commute days per week as office days only: 2 for a two-day hybrid schedule, 5 for full-time office, 0 for remote. The tool scales commute time and cost to those days and shows the yearly commute in hours and in whole workweeks.</p>
+<p><strong>What break-even salary should I ask for?</strong><br>The break-even line shows the Job B salary that exactly matches Job A's true hourly pay given Job B's commute, unpaid hours, PTO, match and premiums. In the example that is about $100,919, so anything below it means accepting less per hour than Job A.</p>
+<p><strong>How do I enter a 401(k) match like "50% of the first 6%"?</strong><br>Convert it to a percent of salary: 50% of 6% is 3%, so enter 3 if you contribute at least 6%. Enter 0 if you do not contribute, because an unclaimed match is worth nothing.</p>
+<p><strong>Does PTO get counted twice?</strong><br>No. Your salary already includes pay for days off, so PTO reduces hours worked instead of adding money. The table separately shows the approximate value of that paid time - about $5,769 for 20 days at $75,000 - purely for comparison.</p>
+</div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not career, tax or financial advice. Check your offer letters and benefits summaries for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Job Worth Calculator - True Hourly Pay", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is true hourly pay?", "acceptedAnswer": {"@type": "Answer", "text": "It is everything a job pays you - salary plus employer 401(k) match, minus health premiums and commuting costs - divided by every hour it takes, including unpaid extra hours and commute time. In the example, an $85,000 job works out to $29.29 per true hour while a $75,000 hybrid job pays $35.36."}}, {"@type": "Question", "name": "How do I compare a hybrid job with an office job?", "acceptedAnswer": {"@type": "Answer", "text": "Enter commute days per week as office days only: 2 for a two-day hybrid schedule, 5 for full-time office, 0 for remote. The tool scales commute time and cost to those days and shows the yearly commute in hours and in whole workweeks."}}, {"@type": "Question", "name": "What break-even salary should I ask for?", "acceptedAnswer": {"@type": "Answer", "text": "The break-even line shows the Job B salary that exactly matches Job A's true hourly pay given Job B's commute, unpaid hours, PTO, match and premiums. In the example that is about $100,919, so anything below it means accepting less per hour than Job A."}}, {"@type": "Question", "name": "How do I enter a 401(k) match like 50% of the first 6%?", "acceptedAnswer": {"@type": "Answer", "text": "Convert it to a percent of salary: 50% of 6% is 3%, so enter 3 if you contribute at least 6%. Enter 0 if you do not contribute, because an unclaimed match is worth nothing."}}, {"@type": "Question", "name": "Does PTO get counted twice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your salary already includes pay for days off, so PTO reduces hours worked instead of adding money. The table separately shows the approximate value of that paid time - about $5,769 for 20 days at $75,000 - purely for comparison."}}]}</script>

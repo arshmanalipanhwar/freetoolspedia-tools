@@ -1,0 +1,168 @@
+<!-- Suggested title: Mortgage Refinance Break-Even Calculator | FreeToolsPedia -->
+<!-- Search description: Free refinance break-even calculator: closing costs, points vs no-points, PMI drop and net saving if you stay 3, 5, 7 or 10 years. No sign-up. -->
+<!-- Slug: mortgage-refinance-break-even-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}table.sched td.neg{color:#b3261e;font-weight:700}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Will refinancing actually save you money before you move?</strong> A lower monthly payment is not the same as a saving. This calculator compares your current loan with the new loan month by month - payments, remaining balance, closing costs paid in cash or rolled in, discount points, and PMI that drops off - then shows your true break-even month and your net saving if you stay 3, 5, 7 or 10 years.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Mortgage Refinance Break-Even Calculator</h2><div class="controls">
+<div><label for="bal">Current loan balance ($)</label><input id="bal" type="number" min="1" step="1" value="320000"></div>
+<div><label for="stay">Years you expect to stay</label><input id="stay" type="number" min="0" step="0.5" value="5"></div>
+<div><label for="crate">Current interest rate (% per year)</label><input id="crate" type="number" min="0" step="0.01" value="7.5"></div>
+<div><label for="cyears">Years left on current loan</label><input id="cyears" type="number" min="0.1" step="0.5" value="27"></div>
+<div><label for="nrate">New interest rate, no points (% per year)</label><input id="nrate" type="number" min="0" step="0.01" value="6.25"></div>
+<div><label for="nyears">New loan term (years)</label><input id="nyears" type="number" min="1" step="1" value="30"></div>
+<div><label for="closing">Closing costs ($)</label><input id="closing" type="number" min="0" step="1" value="6500"></div>
+<div><label for="cmode">Closing costs paid how?</label><select id="cmode"><option value="cash" selected>Cash at closing</option><option value="rolled">Rolled into new loan</option></select></div>
+<div><label for="points">Discount points (% of loan, 1 point = 1%)</label><input id="points" type="number" min="0" step="0.125" value="1"></div>
+<div><label for="prate">Rate if you buy those points (% per year)</label><input id="prate" type="number" min="0" step="0.01" value="6"></div>
+<div><label for="pmi">PMI you pay now ($ per month, 0 if none)</label><input id="pmi" type="number" min="0" step="1" value="145"></div>
+<div><label for="pmimonths">Months until PMI would end anyway</label><input id="pmimonths" type="number" min="0" step="1" value="36"></div>
+</div><div id="out"></div><p class="note">Use the Loan Estimate figures from your lender, not an advertised rate. Points are assumed paid in cash at closing. PMI is counted as saved only if the new loan truly has no PMI - if PMI would continue on the new loan, set PMI to 0 so it is not double-counted. Taxes, insurance and escrow are excluded because they usually continue either way.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+function pmt(P,ratePct,n){
+  if(n<=0){return 0;}
+  var i=ratePct/100/12;
+  if(i===0){return P/n;}
+  return P*i/(1-Math.pow(1+i,-n));
+}
+function simulate(P,ratePct,n,H){
+  var i=ratePct/100/12,pay=pmt(P,ratePct,n),bal=P,total=0,m,interest,princ;
+  for(m=0;m<H;m++){
+    if(bal<=0.005){bal=0;break;}
+    interest=bal*i;
+    princ=Math.min(bal,pay-interest);
+    if(princ<0){princ=0;}
+    total+=interest+princ;
+    bal-=princ;
+  }
+  return{payment:pay,totalPaid:total,balance:Math.max(bal,0)};
+}
+function netSaving(inp,H,opt){
+  opt=opt||{};
+  var rate=(opt.rate!==undefined?opt.rate:inp.nrate);
+  var upfront=(opt.upfront!==undefined?opt.upfront:(inp.cmode==="rolled"?0:inp.closing));
+  var principal=(opt.principal!==undefined?opt.principal:(inp.cmode==="rolled"?inp.bal+inp.closing:inp.bal));
+  var oldS=simulate(inp.bal,inp.crate,inp.cmonths,H);
+  var newS=simulate(principal,rate,inp.nmonths,H);
+  var pmiTotal=(opt.usePmi===false?0:inp.pmi*Math.min(inp.pmimonths,H));
+  return (oldS.totalPaid+pmiTotal+oldS.balance)-(upfront+newS.totalPaid+newS.balance);
+}
+function firstBreakEven(fn,maxMonths){
+  var m;
+  for(m=1;m<=maxMonths;m++){if(fn(m)>=0){return m;}}
+  return null;
+}
+function analyze(inp){
+  var maxM=Math.max(inp.cmonths,inp.nmonths);
+  var pointsCost=inp.bal*inp.points/100;
+  var baseUpfront=(inp.cmode==="rolled"?0:inp.closing);
+  var oldPay=pmt(inp.bal,inp.crate,inp.cmonths);
+  var newPrincipal=(inp.cmode==="rolled"?inp.bal+inp.closing:inp.bal);
+  var newPay=pmt(newPrincipal,inp.nrate,inp.nmonths);
+  var pointsPay=pmt(newPrincipal,inp.prate,inp.nmonths);
+  var monthlySaving=oldPay-newPay;
+  var trueBE=firstBreakEven(function(m){return netSaving(inp,m);},maxM);
+  var beNoPmi=firstBreakEven(function(m){return netSaving(inp,m,{usePmi:false});},maxM);
+  var pointsBE=null;
+  if(pointsCost>0){
+    pointsBE=firstBreakEven(function(m){
+      return netSaving(inp,m,{rate:inp.prate,upfront:baseUpfront+pointsCost})-netSaving(inp,m);
+    },maxM);
+  }
+  var horizons=[3,5,7,10].map(function(y){
+    var H=y*12;
+    return{years:y,net:netSaving(inp,H),
+      pointsVsNoPoints:netSaving(inp,H,{rate:inp.prate,upfront:baseUpfront+pointsCost})-netSaving(inp,H),
+      pmiAvoided:inp.pmi*Math.min(inp.pmimonths,H)};
+  });
+  var stayMonths=Math.round(inp.stay*12);
+  var earlyMonths=(trueBE===null?12:Math.max(1,Math.min(12,trueBE-1)));
+  return{oldPay:oldPay,newPay:newPay,pointsPay:pointsPay,pointsCost:pointsCost,
+    monthlySaving:monthlySaving,monthlySavingWithPmi:monthlySaving+inp.pmi,
+    simpleBE:(monthlySaving>0&&inp.cmode==="cash"?inp.closing/monthlySaving:null),
+    trueBE:trueBE,beNoPmi:beNoPmi,pointsBE:pointsBE,horizons:horizons,
+    stayMonths:stayMonths,stayNet:netSaving(inp,stayMonths),
+    earlyMonths:earlyMonths,earlyNet:netSaving(inp,earlyMonths),
+    pmiTotalAvoided:inp.pmi*inp.pmimonths,newPrincipal:newPrincipal};
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){var s=n<0?"-$":"$";return s+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function val(id){return parseFloat(document.getElementById(id).value);}
+function calc(){
+  var out=document.getElementById("out");
+  var inp={bal:val("bal"),stay:val("stay"),crate:val("crate"),cyears:val("cyears"),
+    nrate:val("nrate"),nyears:val("nyears"),closing:val("closing"),
+    cmode:document.getElementById("cmode").value,points:val("points"),prate:val("prate"),
+    pmi:val("pmi"),pmimonths:val("pmimonths")};
+  var nums=[inp.bal,inp.stay,inp.crate,inp.cyears,inp.nrate,inp.nyears,inp.closing,inp.points,inp.prate,inp.pmi,inp.pmimonths];
+  var bad=nums.some(function(x){return !isFinite(x);})||inp.bal<=0||inp.stay<0||inp.stay>50||
+    inp.crate<0||inp.crate>30||inp.nrate<0||inp.nrate>30||inp.prate<0||inp.prate>30||
+    inp.cyears<=0||inp.cyears>50||inp.nyears<1||inp.nyears>50||inp.closing<0||
+    inp.points<0||inp.points>10||inp.pmi<0||inp.pmimonths<0||inp.pmimonths>600;
+  if(bad){out.innerHTML='<div class="warn">Please check your numbers: balance above $0, rates 0-30%, terms 1-50 years, points 0-10%, and costs, PMI and stay time not negative.</div>';return;}
+  inp.cmonths=Math.round(inp.cyears*12);inp.nmonths=Math.round(inp.nyears*12);
+  inp.pmimonths=Math.round(inp.pmimonths);
+  var r=analyze(inp),html="";
+  html+='<div class="result"><div class="big">'+(r.trueBE===null?"No break-even within the loan terms":"True break-even: month "+r.trueBE+" ("+(r.trueBE/12).toFixed(1)+" years)")+'</div>';
+  html+='<table>';
+  html+='<tr><td>Current payment (principal + interest)</td><td>'+fmt(r.oldPay)+'/mo</td></tr>';
+  html+='<tr><td>New payment, no points'+(inp.cmode==="rolled"?" (costs rolled in, loan "+fmt0(r.newPrincipal)+")":"")+'</td><td>'+fmt(r.newPay)+'/mo</td></tr>';
+  html+='<tr><td>Monthly payment saving</td><td>'+fmt(r.monthlySaving)+'/mo</td></tr>';
+  if(inp.pmi>0){html+='<tr><td>Monthly saving while PMI is also gone</td><td>'+fmt(r.monthlySavingWithPmi)+'/mo</td></tr>';}
+  if(r.simpleBE!==null){html+='<tr><td>Simple break-even (closing costs / monthly saving)</td><td>'+r.simpleBE.toFixed(1)+' months</td></tr>';}
+  html+='<tr><td>Net position if you move after '+r.earlyMonths+' months</td><td>'+fmt0(r.earlyNet)+(r.earlyNet<0?" (loss)":"")+'</td></tr>';
+  html+='<tr><td>Net position at your expected stay ('+inp.stay+' years)</td><td>'+fmt0(r.stayNet)+(r.stayNet<0?" (loss - you move before break-even)":"")+'</td></tr>';
+  html+='</table>';
+  if(inp.pmi>0){
+    html+='<p><strong>PMI-drop line:</strong> refinancing removes '+fmt(inp.pmi)+'/month of PMI, worth '+fmt0(r.pmiTotalAvoided)+' over the '+inp.pmimonths+' months it would otherwise remain'+(r.trueBE!==null&&r.beNoPmi!==null&&r.beNoPmi>r.trueBE?". That pulls break-even forward from month "+r.beNoPmi+" to month "+r.trueBE+".":".")+' Only count this if the lender confirms the new loan has no PMI.</p>';
+  }
+  if(r.pointsCost>0){
+    html+='<p><strong>Points vs no-points:</strong> '+inp.points+' point(s) cost '+fmt0(r.pointsCost)+' cash and cut the payment to '+fmt(r.pointsPay)+'/month, saving a further '+fmt(r.newPay-r.pointsPay)+'/month. '+(r.pointsBE===null?"The points never pay for themselves within the term at these rates.":"Points break even against the no-points loan at month "+r.pointsBE+" ("+(r.pointsBE/12).toFixed(1)+" years) - buy them only if you are confident you will keep this loan longer than that.")+'</p>';
+  }
+  html+='<div class="tblwrap"><table class="sched"><tr><th>If you stay</th><th>Net saving vs keeping current loan</th><th>Points loan minus no-points loan</th><th>PMI avoided by then</th></tr>';
+  r.horizons.forEach(function(h){
+    html+='<tr><td>'+h.years+' years</td><td class="'+(h.net<0?"neg":"best")+'">'+fmt0(h.net)+'</td><td class="'+(h.pointsVsNoPoints<0?"neg":"")+'">'+fmt0(h.pointsVsNoPoints)+'</td><td>'+fmt0(h.pmiAvoided)+'</td></tr>';
+  });
+  html+='</table></div>';
+  html+='<p class="note">Net saving counts every payment made, PMI, upfront cash costs, and the balance you would still owe if you sold or refinanced again at that point. A negative number is a real loss versus keeping your current loan, even if the monthly payment fell.</p></div>';
+  if(r.monthlySaving<=0){html+='<div class="warn">The new payment is not lower than your current payment. Refinancing can still make sense to shorten the term or drop PMI, but check the net-saving table - a lower rate on a much shorter term raises the payment while building equity faster.</div>';}
+  out.innerHTML=html;
+}
+["bal","stay","crate","cyears","nrate","nyears","closing","cmode","points","prate","pmi","pmimonths"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">Why the simple break-even formula misleads</h2>
+<p>Most calculators divide closing costs by the monthly saving and stop there. That ignores three things: restarting a 30-year term stretches the debt out again, so part of the "saving" is just paying more slowly and owing more when you sell; rolled-in costs are borrowed, not free, and earn interest; and PMI saved only counts for the months it would otherwise have lasted. This tool compares total position - everything paid plus the balance still owed, old loan versus new - and the month that first turns positive is the true break-even. Move before it and you lose versus doing nothing, however good the rate looked.</p>
+<h2 class="sec">The formula</h2>
+<div class="formula">Monthly payment = P x i / (1 - (1 + i)^-n)
+  P = loan amount, i = annual rate / 12, n = term in months
+
+Net saving after H months =
+  (old payments to H + PMI to H + old balance at H)
+  - (upfront cash costs + new payments to H + new balance at H)
+
+Simple break-even (for comparison) = closing costs / monthly payment saving
+Points cost = points % x loan balance</div>
+<h2 class="sec">Worked example</h2>
+<p>Take a $320,000 balance at 7.5% with 27 years left: the payment is $2,306.35 a month, plus $145 PMI with 36 months still to run. Refinancing to 6.25% over 30 years with $6,500 closing costs paid in cash gives a payment of $1,970.30 - a saving of $336.05 a month, or $481.05 while PMI is also gone. The simple formula says $6,500 / $336.05 = 19.3 months to break even. The true break-even, counting balances and the PMI drop, is month 14; without the PMI saving it would be month 20, so PMI pulls it forward by about 6 months. PMI avoided totals $145 x 36 = $5,220, and no more - after month 36 it would have ended anyway.</p>
+<p>Move after just 12 months and you are still about $783 behind versus keeping the old loan, despite paying $481 less every month - that is the move-before-break-even loss the simple formula hides. Stay 3 years and the net saving is about $10,481; 5 years, $17,985; 7 years, $25,133; 10 years, $34,977. Rolling the $6,500 into the loan instead raises the payment to $2,010.32, delays break-even to month 15, and cuts the 5-year net saving to about $16,017, because you pay interest on the costs.</p>
+<p>Now the points. One point costs 1% of $320,000 = $3,200 and buys the rate down to 6.0%, cutting the payment a further $51.73 to $1,918.56. Against the no-points loan, points are $795 behind at 3 years, break even at month 48, and are $809 ahead at 5 years and $4,774 ahead at 10 years. Points are a bet on staying: worth it for a long stay, wasted money if you move or refinance again within about 4 years.</p>
+<h2 class="sec">Points, PMI and rolled-in costs - the three traps</h2>
+<p><strong>Points</strong> are prepaid interest - cash now for a lower rate - and only pay off if you keep the loan past the points break-even month, as the Consumer Financial Protection Bureau (CFPB) warns. <strong>PMI</strong> on a conventional loan can usually be cancelled at 80% loan-to-value and must generally end at 78%, so check whether requesting removal gets the saving without refinancing. <strong>Rolled-in costs</strong> preserve cash but raise the balance and interest; compare both modes above. And a fresh 30-year term can raise total interest versus your remaining term, even at a lower rate.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Comparing rates without costs</strong> - "no-cost" usually means a higher rate or costs rolled in. <strong>Counting PMI forever</strong> instead of until it would have ended. <strong>Buying points before a likely move.</strong> <strong>Ignoring the balance at sale.</strong> <strong>Draining cash</strong> needed for moving or emergencies. Get Loan Estimates from more than one lender, as the CFPB recommends, and run each one here.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is an estimate, not financial advice. It assumes fixed rates, on-time payments, no extra principal payments, no prepayment penalty, and that PMI disappears completely on the new loan. It excludes taxes, insurance, escrow, any tax effect of points or interest, and changes in home value. Your lender's Loan Estimate and Closing Disclosure control the real figures.</p>
+<p>Sources: Consumer Financial Protection Bureau (CFPB) consumer guidance on refinancing, discount points, closing costs and private mortgage insurance (consumerfinance.gov). Example figures are illustrative only; your loan terms control the result.</p>
+<p>Related tools: <a href="/p/mortgage-calculator.html">Mortgage Calculator</a>, <a href="/p/home-affordability-calculator.html">Home Affordability Calculator</a>, <a href="/p/hoa-true-cost-calculator.html">HOA True Cost Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>How do I calculate refinance break-even?</strong><br>Quickly: closing costs divided by monthly payment saving. Properly: compare total payments plus the balance still owed under the old and new loans each month, and find when the new loan first comes out ahead. This calculator shows both.</p><p><strong>Is it worth refinancing if I might move in 3 years?</strong><br>Only if break-even falls well before the move. Check the 3-year row: if net saving is negative or small, moving costs or a delay can wipe it out. In the example, 3 years gives about $10,481 net, but moving at 12 months loses about $783.</p><p><strong>Should I buy discount points?</strong><br>Only if you will keep the loan past the points break-even month. In the example 1 point costs $3,200, saves a further $51.73 a month, and breaks even at month 48 - ahead after that, wasted if you move sooner.</p><p><strong>Should I roll closing costs into the loan?</strong><br>It preserves cash but you borrow the costs and pay interest on them, raising the payment and delaying break-even. In the example rolling in $6,500 cuts the 5-year net saving from about $17,985 to about $16,017.</p><p><strong>Does dropping PMI make refinancing worth it?</strong><br>It helps, but only for the months PMI would otherwise remain - $145 for 36 months is $5,220 in the example. First check whether you can cancel PMI on your current loan at 80% loan-to-value without refinancing.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check your Loan Estimate for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage Refinance Break-Even Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate refinance break-even?", "acceptedAnswer": {"@type": "Answer", "text": "Quickly: closing costs divided by monthly payment saving. Properly: compare total payments plus the balance still owed under the old and new loans each month, and find when the new loan first comes out ahead. This calculator shows both."}}, {"@type": "Question", "name": "Is it worth refinancing if I might move in 3 years?", "acceptedAnswer": {"@type": "Answer", "text": "Only if break-even falls well before the move. Check the 3-year row: if net saving is negative or small, moving costs or a delay can wipe it out. In the example, 3 years gives about $10,481 net, but moving at 12 months loses about $783."}}, {"@type": "Question", "name": "Should I buy discount points?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you will keep the loan past the points break-even month. In the example 1 point costs $3,200, saves a further $51.73 a month, and breaks even at month 48 - ahead after that, wasted if you move sooner."}}, {"@type": "Question", "name": "Should I roll closing costs into the loan?", "acceptedAnswer": {"@type": "Answer", "text": "It preserves cash but you borrow the costs and pay interest on them, raising the payment and delaying break-even. In the example rolling in $6,500 cuts the 5-year net saving from about $17,985 to about $16,017."}}, {"@type": "Question", "name": "Does dropping PMI make refinancing worth it?", "acceptedAnswer": {"@type": "Answer", "text": "It helps, but only for the months PMI would otherwise remain - $145 for 36 months is $5,220 in the example. First check whether you can cancel PMI on your current loan at 80% loan-to-value without refinancing."}}]}</script>

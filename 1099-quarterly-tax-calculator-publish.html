@@ -1,0 +1,142 @@
+<!-- Suggested title: 1099 Quarterly Tax Calculator - Set-Aside % | FreeToolsPedia -->
+<!-- Search description: Free 1099 quarterly tax calculator: per-invoice set-aside percent, uneven Q1-Q4 income, paid-so-far tracker and next IRS due date. No sign-up. -->
+<!-- Slug: 1099-quarterly-tax-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>How much of every 1099 invoice should you set aside for quarterly taxes?</strong> Enter your profit for each quarter - even if one quarter was big and the next was slow - plus your estimated federal and state tax percents. You get a per-invoice set-aside percent, a quarter-by-quarter payment plan, a tracker for what you have already paid, and a countdown to the next IRS due date.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>1099 Quarterly Tax Set-Aside Calculator</h2><div class="controls">
+<div><label for="q1">Q1 net profit, Jan-Mar ($)</label><input id="q1" type="number" step="0.01" value="8000"></div>
+<div><label for="q2">Q2 net profit, Apr-May ($)</label><input id="q2" type="number" step="0.01" value="12000"></div>
+<div><label for="q3">Q3 net profit, Jun-Aug ($)</label><input id="q3" type="number" step="0.01" value="6000"></div>
+<div><label for="q4">Q4 net profit, Sep-Dec ($)</label><input id="q4" type="number" step="0.01" value="14000"></div>
+<div><label for="fed">Federal income tax estimate (% of profit)</label><input id="fed" type="number" min="0" step="0.1" value="12"></div>
+<div><label for="state">State tax estimate (% of profit)</label><input id="state" type="number" min="0" step="0.1" value="5"></div>
+<div><label for="paid">Estimated tax already paid this year ($)</label><input id="paid" type="number" min="0" step="0.01" value="6000"></div>
+<div><label for="invoice">Next invoice amount ($)</label><input id="invoice" type="number" min="0" step="0.01" value="1000"></div>
+</div><div id="out"></div><p class="note">Net profit means income minus business expenses, not gross 1099 payments. Use 0 or your best guess for quarters that have not happened yet, and update the numbers as the year goes on. The set-aside percent applies to profit, so if an invoice includes expenses you will pay out, apply the percent to the profit part.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+function seTax(annualProfit){
+  var net=annualProfit*0.9235;
+  if(net<400){return{netEarnings:net,socialSecurity:0,medicare:0,total:0};}
+  var ss=Math.min(net,184500)*0.124;
+  var med=net*0.029;
+  return{netEarnings:net,socialSecurity:ss,medicare:med,total:ss+med};
+}
+function taxPlan(quarters,fedPct,statePct,paid,invoice){
+  var annual=quarters[0]+quarters[1]+quarters[2]+quarters[3];
+  var se=seTax(annual);
+  var federal=annual*fedPct/100;
+  var state=annual*statePct/100;
+  var total=se.total+federal+state;
+  var setAsidePct=annual>0?total/annual*100:0;
+  var positiveSum=0;
+  quarters.forEach(function(q){if(q>0){positiveSum+=q;}});
+  var allocations=quarters.map(function(q){
+    return (q>0&&positiveSum>0)?total*q/positiveSum:0;
+  });
+  var remaining=Math.max(0,total-paid);
+  var overpaid=Math.max(0,paid-total);
+  var coveredPct=total>0?Math.min(100,paid/total*100):100;
+  return{annual:annual,se:se,federal:federal,state:state,total:total,
+    setAsidePct:setAsidePct,invoiceSetAside:invoice*setAsidePct/100,
+    allocations:allocations,remaining:remaining,overpaid:overpaid,coveredPct:coveredPct};
+}
+function nextDue(today){
+  var y=today.getFullYear();
+  var cands=[
+    {label:"Q4",date:new Date(y,0,15)},
+    {label:"Q1",date:new Date(y,3,15)},
+    {label:"Q2",date:new Date(y,5,15)},
+    {label:"Q3",date:new Date(y,8,15)},
+    {label:"Q4",date:new Date(y+1,0,15)}
+  ];
+  var start=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  for(var i=0;i<cands.length;i++){
+    if(cands[i].date>=start){
+      return{label:cands[i].label,date:cands[i].date,
+        days:Math.round((cands[i].date-start)/86400000)};
+    }
+  }
+  return{label:"Q4",date:new Date(y+1,0,15),days:0};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtDate(d){return d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});}
+function calc(){
+  var q=["q1","q2","q3","q4"].map(function(id){return +document.getElementById(id).value;});
+  var fed=+document.getElementById("fed").value,state=+document.getElementById("state").value,
+  paid=+document.getElementById("paid").value,invoice=+document.getElementById("invoice").value,
+  out=document.getElementById("out");
+  var bad=q.some(function(v){return !isFinite(v)||v<-1000000||v>10000000;});
+  var annual=q[0]+q[1]+q[2]+q[3];
+  if(bad||!(annual>0)||!(fed>=0)||fed>60||!(state>=0)||state>30||!(paid>=0)||paid>10000000||!(invoice>=0)||invoice>10000000){
+    out.innerHTML="<div class='warn'>Enter quarterly profits that add up to more than $0, a federal percent between 0 and 60, a state percent between 0 and 30, and amounts paid and invoiced of $0 or more. A single slow quarter can be $0 or negative.</div>";return;
+  }
+  var r=taxPlan(q,fed,state,paid,invoice);
+  var now=new Date(),y=now.getFullYear();
+  var dues=[new Date(y,3,15),new Date(y,5,15),new Date(y,8,15),new Date(y+1,0,15)];
+  var periods=["Jan-Mar","Apr-May","Jun-Aug","Sep-Dec"];
+  var tbl="<div class='tblwrap'><table class='sched'><tr><th>Quarter</th><th>Profit</th><th>Share of year</th><th>Tax allocated</th><th>Due date</th></tr>";
+  for(var i=0;i<4;i++){
+    var share=r.annual>0?q[i]/r.annual*100:0;
+    tbl+="<tr><td>Q"+(i+1)+" ("+periods[i]+")</td><td>"+fmt(q[i])+"</td><td>"+share.toFixed(1)+"%</td><td>"+fmt(r.allocations[i])+"</td><td>"+fmtDate(dues[i])+"</td></tr>";
+  }
+  tbl+="</table></div>";
+  var nd=nextDue(now);
+  var dueTxt=nd.days===0?"due today":(nd.days===1?"due tomorrow, in 1 day":"in "+nd.days+" days");
+  var tracker=r.overpaid>0?
+    "You have already paid "+fmt(paid)+", which is "+fmt(r.overpaid)+" more than this estimate. Keep the records; the extra normally counts toward your final tax bill or refund.":
+    "You have paid "+fmt(paid)+" of the estimated "+fmt(r.total)+" ("+r.coveredPct.toFixed(1)+"% covered), so about <strong>"+fmt(r.remaining)+"</strong> is still to set aside and pay.";
+  var ssNote=r.se.netEarnings>184500?" Your net earnings pass the 2026 Social Security wage base of $184,500, so the 12.4% Social Security part stops there while the 2.9% Medicare part keeps going.":"";
+  out.innerHTML="<div class='result'><div class='big'>Set aside "+r.setAsidePct.toFixed(1)+"% of every invoice</div>"+
+  "On a "+fmt(invoice)+" invoice, move <strong>"+fmt(r.invoiceSetAside)+"</strong> to a separate tax savings account as soon as you are paid."+
+  "<table>"+
+  "<tr><td>Annual net profit (Q1+Q2+Q3+Q4)</td><td>"+fmt(r.annual)+"</td></tr>"+
+  "<tr><td>Self-employment tax (15.3% on 92.35% of profit)</td><td>"+fmt(r.se.total)+"</td></tr>"+
+  "<tr><td>Federal income tax at your "+fed+"% estimate</td><td>"+fmt(r.federal)+"</td></tr>"+
+  "<tr><td>State tax at your "+state+"% estimate</td><td>"+fmt(r.state)+"</td></tr>"+
+  "<tr><td>Total estimated tax for the year</td><td>"+fmt(r.total)+"</td></tr>"+
+  "<tr><td>Already paid</td><td>"+fmt(paid)+"</td></tr>"+
+  "<tr><td>Still to set aside and pay</td><td>"+fmt(r.remaining)+"</td></tr>"+
+  "<tr><td>Next IRS due date ("+nd.label+")</td><td>"+fmtDate(nd.date)+" - "+dueTxt+"</td></tr>"+
+  "</table>"+tracker+ssNote+
+  "<br><strong>Quarter-by-quarter plan</strong> (uneven income split by profit share)"+tbl+
+  "<span class='note'>Due dates shown are the standard April 15, June 15, September 15 and January 15 dates. If a date falls on a weekend or holiday, the IRS deadline usually moves to the next business day - confirm on IRS.gov before paying.</span></div>";
+}
+["q1","q2","q3","q4","fed","state","paid","invoice"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">Why quarterly taxes catch 1099 workers out</h2>
+<p>On W-2 wages an employer withholds tax and pays half your Social Security and Medicare taxes. On 1099 income nobody withholds anything, and you owe both halves through self-employment tax, plus federal and state income tax. The IRS expects payment as you earn, in four estimated installments. Freelance income is rarely even, so this calculator takes each quarter separately and gives a set-aside percent to apply to every invoice the day it lands.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter net profit per quarter: money received minus business expenses. IRS quarters are unequal - Q2 is April-May only, Q4 is September-December - so uneven quarters are normal. For future quarters use your best guess and update after each payment. Enter your federal estimate as a percent of profit (last year's effective rate is a good start), your state percent or 0, what you have already paid this year, and your next invoice amount.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Annual profit = Q1 + Q2 + Q3 + Q4
+Net earnings for SE tax = annual profit x 92.35%
+Social Security part = 12.4% x smaller of (net earnings, $184,500 wage base for 2026)
+Medicare part = 2.9% x net earnings
+Self-employment tax = Social Security part + Medicare part (15.3% combined below the wage base)
+Federal estimate = annual profit x your federal %
+State estimate = annual profit x your state %
+Total estimated tax = SE tax + federal + state
+Set-aside percent = total estimated tax / annual profit x 100
+Each quarter allocation = total tax x that quarter profit / total positive quarter profit</div>
+<p>The 92.35% factor and 15.3% rate come from IRS Topic No. 554, Self-Employment Tax; the 12.4% Social Security part stops at the $184,500 wage base for 2026 while 2.9% Medicare continues. Net earnings under $400 generally owe no SE tax. Due dates follow IRS Topic No. 505. Your federal and state percents are effective-rate estimates, so they should already reflect expected deductions and credits.</p>
+<h2 class="sec">Worked example</h2>
+<p>Suppose your profit is uneven: Q1 $8,000, Q2 $12,000, Q3 $6,000 and Q4 $14,000, for $40,000 on the year. Net earnings for self-employment tax are $40,000 x 92.35% = $36,940, and 15.3% of that is <strong>$5,651.82</strong>. At a 12% federal estimate you add $4,800, and at 5% state you add $2,000, giving total estimated tax of <strong>$12,451.82</strong>. Divided by $40,000 of profit, the set-aside percent is about <strong>31.1%</strong>, so on a $1,000 invoice you would move about $311.30 into tax savings immediately. Split by profit share, the quarterly plan is Q1 $2,490.36, Q2 $3,735.55, Q3 $1,867.77 and Q4 $4,358.14 - notice the quiet Q3 payment is less than half the busy Q4 payment, instead of four equal installments that would overpay early and underpay late. If you have already paid $6,000 this year, you have covered 48.2% of the estimate and about $6,451.82 remains to set aside and pay.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using gross income instead of profit</strong> inflates the set-aside. <strong>Dividing by four</strong> can leave you short after a big quarter. <strong>Forgetting SE tax</strong> is the classic new-freelancer shock. <strong>Leaving set-aside money in your main account</strong> invites spending it - move it to separate savings on invoice day. <strong>Missing January 15</strong>, when the often-largest Q4 payment falls due. <strong>Never updating</strong> - re-run after each quarter or large contract.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is a planning estimate, not tax advice. It does not model brackets, deductions, the qualified business income deduction, retirement or health-insurance adjustments, credits, W-2 withholding (which also reduces the remaining wage base), the additional 0.9% Medicare tax, or safe-harbor rules. Underpaying can trigger an IRS penalty even if you pay in full by April, and states have their own deadlines. If income jumps or you form an S corporation, consult a tax professional.</p>
+<p>Sources: IRS Topic No. 554, Self-Employment Tax (15.3% rate on 92.35% of net earnings; 12.4% Social Security up to the $184,500 wage base for 2026, plus 2.9% Medicare) and IRS Topic No. 505, estimated tax due dates of April 15, June 15, September 15 and January 15 (irs.gov). Confirm current figures on IRS.gov before paying.</p>
+<p>Related tools: <a href="/p/side-hustle-tax-calculator.html">Side Hustle Tax Calculator</a>, <a href="/p/invoice-generator.html">Invoice Generator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/emergency-fund-calculator.html">Emergency Fund Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>What percent of 1099 income should I set aside for taxes?</strong><br>It depends on your profit, state and deductions. In the worked example, $40,000 of profit with 12% federal and 5% state estimates needs about 31.1% set aside, including self-employment tax. Enter your own numbers for your percent.</p><p><strong>How is self-employment tax calculated?</strong><br>Per IRS Topic No. 554, it is 15.3% on 92.35% of net profit: 12.4% for Social Security up to the $184,500 wage base for 2026, plus 2.9% for Medicare on all net earnings.</p><p><strong>When are quarterly estimated taxes due?</strong><br>April 15, June 15, September 15 and January 15 of the following year, per IRS Topic No. 505. If a date falls on a weekend or holiday, the deadline usually moves to the next business day.</p><p><strong>What if my income is uneven across quarters?</strong><br>Enter each quarter separately. The calculator splits your total estimated tax by each quarter's share of profit, so a slow quarter gets a smaller payment and a busy quarter gets a larger one.</p><p><strong>Is this tax advice?</strong><br>No. It is an educational estimate using your own federal and state percents. For personal advice, consult a qualified tax professional and confirm figures on IRS.gov.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not tax advice. Confirm rates, wage base and due dates on IRS.gov.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "1099 Quarterly Tax Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What percent of 1099 income should I set aside for taxes?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your profit, state and deductions. In the worked example, $40,000 of profit with 12% federal and 5% state estimates needs about 31.1% set aside, including self-employment tax. Enter your own numbers for your percent."}}, {"@type": "Question", "name": "How is self-employment tax calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Per IRS Topic No. 554, it is 15.3% on 92.35% of net profit: 12.4% for Social Security up to the $184,500 wage base for 2026, plus 2.9% for Medicare on all net earnings."}}, {"@type": "Question", "name": "When are quarterly estimated taxes due?", "acceptedAnswer": {"@type": "Answer", "text": "April 15, June 15, September 15 and January 15 of the following year, per IRS Topic No. 505. If a date falls on a weekend or holiday, the deadline usually moves to the next business day."}}, {"@type": "Question", "name": "What if my income is uneven across quarters?", "acceptedAnswer": {"@type": "Answer", "text": "Enter each quarter separately. The calculator splits your total estimated tax by each quarter's share of profit, so a slow quarter gets a smaller payment and a busy quarter gets a larger one."}}, {"@type": "Question", "name": "Is this tax advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate using your own federal and state percents. For personal advice, consult a qualified tax professional and confirm figures on IRS.gov."}}]}</script>
