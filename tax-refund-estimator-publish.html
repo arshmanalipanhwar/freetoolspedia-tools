@@ -1,0 +1,153 @@
+<!-- Suggested title: Tax Refund Estimator 2026 - Your Refund | FreeToolsPedia -->
+<!-- Search description: Estimate your 2026 federal tax refund: 2026 brackets, standard deduction, pay-stub withholding projector, bracket table and W-4 fix. -->
+<!-- Slug: tax-refund-estimator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): single, income $68,000, standard deduction $16,100, taxable $51,900, tax $6,130 (10% $1,240 + 12% $4,560 + 22% $330), projected withholding $7,200 + $320 x 4 = $8,480, refund $2,350, W-4 reduction $90.38 per biweekly paycheck. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Will you get a refund for 2026, or will you owe?</strong> Estimate your federal tax refund before you file: enter your 2026 income, filing status and withholding, and this tool applies the official 2026 standard deduction and tax brackets, shows your tax bracket by bracket, and compares it with what you have already paid in. You can project your full-year withholding from a current pay stub, see when a refund would normally arrive, and get a W-4 adjustment that would bring next year close to zero instead of a big refund or a surprise bill.</p>
+<div class="warn"><strong>Year check - read this first:</strong> this tool is for <strong>tax year 2026</strong>, the return you file in early 2027. The 2026 standard deduction is $16,100 single, $32,200 married filing jointly and $24,150 head of household (IRS Rev. Proc. 2025-32). The newer 2027 figures you may have seen in the news - $16,600 / $33,200 / $24,925 (IRS Rev. Proc. 2026-35) - apply to income earned in 2027 and the return filed in 2028. Do not use 2027 numbers for the return you are about to file.</div>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your income numbers are not uploaded. Estimate only, not tax advice.</div>
+<div class="card"><h2>Tax Refund Estimator 2026</h2>
+<h3>Your 2026 income and credits</h3>
+<div class="controls">
+<div><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+<div><label for="income">2026 total income ($, after pre-tax 401(k)/HSA payroll deductions)</label><input id="income" type="number" min="0" step="500" value="68000"></div>
+<div><label for="extraDed">Extra deductions beyond the standard deduction ($)</label><input id="extraDed" type="number" min="0" step="100" value="0"></div>
+<div><label for="nonref">Nonrefundable credits you expect ($, total)</label><input id="nonref" type="number" min="0" step="100" value="0"></div>
+<div><label for="refundable">Refundable credits you expect ($, total)</label><input id="refundable" type="number" min="0" step="100" value="0"></div>
+<div><label for="estPay">Estimated tax payments already made for 2026 ($)</label><input id="estPay" type="number" min="0" step="100" value="0"></div>
+</div>
+<h3>Your withholding</h3>
+<div class="controls">
+<div><label for="mode">How do you want to enter withholding?</label><select id="mode"><option value="stub" selected>Project from my pay stub</option><option value="full">I know my full-year withholding</option></select></div>
+<div><label for="payPeriods">Paychecks per year</label><select id="payPeriods"><option value="52">52 - weekly</option><option value="26" selected>26 - every two weeks</option><option value="24">24 - twice a month</option><option value="12">12 - monthly</option></select></div>
+<div><label for="ytd">Federal tax withheld year to date ($, from pay stub)</label><input id="ytd" type="number" min="0" step="50" value="7200"></div>
+<div><label for="perCheck">Federal withholding per paycheck ($)</label><input id="perCheck" type="number" min="0" step="5" value="320"></div>
+<div><label for="remaining">Paychecks remaining in 2026</label><input id="remaining" type="number" min="0" step="1" value="4"></div>
+<div><label for="fullYear">Full-year federal withholding ($, if known)</label><input id="fullYear" type="number" min="0" step="50" value="8480"></div>
+</div>
+<div id="out"></div>
+<p class="note">Income tip: use the taxable-wage figure, not gross pay. Traditional 401(k) and HSA contributions taken out of your paycheck already reduce taxable wages, so subtract them first; Roth contributions do not. Credits tip: this tool does not work out whether you qualify for the Child Tax Credit, Earned Income Tax Credit, education credits or any other credit, and it does not apply their income phase-outs - enter the total you reasonably expect, for example from last year's return or the IRS credit tools. Extra deductions are for amounts on top of the standard deduction, such as itemized deductions above the standard amount or a tips, overtime or senior deduction you are eligible for; this tool does not test eligibility for those either.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+var RATES=[0.10,0.12,0.22,0.24,0.32,0.35,0.37];
+var STD={single:16100,mfj:32200,hoh:24150,mfs:16100};
+var LIMITS={
+  single:[12400,50400,105700,201775,256225,640600,Infinity],
+  mfj:[24800,100800,211400,403550,512450,768700,Infinity],
+  hoh:[17700,67450,105700,201750,256200,640600,Infinity],
+  mfs:[12400,50400,105700,201775,256225,384350,Infinity]
+};
+function estimateRefund(x){
+  var std=STD[x.status],limits=LIMITS[x.status];
+  var taxable=Math.max(0,x.income-std-x.extraDed);
+  var rows=[],tax=0,lower=0,marginal=0;
+  for(var i=0;i<RATES.length;i++){
+    var upper=limits[i];
+    var inBracket=Math.max(0,Math.min(taxable,upper)-lower);
+    var bracketTax=inBracket*RATES[i];
+    if(inBracket>0)marginal=RATES[i];
+    rows.push({rate:RATES[i],lower:lower,upper:upper,inBracket:inBracket,tax:bracketTax});
+    tax+=bracketTax;lower=upper;
+  }
+  var taxAfter=Math.max(0,tax-x.nonref);
+  var withholding=(x.mode==="stub")?(x.ytd+x.perCheck*x.remaining):x.fullYear;
+  var payments=withholding+x.estPay+x.refundable;
+  var balance=payments-taxAfter;
+  var targetWithholding=Math.max(0,taxAfter-x.estPay-x.refundable);
+  var w4PerCheck=(targetWithholding-withholding)/x.payPeriods;
+  return{std:std,taxable:taxable,rows:rows,taxBeforeCredits:tax,taxAfter:taxAfter,
+    withholding:withholding,payments:payments,balance:balance,
+    refund:Math.max(0,balance),owe:Math.max(0,-balance),
+    marginal:marginal,effective:(x.income>0?taxAfter/x.income:0),
+    w4PerCheck:w4PerCheck,
+    remainingFix:(x.mode==="stub"&&x.remaining>0&&balance<0)?(-balance)/x.remaining:0};
+}
+function validInput(x){
+  return STD.hasOwnProperty(x.status)&&
+    x.income>=0&&x.income<=10000000&&x.extraDed>=0&&x.extraDed<=10000000&&
+    x.nonref>=0&&x.nonref<=1000000&&x.refundable>=0&&x.refundable<=1000000&&
+    x.estPay>=0&&x.estPay<=10000000&&
+    x.ytd>=0&&x.ytd<=10000000&&x.perCheck>=0&&x.perCheck<=100000&&
+    x.remaining>=0&&x.remaining<=60&&x.remaining===Math.round(x.remaining)&&
+    x.fullYear>=0&&x.fullYear<=10000000&&
+    (x.payPeriods===52||x.payPeriods===26||x.payPeriods===24||x.payPeriods===12);
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function readInput(){
+  function v(id){return +document.getElementById(id).value;}
+  return{status:document.getElementById("status").value,income:v("income"),
+    extraDed:v("extraDed"),nonref:v("nonref"),refundable:v("refundable"),
+    estPay:v("estPay"),mode:document.getElementById("mode").value,
+    ytd:v("ytd"),perCheck:v("perCheck"),remaining:v("remaining"),
+    fullYear:v("fullYear"),payPeriods:v("payPeriods")};
+}
+function calc(){
+  var x=readInput(),out=document.getElementById("out");
+  if(!validInput(x)){
+    out.innerHTML="<div class='warn'>Check your entries: no negative numbers, remaining paychecks must be a whole number, and amounts must be within the ranges this estimator supports.</div>";return;
+  }
+  var r=estimateRefund(x),big,verdict;
+  if(r.balance>0.005){
+    big="Estimated refund: "+fmt0(r.refund);
+    verdict="You have paid in about "+fmt0(r.balance)+" more than your estimated 2026 federal tax. That is an interest-free loan to the IRS - the W-4 fix below shows how to keep more of each paycheck next year instead.";
+  }else if(r.balance<-0.005){
+    big="Estimated amount owed: "+fmt0(r.owe);
+    verdict="Your payments fall about "+fmt0(r.owe)+" short of your estimated 2026 federal tax. That balance would normally be due when you file, and underpayment penalties can apply if withholding and estimated payments were far too low during the year.";
+  }else{
+    big="Estimated balance: $0 - right on target";
+    verdict="Your payments match your estimated 2026 federal tax almost exactly. Small differences on the real return are normal.";
+  }
+  var rowsHtml="";
+  for(var i=0;i<r.rows.length;i++){
+    var row=r.rows[i];
+    var range=fmt0(row.lower)+" - "+(row.upper===Infinity?"and up":fmt0(row.upper));
+    rowsHtml+="<tr><td>"+Math.round(row.rate*100)+"% bracket ("+range+" of taxable income)</td><td>"+fmt0(row.inBracket)+"</td><td"+(row.rate===r.marginal&&row.inBracket>0?" class='best'":"")+">"+fmt(row.tax)+"</td></tr>";
+  }
+  var w4;
+  if(Math.abs(r.w4PerCheck)<1){
+    w4="<strong>W-4 check:</strong> your withholding is already within about $1 per paycheck of the amount that would land you near zero, assuming similar income and credits next year. No change needed on these numbers.";
+  }else if(r.w4PerCheck<0){
+    w4="<strong>W-4 fix for next year:</strong> to land near zero instead of a "+fmt0(r.refund)+" refund, reduce federal withholding by about <strong>"+fmt(-r.w4PerCheck)+" per paycheck</strong> (assuming similar income, credits and "+x.payPeriods+" paychecks). You do that by filing a new Form W-4 with your employer - for example by claiming credits or deductions you are entitled to in Steps 3 and 4 - not by asking payroll to withhold a set amount.";
+  }else{
+    w4="<strong>W-4 fix for next year:</strong> to land near zero instead of owing "+fmt0(r.owe)+", increase federal withholding by about <strong>"+fmt(r.w4PerCheck)+" per paycheck</strong> (assuming similar income, credits and "+x.payPeriods+" paychecks). The direct way is Step 4(c) of Form W-4, extra withholding per pay period, filed with your employer.";
+  }
+  var remainingLine="";
+  if(r.remainingFix>0){
+    remainingLine="<p><strong>Still time this year:</strong> with "+x.remaining+" paychecks left in 2026, extra withholding of about "+fmt(r.remainingFix)+" per remaining paycheck would cover the estimated shortfall before year-end. Withholding is treated as paid evenly through the year, which can also help with underpayment penalties compared with a late estimated payment.</p>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>"+big+"</div><p>"+verdict+"</p>"+
+  "<p>Taxable income: <strong>"+fmt0(r.taxable)+"</strong> ("+fmt0(x.income)+" income - "+fmt0(r.std)+" standard deduction"+(x.extraDed>0?" - "+fmt0(x.extraDed)+" extra deductions":"")+"). Estimated tax after nonrefundable credits: <strong>"+fmt0(r.taxAfter)+"</strong>. Payments counted: <strong>"+fmt0(r.payments)+"</strong> (withholding "+fmt0(r.withholding)+(x.mode==="stub"?" projected as "+fmt0(x.ytd)+" year to date + "+fmt0(x.perCheck)+" x "+x.remaining+" remaining paychecks":"")+(x.estPay>0?", estimated payments "+fmt0(x.estPay):"")+(x.refundable>0?", refundable credits "+fmt0(x.refundable):"")+"). Your marginal bracket is <strong>"+Math.round(r.marginal*100)+"%</strong> and your effective federal rate on total income is about <strong>"+(r.effective*100).toFixed(1)+"%</strong>.</p>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>2026 bracket</th><th>Taxable income in bracket</th><th>Tax</th></tr>"+rowsHtml+
+  "<tr><td><strong>Total tax before credits</strong></td><td><strong>"+fmt0(r.taxable)+"</strong></td><td><strong>"+fmt(r.taxBeforeCredits)+"</strong></td></tr></table></div>"+
+  "<p>"+w4+"</p>"+remainingLine+
+  "<p><strong>When would a refund arrive?</strong> The IRS issues most refunds within 21 days when the return is e-filed and direct deposit is chosen, counting from when the IRS accepts the return - it is a typical timeframe, not a guarantee. Paper returns take much longer, and refunds claiming the Earned Income Tax Credit or Additional Child Tax Credit are held until at least mid-February by law. Track yours with the IRS Where's My Refund tool on irs.gov, available about 24 hours after e-filing.</p></div>";
+}
+["status","income","extraDed","nonref","refundable","estPay","mode","payPeriods","ytd","perCheck","remaining","fullYear"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">How the estimate works</h2>
+<p>Federal income tax is charged in layers. First the standard deduction comes off your income: for 2026 that is $16,100 if you file single or married filing separately, $32,200 married filing jointly, and $24,150 as head of household, per IRS Rev. Proc. 2025-32. What is left is taxable income, and the seven 2026 brackets - 10%, 12%, 22%, 24%, 32%, 35% and 37% - each apply only to the slice of taxable income inside that bracket. Moving into a higher bracket never taxes all your income at the higher rate; only the dollars above the threshold get the higher rate, which is why the table above shows each layer separately. Nonrefundable credits then reduce the tax, but not below zero. Finally the tool compares the result with what you have already paid through withholding, estimated payments and refundable credits: payments above the tax come back as a refund, payments below it leave a balance due.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The defaults show a single filer with $68,000 of 2026 income after pre-tax payroll deductions, no extra deductions and no credits. Taxable income is $68,000 - $16,100 = <strong>$51,900</strong>. The 2026 single brackets tax the first $12,400 at 10% ($1,240), the next $38,000 up to $50,400 at 12% ($4,560), and the remaining $1,500 at 22% ($330), for total tax of <strong>$6,130</strong> - a 22% marginal bracket but only about 9.0% of total income. The pay stub shows $7,200 withheld so far with $320 per paycheck and 4 paychecks left, projecting full-year withholding of $7,200 + $320 x 4 = <strong>$8,480</strong>. Payments exceed tax by $8,480 - $6,130 = <strong>$2,350</strong>, the estimated refund. Spread over 26 biweekly paychecks, that is about <strong>$90.38 per paycheck</strong> that could have stayed in each paycheck with a better-tuned W-4, assuming the same income and credits next year.</p>
+<h2 class="sec">Using the pay-stub projector</h2>
+<p>Most refund surprises come from withholding, not from the tax itself. If the year is not over, take your latest pay stub: enter federal tax withheld year to date, the federal withholding on that one paycheck, and how many paychecks remain in 2026. The tool projects the full year as year-to-date plus per-paycheck times remaining. Watch for bonuses, overtime spikes or a mid-year raise, which make the latest paycheck untypical - in that case adjust the per-paycheck figure to your normal amount. Two earners filing jointly should add both stubs together, because each employer withholds as if its paycheck were the only income, which is the most common reason couples end up owing. If you already have your W-2 or know the full-year figure, switch the withholding mode and enter it directly.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using 2027 figures for the 2026 return.</strong> The $16,600 single standard deduction in recent headlines is for 2027 income, filed in 2028; the coming return uses $16,100. <strong>Entering gross pay</strong> instead of income after traditional 401(k) and HSA payroll deductions, which overstates tax. <strong>Treating a refund as a bonus:</strong> it is your own money returned, and a very large refund usually means each paycheck was smaller than it needed to be. <strong>Forgetting other income</strong> - bank interest, gig or 1099 work, a spouse's job - none of which had tax withheld. <strong>Assuming credits:</strong> entering a full Child Tax Credit or Earned Income Tax Credit without checking eligibility and phase-outs can swing the estimate by thousands. <strong>Expecting the refund in 21 days no matter what:</strong> that timeframe is for most e-filed returns with direct deposit; errors, identity checks, paper filing and certain credits all take longer.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is an estimate, not tax advice and not a tax return. It treats all income as ordinary income: it does not apply the lower capital-gains and qualified-dividend rates, the alternative minimum tax, net investment income tax, self-employment tax, or state and local tax. It does not calculate eligibility or phase-outs for any credit or for the tips, overtime, senior or other special deductions - you enter totals you expect. It uses the basic standard deduction only, without the additional amounts for age 65 or older or blindness, and without dependent limitations; add any extra amount you qualify for in the extra-deductions field. On a real return with taxable income under $100,000 the IRS Tax Table, which works in $50 steps, can make the final tax differ from the bracket math here by a few dollars. Official figures: IRS Rev. Proc. 2025-32, sections 4.01 (2026 rate tables) and 4.14 (2026 standard deduction); 2027 comparison figures from IRS Rev. Proc. 2026-35. The 21-day refund timeframe is the IRS typical timeframe for e-filed returns with direct deposit, not a promise for any individual return.</p>
+<p>Related tools: <a href="/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="/p/salary-calculator.html">Salary Calculator</a>, <a href="/p/no-tax-on-tips-calculator.html">No Tax on Tips Calculator</a>, <a href="/p/side-hustle-tax-calculator.html">Side Hustle Tax Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What standard deduction does this 2026 estimator use?</strong><br>$16,100 for single and married filing separately, $32,200 for married filing jointly and $24,150 for head of household, from IRS Rev. Proc. 2025-32. These are the figures for the 2026 return filed in early 2027 - not the higher 2027 figures of $16,600, $33,200 and $24,925, which apply to 2027 income filed in 2028.</p>
+<p><strong>How do I estimate my refund from a pay stub?</strong><br>Enter federal tax withheld year to date, withholding per paycheck and paychecks remaining in 2026. The tool projects full-year withholding - in the example, $7,200 + $320 x 4 = $8,480 - and compares it with estimated tax of $6,130 to give a $2,350 refund estimate.</p>
+<p><strong>When will my 2026 refund arrive?</strong><br>The IRS issues most refunds within 21 days of accepting an e-filed return when direct deposit is chosen. Paper returns take much longer, and refunds claiming the Earned Income Tax Credit or Additional Child Tax Credit are held until at least mid-February. Check the IRS Where's My Refund tool on irs.gov about 24 hours after e-filing.</p>
+<p><strong>How do I fix my W-4 so I do not get a huge refund or owe money?</strong><br>The result shows the per-paycheck change that would land you near zero: in the example, about $90.38 less withholding per biweekly paycheck. File a new Form W-4 with your employer - claim credits or deductions you are entitled to in Steps 3 and 4 to reduce withholding, or use Step 4(c) extra withholding to increase it.</p>
+<p><strong>Does this tool calculate my Child Tax Credit or Earned Income Tax Credit?</strong><br>No. It does not test eligibility or income phase-outs for any credit. Enter the total nonrefundable and refundable credits you reasonably expect, for example from last year's return or the IRS credit tools, and the estimator applies them to the bracket tax.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimate only, not tax advice. Confirm figures against IRS Rev. Proc. 2025-32 and your own records before filing.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tax Refund Estimator 2026", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What standard deduction does this 2026 estimator use?", "acceptedAnswer": {"@type": "Answer", "text": "$16,100 for single and married filing separately, $32,200 for married filing jointly and $24,150 for head of household, from IRS Rev. Proc. 2025-32. These are the figures for the 2026 return filed in early 2027 - not the higher 2027 figures of $16,600, $33,200 and $24,925, which apply to 2027 income filed in 2028."}}, {"@type": "Question", "name": "How do I estimate my refund from a pay stub?", "acceptedAnswer": {"@type": "Answer", "text": "Enter federal tax withheld year to date, withholding per paycheck and paychecks remaining in 2026. The tool projects full-year withholding - in the example, $7,200 + $320 x 4 = $8,480 - and compares it with estimated tax of $6,130 to give a $2,350 refund estimate."}}, {"@type": "Question", "name": "When will my 2026 refund arrive?", "acceptedAnswer": {"@type": "Answer", "text": "The IRS issues most refunds within 21 days of accepting an e-filed return when direct deposit is chosen. Paper returns take much longer, and refunds claiming the Earned Income Tax Credit or Additional Child Tax Credit are held until at least mid-February. Check the IRS Where's My Refund tool on irs.gov about 24 hours after e-filing."}}, {"@type": "Question", "name": "How do I fix my W-4 so I do not get a huge refund or owe money?", "acceptedAnswer": {"@type": "Answer", "text": "The result shows the per-paycheck change that would land you near zero: in the example, about $90.38 less withholding per biweekly paycheck. File a new Form W-4 with your employer - claim credits or deductions you are entitled to in Steps 3 and 4 to reduce withholding, or use Step 4(c) extra withholding to increase it."}}, {"@type": "Question", "name": "Does this tool calculate my Child Tax Credit or Earned Income Tax Credit?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not test eligibility or income phase-outs for any credit. Enter the total nonrefundable and refundable credits you reasonably expect, for example from last year's return or the IRS credit tools, and the estimator applies them to the bracket tax."}}]}</script>

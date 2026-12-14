@@ -1,0 +1,279 @@
+<!-- Suggested title: Days Between Calculator: Business Days | FreeToolsPedia -->
+<!-- Search description: Count days and business days between dates excluding US federal holidays. Add days, find Net 30/60/90 and notice deadlines, copy a summary. -->
+<!-- Slug: days-between-calculator | data-cat: everyday -->
+<!-- Verified defaults test (node, Dec 15 2026): Dec 15 2026 to Jan 14 2027 = 30 days apart, 31 inclusive, 23 weekdays, 8 weekend days, 2 federal holidays (Christmas, New Year), 21 business days inclusive; +30 calendar days = Jan 14 2027; +10 business days = Dec 30 2026; Net 60 lands Sat Feb 13 2027, next business day Tue Feb 16 (Feb 15 is Washington's Birthday). Holiday rules verified against OPM 2026-2027 schedules Dec 15 2026. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px}.check input{width:20px;height:20px;margin-top:2px;accent-color:#14532d}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.presets button{background:#14532d;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}.presets button:hover{background:#1d6b3c}.copybtn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px}textarea.summary{width:100%;min-height:96px;padding:12px;font-size:14px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;background:#fbfdfb}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:460px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}table.sched th{background:#14532d;color:#fff}table.sched td:last-child{text-align:right;font-weight:700;white-space:nowrap}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>How many days is that, really - and how many of them are working days?</strong> Count the calendar days and business days between any two dates, with U.S. federal holidays built in, then add or subtract calendar or business days to find a deadline. One-tap presets cover the dates people actually argue about: Net 30, Net 60 and Net 90 invoice due dates, and 14-day and 30-day notice periods. The result comes with a copy-ready summary you can paste into an email or invoice.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your dates are not uploaded.</div>
+<div class="card"><h2>Days Between Dates Calculator</h2>
+<h3>1. Days between two dates</h3>
+<div class="controls">
+<div><label for="startDate">Start date</label><input id="startDate" type="date" min="2000-01-01" max="2100-12-31" value="2026-12-15"></div>
+<div><label for="endDate">End date</label><input id="endDate" type="date" min="2000-01-01" max="2100-12-31" value="2027-01-14"></div>
+</div>
+<label class="check"><input id="useHolidays" type="checkbox" checked><span>Exclude U.S. federal holidays from business days (observed dates, per the Office of Personnel Management schedule). Untick if your workplace works through federal holidays.</span></label>
+<div id="betweenOut"></div>
+<h3>2. Add or subtract days - find a deadline</h3>
+<div class="controls">
+<div><label for="baseDate">Start from</label><input id="baseDate" type="date" min="2000-01-01" max="2100-12-31" value="2026-12-15"></div>
+<div><label for="amount">Number of days</label><input id="amount" type="number" min="0" max="10000" step="1" value="30"></div>
+<div><label for="direction">Direction</label><select id="direction"><option value="add" selected>Add days (deadline after)</option><option value="subtract">Subtract days (deadline before)</option></select></div>
+<div><label for="unit">Count</label><select id="unit"><option value="calendar" selected>Calendar days</option><option value="business">Business days (Mon-Fri)</option></select></div>
+</div>
+<p class="note">Deadline presets - counted from the start date in section 1:</p>
+<div class="presets">
+<button type="button" data-preset="30" data-label="Net 30 invoice due date">Net 30</button>
+<button type="button" data-preset="60" data-label="Net 60 invoice due date">Net 60</button>
+<button type="button" data-preset="90" data-label="Net 90 invoice due date">Net 90</button>
+<button type="button" data-preset="14" data-label="14-day (2-week) notice period ends">14-day notice</button>
+<button type="button" data-preset="30" data-label="30-day notice period ends">30-day notice</button>
+</div>
+<div id="deadlineOut"></div>
+<h3>3. Copy-ready summary</h3>
+<textarea id="summary" class="summary" readonly aria-label="Copy-ready summary"></textarea>
+<button type="button" class="copybtn" id="copyBtn">Copy summary</button>
+<span class="note" id="copyMsg"></span>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the counting method by hand.</div></noscript>
+<script>
+//PURE START
+function parseISO(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return null;
+  var p=s.split("-"),y=+p[0],m=+p[1],d=+p[2];
+  var t=new Date(Date.UTC(y,m-1,d));
+  if(t.getUTCFullYear()!==y||t.getUTCMonth()!==m-1||t.getUTCDate()!==d)return null;
+  if(y<2000||y>2100)return null;
+  return t;
+}
+function toISO(t){
+  function pad(n){return (n<10?"0":"")+n;}
+  return t.getUTCFullYear()+"-"+pad(t.getUTCMonth()+1)+"-"+pad(t.getUTCDate());
+}
+function addCalendarDays(t,n){return new Date(t.getTime()+n*86400000);}
+function nthWeekday(year,month,weekday,n){
+  var t=new Date(Date.UTC(year,month,1));
+  var shift=(weekday-t.getUTCDay()+7)%7;
+  return new Date(Date.UTC(year,month,1+shift+(n-1)*7));
+}
+function lastWeekday(year,month,weekday){
+  var t=new Date(Date.UTC(year,month+1,0));
+  var shift=(t.getUTCDay()-weekday+7)%7;
+  return new Date(Date.UTC(year,month+1,0-shift));
+}
+function observed(year,month,day){
+  var t=new Date(Date.UTC(year,month,day)),dow=t.getUTCDay();
+  if(dow===6)return{date:addCalendarDays(t,-1),shifted:true};
+  if(dow===0)return{date:addCalendarDays(t,1),shifted:true};
+  return{date:t,shifted:false};
+}
+function federalHolidays(year){
+  var list=[];
+  function fixed(month,day,name){
+    var o=observed(year,month,day);
+    list.push({date:toISO(o.date),name:name+(o.shifted?" (observed)":"")});
+  }
+  function plain(t,name){list.push({date:toISO(t),name:name});}
+  fixed(0,1,"New Year's Day");
+  plain(nthWeekday(year,0,1,3),"Birthday of Martin Luther King, Jr.");
+  plain(nthWeekday(year,1,1,3),"Washington's Birthday");
+  plain(lastWeekday(year,4,1),"Memorial Day");
+  if(year>=2021)fixed(5,19,"Juneteenth National Independence Day");
+  fixed(6,4,"Independence Day");
+  plain(nthWeekday(year,8,1,1),"Labor Day");
+  plain(nthWeekday(year,9,1,2),"Columbus Day");
+  fixed(10,11,"Veterans Day");
+  plain(nthWeekday(year,10,4,4),"Thanksgiving Day");
+  fixed(11,25,"Christmas Day");
+  return list;
+}
+function holidayMap(fromYear,toYear){
+  var map={};
+  for(var y=fromYear;y<=toYear;y++){
+    federalHolidays(y).forEach(function(h){map[h.date]=h.name;});
+  }
+  return map;
+}
+function isBusinessDay(t,map,useHolidays){
+  var dow=t.getUTCDay();
+  if(dow===0||dow===6)return false;
+  if(useHolidays&&map[toISO(t)])return false;
+  return true;
+}
+function countBetween(start,end,useHolidays){
+  var signed=Math.round((end-start)/86400000);
+  var lo=signed>=0?start:end,hi=signed>=0?end:start;
+  var map=holidayMap(lo.getUTCFullYear()-1,hi.getUTCFullYear()+1);
+  var weekdays=0,weekend=0,businessIncl=0,holidays=[];
+  for(var t=new Date(lo.getTime());t<=hi;t=addCalendarDays(t,1)){
+    var dow=t.getUTCDay(),iso=toISO(t);
+    if(dow===0||dow===6){weekend++;}
+    else{
+      weekdays++;
+      if(map[iso]){holidays.push({date:iso,name:map[iso]});}
+      if(isBusinessDay(t,map,useHolidays))businessIncl++;
+    }
+  }
+  var startIsBusiness=isBusinessDay(lo,map,useHolidays)?1:0;
+  return{signed:signed,abs:Math.abs(signed),inclusive:Math.abs(signed)+1,
+    weeks:Math.floor(Math.abs(signed)/7),weekRemainder:Math.abs(signed)%7,
+    weekdays:weekdays,weekend:weekend,holidays:holidays,
+    businessIncl:businessIncl,businessAfterStart:businessIncl-startIsBusiness,
+    reversed:signed<0};
+}
+function addBusinessDays(base,n,useHolidays){
+  var map=holidayMap(base.getUTCFullYear()-2,base.getUTCFullYear()+40);
+  var step=n>=0?1:-1,left=Math.abs(n),t=new Date(base.getTime());
+  while(left>0){
+    t=addCalendarDays(t,step);
+    if(isBusinessDay(t,map,useHolidays))left--;
+  }
+  return t;
+}
+function nextBusinessDay(t,useHolidays){
+  var map=holidayMap(t.getUTCFullYear()-1,t.getUTCFullYear()+2);
+  var cur=new Date(t.getTime());
+  while(!isBusinessDay(cur,map,useHolidays))cur=addCalendarDays(cur,1);
+  return cur;
+}
+function holidayNameOn(t){
+  var map=holidayMap(t.getUTCFullYear()-1,t.getUTCFullYear()+1);
+  return map[toISO(t)]||null;
+}
+function deadline(base,amount,unit,direction,useHolidays){
+  var n=direction==="subtract"?-amount:amount;
+  var result=unit==="business"?addBusinessDays(base,n,useHolidays):addCalendarDays(base,n);
+  var dow=result.getUTCDay();
+  return{result:result,isWeekend:dow===0||dow===6,
+    holiday:holidayNameOn(result),
+    nextBusiness:nextBusinessDay(result,useHolidays)};
+}
+function validAmount(n){return isFinite(n)&&Math.floor(n)===n&&n>=0&&n<=10000;}
+//PURE END
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var presetLabel="";
+function fmtDate(t){return DAYS[t.getUTCDay()]+", "+MONTHS[t.getUTCMonth()]+" "+t.getUTCDate()+", "+t.getUTCFullYear();}
+function el(id){return document.getElementById(id);}
+function calc(){
+  var start=parseISO(el("startDate").value),end=parseISO(el("endDate").value);
+  var base=parseISO(el("baseDate").value),amount=+el("amount").value;
+  var useHolidays=el("useHolidays").checked;
+  var betweenOut=el("betweenOut"),deadlineOut=el("deadlineOut"),summary=el("summary");
+  if(!start||!end){
+    betweenOut.innerHTML="<div class='warn'>Enter both dates (years 2000-2100) to count the days between them.</div>";
+    summary.value="";return;
+  }
+  var r=countBetween(start,end,useHolidays);
+  var holText=r.holidays.length?r.holidays.map(function(h){
+      var p=h.date.split("-");
+      return h.name+" ("+MONTHS[+p[1]-1]+" "+(+p[2])+", "+p[0]+")";
+    }).join("; "):"none";
+  var directionNote=r.reversed?"<p>Note: the end date is before the start date, so the period runs backwards. Counts below are for the period between the two dates either way.</p>":"";
+  betweenOut.innerHTML="<div class='result'><div class='big'>"+r.abs+" calendar days apart - "+r.businessIncl+" business days</div>"+
+  "<p>"+fmtDate(start)+" to "+fmtDate(end)+".</p>"+directionNote+
+  "<div class='tblwrap'><table class='sched'>"+
+  "<tr><td>Calendar days between (end minus start)</td><td>"+r.signed+"</td></tr>"+
+  "<tr><td>Calendar days including both start and end</td><td>"+r.inclusive+"</td></tr>"+
+  "<tr><td>That is</td><td>"+r.weeks+" weeks, "+r.weekRemainder+" days</td></tr>"+
+  "<tr><td>Weekdays (Mon-Fri) including both dates</td><td>"+r.weekdays+"</td></tr>"+
+  "<tr><td>Weekend days including both dates</td><td>"+r.weekend+"</td></tr>"+
+  "<tr><td>U.S. federal holidays on weekdays in range</td><td>"+r.holidays.length+"</td></tr>"+
+  "<tr><td>Business days including both dates"+(useHolidays?" (holidays excluded)":" (holidays counted)")+"</td><td>"+r.businessIncl+"</td></tr>"+
+  "<tr><td>Business days after the start date, up to and including the end date</td><td>"+r.businessAfterStart+"</td></tr>"+
+  "</table></div><p>Federal holidays in range: "+holText+".</p></div>";
+  var summaryText="Days between "+fmtDate(start)+" and "+fmtDate(end)+": "+r.abs+
+    " calendar days apart ("+r.inclusive+" including both dates), "+r.businessIncl+
+    " business days including both dates"+(useHolidays?", excluding U.S. federal holidays":"")+
+    ". Federal holidays in range: "+holText+".";
+  if(!base||!validAmount(amount)){
+    deadlineOut.innerHTML="<div class='warn'>For the deadline finder, enter a start date (2000-2100) and a whole number of days from 0 to 10,000.</div>";
+    summary.value=summaryText;return;
+  }
+  var unit=el("unit").value,direction=el("direction").value;
+  var d=deadline(base,amount,unit,direction,useHolidays);
+  var label=presetLabel?presetLabel+": ":"";
+  var warn="";
+  if(unit==="calendar"&&(d.isWeekend||d.holiday)){
+    warn="<div class='warn'><strong>Heads up:</strong> that date falls on "+(d.holiday?d.holiday:"a weekend")+
+      ". If payment or notice must land on a working day, the next business day is <strong>"+fmtDate(d.nextBusiness)+
+      "</strong>. Check your contract - some count calendar days strictly, others roll to the next business day.</div>";
+  }
+  deadlineOut.innerHTML="<div class='result'><div class='big'>"+label+fmtDate(d.result)+"</div>"+
+  "<p>"+amount+" "+unit+" days "+(direction==="subtract"?"before":"after")+" "+fmtDate(base)+
+  (unit==="business"?" (weekends"+(useHolidays?" and federal holidays":"")+" skipped)":"")+".</p></div>"+warn;
+  summaryText+=" "+(presetLabel?presetLabel:"Deadline")+": "+fmtDate(d.result)+" ("+amount+" "+unit+
+    " days "+(direction==="subtract"?"before":"after")+" "+fmtDate(base)+").";
+  if(warn)summaryText+=" Note: falls on "+(d.holiday?d.holiday:"a weekend")+"; next business day is "+fmtDate(d.nextBusiness)+".";
+  summary.value=summaryText;
+}
+["startDate","endDate","baseDate","amount","direction","unit","useHolidays"].forEach(function(id){
+  el(id).addEventListener("input",function(){presetLabel="";calc();});
+  el(id).addEventListener("change",function(){presetLabel="";calc();});
+});
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    el("baseDate").value=el("startDate").value;
+    el("amount").value=btn.getAttribute("data-preset");
+    el("direction").value="add";
+    el("unit").value="calendar";
+    presetLabel=btn.getAttribute("data-label");
+    calc();
+  });
+});
+el("copyBtn").addEventListener("click",function(){
+  var s=el("summary");s.select();
+  function done(){el("copyMsg").textContent="Copied.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(s.value).then(done,function(){document.execCommand("copy");done();});
+  }else{document.execCommand("copy");done();}
+});
+calc();
+</script>
+<h2 class="sec">Why "30 days" is not always 30 days</h2>
+<p>Most date arguments are really counting-rule arguments. An invoice on Net 30 terms issued December 15 is due January 14 - thirty calendar days later - but if a contract says "30 business days," the same start date lands in late January because weekends and the Christmas and New Year holidays do not count. Notice periods have the same trap: a 30-day notice given December 15 ends January 14, yet the working days inside it are far fewer, which matters if a landlord, employer or client must actually receive or process something. This calculator shows both counts side by side, names every federal holiday inside your range, and warns you when a calendar-day deadline lands on a weekend or holiday, so you can see the problem before the other side points it out.</p>
+<h2 class="sec">How to use it</h2>
+<p>Section 1 counts between two dates: pick a start and an end and read the calendar gap, the inclusive count, and the business days. Section 2 works forwards or backwards from one date: enter a number of calendar or business days to find a due date, a notice end date, or the last day to start something. The preset buttons set section 2 from your section 1 start date in one tap - Net 30, 60 or 90 for invoices, 14-day notice for a two-week resignation, 30-day notice for rentals and contracts. Untick the holiday box if your workplace or contract ignores federal holidays; business days then exclude weekends only. Finally, copy the summary from section 3 and paste it into the email, invoice or message where the date needs to be agreed in writing.</p>
+<h2 class="sec">Counting rules and formula</h2>
+<div class="formula">Calendar days between = end date - start date
+Inclusive count = calendar days between + 1
+Business days = Mon-Fri days in range
+  - U.S. federal holidays that fall on weekdays
+Add N business days = step forward N times,
+  counting only business days (start date not counted)
+Observed holiday: Saturday holiday -> Friday before
+                  Sunday holiday   -> Monday after</div>
+<p>Two conventions cause most off-by-one errors, so the tool labels both. "Days apart" excludes the start date: Monday to Friday of the same week is 4 days apart. "Including both dates" counts both ends: that same week contains 5 weekdays, which is the number you want for PTO or a project span. Business-day addition never counts the start date itself, matching how "10 business days from today" is normally read. All arithmetic is done on whole calendar dates, so daylight saving changes cannot add or steal a day.</p>
+<h2 class="sec">Worked example: a Net 30 invoice over Christmas</h2>
+<p>The pre-filled dates run from Tuesday, December 15, 2026 to Thursday, January 14, 2027. That is <strong>30 calendar days apart, 31 days including both dates</strong> - exactly a Net 30 term. Inside the range sit 23 weekdays and 8 weekend days, plus two federal holidays on weekdays: Christmas Day (Friday, December 25) and New Year's Day (Friday, January 1). Business days including both dates therefore come to <strong>21</strong>, or 20 counted after the start date. Adding 10 business days to December 15 lands on Wednesday, December 30, because Christmas Day is skipped; with the holiday box unticked it would land a day earlier. The presets show the other traps: Net 60 from December 15 lands on Saturday, February 13, 2027, and the next business day is not Monday but Tuesday, February 16, because Monday, February 15 is Washington's Birthday. Net 90 lands cleanly on Monday, March 15, 2027, and a 14-day notice given December 15 ends Tuesday, December 29.</p>
+<h2 class="sec">U.S. federal holidays built in</h2>
+<p>The tool applies the 11 federal holidays set by law (5 U.S.C. 6103) using the observed dates published by the U.S. Office of Personnel Management (OPM): when a holiday falls on a Saturday, federal employees observe it the Friday before; on a Sunday, the Monday after. That is why Independence Day 2026 is counted on Friday, July 3 (July 4 is a Saturday), and why 2027 has three shifted holidays - Juneteenth on Friday, June 18, Independence Day on Monday, July 5, and Christmas on Friday, December 24. Juneteenth is only applied from 2021, the year it became a federal holiday. Inauguration Day is not included because it applies only to federal employees in the Washington, DC area.</p>
+<div class="tblwrap"><table class="sched">
+<tr><th>Holiday</th><th>2026 observed</th><th>2027 observed</th></tr>
+<tr><td>New Year's Day</td><td>Thu, Jan 1</td><td>Fri, Jan 1</td></tr>
+<tr><td>Birthday of Martin Luther King, Jr.</td><td>Mon, Jan 19</td><td>Mon, Jan 18</td></tr>
+<tr><td>Washington's Birthday</td><td>Mon, Feb 16</td><td>Mon, Feb 15</td></tr>
+<tr><td>Memorial Day</td><td>Mon, May 25</td><td>Mon, May 31</td></tr>
+<tr><td>Juneteenth National Independence Day</td><td>Fri, Jun 19</td><td>Fri, Jun 18</td></tr>
+<tr><td>Independence Day</td><td>Fri, Jul 3</td><td>Mon, Jul 5</td></tr>
+<tr><td>Labor Day</td><td>Mon, Sep 7</td><td>Mon, Sep 6</td></tr>
+<tr><td>Columbus Day</td><td>Mon, Oct 12</td><td>Mon, Oct 11</td></tr>
+<tr><td>Veterans Day</td><td>Wed, Nov 11</td><td>Thu, Nov 11</td></tr>
+<tr><td>Thanksgiving Day</td><td>Thu, Nov 26</td><td>Thu, Nov 25</td></tr>
+<tr><td>Christmas Day</td><td>Fri, Dec 25</td><td>Fri, Dec 24</td></tr>
+</table></div>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Mixing inclusive and exclusive counts</strong> is the classic one-day error - decide whether the start date itself counts, and say so in writing. <strong>Treating Net 30 as "one month"</strong> fails in February and in 31-day months; Net 30 always means 30 calendar days unless the contract says business days. <strong>Forgetting observed holidays:</strong> a deadline near July 4 or Christmas can shift by a day in years when the holiday falls on a weekend. <strong>Assuming your employer closes on every federal holiday</strong> - many private employers work through Columbus Day or Veterans Day, so untick the holiday box if yours does. <strong>Counting a notice period from the wrong day:</strong> contracts often start the clock the day after notice is received, not the day it is sent.</p>
+<h2 class="sec">Limits of this tool</h2>
+<p>This is a counting aid, not legal advice. Court filing deadlines, tax deadlines, lease notice rules and contract terms can define "business day," holiday rollovers and the start of the clock differently - some count state holidays, some exclude the trigger day, some roll a weekend deadline backwards instead of forwards. Always check the document that governs your date. Holiday rules are the current federal list applied to years 2000-2100; state, school and company holidays are not included, and extra one-off federal closures declared by executive order are not predicted. Source: U.S. Office of Personnel Management, Federal Holidays schedule (<a href="https://www.opm.gov/Operating_Status_Schedules/fedhol/2018.asp">opm.gov</a>), 2026 and 2027 schedules checked December 15, 2026.</p>
+<p>Related tools: <a href="/p/age-calculator.html">Age Calculator</a>, <a href="/p/time-duration-calculator.html">Time Duration Calculator</a>, <a href="/p/sleep-calculator.html">Sleep Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How many business days are between December 15, 2026 and January 14, 2027?</strong><br>21 business days including both dates, or 20 counted after the start date. The range has 23 weekdays, minus Christmas Day and New Year's Day, which are federal holidays. The calendar gap is 30 days, so it is exactly a Net 30 term.</p>
+<p><strong>Does the count include the start and end dates?</strong><br>Both versions are shown and labelled. "Days apart" excludes the start date, which suits deadlines; "including both dates" suits PTO and project spans. Monday to Friday of the same week is 4 days apart but contains 5 weekdays.</p>
+<p><strong>What date is 30, 60 or 90 days from a start date?</strong><br>Use the Net 30, Net 60 and Net 90 presets: they add that many calendar days to your start date and warn you if the result lands on a weekend or federal holiday, with the next business day shown. From December 15, 2026, Net 30 is January 14, 2027 and Net 90 is March 15, 2027.</p>
+<p><strong>Which holidays are excluded from business days?</strong><br>The 11 U.S. federal holidays, on their observed dates from the OPM schedule - for example Independence Day counts on Friday, July 3, 2026 because July 4 falls on a Saturday. Untick the holiday box to exclude weekends only, and note that state and company holidays are not included.</p>
+<p><strong>How do I count a 14-day or 30-day notice period?</strong><br>Tap the notice preset with your start date set to the day notice is given. A 14-day notice from December 15, 2026 ends December 29, 2026; a 30-day notice ends January 14, 2027. Check whether your contract starts the clock on the day notice is received or the day after.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Counting aid only, not legal advice - check your contract or filing rules for how deadlines are defined.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Days Between Dates Calculator - Business Days and Deadlines", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many business days are between December 15, 2026 and January 14, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "21 business days including both dates, or 20 counted after the start date. The range has 23 weekdays, minus Christmas Day and New Year's Day, which are federal holidays. The calendar gap is 30 days, so it is exactly a Net 30 term."}}, {"@type": "Question", "name": "Does the count include the start and end dates?", "acceptedAnswer": {"@type": "Answer", "text": "Both versions are shown and labelled. Days apart excludes the start date, which suits deadlines; including both dates suits PTO and project spans. Monday to Friday of the same week is 4 days apart but contains 5 weekdays."}}, {"@type": "Question", "name": "What date is 30, 60 or 90 days from a start date?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Net 30, Net 60 and Net 90 presets: they add that many calendar days to your start date and warn you if the result lands on a weekend or federal holiday, with the next business day shown. From December 15, 2026, Net 30 is January 14, 2027 and Net 90 is March 15, 2027."}}, {"@type": "Question", "name": "Which holidays are excluded from business days?", "acceptedAnswer": {"@type": "Answer", "text": "The 11 U.S. federal holidays, on their observed dates from the OPM schedule - for example Independence Day counts on Friday, July 3, 2026 because July 4 falls on a Saturday. Untick the holiday box to exclude weekends only, and note that state and company holidays are not included."}}, {"@type": "Question", "name": "How do I count a 14-day or 30-day notice period?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the notice preset with your start date set to the day notice is given. A 14-day notice from December 15, 2026 ends December 29, 2026; a 30-day notice ends January 14, 2027. Check whether your contract starts the clock on the day notice is received or the day after."}}]}</script>

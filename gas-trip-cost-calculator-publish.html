@@ -1,0 +1,175 @@
+<!-- Suggested title: Gas Trip Cost Calculator - Split Fuel and Tolls | FreeToolsPedia -->
+<!-- Search description: Split gas trip cost by passengers, add tolls, check monthly commute cost and whether a cheaper gas station detour is worth it. -->
+<!-- Slug: gas-trip-cost-calculator | data-cat: everyday -->
+<!-- Verified defaults test (node, Dec 15 2026): trip 600 mi, 20 gal, fuel $70, total $90, $30/person; commute $27.50/wk, $110/mo, $1,320/yr; detour net -$2.03 with time. Pump price is a user-entered example, not a current price. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Know the drive cost before you leave, and split it fairly.</strong> This gas trip cost calculator works out fuel used, fuel cost, tolls and parking, and the share per passenger for a one-off trip. Switch modes to price a regular commute by the week, month and year, or use the detour checker to see whether driving out of your way for cheaper gas actually saves money once the extra fuel and your time are counted.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your trip numbers are not uploaded.</div>
+<div class="card"><h2>Gas Trip Cost Calculator: Trip, Commute and Split</h2>
+<div class="controls">
+<div><label for="mode">Mode</label><select id="mode"><option value="both" selected>Trip and commute</option><option value="trip">Trip only</option><option value="commute">Commute only</option></select></div>
+<div><label for="mpg">Fuel economy (miles per gallon, MPG)</label><input id="mpg" type="number" min="0" step="0.5" value="30"></div>
+<div><label for="price">Gas price you pay ($ per gallon)</label><input id="price" type="number" min="0" step="0.01" value="3.50"></div>
+<div><label for="people">People splitting the trip cost</label><input id="people" type="number" min="1" step="1" value="3"></div>
+</div>
+<p class="note">The $3.50 pre-filled price is only an example so the math can be checked. Replace it with the pump price you will actually pay - prices vary by station and change often, so this tool never invents a current price for you. Use your real MPG if you know it; a dashboard average over a full tank beats the window-sticker rating.</p>
+<div id="tripBox">
+<h3>Trip</h3>
+<div class="controls">
+<div><label for="dist">Trip distance, one way (miles)</label><input id="dist" type="number" min="0" step="1" value="300"></div>
+<div><label for="roundTrip">One way or round trip?</label><select id="roundTrip"><option value="2" selected>Round trip (double it)</option><option value="1">One way</option></select></div>
+<div><label for="tolls">Tolls for the whole trip ($)</label><input id="tolls" type="number" min="0" step="0.5" value="20"></div>
+<div><label for="other">Parking and other trip costs ($)</label><input id="other" type="number" min="0" step="0.5" value="0"></div>
+</div>
+</div>
+<div id="commuteBox">
+<h3>Commute</h3>
+<div class="controls">
+<div><label for="cDist">Commute distance, one way (miles)</label><input id="cDist" type="number" min="0" step="0.5" value="15"></div>
+<div><label for="cDays">Commute days per week</label><input id="cDays" type="number" min="0" step="0.5" value="5"></div>
+<div><label for="cWeeks">Weeks you commute per year</label><input id="cWeeks" type="number" min="0" step="1" value="48"></div>
+<div><label for="cDaily">Tolls and parking per commute day ($)</label><input id="cDaily" type="number" min="0" step="0.5" value="2"></div>
+</div>
+</div>
+<h3>Cheaper-station detour checker</h3>
+<div class="controls">
+<div><label for="cheapPrice">Cheaper station price ($ per gallon)</label><input id="cheapPrice" type="number" min="0" step="0.01" value="3.20"></div>
+<div><label for="gallonsBuy">Gallons you will buy there</label><input id="gallonsBuy" type="number" min="0" step="0.5" value="10"></div>
+<div><label for="detourMiles">Extra detour miles (round trip)</label><input id="detourMiles" type="number" min="0" step="0.5" value="12"></div>
+<div><label for="detourMin">Extra detour time (minutes)</label><input id="detourMin" type="number" min="0" step="1" value="15"></div>
+<div><label for="timeValue">Value of your time ($ per hour, 0 to ignore)</label><input id="timeValue" type="number" min="0" step="1" value="15"></div>
+</div>
+<div id="out"></div>
+<p class="note">Splitting tip: the per-person share splits fuel, tolls and parking evenly. If the driver is not paying a share, count only the paying passengers. For a fairer split on a long trip, agree before you leave whether wear and tear counts - this tool prices fuel and road charges, not depreciation.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+function calcTrip(x){
+  var miles=x.dist*x.roundTrip;
+  var gallons=miles/x.mpg;
+  var fuel=gallons*x.price;
+  var total=fuel+x.tolls+x.other;
+  return{miles:miles,gallons:gallons,fuel:fuel,total:total,
+    perPerson:total/x.people,fuelPerMile:fuel/miles,totalPerMile:total/miles};
+}
+function calcCommute(x){
+  var weeklyMiles=x.cDist*2*x.cDays;
+  var weeklyGallons=weeklyMiles/x.mpg;
+  var weeklyFuel=weeklyGallons*x.price;
+  var weeklyTotal=weeklyFuel+x.cDaily*x.cDays;
+  var annual=weeklyTotal*x.cWeeks;
+  return{weeklyMiles:weeklyMiles,weeklyGallons:weeklyGallons,weeklyFuel:weeklyFuel,
+    weeklyTotal:weeklyTotal,monthly:annual/12,annual:annual,
+    annualMiles:weeklyMiles*x.cWeeks,annualGallons:weeklyGallons*x.cWeeks};
+}
+function calcDetour(x){
+  var gross=(x.price-x.cheapPrice)*x.gallonsBuy;
+  var detourGallons=x.detourMiles/x.mpg;
+  var detourFuel=detourGallons*x.cheapPrice;
+  var timeCost=x.detourMin/60*x.timeValue;
+  var net=gross-detourFuel-timeCost;
+  var netNoTime=gross-detourFuel;
+  var breakEvenMiles=(x.cheapPrice>0)?gross/(x.cheapPrice/x.mpg):0;
+  return{gross:gross,detourGallons:detourGallons,detourFuel:detourFuel,
+    timeCost:timeCost,net:net,netNoTime:netNoTime,breakEvenMiles:breakEvenMiles,
+    worth:net>0.005,tie:Math.abs(net)<=0.005};
+}
+function validGas(x){
+  return x.mpg>0&&x.mpg<=150&&x.price>0&&x.price<=30&&
+    x.people>=1&&x.people<=50&&Math.floor(x.people)===x.people&&
+    x.dist>0&&x.dist<=10000&&(x.roundTrip===1||x.roundTrip===2)&&
+    x.tolls>=0&&x.tolls<=10000&&x.other>=0&&x.other<=10000&&
+    x.cDist>0&&x.cDist<=1000&&x.cDays>0&&x.cDays<=7&&
+    x.cWeeks>0&&x.cWeeks<=52&&x.cDaily>=0&&x.cDaily<=1000&&
+    x.cheapPrice>0&&x.cheapPrice<=30&&x.gallonsBuy>0&&x.gallonsBuy<=200&&
+    x.detourMiles>=0&&x.detourMiles<=1000&&x.detourMin>=0&&x.detourMin<=1440&&
+    x.timeValue>=0&&x.timeValue<=1000;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(n){return Math.round(n).toLocaleString("en-US");}
+function calc(){
+  var mode=document.getElementById("mode").value;
+  document.getElementById("tripBox").style.display=(mode==="commute")?"none":"";
+  document.getElementById("commuteBox").style.display=(mode==="trip")?"none":"";
+  function v(id){return +document.getElementById(id).value;}
+  var x={mpg:v("mpg"),price:v("price"),people:v("people"),dist:v("dist"),
+    roundTrip:v("roundTrip"),tolls:v("tolls"),other:v("other"),
+    cDist:v("cDist"),cDays:v("cDays"),cWeeks:v("cWeeks"),cDaily:v("cDaily"),
+    cheapPrice:v("cheapPrice"),gallonsBuy:v("gallonsBuy"),
+    detourMiles:v("detourMiles"),detourMin:v("detourMin"),timeValue:v("timeValue")};
+  var out=document.getElementById("out");
+  if(!validGas(x)){
+    out.innerHTML="<div class='warn'>Check the numbers: MPG and gas price above 0, whole people splitting (1 or more), distances above 0, commute days no more than 7 a week, commute weeks no more than 52 a year, and no negative numbers.</div>";return;
+  }
+  var t=calcTrip(x),c=calcCommute(x),d=calcDetour(x);
+  var html="<div class='result'>";
+  if(mode!=="commute"){
+    html+="<div class='big'>Trip total "+fmt(t.total)+" - "+fmt(t.perPerson)+" per person</div>"+
+    "<p>"+num(t.miles)+" miles at "+x.mpg+" MPG burns "+t.gallons.toFixed(1)+" gallons. Fuel is "+fmt(t.fuel)+" at "+fmt(x.price)+" a gallon, plus "+fmt(x.tolls)+" tolls and "+fmt(x.other)+" other costs. That is "+fmt(t.totalPerMile)+" per mile all-in ("+fmt(t.fuelPerMile)+" fuel only), split "+x.people+" ways.</p>";
+  }
+  if(mode!=="trip"){
+    html+=(mode==="both"?"<p>":"<div class='big'>")+
+    "Commute: "+fmt(c.weeklyTotal)+" a week, "+fmt(c.monthly)+" a month, "+fmt(c.annual)+" a year"+
+    (mode==="both"?"</p>":"</div>")+
+    "<p>That is "+num(c.weeklyMiles)+" miles and "+c.weeklyGallons.toFixed(1)+" gallons a week ("+fmt(c.weeklyFuel)+" fuel plus tolls and parking), over "+x.cWeeks+" commuting weeks: "+num(c.annualMiles)+" miles and "+num(c.annualGallons)+" gallons a year. Monthly is the annual total divided by 12, so vacation weeks are already allowed for.</p>";
+  }
+  var verdict;
+  if(x.cheapPrice>=x.price){
+    verdict="That station is not cheaper than your usual price, so there is nothing to save - the detour only adds fuel and time.";
+  }else if(d.tie){
+    verdict="It is a wash: the saving and the detour cost cancel out almost exactly.";
+  }else if(d.worth){
+    verdict="<strong>Worth it:</strong> you come out "+fmt(d.net)+" ahead even after the extra fuel and your time.";
+  }else{
+    verdict="<strong>Not worth it:</strong> you lose "+fmt(-d.net)+" once the extra fuel and your time are counted.";
+  }
+  html+="<p><strong>Detour check:</strong> saving "+fmt(x.price-x.cheapPrice)+" a gallon on "+x.gallonsBuy+" gallons saves "+fmt(d.gross)+", but the "+x.detourMiles+" extra miles burn "+d.detourGallons.toFixed(2)+" gallons ("+fmt(d.detourFuel)+") and "+x.detourMin+" minutes of your time costs "+fmt(d.timeCost)+". Net: <strong>"+fmt(d.net)+"</strong> ("+fmt(d.netNoTime)+" if you value the time at $0). "+verdict+
+  (x.cheapPrice<x.price?" On fuel alone, the saving would cover a detour of up to about "+d.breakEvenMiles.toFixed(1)+" extra miles - time is usually what kills it.":"")+"</p>";
+  html+="<div class='tblwrap'><table class='sched'><tr><th>Summary</th><th>Trip</th><th>Commute</th></tr>"+
+  "<tr><td>Miles</td><td>"+num(t.miles)+" total</td><td>"+num(c.weeklyMiles)+" / week</td></tr>"+
+  "<tr><td>Gallons</td><td>"+t.gallons.toFixed(1)+" total</td><td>"+c.weeklyGallons.toFixed(1)+" / week</td></tr>"+
+  "<tr><td>Fuel cost</td><td>"+fmt(t.fuel)+"</td><td>"+fmt(c.weeklyFuel)+" / week</td></tr>"+
+  "<tr><td>Total with tolls and parking</td><td>"+fmt(t.total)+"</td><td>"+fmt(c.weeklyTotal)+" / week</td></tr>"+
+  "<tr><td>Share or longer view</td><td>"+fmt(t.perPerson)+" per person</td><td>"+fmt(c.annual)+" / year</td></tr>"+
+  "</table></div></div>";
+  out.innerHTML=html;
+}
+["mode","mpg","price","people","dist","roundTrip","tolls","other","cDist","cDays","cWeeks","cDaily","cheapPrice","gallonsBuy","detourMiles","detourMin","timeValue"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">Why the split and the detour matter</h2>
+<p>A road trip priced only in gallons surprises everyone at the toll booth, and a cheaper gas station across town can quietly cost more than it saves. The two mistakes are mirror images: forgetting the charges that ride along with fuel, and chasing a per-gallon saving without counting the miles and minutes spent chasing it. This tool keeps both in one place. Trip mode adds tolls and parking before splitting, so the per-person share is the real share, not fuel alone. Commute mode turns a short daily drive into weekly, monthly and yearly money, which is the number that belongs in a budget or a job-offer comparison. The detour checker applies the same honesty to bargain hunting: a saving per gallon only counts on the gallons you actually buy, while the detour burns fuel on every extra mile and spends time you could have used for anything else.</p>
+<h2 class="sec">How to use it</h2>
+<p>Start with your real fuel economy and the pump price you expect to pay, then pick a mode. For a trip, enter the one-way distance from your maps app, choose round trip or one way, add the tolls for the whole journey and any parking, and set how many people are splitting. For a commute, enter the one-way distance, days per week, and the weeks you actually commute in a year - 48 allows for vacation and holidays, 52 does not - plus daily tolls and parking. Hybrid workers should enter office days only. For the detour, enter the cheaper price, how many gallons you will really buy, the extra round-trip miles and minutes, and what an hour of your time is worth to you; enter 0 if you enjoy the drive and only care about fuel.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Trip gallons = miles (one way x 2 if round trip) / MPG
+Trip total = gallons x price per gallon + tolls + parking
+Per person = trip total / people splitting
+Commute weekly = (one-way miles x 2 x days / MPG x price)
+  + daily tolls and parking x days
+Commute yearly = weekly total x commuting weeks
+Commute monthly = yearly total / 12
+Detour net = (usual price - cheaper price) x gallons bought
+  - extra miles / MPG x cheaper price
+  - extra minutes / 60 x value of your time</div>
+<p>Detour fuel is priced at the cheaper station, since that is where the replacement fuel is bought. The break-even detour distance shown in the result is the fuel-only limit; adding any value for your time shortens it, which is why a 30-cent saving often fails once fifteen minutes are priced honestly.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The defaults are a 300-mile drive each way at 30 MPG with gas at an example $3.50 a gallon, $20 of tolls, split three ways. The round trip is 600 miles, burning 600 / 30 = 20 gallons, so fuel costs 20 x $3.50 = $70 and the trip total is $70 + $20 = <strong>$90, or $30 per person</strong> - $0.15 a mile all-in. The commute defaults are 15 miles each way, 5 days a week, 48 weeks a year, with $2 a day in tolls and parking: 150 miles and 5 gallons a week, $17.50 of fuel plus $10 of daily charges is <strong>$27.50 a week, $110 a month and $1,320 a year</strong>. The detour defaults test a station at $3.20, saving $0.30 on 10 gallons, or $3.00 - but 12 extra miles burn 0.4 gallons ($1.28) and 15 minutes at $15 an hour costs $3.75, so the net is <strong>-$2.03: not worth it</strong>, even though fuel alone would leave $1.72 ahead. Replace every default, especially the gas price, with your own numbers.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using the sticker MPG.</strong> City driving, speed, roof boxes, cold weather and a loaded car all cut real economy; use your measured average. <strong>Entering round-trip miles and choosing round trip,</strong> which doubles the drive twice - enter one-way miles and let the selector double them. <strong>Splitting fuel but forgetting tolls,</strong> the classic road-trip argument. <strong>Counting 52 commute weeks</strong> when vacation, holidays and sick days mean you drive fewer; the monthly figure is only honest if the weeks are. <strong>Chasing a per-gallon saving on a near-full tank:</strong> the detour math runs on gallons bought, so topping up 4 gallons saves a third of what filling 12 does. <strong>Pricing your time at zero by habit</strong> - fine for a scenic drive, misleading for a rushed one.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is a planning estimate, not a quote. It assumes steady MPG and one gas price for the whole trip; real economy varies with speed, terrain, weather and load, and prices differ between stations and states along the route. It does not include depreciation, maintenance, tires, insurance or accident risk, so the true cost per mile of owning and driving a car is higher than the fuel-and-tolls figure here - agree with passengers beforehand if wear and tear should count. Tolls are whatever you enter, so check your route's actual tolls, including any pay-by-plate surcharges. If you drive an electric vehicle instead, compare with the <a href="/p/ev-home-charging-cost-calculator.html">EV Home Charging Cost Calculator</a>, which prices charging the same way this tool prices gallons.</p>
+<p>Related tools: <a href="/p/ev-home-charging-cost-calculator.html">EV Home Charging Cost Calculator</a>, <a href="/p/unit-converter.html">Unit Converter</a>, <a href="/p/generator-fuel-runtime-calculator.html">Generator Fuel Runtime Calculator</a>, <a href="/p/auto-loan-extra-payment-calculator.html">Auto Loan Extra Payment Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much gas will my trip use?</strong><br>Divide total miles by your MPG. The example round trip is 600 miles at 30 MPG, which uses 20 gallons; at an example $3.50 a gallon that is $70 of fuel before tolls.</p>
+<p><strong>How do I split gas money fairly?</strong><br>Add fuel, tolls and parking first, then divide by the people paying. The example total is $90 split three ways, so $30 each. If the driver does not pay a share, count only the paying passengers.</p>
+<p><strong>How much does my commute cost per month?</strong><br>Price one week, multiply by the weeks you actually commute, then divide by 12. The example commute is $27.50 a week over 48 weeks, which is $1,320 a year or $110 a month.</p>
+<p><strong>Is it worth driving farther for cheaper gas?</strong><br>Only if the per-gallon saving on the gallons you buy beats the fuel burned on the detour plus your time. Saving $0.30 on 10 gallons is $3.00, but a 12-mile, 15-minute detour in the example costs $5.03, so it loses $2.03.</p>
+<p><strong>What gas price should I enter?</strong><br>The price you will actually pay at the pump. The pre-filled $3.50 is only an example for checking the math, not a current price - this tool deliberately does not invent one, because prices vary by station and day.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only. Enter your own pump price, MPG and tolls for your route.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gas Trip Cost Calculator - Split Fuel and Tolls", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much gas will my trip use?", "acceptedAnswer": {"@type": "Answer", "text": "Divide total miles by your MPG. The example round trip is 600 miles at 30 MPG, which uses 20 gallons; at an example $3.50 a gallon that is $70 of fuel before tolls."}}, {"@type": "Question", "name": "How do I split gas money fairly?", "acceptedAnswer": {"@type": "Answer", "text": "Add fuel, tolls and parking first, then divide by the people paying. The example total is $90 split three ways, so $30 each. If the driver does not pay a share, count only the paying passengers."}}, {"@type": "Question", "name": "How much does my commute cost per month?", "acceptedAnswer": {"@type": "Answer", "text": "Price one week, multiply by the weeks you actually commute, then divide by 12. The example commute is $27.50 a week over 48 weeks, which is $1,320 a year or $110 a month."}}, {"@type": "Question", "name": "Is it worth driving farther for cheaper gas?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the per-gallon saving on the gallons you buy beats the fuel burned on the detour plus your time. Saving $0.30 on 10 gallons is $3.00, but a 12-mile, 15-minute detour in the example costs $5.03, so it loses $2.03."}}, {"@type": "Question", "name": "What gas price should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "The price you will actually pay at the pump. The pre-filled $3.50 is only an example for checking the math, not a current price - this tool deliberately does not invent one, because prices vary by station and day."}}]}</script>

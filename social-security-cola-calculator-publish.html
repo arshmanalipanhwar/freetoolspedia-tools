@@ -1,0 +1,154 @@
+<!-- Suggested title: Social Security COLA Calculator 2027 - Net Check | FreeToolsPedia -->
+<!-- Search description: Estimate your 2027 Social Security COLA net check: 3.6% raise minus $209.40 Medicare Part B, hold-harmless and IRMAA tiers. -->
+<!-- Slug: social-security-cola-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): $2,000 benefit x 1.036 = $2,072.00 gross (+$72.00); Part B $202.90 to $209.40 (+$6.50); net $1,797.10 to $1,862.60 = +$65.50/month, +$786.00/year. SSI $994 to $1,029 (+$35). Hold-harmless $150 benefit: gross +$5.40, premium capped at $208.30, net raise $0. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px}.check input{width:20px;height:20px;margin-top:2px;flex:none}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Your 2027 raise is not just 3.6% - it is 3.6% minus the higher Medicare Part B premium.</strong> Social Security and SSI benefits rise 3.6% for 2027, but the standard Part B premium also rises to $209.40 a month, and for most people it comes straight out of the same check. This calculator puts both changes on one screen - gross COLA, Part B premium, the hold-harmless cap and IRMAA income tiers - and shows the number that actually matters: your estimated net monthly and yearly raise.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your benefit numbers are not uploaded. <strong>Estimate only:</strong> your official COLA notice from SSA is the final amount.</div>
+<div class="card"><h2>Social Security COLA Calculator 2027: Your Net Check</h2>
+<div class="controls">
+<div><label for="mode">Benefit type</label><select id="mode"><option value="ss" selected>Social Security (retirement, disability or survivor)</option><option value="ssi">SSI (Supplemental Security Income)</option></select></div>
+<div><label for="benefit">Current gross monthly benefit before deductions ($)</label><input id="benefit" type="number" min="0" step="1" value="2000"></div>
+<div><label for="oldPrem">Medicare Part B premium deducted now, 2026 ($/month)</label><input id="oldPrem" type="number" min="0" step="0.10" value="202.90"></div>
+<div><label for="tier">Your 2027 Part B premium / IRMAA tier (by 2025 MAGI)</label><select id="tier">
+<option value="209.40" selected>Standard: $209.40 - single $112,000 or less / joint $224,000 or less</option>
+<option value="293.10">IRMAA 1: $293.10 - single over $112,000-$141,000 / joint over $224,000-$282,000</option>
+<option value="418.80">IRMAA 2: $418.80 - single over $141,000-$177,000 / joint over $282,000-$354,000</option>
+<option value="544.40">IRMAA 3: $544.40 - single over $177,000-$212,000 / joint over $354,000-$424,000</option>
+<option value="670">IRMAA 4: $670.00 - single over $212,000 under $500,000 / joint over $424,000 under $750,000</option>
+<option value="711.80">IRMAA 5: $711.80 - single $500,000 or more / joint $750,000 or more</option>
+<option value="0">No Part B premium deducted from my check ($0)</option>
+</select></div>
+<div><label for="otherChange">Change in other monthly deductions in 2027 ($, + means more deducted)</label><input id="otherChange" type="number" step="1" value="0"></div>
+</div>
+<label class="check"><input id="hold" type="checkbox" checked><span><strong>Hold-harmless may protect me:</strong> my Part B premium was deducted from my November and December 2026 Social Security benefits and will be deducted in January 2027, and I do not pay IRMAA.</span></label>
+<div id="out"></div>
+<p class="note">Enter the gross benefit before the Part B deduction, not the deposit you receive. If you only know your deposit, add back the premium deducted now. Switching benefit type loads a preset (Social Security $2,000, or SSI at the 2026 federal maximum $994) - edit it to your own amount. IRMAA tiers are based on modified adjusted gross income (MAGI) from your 2025 tax return.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand.</div></noscript>
+<script>
+//PURE START
+var COLA_RATE=0.036,STANDARD_PREMIUM_2027=209.40;
+function calcCola(x){
+  var ssi=x.mode==="ssi";
+  var oldPremium=ssi?0:x.oldPremium;
+  var newPremium=ssi?0:x.newPremium;
+  var grossRaw=x.benefit*(1+COLA_RATE);
+  var grossNew=ssi?Math.floor(grossRaw):Math.floor(grossRaw*10)/10;
+  var grossInc=grossNew-x.benefit;
+  var premiumIncRaw=newPremium-oldPremium;
+  var irmaa=newPremium>STANDARD_PREMIUM_2027;
+  var holdApplied=!ssi&&x.holdHarmless&&!irmaa&&newPremium>0&&premiumIncRaw>grossInc;
+  var premiumPaid=holdApplied?oldPremium+grossInc:newPremium;
+  var premiumInc=premiumPaid-oldPremium;
+  var netOld=x.benefit-oldPremium;
+  var netNew=grossNew-premiumPaid-x.otherChange;
+  var netRaise=netNew-netOld;
+  return{ssi:ssi,grossNew:grossNew,grossInc:grossInc,oldPremium:oldPremium,
+    newPremium:newPremium,premiumPaid:premiumPaid,premiumInc:premiumInc,
+    premiumIncRaw:premiumIncRaw,irmaa:irmaa,holdApplied:holdApplied,
+    netOld:netOld,netNew:netNew,netRaise:netRaise,annualRaise:netRaise*12,
+    shareLost:grossInc>0?premiumInc/grossInc*100:0};
+}
+function validCola(x){
+  return x.benefit>0&&x.benefit<=20000&&x.oldPremium>=0&&x.oldPremium<=2000&&
+    x.newPremium>=0&&x.newPremium<=2000&&x.otherChange>=-1000&&x.otherChange<=1000;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtSigned(n){return (n>0?"+":"")+fmt(n);}
+function readInputs(){
+  return{mode:document.getElementById("mode").value,
+    benefit:+document.getElementById("benefit").value,
+    oldPremium:+document.getElementById("oldPrem").value,
+    newPremium:+document.getElementById("tier").value,
+    otherChange:+document.getElementById("otherChange").value,
+    holdHarmless:document.getElementById("hold").checked};
+}
+function calc(){
+  var x=readInputs(),out=document.getElementById("out");
+  if(!validCola(x)){
+    out.innerHTML="<div class='warn'>Check the numbers: gross benefit above $0 (up to $20,000), premiums between $0 and $2,000, and no blank fields.</div>";return;
+  }
+  var r=calcCola(x);
+  var big="Estimated net raise: "+fmtSigned(r.netRaise)+" a month ("+fmtSigned(r.annualRaise)+" a year)";
+  var verdict="Your gross benefit rises "+fmt(r.grossInc)+" a month, from "+fmt(x.benefit)+" to "+fmt(r.grossNew)+
+    (r.ssi?". SSI has no Part B premium deducted in this estimate, so the gross raise is your net raise before any other change.":
+      ", while your Part B premium "+(r.premiumInc>=0?"rises ":"falls ")+fmt(Math.abs(r.premiumInc))+
+      ", from "+fmt(r.oldPremium)+" to "+fmt(r.premiumPaid)+". That premium change takes "+r.shareLost.toFixed(1)+"% of your gross raise.")+
+    " Estimated net check: "+fmt(r.netOld)+" now, "+fmt(r.netNew)+" in 2027.";
+  var payNote=r.ssi?
+    "<p><strong>When it arrives:</strong> the higher SSI payment for January 2027 is paid early, on <strong>Thursday, December 31, 2026</strong>, because January 1 is a federal holiday. The 2027 federal maximum is $1,029 a month for an individual and $1,544 for an eligible couple, up from $994 and $1,491; state supplements, income and living arrangements can change your actual payment.</p>":
+    "<p><strong>When it arrives:</strong> the higher amount starts with your <strong>January 2027</strong> Social Security payment, on your usual payment day (most people are paid on the second, third or fourth Wednesday - January 13, 20 or 27, 2027). SSA announced the 3.6% COLA on October 14, 2026 and estimated the average retired-worker benefit would rise about $75 a month, from $2,095 to $2,170 before premiums.</p>";
+  var alerts="";
+  if(r.holdApplied){
+    alerts+="<div class='warn'><strong>Hold-harmless cap applied.</strong> Without it your premium would rise "+fmt(r.premiumIncRaw)+", more than your "+fmt(r.grossInc)+" COLA, and your net check would fall. The cap limits your premium to "+fmt(r.premiumPaid)+" so your net check does not drop because of Part B. This mainly affects very small benefits in 2027: the $6.50 standard premium increase is fully covered by the COLA on any gross benefit above about $181 a month.</div>";
+  }
+  if(r.irmaa){
+    alerts+="<div class='warn'><strong>IRMAA tier selected - hold-harmless does not apply.</strong> People who pay an income-related surcharge are excluded from hold-harmless protection, so the full premium increase comes out of your check. Part D IRMAA surcharges, if any, are extra and are not included here.</div>";
+  }
+  if(!r.ssi&&r.newPremium===0){
+    alerts+="<div class='warn'><strong>No Part B deduction:</strong> if you pay Part B directly, Medicaid pays it, or you are not enrolled, your deposit rises by the full gross COLA - but a premium bill may still rise elsewhere.</div>";
+  }
+  if(r.netRaise<0){
+    alerts+="<div class='warn'><strong>Your estimated net check falls.</strong> That can happen with an IRMAA tier increase, new enrollment, or higher other deductions. Check your SSA and Medicare notices; if your income dropped after 2025, ask SSA about an IRMAA life-changing-event appeal.</div>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>"+big+"</div><p>"+verdict+"</p>"+payNote+
+  "<div class='tblwrap'><table class='sched'><tr><th>Monthly amount</th><th>2026 now</th><th>2027 estimate</th><th>Change</th></tr>"+
+  "<tr><td>Gross benefit (after 3.6% COLA)</td><td>"+fmt(x.benefit)+"</td><td>"+fmt(r.grossNew)+"</td><td class='best'>"+fmtSigned(r.grossInc)+"</td></tr>"+
+  "<tr><td>Minus Medicare Part B premium"+(r.holdApplied?" (hold-harmless capped)":"")+"</td><td>"+fmt(-r.oldPremium)+"</td><td>"+fmt(-r.premiumPaid)+"</td><td>"+fmtSigned(-r.premiumInc)+"</td></tr>"+
+  (x.otherChange!==0?"<tr><td>Change in other deductions</td><td>-</td><td>"+fmt(-x.otherChange)+"</td><td>"+fmtSigned(-x.otherChange)+"</td></tr>":"")+
+  "<tr><td><strong>Estimated net check</strong></td><td><strong>"+fmt(r.netOld)+"</strong></td><td><strong>"+fmt(r.netNew)+"</strong></td><td class='best'>"+fmtSigned(r.netRaise)+"</td></tr>"+
+  "<tr><td>Net raise over a full year</td><td>-</td><td>-</td><td class='best'>"+fmtSigned(r.annualRaise)+"</td></tr>"+
+  "</table></div></div>"+alerts;
+}
+document.getElementById("mode").addEventListener("change",function(){
+  if(this.value==="ssi"){
+    document.getElementById("benefit").value=994;
+    document.getElementById("oldPrem").value=0;
+    document.getElementById("tier").value="0";
+  }else{
+    document.getElementById("benefit").value=2000;
+    document.getElementById("oldPrem").value="202.90";
+    document.getElementById("tier").value="209.40";
+  }
+  calc();
+});
+["benefit","oldPrem","tier","otherChange","hold"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">Why your deposit rises less than 3.6%</h2>
+<p>The headline COLA applies to your gross benefit, but most Medicare enrollees never see that gross amount: the Part B premium is deducted before the deposit lands. For 2027 the two official changes pull in opposite directions. The Social Security Administration (SSA) announced on October 14, 2026 that benefits and SSI payments rise 3.6%, based on the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W) for the third quarter. The Centers for Medicare and Medicaid Services (CMS) announced on November 17, 2026 that the standard Part B premium rises $6.50, from $202.90 to $209.40 a month, with the annual Part B deductible rising $9 to $292. So a typical retiree keeps most of the raise, but $6.50 of it - about 9% of a $72 gross increase on a $2,000 benefit - goes straight back to Medicare. The smaller your benefit, the bigger that fixed $6.50 looms as a share of your raise.</p>
+<h2 class="sec">How to use it</h2>
+<p>Start with your current gross monthly benefit, before any deduction; your SSA COLA notice and your my Social Security account show this figure. Leave the 2026 premium at $202.90 if you pay the standard rate, or enter what is actually deducted now - this matters if hold-harmless capped your premium in an earlier year or you already pay IRMAA. Then pick your 2027 tier: standard for most people, or the IRMAA tier matching your 2025 MAGI. Tick the hold-harmless box only if the premium was deducted from your November and December 2026 benefits and will be deducted in January 2027. SSI recipients should switch the benefit type, which loads the $994 federal maximum as a starting point, then enter their own payment; state supplements and countable income mean many SSI payments are below the maximum.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">New gross benefit = current gross benefit x 1.036
+  (rounded down to the nearest $0.10; SSI to the nearest $1)
+Gross raise = new gross benefit - current gross benefit
+Premium increase = 2027 Part B premium - 2026 premium deducted
+Hold-harmless cap (if eligible, standard premium only):
+  premium increase cannot exceed the gross raise
+Net raise = gross raise - premium increase
+  - any increase in other deductions
+Annual net raise = net raise x 12</div>
+<p>SSA applies the COLA to your underlying benefit amount and rounds the final monthly payment down, so your deposit can differ from this estimate by less than a dollar even when every input is right. Couples should run the calculator once per person, because each spouse has a separate benefit and a separate Part B premium.</p>
+<h2 class="sec">Worked example: a $2,000 benefit</h2>
+<p>The pre-filled numbers show a typical case. A $2,000 gross benefit rises 3.6% to $2,072, a gross raise of $72 a month. The standard Part B premium rises from $202.90 to $209.40, taking back $6.50. The net check therefore moves from $1,797.10 to $1,862.60 - a <strong>net raise of $65.50 a month, or $786 over a year</strong>. Compare the average retired worker in SSA's estimate: about $75 more gross, so roughly $68.50 more after the standard premium increase. Now shrink the benefit to $150: the COLA adds only $5.40, less than the $6.50 premium increase, so an eligible person's premium is capped at $208.30 by hold-harmless and the net check stays flat instead of falling. In SSI mode, the $994 federal maximum rises to $1,029, a $35 increase paid on December 31, 2026.</p>
+<h2 class="sec">Hold-harmless and IRMAA, in plain terms</h2>
+<p>Hold-harmless is a legal protection (Section 1839(f) of the Social Security Act) that stops a Part B premium increase from making an eligible person's net Social Security payment smaller than it was the previous December. It does not apply to everyone: people new to Part B, people whose premium Medicaid pays, people not yet collecting Social Security, and everyone paying IRMAA are outside it. In 2027 it only bites on very small benefits, because a 3.6% COLA covers the $6.50 standard increase on any gross benefit above about $181. IRMAA is the opposite end of the scale: higher-income beneficiaries pay a surcharge on top of the standard premium, from $83.70 to $502.40 extra a month in 2027, taking the total Part B premium as high as $711.80 per person. Your 2027 tier is set by your 2025 tax return, so a one-off income spike two years ago - a home sale or Roth conversion - can raise this year's premium; if a life-changing event such as retirement or marriage has since cut your income, SSA accepts appeals on Form SSA-44.</p>
+<h2 class="sec">Common mistakes and limits of this estimate</h2>
+<p><strong>Entering your deposit instead of your gross benefit</strong> understates the COLA, because 3.6% of the smaller deposit is too small. <strong>Expecting 3.6% more in the bank</strong> ignores the premium increase. <strong>Forgetting Part D:</strong> drug-plan premiums and Part D IRMAA are separate deductions this tool does not include unless you add them under other deductions. <strong>Assuming hold-harmless covers IRMAA</strong> - it does not. This is an estimate, not financial advice and not an SSA determination: it does not model taxes on benefits, garnishments, overpayment recovery, Medicare Advantage or Medigap premiums, late-enrollment penalties, or benefit changes from working while collecting. Sources: SSA, "Social Security Announces 3.6 Percent Benefit Increase for 2027," October 14, 2026 (<a href="https://www.ssa.gov/blog/en/posts/2026-10-14.html">ssa.gov</a>); CMS, "2027 Medicare Parts A and B Premiums and Deductibles," November 17, 2026, for the $209.40 standard premium, $292 deductible and IRMAA tiers. Your mailed or online COLA notice is final.</p>
+<p>Related tools: <a href="/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/salary-calculator.html">Salary Calculator</a>, <a href="/p/snap-benefits-calculator.html">SNAP Benefits Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much is the Social Security COLA for 2027?</strong><br>3.6%, announced by SSA on October 14, 2026. The average retired-worker benefit rises about $75 a month gross, from $2,095 to $2,170, starting with the January 2027 payment. After the $6.50 standard Part B premium increase, the average net raise is roughly $68.50.</p>
+<p><strong>What is the Medicare Part B premium in 2027?</strong><br>$209.40 a month standard, up $6.50 from $202.90 in 2026, announced by CMS on November 17, 2026. Higher-income beneficiaries pay IRMAA surcharges taking the total up to $711.80 a month, based on 2025 MAGI. The Part B deductible is $292.</p>
+<p><strong>Can my net check go down in 2027?</strong><br>For most people paying the standard premium, no: hold-harmless caps the premium increase at your COLA dollar amount if you meet the deduction conditions. Your net can fall if you pay IRMAA, are new to Part B, or other deductions rise.</p>
+<p><strong>When does the higher payment arrive?</strong><br>Social Security: with your January 2027 payment on your usual day. SSI: early, on Thursday, December 31, 2026, because January 1 is a federal holiday. The 2027 SSI federal maximum is $1,029 for an individual and $1,544 for a couple.</p>
+<p><strong>Why is my raise different from this estimate?</strong><br>SSA rounds the final payment down, your premium may not be the standard rate, and deductions such as Part D premiums, taxes or overpayment recovery also change. This tool is an estimate; your official SSA COLA notice is the final amount.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimate only, not financial advice. COLA figures: SSA, October 14, 2026. Premium and IRMAA figures: CMS, November 17, 2026. Your SSA COLA notice is final.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Social Security COLA Calculator 2027 - Net Check", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is the Social Security COLA for 2027?", "acceptedAnswer": {"@type": "Answer", "text": "3.6%, announced by SSA on October 14, 2026. The average retired-worker benefit rises about $75 a month gross, from $2,095 to $2,170, starting with the January 2027 payment. After the $6.50 standard Part B premium increase, the average net raise is roughly $68.50."}}, {"@type": "Question", "name": "What is the Medicare Part B premium in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "$209.40 a month standard, up $6.50 from $202.90 in 2026, announced by CMS on November 17, 2026. Higher-income beneficiaries pay IRMAA surcharges taking the total up to $711.80 a month, based on 2025 MAGI. The Part B deductible is $292."}}, {"@type": "Question", "name": "Can my net check go down in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "For most people paying the standard premium, no: hold-harmless caps the premium increase at your COLA dollar amount if you meet the deduction conditions. Your net can fall if you pay IRMAA, are new to Part B, or other deductions rise."}}, {"@type": "Question", "name": "When does the higher payment arrive?", "acceptedAnswer": {"@type": "Answer", "text": "Social Security: with your January 2027 payment on your usual day. SSI: early, on Thursday, December 31, 2026, because January 1 is a federal holiday. The 2027 SSI federal maximum is $1,029 for an individual and $1,544 for a couple."}}, {"@type": "Question", "name": "Why is my raise different from this estimate?", "acceptedAnswer": {"@type": "Answer", "text": "SSA rounds the final payment down, your premium may not be the standard rate, and deductions such as Part D premiums, taxes or overpayment recovery also change. This tool is an estimate; your official SSA COLA notice is the final amount."}}]}</script>

@@ -1,0 +1,197 @@
+<!-- Suggested title: Minimum Wage Calculator 2027 by State | FreeToolsPedia -->
+<!-- Search description: Minimum wage 2027 by state: weekly, biweekly, monthly and yearly pay at your hours, plus a shortfall checker and tipped mode. -->
+<!-- Slug: minimum-wage-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): Michigan 2027 $15.00 x 32 hrs = $480/week, $960 biweekly, $2,080/month, $24,960/year at 52 weeks; vs current $13.73 shortfall $1.27/hr = $40.64/week, $2,113.28/year. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-weight:600}.check input{width:20px;height:20px;margin-top:2px}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Sixteen states raise their minimum wage on January 1, 2027</strong> - Washington to $17.73, California to $17.40, and Michigan by the biggest jump, $1.27 to $15.00 - while the federal minimum stays $7.25. Pick your state, enter your real hours (part-time is fine), and see what the 2027 rate pays weekly, every two weeks, monthly and yearly. Then enter what you are paid now: if it is below the new rate, the checker shows exactly how much more per hour, per paycheck and per year your employer must pay from January 1.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your pay numbers are not uploaded.</div>
+<div class="card"><h2>Minimum Wage Calculator 2027 by State</h2>
+<div class="controls">
+<div><label for="state">State (where you work)</label><select id="state"></select></div>
+<div><label for="hours">Hours per week (part-time OK)</label><input id="hours" type="number" min="0" step="0.5" value="32"></div>
+<div><label for="weeks">Paid weeks per year</label><input id="weeks" type="number" min="0" step="1" value="52"></div>
+<div><label for="current">Your current hourly pay ($, for the shortfall check)</label><input id="current" type="number" min="0" step="0.01" value="13.73"></div>
+</div>
+<label class="check"><input id="tipped" type="checkbox"> <span>I am a tipped worker (cash wage plus tips)</span></label>
+<div class="controls" id="tipBox" style="display:none">
+<div><label for="cash">Tipped cash wage your employer pays ($/hour)</label><input id="cash" type="number" min="0" step="0.01" value="6.30"></div>
+<div><label for="tips">Tips you usually make ($/hour)</label><input id="tips" type="number" min="0" step="0.50" value="9"></div>
+</div>
+<div id="out"></div>
+<p class="note">Rates: January 1, 2027 increases for the 16 states listed below, cross-checked December 15, 2026 against the Polsinelli and Ogletree Deakins 2027 state tables, which compile state labor department announcements. States with no January 1, 2027 increase in those sources use their current rate from the U.S. Department of Labor consolidated table (effective September 30, 2026, revised November 5, 2026) and are labelled as such in the result - verify with your state labor office, because some states adjust on July 1 instead. City and county rates are often higher than the state rate (for example Seattle, Denver and many California cities): if your city has its own minimum wage, that higher rate is the one that applies to work done there. This calculator does not include city rates.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The 2027 rate table and worked example below show the method by hand.</div></noscript>
+<script>
+//PURE START
+// [code, name, currentRate (DOL Sep 30 2026), jan2027Rate or null, tippedCash2027 or null, note]
+var STATES=[
+["AL","Alabama",7.25,null,null,"No state minimum wage law; federal $7.25 applies to covered work."],
+["AK","Alaska",14.00,null,null,"Rises to $15.00 on July 1, 2027, not January 1. No tip credit."],
+["AZ","Arizona",15.15,15.65,12.65,""],
+["AR","Arkansas",11.00,null,null,""],
+["CA","California",16.90,17.40,17.40,"No tip credit. Fast-food and health-care workers have higher industry rates; many cities are higher."],
+["CO","Colorado",15.16,15.71,12.69,"Denver and some other localities are higher."],
+["CT","Connecticut",16.94,17.48,6.38,"Tipped cash wage shown is for non-bartenders; bartenders $8.23."],
+["DE","Delaware",15.00,null,null,""],
+["DC","District of Columbia",18.40,null,null,"Adjusts each July 1; the July 2027 rate was not announced in sources checked."],
+["FL","Florida",15.00,null,null,"Annual formula adjustments begin January 1, 2028 (U.S. DOL)."],
+["GA","Georgia",7.25,null,null,"State rate is $5.15; federal $7.25 applies to FLSA-covered work."],
+["HI","Hawaii",16.00,null,null,""],
+["ID","Idaho",7.25,null,null,""],
+["IL","Illinois",15.00,null,null,"Chicago and Cook County are higher and adjust July 1."],
+["IN","Indiana",7.25,null,null,""],
+["IA","Iowa",7.25,null,null,""],
+["KS","Kansas",7.25,null,null,""],
+["KY","Kentucky",7.25,null,null,""],
+["LA","Louisiana",7.25,null,null,"No state minimum wage law; federal $7.25 applies to covered work."],
+["ME","Maine",15.10,15.70,7.85,"Portland and Rockland have higher local rates."],
+["MD","Maryland",15.00,null,null,"No January 1, 2027 state change; some counties are higher."],
+["MA","Massachusetts",15.00,null,null,""],
+["MI","Michigan",13.73,15.00,6.30,"Biggest January 2027 jump: +$1.27."],
+["MN","Minnesota",11.41,11.87,11.87,"No tip credit. Minneapolis and St. Paul are much higher."],
+["MS","Mississippi",7.25,null,null,"No state minimum wage law; federal $7.25 applies to covered work."],
+["MO","Missouri",15.00,null,null,"Stays $15.00 on January 1, 2027; inflation adjustments were repealed."],
+["MT","Montana",10.85,11.20,11.20,"Generally no tip credit."],
+["NE","Nebraska",15.00,15.26,2.13,""],
+["NV","Nevada",12.00,null,null,"No tip credit."],
+["NH","New Hampshire",7.25,null,null,""],
+["NJ","New Jersey",15.92,16.48,6.61,"Small (under 6 employees) and seasonal employers: $16.25 from January 1, 2027."],
+["NM","New Mexico",12.00,null,null,"No January 1, 2027 state change; Albuquerque, Las Cruces and Santa Fe are higher."],
+["NYD","New York - NYC, Long Island, Westchester",17.00,null,null,"No January 1, 2027 increase; a proposed March 2027 raise was not law in sources checked."],
+["NYR","New York - rest of state",16.00,null,null,"No January 1, 2027 increase; a proposed March 2027 raise was not law in sources checked."],
+["NC","North Carolina",7.25,null,null,""],
+["ND","North Dakota",7.25,null,null,""],
+["OH","Ohio",11.00,11.40,5.70,"Rate shown is for employers above the gross-receipts threshold ($420,000 from January 1, 2027); smaller employers pay the federal $7.25."],
+["OK","Oklahoma",7.25,null,null,""],
+["OR","Oregon (standard rate)",15.55,null,null,"Portland metro $16.80, nonurban counties $14.55 (U.S. DOL). Adjusts each July 1; July 2027 rate not announced in sources checked. No tip credit."],
+["PA","Pennsylvania",7.25,null,null,""],
+["RI","Rhode Island",16.00,17.00,3.89,""],
+["SC","South Carolina",7.25,null,null,"No state minimum wage law; federal $7.25 applies to covered work."],
+["SD","South Dakota",11.85,12.30,6.15,""],
+["TN","Tennessee",7.25,null,null,"No state minimum wage law; federal $7.25 applies to covered work."],
+["TX","Texas",7.25,null,null,""],
+["UT","Utah",7.25,null,null,""],
+["VT","Vermont",14.42,14.91,7.46,""],
+["VA","Virginia",12.77,13.75,2.13,"Scheduled to reach $15.00 on January 1, 2028."],
+["WA","Washington",17.13,17.73,17.73,"Highest state rate. No tip credit. Seattle is higher."],
+["WV","West Virginia",8.75,null,null,""],
+["WI","Wisconsin",7.25,null,null,""],
+["WY","Wyoming",7.25,null,null,"State rate is below federal; federal $7.25 applies to covered work."]
+];
+function rate2027(s){return s[3]===null?s[2]:s[3];}
+function payAt(rate,hours,weeks){
+  var weekly=rate*hours;
+  return{weekly:weekly,biweekly:weekly*2,monthly:weekly*weeks/12,yearly:weekly*weeks};
+}
+function analyze(s,hours,weeks,current,tipped,cash,tips){
+  var r27=rate2027(s),pay=payAt(r27,hours,weeks);
+  var shortPerHour=Math.max(0,r27-current);
+  var tipTotal=cash+tips;
+  var tipShort=tipped?Math.max(0,r27-tipTotal):0;
+  var effective=tipped?Math.max(tipTotal,r27):r27;
+  return{rate:r27,raised:s[3]!==null,pay:pay,
+    shortPerHour:shortPerHour,shortWeekly:shortPerHour*hours,
+    shortYearly:shortPerHour*hours*weeks,
+    aboveBy:Math.max(0,current-r27),
+    tipTotal:tipTotal,tipShortPerHour:tipShort,
+    tipShortWeekly:tipShort*hours,effective:effective,
+    effectivePay:payAt(effective,hours,weeks)};
+}
+function valid(hours,weeks,current,tipped,cash,tips){
+  return hours>0&&hours<=80&&weeks>0&&weeks<=52&&current>=0&&current<=200&&
+    (!tipped||(cash>=0&&cash<=200&&tips>=0&&tips<=500));
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+var sel=document.getElementById("state");
+STATES.forEach(function(s,i){
+  var o=document.createElement("option");o.value=i;
+  o.textContent=s[1]+" - "+fmt(rate2027(s))+(s[3]!==null?" from Jan 1, 2027":" (current rate)");
+  sel.appendChild(o);
+});
+sel.value=STATES.findIndex(function(s){return s[0]==="MI";});
+function syncTipCash(){
+  var s=STATES[+sel.value];
+  if(s[4]!==null)document.getElementById("cash").value=s[4].toFixed(2);
+}
+function calc(){
+  var s=STATES[+sel.value];
+  var hours=+document.getElementById("hours").value;
+  var weeks=+document.getElementById("weeks").value;
+  var current=+document.getElementById("current").value;
+  var tipped=document.getElementById("tipped").checked;
+  var cash=+document.getElementById("cash").value;
+  var tips=+document.getElementById("tips").value;
+  document.getElementById("tipBox").style.display=tipped?"grid":"none";
+  var out=document.getElementById("out");
+  if(!valid(hours,weeks,current,tipped,cash,tips)){
+    out.innerHTML="<div class='warn'>Check the numbers: hours above 0 (80 max), paid weeks 1 to 52, and no negative pay, cash wage or tips.</div>";return;
+  }
+  var r=analyze(s,hours,weeks,current,tipped,cash,tips);
+  var head=r.raised
+    ? s[1]+" minimum wage rises to "+fmt(r.rate)+" on January 1, 2027 (from "+fmt(s[2])+")"
+    : s[1]+" rate used: "+fmt(r.rate)+" - no January 1, 2027 increase in sources checked, so this is the current U.S. DOL rate";
+  var short="";
+  if(r.shortPerHour>0){
+    short="<p><strong>Shortfall check:</strong> your current "+fmt(current)+"/hour is "+fmt(r.shortPerHour)+"/hour below the "+fmt(r.rate)+" rate. From January 1, 2027 your employer must pay at least <strong>"+fmt(r.shortWeekly)+" more per week</strong> at "+hours+" hours - "+fmt(r.shortWeekly*2)+" per biweekly paycheck and <strong>"+fmt(r.shortYearly)+" more over "+weeks+" weeks</strong>. If your pay does not rise, ask payroll in writing and keep your pay stubs; your state labor office takes wage complaints.</p>";
+  }else{
+    short="<p><strong>Shortfall check:</strong> your current "+fmt(current)+"/hour already meets or beats the "+fmt(r.rate)+" rate"+(r.aboveBy>0?" by "+fmt(r.aboveBy)+"/hour":" exactly")+", so the January 2027 change does not by itself require a raise for you. City or industry rates could still be higher - see the note below the calculator.</p>";
+  }
+  var tip="";
+  if(tipped){
+    var preset=s[4]!==null
+      ? "The verified January 2027 tipped cash wage for "+s[1]+" is "+fmt(s[4])+"/hour"+(s[4]===r.rate?" (no tip credit - full minimum wage before tips)":"")+"."
+      : "We did not verify a 2027 tipped cash wage for "+s[1]+" - enter the cash wage from your pay stub and check the U.S. DOL tipped-employee table for your state.";
+    if(r.tipShortPerHour>0){
+      tip="<p><strong>Tipped check:</strong> "+preset+" Your cash wage "+fmt(cash)+" plus tips "+fmt(tips)+" = "+fmt(r.tipTotal)+"/hour, which is "+fmt(r.tipShortPerHour)+"/hour below the "+fmt(r.rate)+" minimum. Your employer must make up the difference - about <strong>"+fmt(r.tipShortWeekly)+" per week</strong> at "+hours+" hours - so your guaranteed floor is the full minimum wage in the table.</p>";
+    }else{
+      tip="<p><strong>Tipped check:</strong> "+preset+" Your cash wage "+fmt(cash)+" plus tips "+fmt(tips)+" = "+fmt(r.tipTotal)+"/hour, above the "+fmt(r.rate)+" minimum, so no employer make-up pay is due on these numbers. At that pace you would gross about "+fmt(r.effectivePay.weekly)+" a week and "+fmt(r.effectivePay.yearly)+" over "+weeks+" weeks, before tax. In a slow week where cash plus tips falls below "+fmt(r.rate)+"/hour, the employer must top it up.</p>";
+    }
+  }
+  out.innerHTML="<div class='result'><div class='big'>"+head+"</div>"+
+  "<p>At "+hours+" hours a week, the minimum-wage floor pays:</p>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Pay period</th><th>Gross pay at "+fmt(r.rate)+"/hour</th></tr>"+
+  "<tr><td>Weekly ("+hours+" hrs)</td><td class='best'>"+fmt(r.pay.weekly)+"</td></tr>"+
+  "<tr><td>Every two weeks (biweekly)</td><td>"+fmt(r.pay.biweekly)+"</td></tr>"+
+  "<tr><td>Monthly (yearly / 12)</td><td>"+fmt(r.pay.monthly)+"</td></tr>"+
+  "<tr><td>Yearly ("+weeks+" paid weeks)</td><td>"+fmt(r.pay.yearly)+"</td></tr>"+
+  "</table></div>"+short+tip+
+  (s[5]?"<p class='note'>"+s[5]+"</p>":"")+
+  "<p class='note'>Gross pay before taxes and deductions. Monthly pay is the yearly figure divided by 12, so individual months vary with paydays. Overtime (usually 1.5x after 40 hours in a week) is not included.</p></div>";
+}
+sel.addEventListener("change",function(){syncTipCash();calc();});
+["hours","weeks","current","cash","tips"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+});
+document.getElementById("tipped").addEventListener("change",calc);
+calc();
+</script>
+<h2 class="sec">Which states raise the minimum wage on January 1, 2027?</h2>
+<p>Sixteen states: Arizona $15.65, California $17.40, Colorado $15.71, Connecticut $17.48, Maine $15.70, Michigan $15.00, Minnesota $11.87, Montana $11.20, Nebraska $15.26, New Jersey $16.48, Ohio $11.40, Rhode Island $17.00, South Dakota $12.30, Vermont $14.91, Virginia $13.75 and Washington $17.73. Most are automatic inflation adjustments written into state law; Michigan, Rhode Island and Virginia are scheduled statutory steps. The federal minimum wage stays $7.25 an hour, where it has stood since 2009, with a federal tipped cash wage of $2.13. Employers must pay the highest applicable rate - federal, state or local - so in the 20 states at the federal floor the $7.25 rate controls, while a city ordinance can push pay well above the state figure: Seattle reaches $22.14 and Denver $19.84 on January 1, 2027. New York does not rise on January 1, 2027 ($17.00 downstate, $16.00 elsewhere) because a statutory inflation off-ramp was met, Missouri stays at $15.00, and Alaska, Oregon and the District of Columbia adjust on July 1 instead - Alaska to $15.00 on July 1, 2027.</p>
+<h2 class="sec">How to use it</h2>
+<p>Choose the state where you actually work, not where your employer is headquartered, then enter your scheduled hours - 20 or 32 for part-time work is exactly what this tool is built for, because most minimum-wage tables only show a 40-hour week. Paid weeks defaults to 52; lower it if you take unpaid time off or work seasonally. Enter your current hourly pay for the shortfall check, and tick the tipped box if part of your pay comes from tips: the cash wage pre-fills with the verified 2027 tipped rate for the 16 raising states, and you add your typical tips per hour. Read the weekly figure first - that is the number you can compare directly with your next pay stub after January 1.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Weekly pay = hourly rate x hours per week
+Biweekly pay = weekly pay x 2
+Yearly pay = weekly pay x paid weeks per year
+Monthly pay = yearly pay / 12
+Shortfall per hour = max(0, 2027 rate - your current pay)
+Tipped floor = max(cash wage + tips per hour, minimum wage)</div>
+<p>All figures are gross pay before income tax, Social Security, Medicare and any deductions. The tool does not add overtime premiums, shift differentials, paid sick leave or benefits, and it uses the generally applicable adult rate - youth, training, small-employer, seasonal and agricultural rates can differ, as the result notes flag where they matter most.</p>
+<h2 class="sec">Worked example: Michigan part-time, 32 hours</h2>
+<p>The pre-filled example is a Michigan worker on 32 hours a week, currently paid the 2026 minimum of $13.73. On January 1, 2027 Michigan rises to $15.00, so the floor becomes 32 x $15.00 = <strong>$480.00 a week</strong>, $960.00 every two weeks, $2,080.00 a month and <strong>$24,960.00 a year</strong> at 52 weeks. The shortfall is $1.27 an hour, which is $40.64 a week and <strong>$2,113.28 a year</strong> the employer must add - the largest dollar raise in the country this January. A full-time 40-hour Michigan worker gains $50.80 a week, or $2,641.60 a year. In tipped mode the same worker as a Michigan server would have a verified 2027 cash wage of $6.30; with $9.00 an hour in tips the total is $15.30, above the floor, but in a slow week averaging $7.00 in tips the total is $13.30 and the employer owes a $1.70-an-hour make-up payment.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using the state rate when your city is higher.</strong> Minneapolis, Seattle, Denver, Flagstaff and many California cities set their own floors, and the higher one wins for work done there. <strong>Assuming a January raise in a July state:</strong> Alaska, Oregon, DC and several big cities adjust mid-year. <strong>Reading monthly pay as a promise:</strong> it is yearly pay divided by 12; biweekly workers get two three-paycheck months a year. <strong>Forgetting the tipped make-up rule:</strong> if cash wage plus tips does not reach the full minimum in a workweek, the employer must pay the difference - a slow week is not simply a smaller paycheck below the floor. <strong>Comparing gross to net:</strong> the table is before tax, so your deposit will be lower; use a paycheck calculator for take-home pay.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is general information, not legal advice, and rates can be changed by legislatures, courts or later agency announcements. January 2027 rates were cross-checked on December 15, 2026 against two law-firm compilations of state announcements - Polsinelli, "Jan. 1, 2027 Minimum Wage Update" and Ogletree Deakins, "2027 State and Major Locality Minimum Wage Updates" - and current rates against the U.S. Department of Labor Wage and Hour Division consolidated table (effective September 30, 2026, revised November 5, 2026) at <a href="https://www.dol.gov/agencies/whd/mw-consolidated">dol.gov/agencies/whd/mw-consolidated</a>. Where no January 2027 increase was verified, the tool says so and uses the current DOL rate rather than guessing. Before relying on a figure for payroll or a wage claim, confirm it with your state labor department, and check your city or county ordinance.</p>
+<p>Related tools: <a href="/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="/p/salary-calculator.html">Salary Calculator</a>, <a href="/p/no-tax-on-tips-calculator.html">No Tax on Tips Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is the minimum wage in 2027?</strong><br>It depends on the state. The federal minimum stays $7.25 an hour. Sixteen states rise on January 1, 2027, from Montana at $11.20 to Washington at $17.73, and city rates can be higher still - Seattle reaches $22.14.</p>
+<p><strong>How much is minimum wage a year in 2027?</strong><br>Multiply the hourly rate by your hours and weeks. Michigan at $15.00 for 32 hours a week over 52 weeks is $24,960 a year; at 40 hours it is $31,200. Washington at $17.73 full-time is $36,878.40 a year before tax.</p>
+<p><strong>What if my employer does not raise my pay on January 1?</strong><br>If you are paid below the new state or city rate for hours worked on or after January 1, 2027, the difference is owed to you. The shortfall checker shows the amount per week and per year; ask payroll in writing, keep pay stubs, and contact your state labor office if it is not fixed.</p>
+<p><strong>How does the tipped minimum wage work in 2027?</strong><br>Where a tip credit is allowed, the employer pays a lower cash wage - for example $6.30 in Michigan and $12.69 in Colorado from January 1, 2027 - and tips must bring you to at least the full minimum wage, with the employer making up any gap. California, Washington, Minnesota and Montana require the full minimum wage before tips.</p>
+<p><strong>Does my state raise the minimum wage in 2027 if it is not in the list of 16?</strong><br>Not on January 1 in the sources checked. New York and Missouri explicitly stay flat, Florida's formula starts in 2028, and Alaska, Oregon and DC adjust on July 1. The calculator labels those states with their current U.S. DOL rate instead of inventing a 2027 figure.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. General information only, not legal advice. Confirm your rate with your state labor department and check city or county ordinances.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Minimum Wage Calculator 2027 by State", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the minimum wage in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the state. The federal minimum stays $7.25 an hour. Sixteen states rise on January 1, 2027, from Montana at $11.20 to Washington at $17.73, and city rates can be higher still - Seattle reaches $22.14."}}, {"@type": "Question", "name": "How much is minimum wage a year in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the hourly rate by your hours and weeks. Michigan at $15.00 for 32 hours a week over 52 weeks is $24,960 a year; at 40 hours it is $31,200. Washington at $17.73 full-time is $36,878.40 a year before tax."}}, {"@type": "Question", "name": "What if my employer does not raise my pay on January 1?", "acceptedAnswer": {"@type": "Answer", "text": "If you are paid below the new state or city rate for hours worked on or after January 1, 2027, the difference is owed to you. The shortfall checker shows the amount per week and per year; ask payroll in writing, keep pay stubs, and contact your state labor office if it is not fixed."}}, {"@type": "Question", "name": "How does the tipped minimum wage work in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Where a tip credit is allowed, the employer pays a lower cash wage - for example $6.30 in Michigan and $12.69 in Colorado from January 1, 2027 - and tips must bring you to at least the full minimum wage, with the employer making up any gap. California, Washington, Minnesota and Montana require the full minimum wage before tips."}}, {"@type": "Question", "name": "Does my state raise the minimum wage in 2027 if it is not in the list of 16?", "acceptedAnswer": {"@type": "Answer", "text": "Not on January 1 in the sources checked. New York and Missouri explicitly stay flat, Florida's formula starts in 2028, and Alaska, Oregon and DC adjust on July 1. The calculator labels those states with their current U.S. DOL rate instead of inventing a 2027 figure."}}]}</script>
