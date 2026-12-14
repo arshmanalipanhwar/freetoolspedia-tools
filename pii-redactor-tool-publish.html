@@ -1,0 +1,270 @@
+<!-- Suggested title: PII Redactor Before ChatGPT | FreeToolsPedia -->
+<!-- Search description: Hide emails, phones, cards and names before ChatGPT, then restore the AI answer. Free, no sign-up, runs in your browser. -->
+<!-- Slug: pii-redactor-tool | data-cat: text -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}textarea.out{width:100%;min-height:180px;padding:10px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;font-size:13px}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}.opts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0;font-size:14px}.opts label{font-weight:600}.full{grid-column:1/-1}textarea.big{width:100%;min-height:170px;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:inherit;line-height:1.5}textarea.big:focus{outline:2px solid #22a35a;border-color:#22a35a}label.lbl{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>Remove personal information from text before ChatGPT or any AI chat.</strong> Paste your text, hide emails, phone numbers, cards, keys and the names you choose, send the safe version to the AI, then paste its answer back here to restore the real values.</p>
+<div class="privacy"><strong>Private by design:</strong> free, no sign-up, no word cap, no watermark. Everything runs in your browser tab - this page makes no upload of your text, and the restore key is kept only in this tab's memory. Refresh or close the tab and the key is gone.</div>
+<div class="card"><h2>PII Redactor Before ChatGPT</h2>
+<label class="lbl" for="inp">1. Paste your text</label>
+<textarea class="big" id="inp" placeholder="Paste the email, document, support ticket or notes you want to share with an AI..."></textarea>
+<p class="note" id="inCount">0 words, 0 characters. No word cap.</p>
+<label class="lbl" for="names">2. Names to hide (one per line, or separated by commas)</label>
+<textarea class="big" id="names" style="min-height:80px" placeholder="Jane Example&#10;Acme Example Ltd&#10;Project Falcon"></textarea>
+<p class="note">Names are <strong>not</strong> auto-detected - no pattern reliably tells a name from an ordinary word. List every person, company or project to hide; every occurrence, any capitalisation, is replaced.</p>
+<div class="opts" id="opts">
+<label><input type="checkbox" id="opt-api" checked> API keys</label>
+<label><input type="checkbox" id="opt-iban" checked> IBAN</label>
+<label><input type="checkbox" id="opt-email" checked> Email</label>
+<label><input type="checkbox" id="opt-url" checked> URLs</label>
+<label><input type="checkbox" id="opt-card" checked> Cards</label>
+<label><input type="checkbox" id="opt-ssn" checked> SSN format</label>
+<label><input type="checkbox" id="opt-ip" checked> IP addresses</label>
+<label><input type="checkbox" id="opt-phone" checked> Phone</label>
+<label><input type="checkbox" id="opt-date" checked> Dates</label>
+</div>
+<button class="act" id="redactBtn" type="button">Hide personal information</button>
+<button class="act" id="sampleBtn" type="button">Try sample text</button>
+<button class="act" id="clearBtn" type="button">Clear all + key</button>
+<div class="result" id="counts" aria-live="polite">Your redacted text and a count by type will appear here.</div>
+<label class="lbl" for="out">3. Safe text to send to the AI</label>
+<textarea class="out" id="out" readonly placeholder="Redacted text appears here, with placeholders like [EMAIL_1] and [NAME_1]."></textarea>
+<button class="act" id="copyOut" type="button">Copy safe text</button>
+<button class="act" id="dlOut" type="button">Download .txt</button>
+<p class="note" id="outStatus" aria-live="polite"></p>
+</div>
+<div class="card"><h2>Restore the AI answer</h2>
+<p>Paste the AI answer with placeholders such as [EMAIL_1] below; real values are put back using the key in this tab only. Refreshed the page? Redact the original again first to rebuild the key.</p>
+<label class="lbl" for="restoreIn">Paste the AI answer with placeholders</label>
+<textarea class="big" id="restoreIn" placeholder="Example: Dear [NAME_1], we emailed [EMAIL_1] about your order..."></textarea>
+<button class="act" id="restoreBtn" type="button">Restore real values</button>
+<label class="lbl" for="restoreOut">Restored text</label>
+<textarea class="out" id="restoreOut" readonly placeholder="Restored text appears here."></textarea>
+<button class="act" id="copyRestore" type="button">Copy restored text</button>
+<button class="act" id="dlRestore" type="button">Download .txt</button>
+<p class="note" id="restoreStatus" aria-live="polite"></p>
+</div>
+<noscript><div class="warn">This redactor needs JavaScript, because the hiding and restoring happen in your browser. The method and worked example below still explain how it works.</div></noscript>
+<script>
+//PURE START
+function luhnValid(digits){
+  if(!/^\d{13,19}$/.test(digits))return false;
+  var sum=0,alt=false,i,d;
+  for(i=digits.length-1;i>=0;i--){d=+digits.charAt(i);if(alt){d=d*2;if(d>9)d-=9;}sum+=d;alt=!alt;}
+  return sum%10===0;
+}
+function ibanValid(raw){
+  var s=raw.replace(/\s+/g,"").toUpperCase();
+  if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s))return false;
+  var rearranged=s.slice(4)+s.slice(0,4),rem=0,i,c,chunk;
+  var numeric="";
+  for(i=0;i<rearranged.length;i++){c=rearranged.charAt(i);numeric+=(c>="A"&&c<="Z")?String(c.charCodeAt(0)-55):c;}
+  for(i=0;i<numeric.length;i+=7){chunk=String(rem)+numeric.slice(i,i+7);rem=parseInt(chunk,10)%97;}
+  return rem===1;
+}
+function ssnValid(raw){
+  var p=raw.split(/[- ]/),area=+p[0],group=+p[1],serial=+p[2];
+  return area>=1&&area!==666&&area<900&&group>=1&&serial>=1;
+}
+function ipv4Valid(raw){
+  var p=raw.split("."),i;
+  if(p.length!==4)return false;
+  for(i=0;i<4;i++){if(!/^\d{1,3}$/.test(p[i])||+p[i]>255)return false;}
+  return true;
+}
+function escapeRegExp(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function redactText(text,namesText,opts){
+  opts=opts||{};
+  function on(k){return opts[k]!==false;}
+  var map={},seen={},counters={},counts={},total=0;
+  function register(type,value,normalize){
+    var key=type+"|"+(normalize?normalize(value):value);
+    counts[type]=(counts[type]||0)+1;total++;
+    if(seen[key])return seen[key];
+    counters[type]=(counters[type]||0)+1;
+    var ph="["+type+"_"+counters[type]+"]";
+    seen[key]=ph;map[ph]=value;
+    return ph;
+  }
+  function apply(re,type,validator,normalize){
+    text=text.replace(re,function(m){
+      if(validator&&!validator(m))return m;
+      return register(type,m,normalize);
+    });
+  }
+  var lower=function(v){return v.toLowerCase();};
+  var digitsOnly=function(v){return v.replace(/\D/g,"");};
+  if(on("api")){
+    text=text.replace(/\b(Bearer)\s+([A-Za-z0-9._-]{16,})/g,function(m,word,token){
+      return word+" "+register("API_KEY",token);
+    });
+    text=text.replace(/\b(api[_-]?key|access[_-]?token|auth[_-]?token|secret|password|passwd)(\s*[:=]\s*)(["']?)([^\s"']{6,})\3/gi,function(m,label,sep,quote,value){
+      if(/^\[[A-Z_]+_\d+\]$/.test(value))return m;
+      return label+sep+quote+register("API_KEY",value)+quote;
+    });
+    apply(/\b(?:sk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{16,}|sk_live_[A-Za-z0-9]{16,}|pk_live_[A-Za-z0-9]{16,}|rk_live_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})\b/g,"API_KEY",null,null);
+  }
+  if(on("iban"))apply(/\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,3})?\b/gi,"IBAN",ibanValid,function(v){return v.replace(/\s+/g,"").toUpperCase();});
+  if(on("email"))apply(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,"EMAIL",null,lower);
+  if(on("url")){
+    text=text.replace(/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi,function(m){
+      var suffix="";
+      while(m.length&&/[.,;:!?)\]]$/.test(m)){suffix=m.charAt(m.length-1)+suffix;m=m.slice(0,-1);}
+      return register("URL",m,lower)+suffix;
+    });
+  }
+  if(on("card"))apply(/\b(?:\d[ -]?){12,18}\d\b/g,"CARD",function(m){return luhnValid(m.replace(/\D/g,""));},digitsOnly);
+  if(on("ssn"))apply(/\b\d{3}[- ]\d{2}[- ]\d{4}\b/g,"SSN",ssnValid,digitsOnly);
+  if(on("ip")){
+    apply(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,"IP",ipv4Valid,null);
+    apply(/(?:\b(?:[A-F0-9]{1,4}:){7}[A-F0-9]{1,4}\b|\b[A-F0-9]{1,4}(?::[A-F0-9]{1,4}){0,5}::(?:[A-F0-9]{1,4}(?::[A-F0-9]{1,4}){0,5})?\b|::(?:[A-F0-9]{1,4}(?::[A-F0-9]{1,4}){0,6})\b|\b[A-F0-9]{1,4}(?::[A-F0-9]{1,4}){2,7}\b)/gi,"IP",function(m){return (/[A-F]/i.test(m)||m.indexOf("::")===0)&&m.replace("::",":").split(":").filter(function(x){return x;}).length<=8;},lower);
+  }
+  if(on("phone")){
+    apply(/\+\d{1,3}(?:[\s.-]\d{2,4}){1,3}[\s.-]\d{3,7}\b|(?:\(\d{3}\)\s?|\b\d{3}[\s.-])\d{3}[\s.-]\d{4}\b|\b[2-9]\d{9}\b/g,"PHONE",function(m){
+      var d=m.replace(/\D/g,"");
+      return d.length>=10&&d.length<=15;
+    },digitsOnly);
+  }
+  if(on("date")){
+    apply(/\b\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b/g,"DATE",null,null);
+    apply(/\b(?:0?[1-9]|1[0-2])\/(?:0?[1-9]|[12]\d|3[01])\/(?:\d{4}|\d{2})\b/g,"DATE",null,null);
+    apply(/\b(?:0?[1-9]|[12]\d|3[01])\.(?:0?[1-9]|1[0-2])\.\d{4}\b/g,"DATE",null,null);
+    apply(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\.?|Feb\.?|Mar\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Sept\.?|Oct\.?|Nov\.?|Dec\.?)\s+\d{1,2}(?:st|nd|rd|th)?,\s+\d{4}\b/gi,"DATE",null,lower);
+    apply(/\b\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\.?|Feb\.?|Mar\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Sept\.?|Oct\.?|Nov\.?|Dec\.?)\s+\d{4}\b/gi,"DATE",null,lower);
+  }
+  var rawNames=String(namesText||"").split(/[\n,;]+/).map(function(s){return s.trim();}).filter(function(s){return s.length>0;});
+  var names=[],nameSeen={};
+  rawNames.forEach(function(n){var k=n.toLowerCase();if(!nameSeen[k]){nameSeen[k]=true;names.push(n);}});
+  var ordered=names.map(function(n,i){return {name:n,ph:"[NAME_"+(i+1)+"]"};});
+  counters.NAME=names.length;
+  ordered.sort(function(a,b){return b.name.length-a.name.length;});
+  ordered.forEach(function(item){
+    var pattern=escapeRegExp(item.name).replace(/\s+/g,"\\s+");
+    var re=new RegExp("(^|[^A-Za-z0-9])("+pattern+")(?![A-Za-z0-9])","gi");
+    text=text.replace(re,function(m,prefix,found){
+      counts.NAME=(counts.NAME||0)+1;total++;
+      if(!Object.prototype.hasOwnProperty.call(map,item.ph))map[item.ph]=found;
+      return prefix+item.ph;
+    });
+  });
+  return {text:text,map:map,counts:counts,total:total};
+}
+function restoreText(text,map){
+  var restored=0,unknown=0;
+  var out=String(text).replace(/\[(?:EMAIL|PHONE|CARD|SSN|IBAN|IP|API_KEY|URL|DATE|NAME)_\d+\]/g,function(m){
+    if(map&&Object.prototype.hasOwnProperty.call(map,m)){restored++;return map[m];}
+    unknown++;return m;
+  });
+  return {text:out,restored:restored,unknown:unknown};
+}
+//PURE END
+var currentMap={};
+function el(id){return document.getElementById(id);}
+function updateCount(){
+  var v=el("inp").value;
+  var words=v.trim()?v.trim().split(/\s+/).length:0;
+  el("inCount").textContent=words+" words, "+v.length+" characters. No word cap.";
+}
+el("inp").addEventListener("input",updateCount);
+el("redactBtn").addEventListener("click",function(){
+  var v=el("inp").value;
+  if(!v.trim()){el("counts").innerHTML="Paste some text first, or use the sample text button.";el("out").value="";return;}
+  var opts={};
+  ["api","iban","email","url","card","ssn","ip","phone","date"].forEach(function(k){opts[k]=el("opt-"+k).checked;});
+  var r=redactText(v,el("names").value,opts);
+  currentMap=r.map;
+  el("out").value=r.text;
+  var labels={EMAIL:"Email",PHONE:"Phone",CARD:"Card",SSN:"SSN format",IBAN:"IBAN",IP:"IP address",API_KEY:"API key / secret",URL:"URL",DATE:"Date",NAME:"Name / company"};
+  var rows="";
+  Object.keys(r.counts).sort().forEach(function(k){
+    var unique=Object.keys(r.map).filter(function(ph){return ph.indexOf("["+k+"_")===0;}).length;
+    rows+="<tr><td>"+labels[k]+"</td><td>"+r.counts[k]+" hidden ("+unique+" unique)</td></tr>";
+  });
+  if(r.total===0){
+    el("counts").innerHTML="<strong>Nothing matched.</strong> That does not prove the text is safe - names are not auto-detected, and unusual formats can be missed. Read it yourself before sending.";
+  }else{
+    el("counts").innerHTML="<div class='big'>"+r.total+" item"+(r.total===1?"":"s")+" hidden</div><table>"+rows+"</table>Same value = same placeholder, so the AI can still follow who is who. Read the safe text once before sending it.";
+  }
+  el("outStatus").textContent="";
+});
+el("sampleBtn").addEventListener("click",function(){
+  el("inp").value="Hi, I am Jane Example from Acme Example Ltd. Email me at jane.example@example.com or call +1 415-555-0132 before January 5, 2026. The test card 4111 1111 1111 1111 failed, our server is 203.0.113.10, and the demo key is sk-test-1234567890abcdefghij. Jane Example also shared https://example.com/profile/jane for the Project Falcon review.";
+  el("names").value="Jane Example\nAcme Example Ltd\nProject Falcon";
+  updateCount();
+  el("redactBtn").click();
+});
+el("clearBtn").addEventListener("click",function(){
+  ["inp","names","out","restoreIn","restoreOut"].forEach(function(id){el(id).value="";});
+  currentMap={};
+  el("counts").innerHTML="Cleared. The restore key in this tab has been deleted too.";
+  el("outStatus").textContent="";el("restoreStatus").textContent="";
+  updateCount();
+});
+function copyFrom(id,statusId){
+  var t=el(id);
+  if(!t.value){el(statusId).textContent="Nothing to copy yet.";return;}
+  function done(){el(statusId).textContent="Copied.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand("copy");done();});
+  }else{t.select();document.execCommand("copy");done();}
+}
+function downloadFrom(id,filename,statusId){
+  var t=el(id);
+  if(!t.value){el(statusId).textContent="Nothing to download yet.";return;}
+  var blob=new Blob([t.value],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  el(statusId).textContent="Downloaded "+filename+".";
+}
+el("copyOut").addEventListener("click",function(){copyFrom("out","outStatus");});
+el("dlOut").addEventListener("click",function(){downloadFrom("out","redacted-text.txt","outStatus");});
+el("copyRestore").addEventListener("click",function(){copyFrom("restoreOut","restoreStatus");});
+el("dlRestore").addEventListener("click",function(){downloadFrom("restoreOut","restored-text.txt","restoreStatus");});
+el("restoreBtn").addEventListener("click",function(){
+  var v=el("restoreIn").value;
+  if(!v.trim()){el("restoreStatus").textContent="Paste the AI answer first.";el("restoreOut").value="";return;}
+  if(Object.keys(currentMap).length===0){
+    el("restoreOut").value=v;
+    el("restoreStatus").textContent="No restore key in this tab yet. Redact the original text above first (same tab, no refresh), then restore again.";
+    return;
+  }
+  var r=restoreText(v,currentMap);
+  el("restoreOut").value=r.text;
+  el("restoreStatus").textContent=r.restored+" placeholder"+(r.restored===1?"":"s")+" restored."+(r.unknown?" "+r.unknown+" unknown placeholder"+(r.unknown===1?" was":"s were")+" left unchanged - the AI may have invented or changed it.":"");
+});
+updateCount();
+</script>
+<h2 class="sec">Why redact before you paste into an AI?</h2>
+<p>Text pasted into AI chats often contains details the AI does not need: a customer's email, a phone number, an account link or a secret key. The U.S. Federal Trade Commission advises sharing personal information only when needed - every copy is another place it can leak from. Redacting first keeps the meaning ([EMAIL_1] wrote to [NAME_1] twice) while real values never leave your browser.</p>
+<h2 class="sec">What this tool detects</h2>
+<table class="plain"><tr><th>Type</th><th>What is matched</th><th>Placeholder</th></tr>
+<tr><td>Email</td><td>Standard email addresses</td><td>[EMAIL_1]</td></tr>
+<tr><td>Phone</td><td>US formats, (415) 555-0132 style, and +country-code numbers</td><td>[PHONE_1]</td></tr>
+<tr><td>Card</td><td>13-19 digit numbers that pass the Luhn checksum used by payment cards</td><td>[CARD_1]</td></tr>
+<tr><td>SSN format</td><td>123-45-6789 shape, with invalid area/group/serial ranges rejected</td><td>[SSN_1]</td></tr>
+<tr><td>IBAN</td><td>International bank account numbers that pass the IBAN mod-97 check</td><td>[IBAN_1]</td></tr>
+<tr><td>IP address</td><td>IPv4 with valid 0-255 parts, and IPv6 containing hex letters</td><td>[IP_1]</td></tr>
+<tr><td>API key / secret</td><td>Key shapes (sk-, ghp_, AKIA, AIza, xoxb-), Bearer tokens, labelled values like api_key = ...</td><td>[API_KEY_1]</td></tr>
+<tr><td>URL</td><td>http://, https:// and www. links, including private paths and query strings</td><td>[URL_1]</td></tr>
+<tr><td>Date</td><td>2026-01-05, 01/05/2026, 05.01.2026 and January 5, 2026 styles</td><td>[DATE_1]</td></tr>
+<tr><td>Name / company</td><td>Only what you type in the Names to hide box - every occurrence, any capitalisation</td><td>[NAME_1]</td></tr></table>
+<p>Untick any type to keep it visible - dates often matter to the task, emails rarely do. No word cap: the work happens on your device.</p>
+<h2 class="sec">Method</h2>
+<div class="formula">1. Structured patterns run first: keys, IBAN, email, URL, card, SSN, IP, phone, date
+2. Checksums reject look-alikes: Luhn for cards, mod-97 for IBAN
+3. Your Names to hide list runs last, longest name first, whole-word matching
+4. Same value always gets the same numbered placeholder
+5. Restore swaps placeholders back using the key in this tab only</div>
+<p>Structured patterns first means an email containing a name is hidden as one [EMAIL_1], and a card is never half-matched as a phone. Checksums reject look-alikes: a random 16-digit order number usually fails Luhn and stays visible.</p>
+<h2 class="sec">Worked example</h2>
+<p>Using the sample text button (all fake data): "Jane Example" and "Acme Example Ltd" are in the names box, so both become [NAME_1] and [NAME_2], and "Project Falcon" becomes [NAME_3]. The address jane.example@example.com becomes [EMAIL_1], +1 415-555-0132 becomes [PHONE_1], January 5, 2026 becomes [DATE_1], the test card 4111 1111 1111 1111 becomes [CARD_1] because it passes Luhn, 203.0.113.10 becomes [IP_1], the demo key becomes [API_KEY_1], and the profile link becomes [URL_1]. That is 11 items hidden in total. If the AI then replies "Dear [NAME_1], we emailed [EMAIL_1]", pasting that into the restore box gives back "Dear Jane Example, we emailed jane.example@example.com".</p>
+<h2 class="sec">Honest limits - read before you rely on it</h2>
+<p><strong>Patterns miss things.</strong> A phone written in words, a card split across lines, a home address, or a name you forgot to list will pass through. <strong>Names are never auto-detected</strong> - guessing hides ordinary words and still misses real names; your list is the reliable way. <strong>Patterns also over-match:</strong> a long order number can look like a phone, and slash dates are read month-first. <strong>This is not legal anonymisation:</strong> context alone can identify someone ("the only dentist in a small town"), and GDPR/HIPAA standards cannot be certified by regex. Read the safe text before sending; for highly sensitive material, do not paste it into an AI at all.</p>
+<p>Sources: U.S. Federal Trade Commission guidance on protecting personal information (consumer.ftc.gov); Social Security Administration, SSN format rules (ssa.gov); ISO/IEC 7812 Luhn check for payment cards; ISO 13616 IBAN mod-97 check. AI services have their own privacy policies - check the one you use.</p>
+<p>Related tools: <a href="/p/password-generator.html">Password Generator</a>, <a href="/p/word-counter.html">Word Counter</a>, <a href="/p/pdf-to-word-converter.html">PDF to Word Converter</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>Is my text uploaded anywhere?</strong><br>No. The redacting and restoring run in your browser tab with JavaScript patterns. The page makes no upload of your text, and the restore key stays in this tab's memory only.</p><p><strong>Why are names not detected automatically?</strong><br>No pattern can reliably tell a name from an ordinary word. Type the people, companies or projects to hide in the Names to hide box and every occurrence will be replaced.</p><p><strong>How does restore work?</strong><br>Each hidden value gets a numbered placeholder like [EMAIL_1]. Paste the AI answer into the restore box in the same tab and the real values are swapped back. Refreshing the page deletes the key.</p><p><strong>Is there a word limit?</strong><br>No word cap. Very long documents are limited only by your browser, since all processing is local.</p><p><strong>Does this guarantee my text is anonymous?</strong><br>No. It hides common patterns and your listed names, but unusual formats and identifying context can remain. Read the redacted text before sending, and do not paste highly sensitive material into an AI.</p></div>
+<p class="note">Last updated: December 14, 2026. A practical privacy helper, not legal anonymisation or legal advice.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PII Redactor Before ChatGPT", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The redacting and restoring run in your browser tab with JavaScript patterns. The page makes no upload of your text, and the restore key stays in this tab's memory only."}}, {"@type": "Question", "name": "Why are names not detected automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No pattern can reliably tell a name from an ordinary word. Type the people, companies or projects to hide in the Names to hide box and every occurrence will be replaced."}}, {"@type": "Question", "name": "How does restore work?", "acceptedAnswer": {"@type": "Answer", "text": "Each hidden value gets a numbered placeholder like [EMAIL_1]. Paste the AI answer into the restore box in the same tab and the real values are swapped back. Refreshing the page deletes the key."}}, {"@type": "Question", "name": "Is there a word limit?", "acceptedAnswer": {"@type": "Answer", "text": "No word cap. Very long documents are limited only by your browser, since all processing is local."}}, {"@type": "Question", "name": "Does this guarantee my text is anonymous?", "acceptedAnswer": {"@type": "Answer", "text": "No. It hides common patterns and your listed names, but unusual formats and identifying context can remain. Read the redacted text before sending, and do not paste highly sensitive material into an AI."}}]}</script>
