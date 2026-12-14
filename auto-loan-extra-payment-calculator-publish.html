@@ -1,0 +1,141 @@
+<!-- Suggested title: Auto Loan Extra Payment Calculator - Savings | FreeToolsPedia -->
+<!-- Search description: Compare extra monthly, lump sum, biweekly and refinance auto loan payoff savings, dates and amortization. Free, no sign-up. -->
+<!-- Slug: auto-loan-extra-payment-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;min-width:560px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:right;white-space:nowrap}table.plain th:first-child,table.plain td:first-child{text-align:left;white-space:normal}table.plain th{background:#eaf7ee;color:#14532d}table.amort{min-width:480px}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}}</style>
+<p class="sub"><strong>How much interest can extra car payments save?</strong> Enter your loan once and compare extra monthly payments, a lump sum, biweekly half payments and refinancing, each with its payoff date and interest saved.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Auto Loan Extra Payment Calculator</h2><div class="controls">
+<div><label for="loan">Loan amount or remaining balance ($)</label><input id="loan" type="number" min="0" step="0.01" value="25000"></div>
+<div><label for="apr">Current APR (%)</label><input id="apr" type="number" min="0" max="100" step="0.01" value="8"></div>
+<div><label for="term">Remaining term (months)</label><input id="term" type="number" min="1" max="360" step="1" value="60"></div>
+<div><label for="extra">Extra payment each month ($)</label><input id="extra" type="number" min="0" step="1" value="100"></div>
+<div><label for="lump">One-time lump sum ($)</label><input id="lump" type="number" min="0" step="1" value="1000"></div>
+<div><label for="lumpmonth">Lump sum paid in month (1 = first payment)</label><input id="lumpmonth" type="number" min="1" max="360" step="1" value="12"></div>
+<div><label for="refiapr">Refinance APR (%)</label><input id="refiapr" type="number" min="0" max="100" step="0.01" value="5.5"></div>
+<div><label for="refiterm">Refinance term (months)</label><input id="refiterm" type="number" min="1" max="360" step="1" value="60"></div>
+</div><div class="result" id="out"></div>
+<p class="note">Use your remaining balance and remaining months if the loan is already running, so the comparison starts from today. Payoff dates count forward from this month.</p>
+<h3 class="sec">Amortization table</h3>
+<div class="controls"><div><label for="plan">Show schedule for</label><select id="plan"><option value="base">Baseline (no extra)</option><option value="extra" selected>Extra monthly plan</option><option value="lump">Lump sum plan</option><option value="refi">Refinance plan</option></select></div></div>
+<button class="act" type="button" id="csv">Download amortization CSV</button>
+<div class="scroll" id="amort"></div>
+<p class="note">The biweekly plan is not in this monthly table because it pays every two weeks; its totals are in the comparison above.</p></div>
+<div class="warn"><strong>Warning - extra money must go to principal:</strong> tell your lender in writing (or use the principal-only option in their app or payment coupon) that extra payments apply to principal, not to next month's payment. Some lenders otherwise advance your due date and the interest saving shrinks. Also check your contract for a prepayment penalty before paying extra or refinancing, and confirm how partial or biweekly payments are credited.</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method and typical results.</div></noscript>
+<script>
+//PURE START
+function loanPayment(principal,apr,months){
+  var r=apr/100/12;
+  if(r===0)return principal/months;
+  return principal*r/(1-Math.pow(1+r,-months));
+}
+function simLoan(principal,apr,months,extra,lump,lumpMonth){
+  var r=apr/100/12,pay=loanPayment(principal,apr,months),bal=principal,interest=0,month=0,rows=[];
+  while(bal>0.005&&month<720){
+    month++;
+    var i=bal*r;
+    var principalPaid=pay-i+extra+(month===lumpMonth?lump:0);
+    if(principalPaid>bal)principalPaid=bal;
+    bal-=principalPaid;
+    if(bal<0.005)bal=0;
+    interest+=i;
+    rows.push({month:month,payment:principalPaid+i,interest:i,principal:principalPaid,balance:bal});
+  }
+  return{payment:pay,months:month,interest:interest,rows:rows};
+}
+function simBiweekly(principal,apr,months){
+  var half=loanPayment(principal,apr,months)/2,r=apr/100/26,bal=principal,interest=0,period=0;
+  while(bal>0.005&&period<1560){
+    period++;
+    var i=bal*r;
+    var principalPaid=half-i;
+    if(principalPaid>bal)principalPaid=bal;
+    bal-=principalPaid;
+    if(bal<0.005)bal=0;
+    interest+=i;
+  }
+  return{payment:half,periods:period,months:period*12/26,interest:interest};
+}
+//PURE END
+var lastRows=[],lastPlan="extra";
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function dateAfterMonths(m){var d=new Date();d.setMonth(d.getMonth()+m);return d.toLocaleDateString("en-US",{month:"long",year:"numeric"});}
+function dateAfterDays(days){var d=new Date();d.setDate(d.getDate()+days);return d.toLocaleDateString("en-US",{month:"long",year:"numeric"});}
+function saved(base,val){var s=base-val;return s>=0?fmt(s):"-"+fmt(-s);}
+function calc(){
+  var loan=+document.getElementById("loan").value,apr=+document.getElementById("apr").value,
+  term=+document.getElementById("term").value,extra=+document.getElementById("extra").value,
+  lump=+document.getElementById("lump").value,lumpMonth=+document.getElementById("lumpmonth").value,
+  refiApr=+document.getElementById("refiapr").value,refiTerm=+document.getElementById("refiterm").value,
+  out=document.getElementById("out"),amort=document.getElementById("amort");
+  function bad(msg){out.innerHTML="<strong>"+msg+"</strong>";amort.innerHTML="";lastRows=[];}
+  if(!(loan>0)||loan>10000000)return bad("Enter a loan amount above $0.");
+  if(!(apr>=0&&apr<=100)||!(refiApr>=0&&refiApr<=100))return bad("Enter APR values between 0% and 100%.");
+  if(!(term>=1&&term<=360)||term!==Math.round(term))return bad("Enter a remaining term of 1 to 360 whole months.");
+  if(!(refiTerm>=1&&refiTerm<=360)||refiTerm!==Math.round(refiTerm))return bad("Enter a refinance term of 1 to 360 whole months.");
+  if(!(extra>=0)||!(lump>=0))return bad("Extra and lump sum amounts cannot be negative.");
+  if(lump>0&&(!(lumpMonth>=1&&lumpMonth<=term)||lumpMonth!==Math.round(lumpMonth)))return bad("Lump sum month must be a whole month within the remaining term.");
+  var base=simLoan(loan,apr,term,0,0,0);
+  var extraPlan=simLoan(loan,apr,term,extra,0,0);
+  var lumpPlan=simLoan(loan,apr,term,0,lump,lumpMonth);
+  var bi=simBiweekly(loan,apr,term);
+  var refi=simLoan(loan,refiApr,refiTerm,0,0,0);
+  function row(name,payTxt,monthsTxt,dateTxt,interest){
+    return "<tr><td>"+name+"</td><td>"+payTxt+"</td><td>"+dateTxt+"</td><td>"+monthsTxt+"</td><td>"+fmt(interest)+"</td><td>"+saved(base.interest,interest)+"</td></tr>";
+  }
+  out.innerHTML="<div class='big'>Monthly payment "+fmt(base.payment)+"</div>"+
+  "Baseline interest "+fmt(base.interest)+" over "+base.months+" months. Compare the four faster plans:"+
+  "<div class='scroll'><table class='plain'><tr><th>Plan</th><th>Payment</th><th>Payoff around</th><th>Time</th><th>Total interest</th><th>Interest saved</th></tr>"+
+  row("Baseline (no extra)",fmt(base.payment),base.months+" months",dateAfterMonths(base.months),base.interest)+
+  row("Extra "+fmt(extra)+" / month",fmt(base.payment+extra),extraPlan.months+" months",dateAfterMonths(extraPlan.months),extraPlan.interest)+
+  row("Lump sum "+fmt(lump)+" in month "+lumpMonth,fmt(base.payment),lumpPlan.months+" months",dateAfterMonths(lumpPlan.months),lumpPlan.interest)+
+  row("Biweekly half payments",fmt(bi.payment)+" / 2 weeks",bi.periods+" payments (about "+bi.months.toFixed(1)+" months)",dateAfterDays(bi.periods*14),bi.interest)+
+  row("Refinance at "+refiApr+"% for "+refiTerm+" months",fmt(refi.payment),refi.months+" months",dateAfterMonths(refi.months),refi.interest)+
+  "</table></div><span class='note'>Refinance savings exclude fees and any prepayment penalty. A longer refinance term can cut the payment while raising total interest - check the interest column, not just the payment.</span>";
+  var plans={base:base,extra:extraPlan,lump:lumpPlan,refi:refi};
+  lastPlan=document.getElementById("plan").value;
+  lastRows=plans[lastPlan].rows;
+  var html="<table class='plain amort'><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr>";
+  lastRows.forEach(function(r){html+="<tr><td>"+r.month+"</td><td>"+fmt(r.payment)+"</td><td>"+fmt(r.interest)+"</td><td>"+fmt(r.principal)+"</td><td>"+fmt(r.balance)+"</td></tr>";});
+  amort.innerHTML=html+"</table>";
+}
+function downloadCsv(){
+  if(!lastRows.length)return;
+  var lines=["month,payment,interest,principal,balance"];
+  lastRows.forEach(function(r){lines.push(r.month+","+r.payment.toFixed(2)+","+r.interest.toFixed(2)+","+r.principal.toFixed(2)+","+r.balance.toFixed(2));});
+  var blob=new Blob([lines.join("\n")],{type:"text/csv"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="auto-loan-amortization-"+lastPlan+".csv";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+["loan","apr","term","extra","lump","lumpmonth","refiapr","refiterm","plan"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+document.getElementById("csv").addEventListener("click",downloadCsv);
+calc();
+</script>
+<h2 class="sec">Four ways to pay off a car loan faster</h2>
+<p><strong>Extra monthly principal</strong> lowers the balance every month, so interest is charged on less money. <strong>A lump sum</strong> (tax refund or bonus) does the same in one jump; earlier is better. <strong>Biweekly payments</strong> pay half the monthly payment every two weeks; with 26 periods a year, that is 13 full payments a year instead of 12. <strong>Refinancing</strong> replaces the loan at a new rate and term and can save most if your credit has improved, but may add fees and restart the clock.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter your remaining balance, APR and remaining months from your latest statement, not the original figures if you have already been paying. Set an extra amount you can sustain, a lump sum and its month, and a refinance rate you realistically qualify for. Read interest saved first, then the payoff date. Switch the amortization table between plans, or download it as CSV.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Monthly rate r = APR / 12
+Monthly payment = loan x r / (1 - (1 + r)^-months)
+Each month: interest = balance x r
+principal paid = payment - interest + extra (plus lump sum in its month)
+Biweekly model: half the monthly payment every 2 weeks,
+interest each period = balance x APR / 26 (26 periods a year)</div>
+<p>The biweekly model assumes each half payment is credited as soon as it is made. Some lenders hold a partial payment until the rest arrives, removing most of the early-payment benefit. Ask how yours credits biweekly payments, and be wary of third-party programs charging fees for what you can do by adding one twelfth of a payment each month.</p>
+<h2 class="sec">Worked example</h2>
+<p>A $25,000 loan at 8% APR over 60 months costs <strong>$506.91</strong> a month and <strong>$5,414.59</strong> in total interest. Adding $100 extra principal every month ends the loan in <strong>49 months</strong> with $4,325.29 interest, saving <strong>$1,089.30</strong> and 11 months. A single $1,000 lump sum in month 12 ends it in 58 months and saves $367.55. Biweekly half payments of $253.45 finish in 118 payments (about 54.5 months) and save $575.70 under the model above. Refinancing the same $25,000 at 5.5% over the same 60 months drops the payment to $477.53 and interest to $3,651.74, saving $1,762.85 before any fees. Notice that refinancing into a longer term would cut the payment further but could erase the interest saving.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Letting extra money advance the due date</strong> instead of cutting principal. <strong>Ignoring a prepayment penalty:</strong> the Consumer Financial Protection Bureau (CFPB) advises checking your contract before paying off early. <strong>Refinancing on payment alone:</strong> a longer term can mean more total interest, and fees can reverse the benefit. <strong>Starving your emergency fund:</strong> extra principal is hard to get back. <strong>Forgetting the payoff quote:</strong> closing a loan includes interest up to that day, so request a quote good through your payment date.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This tool assumes a fixed APR, on-time payments, monthly interest, no fees or prepayment penalty, and extra money applied to principal immediately. Many lenders charge simple daily interest, so exact payoff amounts vary with timing. The refinance row excludes fees and assumes you qualify for the rate entered. It is an educational estimate, not financial advice or a loan offer.</p>
+<p>Sources: Consumer Financial Protection Bureau guidance on auto loans, refinancing and prepayment penalties (consumerfinance.gov). Check your loan contract for your prepayment and payment-crediting rules.</p>
+<p>Related tools: <a href="/p/debt-snowball-avalanche-calculator.html">Debt Snowball vs Avalanche Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>How much does an extra $100 a month save on a car loan?</strong><br>On a $25,000 loan at 8% APR over 60 months, an extra $100 of principal monthly saves about $1,089 in interest and ends the loan 11 months early, in 49 months instead of 60.</p><p><strong>Is a lump sum or extra monthly payments better?</strong><br>Whichever gets more principal paid sooner. In the example, $100 every month saves about $1,089, while one $1,000 lump sum in month 12 saves about $368, because the monthly extra keeps working every month.</p><p><strong>Do biweekly payments really save interest?</strong><br>Yes, mainly because 26 half payments equal 13 monthly payments a year. In the example they save about $576, but only if your lender credits each half payment when received instead of holding it.</p><p><strong>What must I check before paying extra or refinancing?</strong><br>Check for a prepayment penalty, tell the lender extra money goes to principal, and for refinancing compare total interest plus fees over the full new term, not just the monthly payment.</p><p><strong>Is this financial advice?</strong><br>No. It is an educational estimate with monthly interest and no fees. Your contract, payoff quote and lender statements control your actual figures.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check your own statements and contract for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Auto Loan Extra Payment Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does an extra $100 a month save on a car loan?", "acceptedAnswer": {"@type": "Answer", "text": "On a $25,000 loan at 8% APR over 60 months, an extra $100 of principal monthly saves about $1,089 in interest and ends the loan 11 months early, in 49 months instead of 60."}}, {"@type": "Question", "name": "Is a lump sum or extra monthly payments better?", "acceptedAnswer": {"@type": "Answer", "text": "Whichever gets more principal paid sooner. In the example, $100 every month saves about $1,089, while one $1,000 lump sum in month 12 saves about $368, because the monthly extra keeps working every month."}}, {"@type": "Question", "name": "Do biweekly payments really save interest?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, mainly because 26 half payments equal 13 monthly payments a year. In the example they save about $576, but only if your lender credits each half payment when received instead of holding it."}}, {"@type": "Question", "name": "What must I check before paying extra or refinancing?", "acceptedAnswer": {"@type": "Answer", "text": "Check for a prepayment penalty, tell the lender extra money goes to principal, and for refinancing compare total interest plus fees over the full new term, not just the monthly payment."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate with monthly interest and no fees. Your contract, payoff quote and lender statements control your actual figures."}}]}</script>
