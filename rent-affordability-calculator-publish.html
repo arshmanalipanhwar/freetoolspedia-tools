@@ -1,0 +1,73 @@
+<!-- Suggested title: Rent Affordability Calculator - 30% and 3x Rules | FreeToolsPedia -->
+<!-- Search description: Free rent affordability calculator: 30% rule, landlord 3x income check, residual income and upfront move-in costs. No sign-up. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}textarea.out{width:100%;min-height:180px;padding:10px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;font-size:13px}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>Can you really afford that rent - and will a landlord approve it?</strong> Compare the 30% guideline, the landlord 3x income rule, residual take-home income and upfront move-in cash in one honest check.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers and files are not uploaded.</div>
+<div class="card"><h2>Rent Affordability Calculator</h2><div class="controls">
+<div><label for="gross">Gross monthly income, before tax ($)</label><input id="gross" type="number" min="0" step="0.01" value="6000"></div>
+<div><label for="take">Take-home monthly income ($)</label><input id="take" type="number" min="0" step="0.01" value="4700"></div>
+<div><label for="rent">Rent you are considering ($/month)</label><input id="rent" type="number" min="0" step="0.01" value="1800"></div>
+<div><label for="util">Utilities and renter insurance ($/month)</label><input id="util" type="number" min="0" step="0.01" value="150"></div>
+<div><label for="debts">Monthly debt payments ($)</label><input id="debts" type="number" min="0" step="0.01" value="400"></div>
+<div><label for="dep">Security deposit (months of rent)</label><input id="dep" type="number" min="0" step="0.5" value="1"></div>
+<div><label for="fees">Application, admin and moving fees ($)</label><input id="fees" type="number" min="0" step="0.01" value="75"></div>
+</div><div class="result" id="out"></div><p class="note">Landlords often check gross income; your budget lives on take-home pay. Both views are shown.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method.</div></noscript>
+<script>
+//PURE START
+function rentPlan(gross,take,rent,util,debts,depMonths,fees){
+  return{
+    rule30:gross*0.30,
+    rule25:gross*0.25,
+    threeX:gross/3,
+    rentPctGross:gross>0?rent/gross*100:0,
+    residual:take-rent-util-debts,
+    upfront:rent+rent*depMonths+fees
+  };
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+  var g=+document.getElementById("gross").value,t=+document.getElementById("take").value,
+  r=+document.getElementById("rent").value,u=+document.getElementById("util").value||0,
+  d=+document.getElementById("debts").value||0,dep=+document.getElementById("dep").value||0,
+  f=+document.getElementById("fees").value||0,out=document.getElementById("out");
+  if(!(g>0)||!(t>0)||!(r>0)){out.innerHTML="Enter gross income, take-home income and rent above $0.";return;}
+  var p=rentPlan(g,t,r,u,d,dep,f);
+  var verdict=p.rentPctGross<=30?"Within the 30% guideline.":(p.rentPctGross<=40?"Above the 30% guideline - check the residual income carefully.":"Well above the 30% guideline - high risk of budget strain.");
+  out.innerHTML="<div class='big'>"+verdict+"</div><table>"+
+  "<tr><td>30% of gross income (common guideline)</td><td>"+fmt(p.rule30)+"</td></tr>"+
+  "<tr><td>25% of gross income (more conservative)</td><td>"+fmt(p.rule25)+"</td></tr>"+
+  "<tr><td>Landlord 3x rule maximum rent (gross / 3)</td><td>"+fmt(p.threeX)+"</td></tr>"+
+  "<tr><td>Your rent as % of gross income</td><td>"+p.rentPctGross.toFixed(1)+"%</td></tr>"+
+  "<tr><td>Residual take-home after rent, utilities, debts</td><td>"+fmt(p.residual)+"</td></tr>"+
+  "<tr><td>Upfront move-in cash (first month + deposit + fees)</td><td>"+fmt(p.upfront)+"</td></tr></table>"+
+  "<p>Residual income is what remains for food, transport, savings and everything else. A rent can pass a landlord 3x check and still strain a real budget.</p>";
+}
+document.querySelectorAll("input").forEach(function(el){el.addEventListener("input",calc);});calc();
+</script>
+<h2 class="sec">The 30% rule, the 3x rule, and your real budget</h2>
+<p>Two different tests decide whether rent is affordable, and they often disagree. Landlords commonly require gross monthly income of at least three times the rent - the 3x rule - which allows rent up to about 33% of gross income. Housing researchers use a stricter line: the U.S. Department of Housing and Urban Development (HUD) has long described households paying more than 30% of income for housing as cost-burdened. Neither test looks at your taxes, debts or utility bills. That is why this calculator shows all three views: 30% guideline, landlord 3x maximum, and residual income - the take-home money actually left after rent, utilities and debt payments.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter gross monthly income (before tax, the figure landlords ask for), take-home monthly income, the rent you are considering, expected utilities and renter insurance, and monthly debt payments such as car loans, student loans and minimum card payments. Add the security deposit in months of rent and any application, admin or moving fees you have been quoted - these are your numbers, because deposits and fees vary by state, city and landlord. The result shows a comfortable rent range, whether you pass a typical 3x check, residual income, and total upfront move-in cash.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">30% guideline rent = gross monthly income x 0.30
+Conservative rent = gross monthly income x 0.25
+Landlord 3x maximum = gross monthly income / 3
+Residual income = take-home - rent - utilities - debt payments
+Upfront cash = first month rent + deposit + fees</div>
+<p>For roommates, run the numbers on combined income only if everyone is on the lease and incomes are stable; also run your own share alone to see your risk if a roommate leaves.</p>
+<h2 class="sec">Worked example</h2>
+<p>Gross income $6,000 a month, take-home $4,700, rent $1,800, utilities and insurance $150, debt payments $400, deposit one month, fees $75. The 30% guideline is exactly $1,800, the conservative 25% level is $1,500, and a landlord 3x check allows up to $2,000 - so this rent passes screening and sits right on the guideline. Residual income is $4,700 - $1,800 - $150 - $400 = <strong>$2,350</strong> for food, transport, savings and everything else. Upfront move-in cash is $1,800 + $1,800 + $75 = <strong>$3,675</strong>, before furniture or utility deposits. If residual income felt tight, the honest fix is lower rent or lower debts, not a more optimistic percentage.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using gross income for your own budget.</strong> Landlords screen on gross; groceries are paid from take-home. <strong>Forgetting utilities and insurance.</strong> Rent is not total housing cost, especially where heating or cooling is expensive. <strong>Ignoring upfront cash.</strong> First month, deposit and fees can exceed two months of rent; some states cap deposits, so check your state rules. <strong>Assuming the 3x maximum is comfortable.</strong> Passing screening is not the same as affording rent with debts. <strong>Not checking rent increase terms.</strong> Ask how increases and renewal work before signing, and keep an emergency fund for moves.</p>
+<h2 class="sec">Limits</h2>
+<p>Estimates only, not housing or financial advice. Income rules, deposit caps, fees and tenant protections vary by state and city; check official state or city housing sources and read the lease. This tool does not judge any specific landlord or property.</p>
+<p>Sources: U.S. Department of Housing and Urban Development cost-burden definition (hud.gov); Consumer Financial Protection Bureau renter resources (consumerfinance.gov).</p>
+<p>Related tools: <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/rent-increase-checker.html">Rent Increase Checker</a>, <a href="/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="/p/emergency-fund-calculator.html">Emergency Fund Calculator</a>.</p>
+<h3 class="sec">Checking a specific apartment</h3><p>Before applying, ask for the full monthly cost in writing: rent, parking, pet rent, trash, water, amenity fees and required insurance can add a surprising amount to the advertised price. Ask which utilities you pay, typical seasonal ranges if they will share them, deposit amount, application fees, lease length, renewal increase history and early-termination terms. Then rerun this calculator with those real figures instead of the listing headline. Visit at different times if possible, check water pressure, heating, windows, locks and phone signal, and photograph the unit condition at move-in to protect your deposit. A slightly cheaper place with a long expensive commute may cost more overall, so include transport changes in your residual income thinking before you sign.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>What is the 30% rule for rent?</strong><br>A long-used guideline, reflected in HUD cost-burden definitions, that housing above 30% of income strains a budget. It is a guide, not a law or a guarantee of comfort.</p><p><strong>What is the landlord 3x income rule?</strong><br>Many landlords require gross monthly income at least three times the rent, so maximum rent is gross income divided by three. Screening rules vary by landlord and local law.</p><p><strong>Should utilities count toward affordability?</strong><br>Yes. Total housing cost includes utilities and renter insurance. This calculator subtracts them in residual income.</p><p><strong>How much upfront cash do I need to move in?</strong><br>Typically first month rent plus security deposit plus fees. Enter your quoted deposit and fees; the example totals $3,675 on $1,800 rent.</p><p><strong>Is this housing advice?</strong><br>No. It is an educational estimate. Check state and city tenant rules and read your lease carefully.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check your own statements and agreements for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rent Affordability Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 30% rule for rent?", "acceptedAnswer": {"@type": "Answer", "text": "A long-used guideline, reflected in HUD cost-burden definitions, that housing above 30% of income strains a budget. It is a guide, not a law or a guarantee of comfort."}}, {"@type": "Question", "name": "What is the landlord 3x income rule?", "acceptedAnswer": {"@type": "Answer", "text": "Many landlords require gross monthly income at least three times the rent, so maximum rent is gross income divided by three. Screening rules vary by landlord and local law."}}, {"@type": "Question", "name": "Should utilities count toward affordability?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Total housing cost includes utilities and renter insurance. This calculator subtracts them in residual income."}}, {"@type": "Question", "name": "How much upfront cash do I need to move in?", "acceptedAnswer": {"@type": "Answer", "text": "Typically first month rent plus security deposit plus fees. Enter your quoted deposit and fees; the example totals $3,675 on $1,800 rent."}}, {"@type": "Question", "name": "Is this housing advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate. Check state and city tenant rules and read your lease carefully."}}]}</script>

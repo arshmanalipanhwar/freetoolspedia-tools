@@ -1,0 +1,87 @@
+<!-- Suggested title: Debt Snowball vs Avalanche Calculator | FreeToolsPedia -->
+<!-- Search description: Free debt snowball vs avalanche calculator: compare payoff order, time and interest for up to 5 debts with extra payments. No sign-up. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}textarea.out{width:100%;min-height:180px;padding:10px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;font-size:13px}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>Smallest balance first, or highest APR first?</strong> Enter up to five debts and your extra monthly payment to compare snowball and avalanche payoff order, total interest and debt-free date side by side.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers and files are not uploaded.</div>
+<div class="card"><h2>Debt Snowball vs Avalanche Calculator</h2><div class="controls"><div><label for="n0">Debt 1 name</label><input id="n0" type="text" value="Store card"></div>
+<div><label for="b0">Balance ($)</label><input id="b0" type="number" min="0" step="0.01" value="800"></div>
+<div><label for="a0">APR (%)</label><input id="a0" type="number" min="0" step="0.01" value="12"></div>
+<div><label for="m0">Minimum / monthly payment ($)</label><input id="m0" type="number" min="0" step="0.01" value="25"></div><div><label for="n1">Debt 2 name</label><input id="n1" type="text" value="Credit card"></div>
+<div><label for="b1">Balance ($)</label><input id="b1" type="number" min="0" step="0.01" value="3500"></div>
+<div><label for="a1">APR (%)</label><input id="a1" type="number" min="0" step="0.01" value="26"></div>
+<div><label for="m1">Minimum / monthly payment ($)</label><input id="m1" type="number" min="0" step="0.01" value="70"></div><div><label for="n2">Debt 3 name</label><input id="n2" type="text" value="Personal loan"></div>
+<div><label for="b2">Balance ($)</label><input id="b2" type="number" min="0" step="0.01" value="6000"></div>
+<div><label for="a2">APR (%)</label><input id="a2" type="number" min="0" step="0.01" value="11"></div>
+<div><label for="m2">Minimum / monthly payment ($)</label><input id="m2" type="number" min="0" step="0.01" value="130"></div><div><label for="n3">Debt 4 name</label><input id="n3" type="text" value=""></div>
+<div><label for="b3">Balance ($)</label><input id="b3" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="a3">APR (%)</label><input id="a3" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="m3">Minimum / monthly payment ($)</label><input id="m3" type="number" min="0" step="0.01" value="0"></div><div><label for="n4">Debt 5 name</label><input id="n4" type="text" value=""></div>
+<div><label for="b4">Balance ($)</label><input id="b4" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="a4">APR (%)</label><input id="a4" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="m4">Minimum / monthly payment ($)</label><input id="m4" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="extra">Extra payment each month ($)</label><input id="extra" type="number" min="0" step="1" value="200"></div>
+</div><div class="result" id="out"></div><p class="note">Leave unused debt rows at $0 balance. Minimums are paid on every debt first; extra money attacks one target debt at a time.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows both methods.</div></noscript>
+<script>
+//PURE START
+function simDebts(input,extra,method){
+  var ds=input.map(function(d){return{name:d.name,bal:d.bal,apr:d.apr,min:d.min};});
+  var interest=0,months=0,order=[];
+  while(ds.some(function(d){return d.bal>0.005;})&&months<600){
+    ds.forEach(function(d){if(d.bal>0){var i=d.bal*d.apr/100/12;interest+=i;d.bal+=i;}});
+    var budget=extra+ds.reduce(function(s,d){return s+(d.bal>0?d.min:0);},0);
+    ds.forEach(function(d){if(d.bal>0){var p=Math.min(d.bal,d.min);d.bal-=p;budget-=p;
+      if(d.bal<=0.005&&order.indexOf(d.name)<0)order.push(d.name+" (month "+(months+1)+")");}});
+    var alive=ds.filter(function(d){return d.bal>0.005;});
+    if(alive.length&&budget>0){
+      var t=method==="snow"?alive.reduce(function(x,y){return y.bal<x.bal?y:x;}):alive.reduce(function(x,y){return y.apr>x.apr?y:x;});
+      var p2=Math.min(t.bal,budget);t.bal-=p2;
+      if(t.bal<=0.005&&order.indexOf(t.name+" (month "+(months+1)+")")<0&&!order.some(function(o){return o.indexOf(t.name+" (")===0;}))order.push(t.name+" (month "+(months+1)+")");
+    }
+    months++;
+  }
+  return{months:months,interest:interest,order:order};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+  var debts=[];
+  for(var i=0;i<5;i++){var b=+document.getElementById("b"+i).value;
+    if(b>0)debts.push({name:document.getElementById("n"+i).value||("Debt "+(i+1)),bal:b,apr:+document.getElementById("a"+i).value||0,min:+document.getElementById("m"+i).value||0});}
+  var ex=+document.getElementById("extra").value||0,out=document.getElementById("out");
+  if(!debts.length){out.innerHTML="Enter at least one debt with a balance above $0.";return;}
+  var s=simDebts(debts,ex,"snow"),a=simDebts(debts,ex,"aval");
+  out.innerHTML="<table><tr><td><strong>Snowball</strong> (smallest balance first)</td><td>"+s.months+" months, "+fmt(s.interest)+" interest</td></tr>"+
+  "<tr><td>Payoff order</td><td>"+s.order.join(" then ")+"</td></tr>"+
+  "<tr><td><strong>Avalanche</strong> (highest APR first)</td><td>"+a.months+" months, "+fmt(a.interest)+" interest</td></tr>"+
+  "<tr><td>Payoff order</td><td>"+a.order.join(" then ")+"</td></tr>"+
+  "<tr><td>Avalanche saves vs snowball</td><td>"+fmt(Math.max(0,s.interest-a.interest))+" and "+Math.max(0,s.months-a.months)+" months</td></tr></table>"+
+  "<p>Avalanche is usually cheapest. Snowball clears a first debt sooner, which helps some people keep going. The best method is the one you will actually finish.</p>";
+}
+document.querySelectorAll("input").forEach(function(el){el.addEventListener("input",calc);});calc();
+</script>
+<h2 class="sec">Snowball or avalanche: what is the difference?</h2>
+<p>Both methods pay the minimum on every debt, then throw every extra dollar at one target debt. When that debt is gone, its whole payment rolls into the next target, so your attack payment grows like a snowball. The only difference is the order. <strong>Debt snowball</strong> targets the smallest balance first, whatever its APR, so you close an account quickly and get a visible win. <strong>Debt avalanche</strong> targets the highest APR first, which mathematically minimizes interest because expensive debt shrinks fastest. Consumer finance educators, including the Consumer Financial Protection Bureau, describe both approaches; neither is magic, and both beat spreading extra money thinly across every balance.</p>
+<h2 class="sec">How to use it</h2>
+<p>List up to five debts with balance, APR and the minimum or fixed monthly payment from each statement. For credit cards, use the current minimum as an approximation, knowing it will shrink as the balance falls. Add the extra amount you can pay every month beyond all minimums. The calculator runs both orders month by month and reports total time, total interest, payoff order with the month each debt closes, and how much avalanche saves over snowball in your case.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Each month, for each debt: interest = balance x APR / 12
+Pay every minimum first. Extra + freed payments go to the target:
+  Snowball target = smallest remaining balance
+  Avalanche target = highest APR
+Repeat until all balances reach $0 (maximum 600 months)</div>
+<p>The model assumes fixed APRs, no new charges, no fees, and that freed minimum payments stay in the plan instead of being spent. Credit card minimums in real life decline with balance, so real timelines differ somewhat; rerun the numbers every few months with fresh balances.</p>
+<h2 class="sec">Worked example</h2>
+<p>Store card $800 at 12% APR (minimum $25), credit card $3,500 at 26% (minimum $70), personal loan $6,000 at 11% (payment $130), plus $200 extra monthly. <strong>Snowball</strong> clears the store card in month 4, the credit card in month 20, and finishes in <strong>35 months</strong> with about <strong>$2,258</strong> interest. <strong>Avalanche</strong> attacks the 26% card first, clears it in month 16, then the store card in month 19, finishing in <strong>34 months</strong> with about <strong>$2,012</strong> interest - roughly $245 and one month saved. Snowball still wins the first closed account by more than a year, which is exactly its behavioral appeal.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Spending freed payments.</strong> The rollover is the engine; if a cleared debt payment disappears into spending, both methods stall. <strong>Ignoring a promotional APR expiry.</strong> A 0% balance that jumps to a high APR should move up the avalanche order before the promotion ends. <strong>Forgetting irregular debts.</strong> Medical bills, tax payment plans and buy-now-pay-later balances belong in the list if they charge interest or fees. <strong>Choosing by ideology.</strong> If avalanche savings are small in your numbers and quick wins keep you motivated, snowball is a rational choice. If the savings are large, consider avalanche or a hybrid: clear one tiny balance first, then switch to APR order.</p>
+<h2 class="sec">Limits</h2>
+<p>Estimates only. The tool does not model variable APRs, penalty rates, deferred interest, settlement, bankruptcy, or credit-score effects. If minimums themselves are unaffordable, talk to a nonprofit credit counselor (NFCC member agencies) or a qualified professional before paying any for-profit debt-relief company.</p>
+<p>Sources: Consumer Financial Protection Bureau debt payoff guidance (consumerfinance.gov); Federal Trade Commission advice on debt relief services (ftc.gov).</p>
+<p>Related tools: <a href="/p/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/paycheck-calculator.html">Paycheck Calculator</a>.</p>
+<h3 class="sec">Planning notes before you start</h3><p>List every debt in one place with its due date, and set autopay minimums so no account is ever late while you focus extra money on the target. Keep a small starter emergency cushion if you can, because one car repair charged back to a card can undo months of progress and motivation. Recheck APRs whenever a statement changes, a promotion expires, or a balance transfer offer arrives, and rerun both methods with fresh balances every few months. Celebrate each closed account briefly and cheaply, then roll its full payment forward the very next month. If total minimums already exceed what your income supports, that is a different problem from payoff order: seek nonprofit credit counseling promptly rather than choosing between snowball and avalanche.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>Is snowball or avalanche better?</strong><br>Avalanche usually costs less interest because it attacks the highest APR first. Snowball closes a first account sooner, which helps some people stay motivated. Compare both totals with your own debts above.</p><p><strong>How much extra payment do I need?</strong><br>Any consistent extra amount works. The example uses $200. Even $50 extra shortens payoff; increase it when a debt closes by rolling that payment forward.</p><p><strong>Do I still pay minimums on other debts?</strong><br>Yes. Both methods pay every minimum first to avoid late fees and credit damage, then direct extra money to one target debt.</p><p><strong>What about 0% promotional APRs?</strong><br>Enter the current APR, but rerun the comparison with the go-to APR before the promotion ends. A balance about to become expensive should move up the priority order.</p><p><strong>Is this financial advice?</strong><br>No. It is an educational estimate assuming fixed APRs and no new charges or fees.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check your own statements and agreements for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Debt Snowball vs Avalanche Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is snowball or avalanche better?", "acceptedAnswer": {"@type": "Answer", "text": "Avalanche usually costs less interest because it attacks the highest APR first. Snowball closes a first account sooner, which helps some people stay motivated. Compare both totals with your own debts above."}}, {"@type": "Question", "name": "How much extra payment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Any consistent extra amount works. The example uses $200. Even $50 extra shortens payoff; increase it when a debt closes by rolling that payment forward."}}, {"@type": "Question", "name": "Do I still pay minimums on other debts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both methods pay every minimum first to avoid late fees and credit damage, then direct extra money to one target debt."}}, {"@type": "Question", "name": "What about 0% promotional APRs?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the current APR, but rerun the comparison with the go-to APR before the promotion ends. A balance about to become expensive should move up the priority order."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate assuming fixed APRs and no new charges or fees."}}]}</script>

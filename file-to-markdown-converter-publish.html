@@ -1,0 +1,122 @@
+<!-- Suggested title: File to Markdown Converter for ChatGPT | FreeToolsPedia -->
+<!-- Search description: Free file to Markdown converter for ChatGPT: txt, csv, json and html to clean Markdown, no upload, with token estimate. No sign-up. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}textarea.out{width:100%;min-height:180px;padding:10px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;font-size:13px}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>Turn files into clean Markdown for ChatGPT and other AI tools - without uploading them.</strong> Convert txt, csv, json and html locally in your browser, check the rough token count, then copy or download the .md file.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers and files are not uploaded.</div>
+<div class="card"><h2>File to Markdown Converter</h2><div class="controls">
+<div><label for="file">Choose a file (.txt, .md, .csv, .json, .html)</label><input id="file" type="file" accept=".txt,.md,.markdown,.csv,.json,.html,.htm,text/plain,text/csv,application/json,text/html"></div>
+<div><label for="paste">Or paste text / CSV / JSON / HTML here</label><textarea id="paste" rows="6" placeholder="Paste content, then it converts automatically"></textarea></div>
+</div>
+<div class="result" id="out">Choose a file or paste content to convert.</div>
+<label for="md"><strong>Markdown output</strong></label>
+<textarea class="out" id="md" readonly></textarea>
+<button class="act" id="copyBtn" type="button">Copy Markdown</button>
+<button class="act" id="dlBtn" type="button">Download .md</button>
+<p class="note">PDF and Word (.docx) files are NOT supported in this version - use our PDF to Word tool for PDFs, then paste the text here. Files are read locally with FileReader; nothing is uploaded.</p></div>
+<noscript><div class="warn">This converter needs JavaScript. Conversion happens entirely in your browser.</div></noscript>
+<script>
+//PURE START
+function csvToMd(text){
+  var rows=text.trim().split(/\r?\n/).map(function(line){
+    var cells=[],cur="",q=false;
+    for(var i=0;i<line.length;i++){var c=line[i];
+      if(q){if(c=='"'){if(line[i+1]=='"'){cur+='"';i++;}else q=false;}else cur+=c;}
+      else if(c=='"')q=true;else if(c==","){cells.push(cur);cur="";}else cur+=c;}
+    cells.push(cur);return cells.map(function(x){return x.trim().replace(/\|/g,"\\|");});
+  }).filter(function(r){return r.length>1||r[0]!=="";});
+  if(!rows.length)return "";
+  var head=rows[0],out="| "+head.join(" | ")+" |\n| "+head.map(function(){return "---";}).join(" | ")+" |\n";
+  for(var r=1;r<rows.length;r++){var row=rows[r].slice();while(row.length<head.length)row.push("");out+="| "+row.slice(0,head.length).join(" | ")+" |\n";}
+  return out.trim();
+}
+function jsonToMd(text){
+  var obj=JSON.parse(text);
+  return "```json\n"+JSON.stringify(obj,null,2)+"\n```";
+}
+function cleanText(text){return text.replace(/\r\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();}
+function estimateTokens(text){return Math.ceil(text.length/4);}
+//PURE END
+function htmlToMd(html){
+  var doc=new DOMParser().parseFromString(html,"text/html");
+  doc.querySelectorAll("script,style,nav,header,footer").forEach(function(el){el.remove();});
+  var out=[];
+  doc.body.querySelectorAll("h1,h2,h3,h4,p,li,pre,blockquote").forEach(function(el){
+    var t=el.textContent.trim().replace(/\s+/g," ");if(!t)return;
+    var tag=el.tagName.toLowerCase();
+    if(tag==="h1")out.push("# "+t);else if(tag==="h2")out.push("## "+t);
+    else if(tag==="h3")out.push("### "+t);else if(tag==="h4")out.push("#### "+t);
+    else if(tag==="li")out.push("- "+t);else if(tag==="pre")out.push("```\n"+el.textContent.trim()+"\n```");
+    else if(tag==="blockquote")out.push("> "+t);else out.push(t);
+  });
+  return out.join("\n\n");
+}
+function convert(name,text){
+  var ext=(name.split(".").pop()||"").toLowerCase(),md="",kind="";
+  try{
+    if(ext==="csv"){md=csvToMd(text);kind="CSV table";}
+    else if(ext==="json"){md=jsonToMd(text);kind="JSON code block";}
+    else if(ext==="html"||ext==="htm"){md=htmlToMd(text);kind="HTML headings, paragraphs and lists";}
+    else{md=cleanText(text);kind="plain text";}
+  }catch(e){return{error:"Could not convert: "+e.message+" Check the file is valid "+ext.toUpperCase()+"."};}
+  if(!md)return{error:"No readable content found in that file."};
+  return{md:md,kind:kind};
+}
+function show(name,text){
+  var out=document.getElementById("out"),box=document.getElementById("md");
+  var r=convert(name,text);
+  if(r.error){out.innerHTML="<strong>"+r.error+"</strong>";box.value="";return;}
+  box.value=r.md;
+  var words=r.md.split(/\s+/).filter(Boolean).length;
+  out.innerHTML="<strong>Converted ("+r.kind+")</strong><table><tr><td>Words</td><td>"+words.toLocaleString()+"</td></tr>"+
+  "<tr><td>Characters</td><td>"+r.md.length.toLocaleString()+"</td></tr>"+
+  "<tr><td>Estimated tokens (rough, chars/4)</td><td>about "+estimateTokens(r.md).toLocaleString()+"</td></tr></table>"+
+  "<p>Token count is a rough estimate only; each AI model tokenizes differently. Review the output before pasting it anywhere - remove personal information first.</p>";
+}
+document.getElementById("file").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  if(f.size>5*1024*1024){document.getElementById("out").innerHTML="<strong>File is over 5 MB.</strong> Split it into smaller parts first.";return;}
+  var reader=new FileReader();
+  reader.onload=function(){show(f.name,String(reader.result));};
+  reader.onerror=function(){document.getElementById("out").innerHTML="<strong>Could not read that file.</strong>";};
+  reader.readAsText(f);
+});
+document.getElementById("paste").addEventListener("input",function(e){
+  var t=e.target.value.trim();if(!t)return;
+  var name=t.charAt(0)==="{"||t.charAt(0)==="["?"pasted.json":(t.indexOf("<")===0?"pasted.html":(t.indexOf(",")>0&&t.indexOf("\n")>0?"pasted.csv":"pasted.txt"));
+  show(name,t);
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var box=document.getElementById("md");box.select();
+  if(navigator.clipboard)navigator.clipboard.writeText(box.value);else document.execCommand("copy");
+});
+document.getElementById("dlBtn").addEventListener("click",function(){
+  var blob=new Blob([document.getElementById("md").value],{type:"text/markdown"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="converted.md";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+</script>
+<h2 class="sec">Why convert files to Markdown for ChatGPT and other AI tools?</h2>
+<p>AI chat tools read Markdown structure well: headings mark sections, tables keep rows and columns aligned, and code fences keep data intact. Pasting a raw CSV or a web page full of navigation menus wastes tokens and confuses the model about what matters. Converting first gives you clean, structured text you can review, trim and redact before it leaves your device. That review step matters: once text is pasted into any online service, you no longer control copies of it, so remove names, account numbers and other personal information first.</p>
+<h2 class="sec">What this converter supports - honestly</h2>
+<p>Supported in this version: <strong>.txt</strong> and <strong>.md</strong> (cleaned plain text), <strong>.csv</strong> (converted to a Markdown table, quoted cells handled), <strong>.json</strong> (validated and pretty-printed in a code block; invalid JSON shows an error), and <strong>.html</strong> (headings, paragraphs, lists, quotes and code extracted; scripts, styles and page navigation removed). You can also paste content directly. <strong>Not supported:</strong> PDF, Word .docx, Excel, images and scanned documents. We would rather say that plainly than fake a conversion. For PDFs, use our PDF to Word converter first, then paste the extracted text here.</p>
+<h2 class="sec">How to use it</h2>
+<p>Choose a file up to 5 MB, or paste content into the box. Conversion runs immediately in your browser using the FileReader API - the file is read on your device and is not uploaded to FreeToolsPedia. Check the output, note the word count and rough token estimate, then copy the Markdown or download it as a .md file. If the estimate is far above your AI tool context limit, split the document by section and send the relevant parts.</p>
+<h2 class="sec">Method and token estimate</h2>
+<div class="formula">CSV: first row = table header, each later row = table row, pipes escaped
+JSON: parse and re-print with 2-space indent inside a json code fence
+HTML: h1-h4 to # headings, li to - bullets, p to paragraphs, nav/script/style dropped
+Token estimate = characters / 4 (rough English average, not exact)</div>
+<p>Tokenizers differ by model and language; code, numbers and non-English text often use more tokens per character. Treat the estimate as a size guide, not a bill.</p>
+<h2 class="sec">Worked example</h2>
+<p>A CSV file with header <em>name,role,city</em> and two data rows becomes a three-column Markdown table with a header separator row, ready to paste. A JSON settings file becomes a fenced code block with consistent indentation, and if a comma is missing the converter reports the parse error instead of silently mangling your data. An HTML article page becomes headings and paragraphs without menus or scripts.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Pasting first, redacting never.</strong> Review output for personal or confidential details before sending it to any AI service. <strong>Sending the whole file when one section matters.</strong> Smaller, relevant context usually gets better answers and costs fewer tokens. <strong>Trusting the token estimate exactly.</strong> It is a rough guide. <strong>Expecting PDF support.</strong> This version does not read PDFs; convert or extract text first. <strong>Huge files.</strong> Over 5 MB is refused so your browser tab does not freeze; split large exports.</p>
+<h2 class="sec">Privacy</h2>
+<p>Conversion is client-side JavaScript on this page. No file content is sent to our server by this tool. What you then paste into ChatGPT or another service is governed by that service policy, so check it before sharing sensitive material.</p>
+<p>Related tools: <a href="/p/pdf-to-word-converter.html">PDF to Word Converter</a>, <a href="/p/word-counter.html">Word Counter</a>, <a href="/p/citation-generator.html">Citation Generator</a>.</p>
+<h3 class="sec">Getting better AI answers from converted files</h3><p>After converting, add one short line at the top explaining what the document is and what you want, for example asking for a summary, a table of action items, or answers based only on the text below. Keep headings intact, because they help the model cite sections and avoid mixing unrelated parts. For spreadsheets, check that the first row really is the header and remove empty columns before converting, since blank columns add noise tokens. For long documents, send the table of contents or relevant section first and ask which parts matter, instead of pasting everything. Always spot-check names, numbers and dates in the AI answer against your original file, because conversion preserves text but the model can still misread it.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>Does this convert PDF to Markdown?</strong><br>No. This version supports txt, md, csv, json and html files only. For PDFs, extract text with our PDF to Word tool first, then paste the text here.</p><p><strong>Is my file uploaded?</strong><br>No. The file is read locally in your browser with FileReader and converted on your device. Nothing is uploaded by this tool.</p><p><strong>How accurate is the token estimate?</strong><br>It is a rough characters-divided-by-4 estimate for English text. Each AI model tokenizes differently, so use it only as a size guide.</p><p><strong>What happens with invalid JSON?</strong><br>The converter reports a parse error and produces no output, so you can fix the JSON instead of sending broken data to an AI tool.</p><p><strong>What is the file size limit?</strong><br>5 MB. Larger files are refused to keep your browser responsive; split big exports into sections.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check your own statements and agreements for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "File to Markdown Converter", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this convert PDF to Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "No. This version supports txt, md, csv, json and html files only. For PDFs, extract text with our PDF to Word tool first, then paste the text here."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read locally in your browser with FileReader and converted on your device. Nothing is uploaded by this tool."}}, {"@type": "Question", "name": "How accurate is the token estimate?", "acceptedAnswer": {"@type": "Answer", "text": "It is a rough characters-divided-by-4 estimate for English text. Each AI model tokenizes differently, so use it only as a size guide."}}, {"@type": "Question", "name": "What happens with invalid JSON?", "acceptedAnswer": {"@type": "Answer", "text": "The converter reports a parse error and produces no output, so you can fix the JSON instead of sending broken data to an AI tool."}}, {"@type": "Question", "name": "What is the file size limit?", "acceptedAnswer": {"@type": "Answer", "text": "5 MB. Larger files are refused to keep your browser responsive; split big exports into sections."}}]}</script>

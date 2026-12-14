@@ -1,0 +1,84 @@
+<!-- Suggested title: Budget by Paycheck Calculator - Biweekly Bills | FreeToolsPedia -->
+<!-- Search description: Free budget by paycheck calculator: assign biweekly bills, find your per-paycheck set-aside and plan 3-paycheck months. No sign-up. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}textarea.out{width:100%;min-height:180px;padding:10px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;font-size:13px}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>Monthly bills, biweekly paychecks - make them match.</strong> Enter take-home pay and your bills with due dates to find how much to set aside from each paycheck, and plan your two 3-paycheck months.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers and files are not uploaded.</div>
+<div class="card"><h2>Budget by Paycheck Calculator</h2><div class="controls">
+<div><label for="pay">Take-home pay per paycheck ($)</label><input id="pay" type="number" min="0" step="0.01" value="2600"></div>
+<div><label for="freq">Pay frequency</label><select id="freq"><option value="52">Weekly (52 paychecks)</option><option value="26" selected>Every 2 weeks (26 paychecks)</option><option value="24">Twice a month (24 paychecks)</option><option value="12">Monthly (12 paychecks)</option></select></div>
+<div><label for="bills">Monthly bills - one per line: name, amount, due day</label><textarea id="bills" rows="6">Rent, 1500, 1
+Phone, 80, 10
+Utilities, 180, 15
+Car payment, 350, 20
+Insurance, 140, 25</textarea></div>
+<div><label for="needs">Optional 50/30/20 check - monthly needs ($)</label><input id="needs" type="number" min="0" step="1" value="0"></div>
+<div><label for="wants">Monthly wants ($)</label><input id="wants" type="number" min="0" step="1" value="0"></div>
+<div><label for="save">Monthly savings and extra debt payment ($)</label><input id="save" type="number" min="0" step="1" value="0"></div>
+</div><div class="result" id="out"></div><p class="note">Use take-home (after-tax) pay, not gross salary. Due day is the day of the month each bill is due.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method.</div></noscript>
+<script>
+//PURE START
+function parseBills(text){
+  return text.split(/\n/).map(function(line){
+    var p=line.split(",");if(p.length<2)return null;
+    var amt=parseFloat(p[1]),day=parseInt(p[2],10);
+    if(!(amt>0))return null;
+    return{name:p[0].trim()||"Bill",amount:amt,day:(day>=1&&day<=31)?day:1};
+  }).filter(Boolean);
+}
+function budgetPlan(pay,perYear,bills){
+  var monthlyBills=bills.reduce(function(s,b){return s+b.amount;},0);
+  var monthlyIncome=pay*perYear/12;
+  var setAside=monthlyBills*12/perYear;
+  var firstHalf=bills.filter(function(b){return b.day<=15;}).reduce(function(s,b){return s+b.amount;},0);
+  return{monthlyBills:monthlyBills,monthlyIncome:monthlyIncome,setAside:setAside,
+    leftover:pay-setAside,firstHalf:firstHalf,secondHalf:monthlyBills-firstHalf};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+  var pay=+document.getElementById("pay").value,perYear=+document.getElementById("freq").value,
+  bills=parseBills(document.getElementById("bills").value),out=document.getElementById("out");
+  if(!(pay>0)){out.innerHTML="Enter take-home pay above $0.";return;}
+  var r=budgetPlan(pay,perYear,bills);
+  var html="<div class='big'>Set aside "+fmt(r.setAside)+" from each paycheck for bills</div><table>"+
+  "<tr><td>Monthly take-home income (average)</td><td>"+fmt(r.monthlyIncome)+"</td></tr>"+
+  "<tr><td>Total monthly bills listed</td><td>"+fmt(r.monthlyBills)+"</td></tr>"+
+  "<tr><td>Bills due days 1-15</td><td>"+fmt(r.firstHalf)+"</td></tr>"+
+  "<tr><td>Bills due days 16-31</td><td>"+fmt(r.secondHalf)+"</td></tr>"+
+  "<tr><td>Leftover per paycheck after bill set-aside</td><td>"+fmt(r.leftover)+"</td></tr></table>";
+  if(perYear===26)html+="<p><strong>3-paycheck months:</strong> paid every 2 weeks means two months a year have three paychecks. If your budget works on two, the third paycheck is a planned bonus for savings or extra debt payment - decide its job before it arrives.</p>";
+  if(r.leftover<0)html+="<p><strong>Warning:</strong> listed bills exceed this paycheck set-aside plan. Bills are larger than average income - review amounts or due dates.</p>";
+  var needs=+document.getElementById("needs").value||0,wants=+document.getElementById("wants").value||0,save=+document.getElementById("save").value||0;
+  if(needs+wants+save>0){
+    function pct(x){return Math.round(x/r.monthlyIncome*100)+"%";}
+    html+="<p><strong>50/30/20 check:</strong> needs "+pct(needs)+" (guide 50%), wants "+pct(wants)+" (guide 30%), savings/debt "+pct(save)+" (guide 20%). It is a rough guide, not a rule - high-rent cities often push needs above 50%.</p>";
+  }
+  out.innerHTML=html;
+}
+document.querySelectorAll("input,select,textarea").forEach(function(el){el.addEventListener("input",calc);});calc();
+</script>
+<h2 class="sec">Why budget by paycheck instead of by month?</h2>
+<p>Most bills are monthly, but many American workers are paid every two weeks. A monthly budget hides the real problem: rent due on the 1st does not care that your second paycheck lands on the 18th. Budgeting by paycheck assigns every bill to money that has actually arrived. You set aside a fixed slice of each paycheck for bills, so a large bill never depends on one lucky payday. The Consumer Financial Protection Bureau budgeting worksheets use the same idea: match income timing to bill timing, not just totals.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter take-home pay per paycheck - the amount that hits your account, after tax and deductions - and your pay frequency. List monthly bills one per line as name, amount, due day. The calculator totals your bills, splits them into first-half and second-half of the month, and tells you exactly how much of each paycheck to set aside so bills are covered smoothly. Optionally enter monthly needs, wants and savings for a 50/30/20 check.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Monthly income (average) = paycheck x paychecks per year / 12
+Bill set-aside per paycheck = total monthly bills x 12 / paychecks per year
+Leftover per paycheck = paycheck - set-aside
+Biweekly pay = 26 paychecks, so two months each year have 3 paychecks</div>
+<p>The set-aside method spreads monthly bills evenly across paychecks. In a three-paycheck month you still set aside the same slice, which quietly builds a cushion; or you can give the third paycheck a specific job such as emergency savings or extra debt payment.</p>
+<h2 class="sec">Worked example</h2>
+<p>Take-home pay $2,600 every two weeks. Bills: rent $1,500 due day 1, phone $80 day 10, utilities $180 day 15, car payment $350 day 20, insurance $140 day 25. Total bills $2,250 a month; $1,760 falls in the first half and $490 in the second, which is why the first paycheck of the month feels crushed. Average monthly income is $2,600 x 26 / 12 = about $5,633. Set aside $2,250 x 12 / 26 = about <strong>$1,038.46 from every paycheck</strong>, leaving about <strong>$1,561.54</strong> per paycheck for groceries, transport, savings and everything else. The two three-paycheck months then become planned progress instead of surprise spending.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Budgeting gross pay.</strong> Only take-home pay can pay bills. <strong>Forgetting irregular bills.</strong> Annual insurance, car registration, holidays and school costs should be divided by 12 and added as a monthly line. <strong>Treating 50/30/20 as a law.</strong> It is a starting guide; housing costs alone exceed 50% needs for many households, and the useful move is tracking your real percentages over time. <strong>Spending the third paycheck by default.</strong> Decide its job in advance. <strong>Due-date pileup.</strong> If most bills land in one half of the month, many companies let you move due dates; asking costs nothing.</p>
+<h2 class="sec">Limits</h2>
+<p>Estimates based on the bills you list. Variable income, overtime, tips and seasonal work need a conservative paycheck figure - budget on a low typical paycheck and treat extra as savings or debt payment. This is educational information, not personal financial advice.</p>
+<p>Sources: Consumer Financial Protection Bureau budgeting tools and worksheets (consumerfinance.gov).</p>
+<p>Related tools: <a href="/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a>, <a href="/p/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>, <a href="/p/emergency-fund-calculator.html">Emergency Fund Calculator</a>.</p>
+<h3 class="sec">Making the paycheck budget stick</h3><p>Open a separate bills account or sub-account if your bank offers one free, and move the set-aside amount there on payday before spending begins. Money that looks available gets spent; money already assigned to rent does not. Review the plan after the first full month: compare listed bills with actual statements, add anything forgotten, and adjust due days if a company changed them. If income varies, base the set-aside on a low typical paycheck and sweep extra income to savings or debt when it arrives. Revisit the 50/30/20 check quarterly rather than weekly, because percentages move slowly and the trend matters more than any single month. The goal is boring reliability: every bill covered, every payday, without mental arithmetic.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>How many paychecks a year if paid every two weeks?</strong><br>26 paychecks. That means two months a year contain three paychecks, which a paycheck budget can plan for savings or extra debt payment.</p><p><strong>Should I use gross or take-home pay?</strong><br>Take-home pay, the amount deposited after taxes and deductions. Gross pay overstates what you can spend.</p><p><strong>What is the 50/30/20 rule?</strong><br>A rough guide: about 50% of take-home income for needs, 30% for wants, 20% for savings and extra debt payment. Real percentages vary, especially with high rent.</p><p><strong>How do I handle annual or irregular bills?</strong><br>Divide the yearly cost by 12 and add it as a monthly bill line, then set that money aside each paycheck so it is ready when due.</p><p><strong>Is this financial advice?</strong><br>No. It is an educational budgeting estimate based on the income and bills you enter.</p></div>
+<p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check your own statements and agreements for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Budget by Paycheck Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many paychecks a year if paid every two weeks?", "acceptedAnswer": {"@type": "Answer", "text": "26 paychecks. That means two months a year contain three paychecks, which a paycheck budget can plan for savings or extra debt payment."}}, {"@type": "Question", "name": "Should I use gross or take-home pay?", "acceptedAnswer": {"@type": "Answer", "text": "Take-home pay, the amount deposited after taxes and deductions. Gross pay overstates what you can spend."}}, {"@type": "Question", "name": "What is the 50/30/20 rule?", "acceptedAnswer": {"@type": "Answer", "text": "A rough guide: about 50% of take-home income for needs, 30% for wants, 20% for savings and extra debt payment. Real percentages vary, especially with high rent."}}, {"@type": "Question", "name": "How do I handle annual or irregular bills?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the yearly cost by 12 and add it as a monthly bill line, then set that money aside each paycheck so it is ready when due."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational budgeting estimate based on the income and bills you enter."}}]}</script>
