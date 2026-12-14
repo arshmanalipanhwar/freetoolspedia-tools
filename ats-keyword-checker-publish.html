@@ -1,0 +1,216 @@
+<!-- Suggested title: ATS Resume Keyword Checker - Match % | FreeToolsPedia -->
+<!-- Search description: Free ATS resume keyword checker: paste resume and job description to see match %, missing keywords and ATS-safe plain text. No sign-up, no upload. -->
+<!-- Slug: ats-keyword-checker | Homepage card data-cat: everyday -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls textarea{min-height:220px;resize:vertical}.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:26px;font-weight:800}.bar{background:#dce5dc;border-radius:99px;height:14px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#14532d}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c;background:#fff}.result th,.result td{padding:6px 8px;border-bottom:1px solid #cfe3d2;text-align:left;font-size:14px}.result th{background:#14532d;color:#fff}.result td.n,.result th.n{text-align:center;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}textarea.out{width:100%;min-height:200px;padding:10px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;font-size:13px}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.ghost{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.controls textarea{min-height:170px}.result th,.result td{padding:5px 5px;font-size:13px}}</style>
+<p class="sub"><strong>Does your resume speak the same language as the job post?</strong> Paste your resume text and the job description to see a keyword match percentage, which keywords are missing, where each one appears, and a clean plain-text copy that applicant tracking systems (ATS) can read easily.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your resume and the job description are not uploaded, so your name, email and work history stay on your device.</div>
+<div class="card"><h2>ATS Resume Keyword Checker</h2>
+<div class="controls">
+<div><label for="resume">Your resume (paste text)</label><textarea id="resume" placeholder="Paste your full resume text here. From a PDF or Word file, select all text, copy, and paste it here."></textarea></div>
+<div><label for="jd">Job description (paste text)</label><textarea id="jd" placeholder="Paste the full job description here, including requirements and responsibilities."></textarea></div>
+</div>
+<button class="act" id="check" type="button">Check keyword match</button>
+<button class="ghost" id="sample" type="button">Try a sample</button>
+<button class="ghost" id="clear" type="button">Clear</button>
+<span class="note" id="status" aria-live="polite"></span>
+<div class="result" id="out" aria-live="polite">Your match percentage, matched keywords and missing keywords will appear here.</div>
+<h3 class="sec">Plain-text ATS-safe copy of your resume</h3>
+<p class="note">Generated from the resume box above: fancy bullets, smart quotes, tabs and extra blank lines are cleaned so the text pastes cleanly into application forms. Check names, dates and phone numbers before you use it.</p>
+<textarea class="out" id="plain" readonly placeholder="Run the check, or paste a resume above, and the clean plain-text copy appears here."></textarea>
+<button class="act" id="copyPlain" type="button">Copy plain text</button>
+<button class="ghost" id="copyMissing" type="button">Copy missing keywords</button>
+<button class="ghost" id="download" type="button">Download .txt</button>
+</div>
+<noscript><div class="warn">This checker needs JavaScript. The worked example below shows the method, and you can still compare your resume against a job post by hand.</div></noscript>
+<script>
+//PURE START
+var STOP = {};
+("a,about,above,after,again,against,all,am,an,and,any,are,as,at,be,because,been,before,being,below,between,both,but,by,can,could,did,do,does,doing,down,during,each,few,for,from,further,had,has,have,having,he,her,here,hers,herself,him,himself,his,how,i,if,in,into,is,it,its,itself,just,me,more,most,my,myself,no,nor,not,now,of,off,on,once,only,or,other,our,ours,out,over,own,same,she,should,so,some,such,than,that,the,their,theirs,them,themselves,then,there,these,they,this,those,through,to,too,under,until,up,very,was,we,were,what,when,where,which,while,who,whom,why,will,with,would,you,your,yours,yourself,yourselves,also,per,via,within,across,including,include,includes,required,requirements,responsibilities,responsibility,qualifications,qualification,preferred,plus,minimum,least,years,year,experience,experienced,work,working,works,team,teams,role,job,position,candidate,candidates,ability,able,skill,skills,strong,excellent,good,great,proven,knowledge,understanding,looking,seeking,join,help,helps,supporting,day,daily,opportunity,company,business,environment,related,relevant,similar,field,degree,bachelor,bachelors,master,masters,equivalent,full,time,part,remote,hybrid,onsite,benefits,salary,apply,application,please,send,resume,cover,letter,needed,wanted,ideal,successful,equal,employer,diverse,diversity,inclusive,us,usa,may,must,shall,one,two,three,first,second,new,high,level,levels,ensure,ensures,drive,drives,deliver,delivers,use,using,used,uses,make,making,build,building,create,creating,develop,developing,manage,managing,lead,leading,provide,providing,maintain,maintaining,perform,performing,assist,assisting,collaborate,collaborating,communicate,communicating,fast,paced,multiple,various,others,well,etc,hiring,answer,answering,will").split(",").forEach(function(w){STOP[w]=1;});
+function normTerm(t){
+  if(/[+#.]/.test(t)) return t;
+  if(t.length>4 && /ies$/.test(t)) return t.slice(0,-3)+"y";
+  if(t.length>3 && /s$/.test(t) && !/ss$/.test(t) && !/us$/.test(t) && !/is$/.test(t)) return t.slice(0,-1);
+  return t;
+}
+function tokenize(text){
+  var low = String(text||"").toLowerCase().replace(/&/g," and ");
+  var m = low.match(/\.?[a-z][a-z0-9]*(?:\.[a-z0-9]+)*(?:\+\+|#)?/g) || [];
+  return m.map(function(t){ return normTerm(t.replace(/^\./,"")); });
+}
+function isMeaningful(t){
+  return t.length>=2 && !STOP[t];
+}
+function segmentTokens(text){
+  return String(text||"").split(/[,;:!?()\[\]{}|\/\n\r\u2022]+|\.\s|\.$/).map(tokenize);
+}
+function countMap(tokens){
+  var c={}; tokens.forEach(function(t){ c[t]=(c[t]||0)+1; }); return c;
+}
+function analyze(resumeText, jdText){
+  var rTok = tokenize(resumeText), jTok = tokenize(jdText);
+  var rCount = countMap(rTok);
+  var jdTerms = {}, order = [];
+  jTok.forEach(function(t){
+    if(!isMeaningful(t)) return;
+    if(!jdTerms[t]){ jdTerms[t]=0; order.push(t); }
+    jdTerms[t]++;
+  });
+  var terms = order.map(function(t){
+    return {term:t, jd:jdTerms[t], resume:rCount[t]||0, matched:(rCount[t]||0)>0};
+  });
+  var matched = terms.filter(function(x){return x.matched;});
+  var missing = terms.filter(function(x){return !x.matched;});
+  function rank(a,b){ return b.jd-a.jd || (a.term<b.term?-1:1); }
+  matched.sort(rank); missing.sort(rank);
+  var pct = terms.length ? Math.round(1000*matched.length/terms.length)/10 : 0;
+  var phraseCount={}, phraseOrder=[];
+  segmentTokens(jdText).forEach(function(seg){
+    for(var i=0;i+1<seg.length;i++){
+      if(isMeaningful(seg[i]) && isMeaningful(seg[i+1])){
+        var p=seg[i]+" "+seg[i+1];
+        if(!phraseCount[p]){phraseCount[p]=0;phraseOrder.push(p);}
+        phraseCount[p]++;
+      }
+    }
+  });
+  var resumePhrases={};
+  segmentTokens(resumeText).forEach(function(seg){
+    for(var j=0;j+1<seg.length;j++){
+      var q=seg[j]+" "+seg[j+1];
+      resumePhrases[q]=(resumePhrases[q]||0)+1;
+    }
+  });
+  var phrases = phraseOrder.map(function(p){
+    return {phrase:p, jd:phraseCount[p], resume:resumePhrases[p]||0, matched:(resumePhrases[p]||0)>0};
+  }).sort(function(a,b){ return b.jd-a.jd || (a.phrase<b.phrase?-1:1); }).slice(0,20);
+  return {totalTerms:terms.length, matchedCount:matched.length, missingCount:missing.length,
+    pct:pct, matched:matched, missing:missing, phrases:phrases,
+    resumeWords:rTok.length, jdWords:jTok.length};
+}
+function plainTextResume(text){
+  var s = String(text||"");
+  if(s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  s = s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"')
+       .replace(/[\u2013\u2014]/g,"-").replace(/\u2026/g,"...")
+       .replace(/[\u2022\u00b7\u25aa\u25cf]/g,"-").replace(/\u00a0/g," ")
+       .replace(/\t/g,"  ").replace(/\r\n?/g,"\n");
+  s = s.replace(/[^\x09\x0a\x20-\x7e]/g,"");
+  var lines = s.split("\n").map(function(line){
+    return line.replace(/^\s*[-*]\s+/,"- ").replace(/[ ]{3,}/g,"  ").replace(/\s+$/,"");
+  });
+  var out=[], blank=false;
+  lines.forEach(function(line){
+    if(line.trim()===""){ if(!blank && out.length) out.push(""); blank=true; }
+    else { out.push(line); blank=false; }
+  });
+  while(out.length && out[out.length-1]==="") out.pop();
+  return out.join("\n");
+}
+//PURE END
+var lastMissing=[];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function rows(list,label){
+  if(!list.length) return "<p>No "+label+" keywords.</p>";
+  var shown=list.slice(0,60), h="<table><tr><th>Keyword</th><th class='n'>In job post</th><th class='n'>In resume</th></tr>";
+  shown.forEach(function(x){h+="<tr><td>"+esc(x.term)+"</td><td class='n'>"+x.jd+"</td><td class='n'>"+x.resume+"</td></tr>";});
+  h+="</table>";
+  if(list.length>shown.length) h+="<p class='note'>Showing first 60 of "+list.length+", ranked by how often each appears in the job post. Copy missing keywords copies the full list.</p>";
+  return h;
+}
+function run(){
+  var resume=document.getElementById("resume").value, jd=document.getElementById("jd").value;
+  var out=document.getElementById("out"), status=document.getElementById("status");
+  document.getElementById("plain").value=resume.trim()?plainTextResume(resume):"";
+  lastMissing=[];
+  if(resume.trim().length<50||jd.trim().length<50){
+    out.innerHTML="<strong>Paste more text first.</strong> Add at least a short resume (50+ characters) and the job description (50+ characters), or press Try a sample.";
+    return;
+  }
+  if(resume.length>60000||jd.length>60000){
+    out.innerHTML="<strong>That text is very long.</strong> Paste only the resume itself and the job description itself (under 60,000 characters each), not a whole web page.";
+    return;
+  }
+  var r=analyze(resume,jd);
+  if(r.totalTerms<5){
+    out.innerHTML="<strong>Too few keywords found in the job description.</strong> Paste the full posting, including the requirements and skills sections, not just the job title.";
+    return;
+  }
+  lastMissing=r.missing.map(function(x){return x.term;});
+  var phraseRows="<table><tr><th>Two-word phrase</th><th class='n'>In job post</th><th class='n'>In resume</th><th>Status</th></tr>";
+  r.phrases.forEach(function(x){
+    phraseRows+="<tr><td>"+esc(x.phrase)+"</td><td class='n'>"+x.jd+"</td><td class='n'>"+x.resume+"</td><td>"+(x.matched?"Found":"Missing")+"</td></tr>";
+  });
+  phraseRows+="</table>";
+  out.innerHTML="<div class='big'>Keyword match: "+r.pct+"%</div>"+
+  "<div class='bar'><i style='width:"+r.pct+"%'></i></div>"+
+  "Your resume contains <strong>"+r.matchedCount+" of "+r.totalTerms+"</strong> meaningful keywords from the job description ("+r.missingCount+" missing). This is a keyword overlap count, <strong>not an ATS score</strong> - no tool outside the employer can know their real score."+
+  "<h3 class='sec'>Missing keywords, ranked</h3><p class='note'>Ranked by how often each appears in the job post. Add a missing keyword only if you truly have that skill or experience, in a sentence that proves it.</p>"+rows(r.missing,"missing")+
+  "<h3 class='sec'>Matched keywords</h3>"+rows(r.matched,"matched")+
+  "<h3 class='sec'>Key two-word phrases</h3><p class='note'>Phrases are checked separately and are not counted in the percentage, so nothing is double counted.</p>"+phraseRows;
+  status.textContent="Check complete.";
+}
+function copyText(text,label){
+  var status=document.getElementById("status");
+  function done(){status.textContent=label+" copied.";}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){status.textContent="Copy failed - select the text and copy it manually.";}
+    document.body.removeChild(ta);
+  }
+  if(!text){status.textContent="Nothing to copy yet - run the check first.";return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+  else fallback();
+}
+document.getElementById("check").addEventListener("click",run);
+document.getElementById("clear").addEventListener("click",function(){
+  document.getElementById("resume").value="";document.getElementById("jd").value="";
+  document.getElementById("plain").value="";lastMissing=[];
+  document.getElementById("out").innerHTML="Your match percentage, matched keywords and missing keywords will appear here.";
+  document.getElementById("status").textContent="";
+});
+document.getElementById("sample").addEventListener("click",function(){
+  document.getElementById("resume").value=["Jane Doe","Customer Support Specialist - Austin, TX","jane.doe@example.com | 512-555-0142","SKILLS","\u2022 Zendesk, live chat, email support, Excel","EXPERIENCE","Support Specialist, BrightDesk (2022-Present)","\u2022 Answered customer tickets in Zendesk","\u2022 Built weekly Excel reports for team leads","\u2022 Trained new support staff"].join("\n");
+  document.getElementById("jd").value="Customer Support Specialist\nWe are hiring a customer support specialist with experience in Zendesk, live chat, phone support, and Salesforce. You will create Excel reporting and customer satisfaction surveys for customer tickets. Strong written communication skills required.";
+  run();
+});
+document.getElementById("copyPlain").addEventListener("click",function(){copyText(document.getElementById("plain").value,"Plain text");});
+document.getElementById("copyMissing").addEventListener("click",function(){copyText(lastMissing.join(", "),"Missing keywords");});
+document.getElementById("download").addEventListener("click",function(){
+  var text=document.getElementById("plain").value;
+  if(!text){document.getElementById("status").textContent="Nothing to download yet - paste a resume and run the check.";return;}
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));
+  a.download="resume-plain-text.txt";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+document.getElementById("resume").addEventListener("input",function(){
+  var v=this.value;
+  document.getElementById("plain").value=v.trim()?plainTextResume(v):"";
+});
+</script>
+<h2 class="sec">What this checker does, and what it does not</h2>
+<p>Employers use applicant tracking systems to store applications and search them by job titles, tools and skills. If a posting asks for Zendesk and your resume only says "help desk software," a keyword search may never surface you. This tool compares the actual words in both texts so you can spot those gaps first. It cannot tell you whether you will be hired or ranked first, and the percentage is not an ATS score: every employer configures their system differently. Treat it as a spell-check for job language, not a verdict.</p>
+<h2 class="sec">How to use it</h2>
+<p>Copy all the text from your resume file into the first box, the full job description into the second, and press Check keyword match. Read the missing list first: it is ranked by how often each keyword appears in the posting, so repeated words usually matter most. For each one ask: is this true of me? If yes, work it into a bullet point with evidence; if no, leave it out. Repeat for every job, because each posting has its own language.</p>
+<h2 class="sec">Method: how the percentage is counted</h2>
+<div class="formula">1. Split both texts into words (lowercase; C++, C# and Node.js stay whole)
+2. Remove stopwords and posting filler (the, and, experience, required, team...)
+3. Meaningful keywords = distinct remaining words in the job description
+4. Match % = keywords found at least once in the resume / all keywords x 100
+5. Two-word phrases are checked separately, never double counted</div>
+<p>Simple plurals count as the same word ("surveys" matches "survey"), but other forms and synonyms do not: "reporting" does not match "reports," and "help desk" will not count for "Zendesk." That strictness is deliberate, because recruiters search for exact tool and skill names. Table counts show how often each keyword appears in the post and in your resume.</p>
+<h2 class="sec">Worked example</h2>
+<p>Press Try a sample to load this example. After stopwords and filler are removed, the sample job post contains <strong>15 meaningful keywords</strong>. Jane Doe's resume contains 8 - customer, support, specialist, ticket, chat, excel, live and zendesk - so the match is 8 / 15 = <strong>53.3%</strong>. The 7 missing keywords are communication, phone, reporting, salesforce, satisfaction, survey and written; phrases "customer support" and "live chat" are found, "phone support" is missing. Jane wrote "Excel reports," so "reporting" counts as missing: if true, "Built weekly Excel reporting" closes that gap honestly. Salesforce is different - if she has never used it, she must not add it.</p>
+<h2 class="sec">Fixing missing keywords honestly</h2>
+<p><strong>Never stuff keywords.</strong> Hidden repeated words, white text, or tools you cannot use may fool a counter, but a recruiter will see it and an interview will expose it. Add each keyword once or twice inside a sentence that proves it: not just "Salesforce," but "Updated 40 customer records a week in Salesforce." Mirror the posting's exact spelling for tools and titles when they truthfully describe you, put key skills near the top, and use standard headings such as Skills, Experience and Education.</p>
+<h2 class="sec">Plain text and ATS-safe formatting</h2>
+<p>Some portals ask you to paste your resume into a box, where fancy formatting can garble. The plain-text copy replaces decorative bullets with hyphens, smart quotes with straight quotes, and tabs and extra blank lines with clean spacing. In your file resume, use one column, standard fonts, and no important text inside images or text boxes. Save as PDF unless Word is requested, named like Jane-Doe-Resume.pdf.</p>
+<h2 class="sec">Limits of this tool</h2>
+<p>This is a word-overlap counter, not a simulation of any employer's system. It does not understand synonyms or abbreviations (SEO versus search engine optimization), and cannot judge seniority, dates or writing quality. A short job post gives a misleading percentage, and copying a posting word for word reads badly to people. Use the missing list as editing prompts, keep every claim true, and have a person read the final resume.</p>
+<p>Sources: CareerOneStop resume guidance (careeronestop.org, U.S. Department of Labor); O*NET OnLine occupational skills and technology descriptions (onetonline.org, U.S. Department of Labor). No source can guarantee an interview or an ATS result.</p>
+<p>Related tools: <a href="/p/word-counter.html">Word Counter</a>, <a href="/p/pdf-to-word-converter.html">PDF to Word Converter</a>, <a href="/p/compress-pdf.html">Compress PDF</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>Is the match percentage my ATS score?</strong><br>No. It is a simple count of how many meaningful keywords from the job description appear in your resume. Each employer configures their system differently, so no outside tool can know or guarantee your real ATS score.</p><p><strong>What match percentage should I aim for?</strong><br>There is no universal target. Focus on the missing list instead: cover the repeated, job-specific keywords that are true of you, and do not chase 100 percent by adding skills you do not have.</p><p><strong>Should I add every missing keyword to my resume?</strong><br>Only keywords that truthfully describe your skills and experience, written into sentences that prove them. Adding tools you have never used, or repeating words to stuff the count, can fail you at interview.</p><p><strong>Why does a word I used still show as missing?</strong><br>The checker merges simple plurals but not other word forms or synonyms. Reporting does not match reports, and help desk does not match Zendesk. Mirror the posting's exact wording when it is accurate for you.</p><p><strong>Is my resume uploaded anywhere?</strong><br>No. The comparison and the plain-text cleanup run entirely in your browser. Nothing you paste is sent to a server, which matters because resumes contain personal contact details.</p></div>
+<p class="note">Last updated: December 14, 2026. Keyword overlap is an editing aid only, not an ATS score and not a guarantee of an interview.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ATS Resume Keyword Checker", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the match percentage my ATS score?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a simple count of how many meaningful keywords from the job description appear in your resume. Each employer configures their system differently, so no outside tool can know or guarantee your real ATS score."}}, {"@type": "Question", "name": "What match percentage should I aim for?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal target. Focus on the missing list instead: cover the repeated, job-specific keywords that are true of you, and do not chase 100 percent by adding skills you do not have."}}, {"@type": "Question", "name": "Should I add every missing keyword to my resume?", "acceptedAnswer": {"@type": "Answer", "text": "Only keywords that truthfully describe your skills and experience, written into sentences that prove them. Adding tools you have never used, or repeating words to stuff the count, can fail you at interview."}}, {"@type": "Question", "name": "Why does a word I used still show as missing?", "acceptedAnswer": {"@type": "Answer", "text": "The checker merges simple plurals but not other word forms or synonyms. Reporting does not match reports, and help desk does not match Zendesk. Mirror the posting's exact wording when it is accurate for you."}}, {"@type": "Question", "name": "Is my resume uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The comparison and the plain-text cleanup run entirely in your browser. Nothing you paste is sent to a server, which matters because resumes contain personal contact details."}}]}</script>
