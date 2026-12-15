@@ -1,0 +1,172 @@
+<!-- Suggested title: Employee Cost Calculator - True Cost to Hire | FreeToolsPedia -->
+<!-- Search description: Employee cost calculator: salary plus payroll taxes, benefits and overhead, true cost per worked hour, employee vs contractor crossover. -->
+<!-- Slug: employee-cost-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): salary $65,000; Social Security $4,030.00; Medicare $942.50; FUTA $42.00; SUTA $189.00; workers comp $650.00; health $7,200; other benefits $1,200; retirement $1,950; overhead $2,400; training $500; total $84,103.50/yr = 1.29x salary; worked hours 1,920; $43.80/worked hour; contractor $45/hr crossover 1,869 hrs/yr. Use exact input values in this file. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>A $65,000 salary does not cost $65,000.</strong> This employee cost calculator adds the employer share of Social Security and Medicare, federal and state unemployment tax, workers compensation, health insurance, retirement match and everyday overhead, then shows the true cost per year, the cost multiple over salary, and the cost for each hour actually worked after paid time off. It also finds the point where hiring an employee becomes cheaper than paying a contractor by the hour.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your payroll numbers are not uploaded.</div>
+<div class="card"><h2>True Employee Cost Calculator</h2>
+<h3>Pay and time</h3>
+<div class="controls">
+<div><label for="salary">Annual salary / taxable wages ($)</label><input id="salary" type="number" min="0" step="500" value="65000"></div>
+<div><label for="year">Social Security wage-base year</label><select id="year"><option value="2026" selected>2026 - wage base $184,500</option><option value="2027">2027 - wage base $192,300</option></select></div>
+<div><label for="hours">Scheduled hours per week</label><input id="hours" type="number" min="0" step="0.5" value="40"></div>
+<div><label for="days">Scheduled workdays per week</label><input id="days" type="number" min="0" step="0.5" value="5"></div>
+<div><label for="pto">Paid days off per year (PTO + holidays)</label><input id="pto" type="number" min="0" step="1" value="20"></div>
+<div><label for="match">Employer retirement match (% of salary)</label><input id="match" type="number" min="0" step="0.25" value="3"></div>
+</div>
+<h3>Benefits and overhead you pay</h3>
+<div class="controls">
+<div><label for="health">Employer health insurance ($ per month)</label><input id="health" type="number" min="0" step="10" value="600"></div>
+<div><label for="other">Other benefits: dental, vision, life ($ per month)</label><input id="other" type="number" min="0" step="10" value="100"></div>
+<div><label for="overhead">Equipment, software and workspace ($ per month)</label><input id="overhead" type="number" min="0" step="10" value="200"></div>
+<div><label for="training">Training, recruiting and other costs ($ per year)</label><input id="training" type="number" min="0" step="50" value="500"></div>
+</div>
+<h3>State and insurance rates (from your own notices)</h3>
+<div class="controls">
+<div><label for="sutaRate">State unemployment (SUTA) rate (%)</label><input id="sutaRate" type="number" min="0" step="0.1" value="2.7"></div>
+<div><label for="sutaBase">SUTA wage base in your state ($)</label><input id="sutaBase" type="number" min="0" step="100" value="7000"></div>
+<div><label for="workers">Workers compensation (% of salary)</label><input id="workers" type="number" min="0" step="0.1" value="1"></div>
+<div><label for="futaExtra">Extra FUTA credit-reduction rate (%, usually 0)</label><input id="futaExtra" type="number" min="0" step="0.1" value="0"></div>
+</div>
+<h3>Employee vs contractor</h3>
+<div class="controls">
+<div><label for="contractorRate">Contractor rate ($ per hour)</label><input id="contractorRate" type="number" min="0" step="1" value="45"></div>
+<div><label for="contractorHours">Contractor hours you would need per year</label><input id="contractorHours" type="number" min="0" step="10" value="1920"></div>
+</div>
+<div id="out"></div>
+<p class="note">Federal rates are built in: Social Security 6.2% up to the wage base for the year selected, Medicare 1.45% with no cap, and FUTA at a net 0.6% on the first $7,000 ($42 per employee per year) after the usual state credit. SUTA and workers compensation vary by state, employer and job type, so enter your own rate and wage base from your state notice and insurance policy. Paid time off is not added as extra money, because salary already pays for those days; instead it reduces worked hours, which raises the cost per worked hour.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: a $65,000 salary costs $84,103.50 a year in total, or $43.80 per worked hour.</div></noscript>
+<script>
+//PURE START
+function employeeCost(o){
+  var wageBase=(o.year===2027?192300:184500);
+  var social=Math.min(o.salary,wageBase)*0.062;
+  var medicare=o.salary*0.0145;
+  var futa=Math.min(o.salary,7000)*(0.006+o.futaExtra/100);
+  var suta=Math.min(o.salary,o.sutaBase)*o.sutaRate/100;
+  var workers=o.salary*o.workers/100;
+  var health=o.health*12;
+  var other=o.other*12;
+  var retirement=o.salary*o.match/100;
+  var overhead=o.overhead*12;
+  var training=o.training;
+  var payrollTaxes=social+medicare+futa+suta+workers;
+  var benefits=health+other+retirement;
+  var overheadTotal=overhead+training;
+  var extra=payrollTaxes+benefits+overheadTotal;
+  var total=o.salary+extra;
+  var scheduledHours=52*o.hours;
+  var workedHours=scheduledHours-o.pto*(o.hours/o.days);
+  var crossover=total/o.contractorRate;
+  var contractorCost=o.contractorRate*o.contractorHours;
+  return{wageBase:wageBase,social:social,medicare:medicare,futa:futa,suta:suta,
+    workers:workers,health:health,other:other,retirement:retirement,
+    overhead:overhead,training:training,payrollTaxes:payrollTaxes,
+    benefits:benefits,overheadTotal:overheadTotal,extra:extra,total:total,
+    multiplier:total/o.salary,extraPct:extra/o.salary*100,
+    scheduledHours:scheduledHours,workedHours:workedHours,
+    perWorkedHour:total/workedHours,perPaidHour:total/scheduledHours,
+    perMonth:total/12,crossover:crossover,contractorCost:contractorCost,
+    contractorDiff:contractorCost-total,
+    cheaper:(Math.abs(contractorCost-total)<0.005?"tie":(contractorCost>total?"employee":"contractor"))};
+}
+function validEmployee(o){
+  return o.salary>0&&o.salary<=10000000&&(o.year===2026||o.year===2027)&&
+    o.hours>0&&o.hours<=80&&o.days>0&&o.days<=7&&o.pto>=0&&o.pto<o.days*52&&
+    o.match>=0&&o.match<=50&&o.health>=0&&o.health<=10000&&
+    o.other>=0&&o.other<=10000&&o.overhead>=0&&o.overhead<=100000&&
+    o.training>=0&&o.training<=1000000&&o.sutaRate>=0&&o.sutaRate<=20&&
+    o.sutaBase>=0&&o.sutaBase<=1000000&&o.workers>=0&&o.workers<=50&&
+    o.futaExtra>=0&&o.futaExtra<=5.4&&o.contractorRate>0&&o.contractorRate<=10000&&
+    o.contractorHours>=0&&o.contractorHours<=10000;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function num(n){return Math.round(n).toLocaleString("en-US");}
+function calc(){
+  function v(id){return +document.getElementById(id).value;}
+  var o={salary:v("salary"),year:v("year"),hours:v("hours"),days:v("days"),pto:v("pto"),
+    match:v("match"),health:v("health"),other:v("other"),overhead:v("overhead"),
+    training:v("training"),sutaRate:v("sutaRate"),sutaBase:v("sutaBase"),
+    workers:v("workers"),futaExtra:v("futaExtra"),contractorRate:v("contractorRate"),
+    contractorHours:v("contractorHours")};
+  var out=document.getElementById("out");
+  if(!validEmployee(o)){
+    out.innerHTML="<div class='warn'>Check the inputs: salary and contractor rate above $0, scheduled hours and workdays above 0, paid days off less than a full year of workdays, and no negative numbers. The extra FUTA credit-reduction rate cannot exceed 5.4%.</div>";return;
+  }
+  var r=employeeCost(o);
+  function row(label,val){
+    return "<tr><td>"+label+"</td><td>"+fmt(val)+"</td><td>"+(val/o.salary*100).toFixed(2)+"%</td></tr>";
+  }
+  var verdict;
+  if(r.cheaper==="tie"){
+    verdict="At "+num(o.contractorHours)+" contractor hours the two options cost about the same on these inputs.";
+  }else if(r.cheaper==="employee"){
+    verdict="At "+num(o.contractorHours)+" hours a year, the contractor would cost "+fmt(r.contractorCost)+", so the employee is <strong>"+fmt(r.contractorDiff)+" cheaper per year</strong> on these inputs.";
+  }else{
+    verdict="At "+num(o.contractorHours)+" hours a year, the contractor would cost "+fmt(r.contractorCost)+", so the contractor is <strong>"+fmt(-r.contractorDiff)+" cheaper per year</strong> on these inputs.";
+  }
+  var capNote=o.salary>r.wageBase?"<p>Your salary is above the "+o.year+" Social Security wage base of "+fmt0(r.wageBase)+", so Social Security tax stops at "+fmt(r.social)+". Medicare has no cap and keeps applying to the full salary.</p>":"";
+  out.innerHTML="<div class='result'><div class='big'>True cost: "+fmt(r.total)+" per year - "+r.multiplier.toFixed(2)+"x salary</div>"+
+  "<p>That is <strong>"+fmt(r.perWorkedHour)+" per worked hour</strong> ("+num(r.workedHours)+" worked hours after "+num(o.pto)+" paid days off), "+fmt(r.perPaidHour)+" per scheduled paid hour, and "+fmt(r.perMonth)+" per month. Costs on top of salary add "+fmt(r.extra)+", or "+r.extraPct.toFixed(1)+"% extra.</p>"+capNote+
+  "<div class='tblwrap'><table class='sched'><tr><th>Annual cost breakdown</th><th>Amount</th><th>% of salary</th></tr>"+
+  row("Salary / taxable wages",o.salary)+
+  row("Social Security 6.2% (wage base "+fmt0(r.wageBase)+")",r.social)+
+  row("Medicare 1.45% (no cap)",r.medicare)+
+  row("FUTA net "+(0.6+o.futaExtra).toFixed(1)+"% on first $7,000",r.futa)+
+  row("SUTA "+o.sutaRate+"% on first "+fmt0(o.sutaBase),r.suta)+
+  row("Workers compensation "+o.workers+"%",r.workers)+
+  row("Health insurance (employer share)",r.health)+
+  row("Other benefits (dental, vision, life)",r.other)+
+  row("Retirement match "+o.match+"%",r.retirement)+
+  row("Equipment, software and workspace",r.overhead)+
+  row("Training, recruiting and other",r.training)+
+  "<tr><td><strong>Total true employee cost</strong></td><td class='best'>"+fmt(r.total)+"</td><td class='best'>"+(r.multiplier*100).toFixed(1)+"%</td></tr>"+
+  "</table></div>"+
+  "<p>Subtotals: payroll taxes and insurance "+fmt(r.payrollTaxes)+"; benefits "+fmt(r.benefits)+"; overhead and training "+fmt(r.overheadTotal)+".</p>"+
+  "<p><strong>Employee vs contractor:</strong> at "+fmt(o.contractorRate)+" per hour, the crossover is <strong>"+num(r.crossover)+" contractor hours per year</strong>. Need more hours than that and the employee costs less; need fewer and the contractor costs less, before quality, availability and management time. "+verdict+"</p></div>";
+}
+["salary","year","hours","days","pto","match","health","other","overhead","training",
+ "sutaRate","sutaBase","workers","futaExtra","contractorRate","contractorHours"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">Why salary understates the cost of a hire</h2>
+<p>Every paycheck carries costs the employee never sees: the employer share of Social Security and Medicare, federal unemployment tax (FUTA), state unemployment tax (SUTA) and workers compensation insurance. Then come benefits - health insurance is usually the largest - plus a retirement match, laptop, software, workspace, training and recruiting. Budgets built on salary alone miss all of this, which is how an affordable-looking hire strains cash flow months later. The honest planning number is total cost divided by hours actually worked, because paid holidays and PTO are paid hours that produce no work.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter the salary you plan to offer, including regular bonus or overtime if it is taxable wages. Pick the wage-base year and set hours, workdays and paid days off. Enter only the employer share of health and other benefits. Copy SUTA rate and wage base from your state notice and workers compensation from your policy for that job class. Add overhead monthly and training yearly, then a contractor rate and the hours you would really buy.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Social Security = 6.2% x salary, capped at the wage base
+  (2026: $184,500; 2027: $192,300)
+Medicare = 1.45% x salary (no cap)
+FUTA = net 0.6% x first $7,000 = $42, plus any
+  credit-reduction rate you enter
+SUTA = your rate x salary up to your state wage base
+Workers comp = your % x salary
+Total cost = salary + payroll taxes + benefits + overhead
+Worked hours = 52 x hours/week - paid days off x hours/day
+Cost per worked hour = total cost / worked hours
+Contractor crossover hours = total cost / contractor rate</div>
+<p>FUTA is 6.0% on the first $7,000, but paying state unemployment tax on time usually earns a credit of up to 5.4%, leaving a net 0.6% ($42). In a credit reduction state the credit is cut; enter the extra rate if yours is affected. The additional 0.9% Medicare tax is employee-only, so it is left out.</p>
+<h2 class="sec">Worked example: the $65,000 hire</h2>
+<p>The pre-filled numbers describe a common small-business hire. Salary is $65,000 for a 40-hour week with 20 paid days off, leaving 1,920 worked hours. Social Security at 6.2% is $4,030.00 and Medicare at 1.45% is $942.50. FUTA adds $42.00, SUTA at an entered 2.7% on the first $7,000 adds $189.00, and workers compensation at an entered 1% adds $650.00, so payroll taxes and insurance total $5,853.50. Benefits are health insurance at $600 a month ($7,200 a year), other benefits at $100 a month ($1,200) and a 3% retirement match ($1,950), totaling $10,350. Equipment, software and workspace at $200 a month ($2,400) plus $500 of training add $2,900 of overhead. Everything together is <strong>$84,103.50 a year, 1.29 times salary</strong> - about 29.4% on top - which is <strong>$43.80 per worked hour</strong>, even though the salary alone looks like $31.25 per scheduled hour.</p>
+<h2 class="sec">Employee vs contractor: find the crossover</h2>
+<p>A contractor invoice is usually the whole cost: no payroll tax, benefits or paid leave, and no pay for unused hours. The fair test is total employee cost divided by the contractor rate. Here $84,103.50 / $45 gives a crossover of about <strong>1,869 hours a year</strong> - roughly 36 hours a week. At 1,920 worked hours a $45 contractor costs $86,400, or $2,296.50 more; at only 1,000 hours the contractor costs $45,000 and wins easily. Control, continuity and worker classification rules also matter - calling someone a contractor does not make them one in law.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Budgeting salary only.</strong> <strong>Counting PTO twice:</strong> salary already covers paid days off, so they reduce worked hours, not add a cost line. <strong>Using the total health premium</strong> instead of the employer share. <strong>Guessing SUTA and workers comp</strong> instead of copying your own notices. <strong>Comparing a contractor rate with salary per hour</strong> instead of total cost per worked hour. <strong>Forgetting the Social Security cap</strong> on high salaries, while Medicare never caps. <strong>Ignoring first-year costs</strong> like recruiting fees and onboarding.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is a planning estimate, not tax, legal or payroll advice. It assumes the salary entered is taxable wages; pre-tax deductions, exempt wages, local payroll taxes, paid family leave programs and multi-state rules can change the result, and some states use a much larger SUTA wage base than $7,000. Workers compensation is simplified to a percent of salary. Rates: Social Security 6.2% with wage bases of $184,500 (2026) and $192,300 (2027) and Medicare 1.45% with no cap, per the U.S. Social Security Administration (SSA); FUTA 6.0% on the first $7,000 with a credit of up to 5.4%, leaving a net 0.6% in most cases, per Internal Revenue Service (IRS) Topic No. 759. The year selector changes only the Social Security wage base.</p>
+<p>Related tools: <a href="/p/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a>, <a href="/p/break-even-calculator.html">Break-Even Calculator</a>, <a href="/p/job-worth-calculator.html">Job Worth Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much does an employee really cost beyond salary?</strong><br>It depends on benefits and state rates, but payroll taxes, insurance, health coverage, retirement match and overhead commonly add a large percentage. In the worked example, a $65,000 salary costs $84,103.50 in total, about 29.4% on top, or 1.29 times salary.</p>
+<p><strong>What payroll taxes does the employer pay?</strong><br>Social Security at 6.2% up to the wage base ($184,500 in 2026 and $192,300 in 2027), Medicare at 1.45% with no cap, FUTA at a net 0.6% on the first $7,000 after the usual state credit, plus state unemployment tax at your own rate and wage base.</p>
+<p><strong>Why is cost per worked hour higher than salary per hour?</strong><br>Because total cost is higher than salary and worked hours are fewer than paid hours. The example salary is $31.25 per scheduled hour, but $84,103.50 spread over 1,920 worked hours after 20 paid days off is $43.80 per worked hour.</p>
+<p><strong>When is an employee cheaper than a contractor?</strong><br>Divide total employee cost by the contractor hourly rate to get crossover hours. At $84,103.50 total cost and a $45 contractor rate, the crossover is about 1,869 hours a year; need more hours than that and the employee costs less on price alone.</p>
+<p><strong>What is a FUTA credit reduction state?</strong><br>It is a state whose unemployment loan balance reduces the credit employers get against FUTA, so the net FUTA rate rises above 0.6% of the first $7,000. Enter the extra credit-reduction rate in the calculator if your state is affected in the year you are planning.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not tax, legal or payroll advice. Sources named above: U.S. Social Security Administration (SSA) and Internal Revenue Service (IRS) Topic No. 759.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "True Employee Cost Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does an employee really cost beyond salary?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on benefits and state rates, but payroll taxes, insurance, health coverage, retirement match and overhead commonly add a large percentage. In the worked example, a $65,000 salary costs $84,103.50 in total, about 29.4% on top, or 1.29 times salary."}}, {"@type": "Question", "name": "What payroll taxes does the employer pay?", "acceptedAnswer": {"@type": "Answer", "text": "Social Security at 6.2% up to the wage base ($184,500 in 2026 and $192,300 in 2027), Medicare at 1.45% with no cap, FUTA at a net 0.6% on the first $7,000 after the usual state credit, plus state unemployment tax at your own rate and wage base."}}, {"@type": "Question", "name": "Why is cost per worked hour higher than salary per hour?", "acceptedAnswer": {"@type": "Answer", "text": "Because total cost is higher than salary and worked hours are fewer than paid hours. The example salary is $31.25 per scheduled hour, but $84,103.50 spread over 1,920 worked hours after 20 paid days off is $43.80 per worked hour."}}, {"@type": "Question", "name": "When is an employee cheaper than a contractor?", "acceptedAnswer": {"@type": "Answer", "text": "Divide total employee cost by the contractor hourly rate to get crossover hours. At $84,103.50 total cost and a $45 contractor rate, the crossover is about 1,869 hours a year; need more hours than that and the employee costs less on price alone."}}, {"@type": "Question", "name": "What is a FUTA credit reduction state?", "acceptedAnswer": {"@type": "Answer", "text": "It is a state whose unemployment loan balance reduces the credit employers get against FUTA, so the net FUTA rate rises above 0.6% of the first $7,000. Enter the extra credit-reduction rate in the calculator if your state is affected in the year you are planning."}}]}</script>

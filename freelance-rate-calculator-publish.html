@@ -1,0 +1,114 @@
+<!-- Suggested title: Freelance Hourly Rate Calculator | FreeToolsPedia -->
+<!-- Search description: Freelance hourly rate that replaces a salary: take-home, expenses, tax, billable hours, benefits value and fixed project price. -->
+<!-- Slug: freelance-rate-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): take-home $60,000 + benefits $0, expenses $6,000, tax 25% -> revenue $6,000 + $60,000/0.75 = $86,000; billable hours 46 x 40 x 60% = 1,104; rate $77.90/hr; day rate (8 hrs) $623.19; wrong formula ($66,000/0.75)/1,104 = $79.71. Benefits example: +$6,000 health +$4,500 retirement -> revenue $100,000, rate $90.58. Project example: 20 hrs + 15% buffer at $77.90 = $1,791.67. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:420px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Your freelance hourly rate has to do the job of a whole salary.</strong> It must cover your take-home pay, your business expenses, the tax on your profit, and the benefits an employer used to pay for - all squeezed into the hours you can actually bill. This calculator works backwards from the salary you want to keep, using the correct formula: tax is charged on profit, so expenses are added after the tax gross-up, not before it. It also turns your hourly rate into a fixed project price with a revision buffer.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your income numbers are not uploaded.</div>
+<div class="card"><h2>Freelance Hourly Rate Calculator</h2>
+<h3>What you want to keep</h3>
+<div class="controls">
+<div><label for="frTake">Desired take-home pay per year ($)</label><input id="frTake" type="number" min="0" step="500" value="60000"></div>
+<div><label for="frExp">Business expenses per year ($)</label><input id="frExp" type="number" min="0" step="100" value="6000"></div>
+<div><label for="frTax">Tax rate on profit (%)</label><input id="frTax" type="number" min="0" max="99" step="0.5" value="25"></div>
+<div><label for="frWeeks">Weeks worked per year</label><input id="frWeeks" type="number" min="1" max="52" step="1" value="46"></div>
+<div><label for="frHours">Working hours per week</label><input id="frHours" type="number" min="1" step="1" value="40"></div>
+<div><label for="frBill">Billable share of your hours (%)</label><input id="frBill" type="number" min="1" max="100" step="1" value="60"></div>
+</div>
+<h3>Benefits an employer would have paid (optional)</h3>
+<div class="controls">
+<div><label for="frHealth">Health insurance you pay yourself ($/year)</label><input id="frHealth" type="number" min="0" step="100" value="0"></div>
+<div><label for="frRetire">Retirement contribution to replace ($/year)</label><input id="frRetire" type="number" min="0" step="100" value="0"></div>
+<div><label for="frLeave">Paid-leave / sick-day fund ($/year)</label><input id="frLeave" type="number" min="0" step="100" value="0"></div>
+</div>
+<p class="note">Leave these at 0 to match a plain salary. Add them to see the rate that truly replaces a job with benefits. Note: weeks worked above already excludes your holidays, so only add a leave fund if you want extra cash set aside on top.</p>
+<h3>Fixed project price</h3>
+<div class="controls">
+<div><label for="frProjHrs">Estimated project hours</label><input id="frProjHrs" type="number" min="0" step="1" value="20"></div>
+<div><label for="frBuffer">Revision / overrun buffer (%)</label><input id="frBuffer" type="number" min="0" step="1" value="15"></div>
+</div>
+<div id="frErr" class="warn" style="display:none"></div>
+<div class="result" id="frOut"></div>
+<div class="tblwrap"><table class="sched" id="frTbl"></table></div>
+<p class="note">The wrong-formula line shows what you would get if expenses were grossed up for tax as well. Tax is charged on profit (revenue minus expenses), so that version overstates the rate you need.</p>
+</div>
+<noscript><div class="warn"><strong>JavaScript is off, so the calculator cannot run.</strong> You can still do the maths by hand: revenue needed = expenses + (take-home pay + benefits) / (1 - tax rate). With the example numbers - take-home $60,000, expenses $6,000, tax 25% - revenue is $6,000 + $60,000 / 0.75 = $86,000 a year. Billable hours are 46 weeks x 40 hours x 60% = 1,104, so the hourly rate is $86,000 / 1,104 = $77.90, and a day rate (8 hours) is $623.19.</div></noscript>
+
+<h2 class="sec">The formula, and the mistake many calculators make</h2>
+<div class="formula">Revenue needed = expenses + (take-home pay + benefits) / (1 - tax rate)
+Billable hours = weeks worked x hours per week x billable share
+Hourly rate = revenue needed / billable hours</div>
+<p>Tax is charged on your profit, which is revenue minus business expenses. That one fact decides where expenses sit in the formula. Your profit has to be big enough that, after tax, it leaves your take-home pay plus benefits - so profit is grossed up by dividing by (1 - tax rate). Expenses are then added on top, dollar for dollar, because every dollar of expense only needs a dollar of revenue to cover it.</p>
+<p>Some freelance rate calculators get this backwards and gross up everything, expenses included: (take-home + expenses) / (1 - tax rate). With the example numbers that gives ($60,000 + $6,000) / 0.75 = $88,000 of revenue and a rate of $79.71 an hour - $1.81 an hour more than the correct $77.90. Over 1,104 billable hours that is $2,000 a year of revenue you never needed to chase, and a higher price than necessary can cost you work. This calculator shows both lines so you can see the difference with your own numbers.</p>
+<p>Worked example with the default inputs: take-home pay $60,000, expenses $6,000, tax 25%, 46 weeks, 40 hours a week, 60% billable. Profit needed is $60,000 / 0.75 = $80,000, of which tax takes $20,000. Add $6,000 of expenses and revenue must be $86,000. Billable hours are 46 x 40 x 60% = 1,104. The rate is $86,000 / 1,104 = <strong>$77.90 an hour</strong>, or $623.19 for an 8-hour day and about $7,166.67 of revenue a month.</p>
+
+<h2 class="sec">Why the billable share matters more than anything</h2>
+<p>Employees are paid for all 40 hours. Freelancers are only paid for hours a client accepts on an invoice. Marketing, proposals, emails, bookkeeping, learning new tools and chasing late payments are real work that nobody pays for directly. For many solo freelancers only 50-70% of working time is billable, and the default 60% is a realistic middle.</p>
+<p>Watch what it does to the rate. At 100% billable the example rate would fall to $46.74 an hour - a number that looks friendly and quietly bankrupts you, because the unpaid 40% still happens. At 50% billable the same income needs $93.48 an hour. If you are not sure of your share, track one normal week honestly, or start at 60% and adjust after a month. The same logic applies to weeks worked: 46 weeks leaves six weeks for holidays, illness and quiet spells. Entering 52 pretends you never stop.</p>
+
+<h2 class="sec">Replacing the benefits a salary quietly included</h2>
+<p>A $60,000 salary is rarely just $60,000. An employer may also pay most of a health insurance premium, match retirement contributions, and pay you while you are on holiday or sick. When you go freelance, those costs move onto your rate. The three optional lines in the calculator price them separately so you can see exactly what each one adds:</p>
+<p><strong>Health insurance.</strong> Enter the yearly premium you now pay yourself. <strong>Retirement.</strong> Enter what you want to put away each year to replace an employer match plus your own contribution - for example 7.5% of a $60,000 income is $4,500. <strong>Paid leave fund.</strong> Your weeks-worked figure already removes holidays from your billable time, so this line is only for extra cash you want set aside for sick days or slow months.</p>
+<p>Example: add $6,000 of health insurance and $4,500 of retirement saving to the default numbers. The amount that must survive tax rises to $70,500, profit needed becomes $70,500 / 0.75 = $94,000, revenue becomes $100,000, and the rate rises to $90.58 an hour. That $12.68 difference is the true price of the benefits - which is why a freelance rate that merely matches a salary divided by 2,080 hours always leaves you worse off. To compare a job offer against freelancing on equal terms, run the offer through our <a href="/p/job-worth-calculator.html">Job Worth Calculator</a> first.</p>
+
+<h2 class="sec">From hourly rate to a fixed project price</h2>
+<p>Clients often prefer one fixed price, but a fixed price built on a bare hours estimate transfers all the risk to you. Revisions, extra meetings and small scope changes are normal, so the calculator adds a revision buffer: project price = hourly rate x estimated hours x (1 + buffer). At the default rate, a 20-hour project is $1,557.97 of pure time; with a 15% buffer the quote becomes $1,791.67. If the project runs clean, the buffer is profit. If it runs long, the buffer is what keeps your effective hourly rate at the level you calculated instead of silently dropping below it. Use a bigger buffer (25-30%) for vague briefs and new clients, and a smaller one (5-10%) for repeat work you have done many times.</p>
+
+<h2 class="sec">What tax rate should you enter?</h2>
+<p>Enter your expected effective tax rate on profit - total tax divided by profit - not your top marginal bracket. In the United States, self-employment tax alone is 15.3% (12.4% Social Security plus 2.9% Medicare, charged on 92.35% of net earnings), and federal and state income tax come on top of that, according to the IRS self-employment tax guidance. A combined effective rate of 20-30% is common for a full-time freelancer, which is why the default is 25%. If your rate is very different, change it and the required revenue updates instantly. For setting money aside during the year, see our <a href="/p/1099-quarterly-tax-calculator.html">1099 Quarterly Tax Calculator</a> and <a href="/p/side-hustle-tax-calculator.html">Side Hustle Tax Calculator</a>.</p>
+
+<h2 class="sec">More tools</h2>
+<p><a href="/p/job-worth-calculator.html">Job Worth Calculator</a> - compare two jobs by true hourly pay, including commute and benefits. <a href="/p/salary-calculator.html">Salary Calculator</a> - convert salary between hourly, weekly, monthly and yearly. <a href="/p/break-even-calculator.html">Break-Even Calculator</a> - how many units or hours you must sell to cover costs and hit a profit target. <a href="/p/1099-quarterly-tax-calculator.html">1099 Quarterly Tax Calculator</a> - estimated tax payments for freelance income.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How do I calculate my freelance hourly rate from a salary?</strong><br>Decide the take-home pay you want, add the value of benefits you must replace, divide by (1 - tax rate) to get the profit you need, add business expenses to get required revenue, then divide by your billable hours. Example: $60,000 take-home, $6,000 expenses, 25% tax, 1,104 billable hours gives $86,000 of revenue and a $77.90 hourly rate.</p>
+<p><strong>Why is my freelance rate so much higher than my old hourly wage?</strong><br>Because the rate must also cover tax, expenses, unpaid admin time, holidays and benefits. A $60,000 salary is about $28.85 an hour over 2,080 hours, but replacing it as a freelancer at 60% billable needs $77.90 an hour before benefits, and $90.58 with $10,500 of health and retirement costs added.</p>
+<p><strong>What percentage of my time should be billable?</strong><br>Most solo freelancers bill 50-70% of their working hours; the rest goes on marketing, admin and revisions. The calculator defaults to 60%. At 50% the example rate rises to $93.48, so using an honest figure matters more than any other input.</p>
+<p><strong>Should expenses be included before or after tax?</strong><br>After. Tax is charged on profit (revenue minus expenses), so only take-home pay and benefits are divided by (1 - tax rate). Grossing up expenses too is a common calculator mistake: it turns the example rate from the correct $77.90 into $79.71.</p>
+<p><strong>How do I turn my hourly rate into a fixed project price?</strong><br>Multiply the rate by your estimated hours and add a revision buffer, typically 10-25%. A 20-hour project at $77.90 with a 15% buffer quotes at $1,791.67 instead of $1,557.97, so normal overruns do not cut your effective rate.</p>
+<p><strong>What tax rate should a freelancer use in the calculation?</strong><br>Your expected effective rate on profit. US self-employment tax is 15.3% on 92.35% of net earnings before income tax, per IRS guidance, so a combined 20-30% is typical. The default here is 25%.</p>
+</div>
+
+<h2 class="sec">Sources</h2>
+<p>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">Self-employment tax (Social Security and Medicare taxes)</a> - 15.3% rate and the 92.35% net-earnings basis. IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center">Self-Employed Individuals Tax Center</a> - how profit and deductible business expenses are taxed.</p>
+<p class="note">Last updated: December 15, 2026. Estimates only, not tax, career or financial advice. Your actual tax depends on your country, state, deductions and filing status - check with a tax professional before setting prices around a tax figure.</p>
+<script>
+(function(){
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v;}
+function money(v){return "$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+var take=num("frTake"),exp=num("frExp"),tax=num("frTax"),weeks=num("frWeeks"),hrs=num("frHours"),bill=num("frBill");
+var health=num("frHealth"),retire=num("frRetire"),leave=num("frLeave"),projHrs=num("frProjHrs"),buffer=num("frBuffer");
+var err=document.getElementById("frErr"),out=document.getElementById("frOut"),tbl=document.getElementById("frTbl");
+var msg="";
+if([take,exp,tax,weeks,hrs,bill,health,retire,leave,projHrs,buffer].indexOf(null)>=0)msg="Please fill in every field with a number.";
+else if(take<0||exp<0||health<0||retire<0||leave<0||projHrs<0||buffer<0)msg="Amounts, project hours and buffer cannot be negative.";
+else if(tax<0||tax>=100)msg="Tax rate must be at least 0% and below 100%.";
+else if(weeks<=0||weeks>52)msg="Weeks worked must be between 1 and 52.";
+else if(hrs<=0)msg="Working hours per week must be above 0.";
+else if(bill<=0||bill>100)msg="Billable share must be between 1% and 100%.";
+if(msg){err.textContent=msg;err.style.display="block";out.innerHTML="";tbl.innerHTML="";return;}
+err.style.display="none";
+var benefits=health+retire+leave;
+var profit=(take+benefits)/(1-tax/100);
+var taxAmt=profit-(take+benefits);
+var revenue=exp+profit;
+var billable=weeks*hrs*bill/100;
+var rate=revenue/billable;
+var wrongRate=((take+benefits+exp)/(1-tax/100))/billable;
+var projPure=rate*projHrs;
+var projPrice=projPure*(1+buffer/100);
+out.innerHTML="Charge at least <span class=\"big\">"+money(rate)+" / hour</span><br>Day rate (8 hours): <strong>"+money(rate*8)+"</strong> &nbsp; Revenue needed: <strong>"+money(revenue)+" / year</strong> ("+money(revenue/12)+" / month) over <strong>"+billable.toLocaleString("en-US",{maximumFractionDigits:1})+" billable hours</strong>.<br>Fixed project price for "+projHrs+" hours with a "+buffer+"% buffer: <strong>"+money(projPrice)+"</strong> (pure time "+money(projPure)+").";
+var rows=[["Take-home pay",money(take)],["Health insurance value",money(health)],["Retirement contribution value",money(retire)],["Paid-leave / sick-day fund",money(leave)],["Tax on profit ("+tax+"%)",money(taxAmt)],["Business expenses",money(exp)],["Revenue needed per year",money(revenue)],["Billable hours per year",billable.toLocaleString("en-US",{maximumFractionDigits:1})],["Hourly rate",money(rate)],["Day rate (8 hours)",money(rate*8)],["Wrong-formula rate (expenses grossed up)",money(wrongRate)]];
+var html="<tr><th>Line</th><th>Amount</th></tr>";
+for(var i=0;i<rows.length;i++){var cls=(rows[i][0]==="Hourly rate")?" class=\"best\"":"";html+="<tr><td>"+rows[i][0]+"</td><td"+cls+">"+rows[i][1]+"</td></tr>";}
+tbl.innerHTML=html;
+}
+var ids=["frTake","frExp","frTax","frWeeks","frHours","frBill","frHealth","frRetire","frLeave","frProjHrs","frBuffer"];
+for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).addEventListener("input",calc);}
+calc();
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Hourly Rate Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my freelance hourly rate from a salary?", "acceptedAnswer": {"@type": "Answer", "text": "Decide the take-home pay you want, add the value of benefits you must replace, divide by (1 - tax rate) to get the profit you need, add business expenses to get required revenue, then divide by your billable hours. Example: $60,000 take-home, $6,000 expenses, 25% tax, 1,104 billable hours gives $86,000 of revenue and a $77.90 hourly rate."}}, {"@type": "Question", "name": "Why is my freelance rate so much higher than my old hourly wage?", "acceptedAnswer": {"@type": "Answer", "text": "Because the rate must also cover tax, expenses, unpaid admin time, holidays and benefits. A $60,000 salary is about $28.85 an hour over 2,080 hours, but replacing it as a freelancer at 60% billable needs $77.90 an hour before benefits, and $90.58 with $10,500 of health and retirement costs added."}}, {"@type": "Question", "name": "What percentage of my time should be billable?", "acceptedAnswer": {"@type": "Answer", "text": "Most solo freelancers bill 50-70% of their working hours; the rest goes on marketing, admin and revisions. The calculator defaults to 60%. At 50% the example rate rises to $93.48, so using an honest figure matters more than any other input."}}, {"@type": "Question", "name": "Should expenses be included before or after tax?", "acceptedAnswer": {"@type": "Answer", "text": "After. Tax is charged on profit (revenue minus expenses), so only take-home pay and benefits are divided by (1 - tax rate). Grossing up expenses too is a common calculator mistake: it turns the example rate from the correct $77.90 into $79.71."}}, {"@type": "Question", "name": "How do I turn my hourly rate into a fixed project price?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the rate by your estimated hours and add a revision buffer, typically 10-25%. A 20-hour project at $77.90 with a 15% buffer quotes at $1,791.67 instead of $1,557.97, so normal overruns do not cut your effective rate."}}, {"@type": "Question", "name": "What tax rate should a freelancer use in the calculation?", "acceptedAnswer": {"@type": "Answer", "text": "Your expected effective rate on profit. US self-employment tax is 15.3% on 92.35% of net earnings before income tax, per IRS guidance, so a combined 20-30% is typical. The default here is 25%."}}]}</script>

@@ -1,0 +1,157 @@
+<!-- Suggested title: Late Fee Calculator + Reminder Letters | FreeToolsPedia -->
+<!-- Search description: Calculate an invoice late fee after grace days and partial payments, then copy polite, firm or final reminder letters and a short text. -->
+<!-- Slug: late-fee-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): invoice $2,400, partial paid $0, 1.5%/month daily prorated, 34 days late, 5 grace days = 29 chargeable days, daily fee $1.20, fee $34.80, total due $2,434.80. Partial test: $1,000 paid leaves $1,400 balance, daily $0.70, fee $20.30, total $1,420.30. The 1.5% rate is an editable example only, not a legal maximum or recommendation. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px}.check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.err{background:#fdecec;border:1px solid #f2b8b8;border-radius:12px;padding:12px 16px;margin:14px 0;color:#8a1f1f;line-height:1.6;display:none}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:540px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.letter{margin:16px 0}.letter h3{margin-bottom:6px}.letter textarea{width:100%;min-height:190px;padding:12px;font-size:15px;line-height:1.55;border:1.5px solid #b9c9b9;border-radius:9px;font-family:inherit;background:#fbfdfb;resize:vertical}.letter textarea.sms{min-height:90px}.btn{display:inline-block;padding:10px 18px;font-size:15px;font-weight:700;border:none;border-radius:10px;background:#14532d;color:#fff;cursor:pointer;margin:8px 8px 0 0;font-family:inherit}.btn:hover{background:#1b6b3a}.status{min-height:22px;font-weight:600;color:#14532d;margin:10px 0 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>Work out the late fee, then send the reminder.</strong> This late fee calculator charges the fee only on the balance still owed after any partial payment, counts only the days after your grace period, and shows how much the total grows each day. It then writes copy-ready reminder letters in three tones - polite, firm and final - plus a short text message version, with a follow-up plan for 1, 7, 14 and 30 days from today. You can also add a goodwill offer to waive the fee if the customer pays within 7 days, which often gets an invoice paid faster than a bigger fee does.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your invoice amounts, customer name and letters are not uploaded.</div>
+<div class="warn"><strong>Before you charge a fee:</strong> only charge a late fee if it was written in the terms, contract or invoice the customer agreed to before the work or sale. A fee invented after the due date is hard to enforce and can damage the relationship. This tool does the arithmetic and drafts the wording; it is not legal advice, and late fee rules vary by state and by contract.</div>
+<div class="card"><h2>Late Fee Calculator and Reminder Letters</h2>
+<div class="controls">
+<div><label for="amount">Invoice amount ($)</label><input id="amount" type="number" min="0" step="0.01" value="2400"></div>
+<div><label for="partial">Partial payment already received ($)</label><input id="partial" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="method">How the fee is charged</label><select id="method"><option value="daily" selected>Monthly rate, prorated daily</option><option value="started">Monthly rate per started month</option><option value="flat">One flat fee</option></select></div>
+<div><label for="rate">Late fee rate (% per month)</label><input id="rate" type="number" min="0" step="0.1" value="1.5"></div>
+<div><label for="flat">Flat fee amount ($, flat method only)</label><input id="flat" type="number" min="0" step="0.01" value="25"></div>
+<div><label for="daysLate">Days late today</label><input id="daysLate" type="number" min="0" step="1" value="34"></div>
+<div><label for="grace">Grace period (days after due date)</label><input id="grace" type="number" min="0" step="1" value="5"></div>
+<div><label for="invNo">Invoice number (for the letters)</label><input id="invNo" type="text" value="1042" maxlength="40"></div>
+<div><label for="customer">Customer name (for the letters)</label><input id="customer" type="text" value="Alex" maxlength="60"></div>
+<div><label for="business">Your name or business (for the letters)</label><input id="business" type="text" value="Sam from Bright Studio" maxlength="80"></div>
+</div>
+<label class="check"><input id="waive" type="checkbox" checked><span><strong>Offer to waive the fee if paid within 7 days.</strong> Adds one sentence to each letter and the text message with the exact deadline date and the lower amount to pay. Untick it if you do not want to offer this.</span></label>
+<p class="note">The pre-filled 1.5% per month is only an example so the math can be checked. It is not a legal maximum, a recommended rate or a rate this site endorses. Enter the rate from your own agreed terms. If your terms say a flat fee, or a full month of fee for each started month, choose that method instead - the letters and reminder plan update to match.</p>
+<div class="err" id="err" role="alert"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<h3>Next reminder dates</h3>
+<p>If the invoice is still unpaid, send the next reminder on these dates. The projected fee and total assume no payment arrives and your fee keeps running under the method you picked, so you can see what waiting costs the customer - and what it costs you in time.</p>
+<div class="tblwrap"><table class="sched"><thead><tr><th>Send on</th><th>Date</th><th>Suggested tone</th><th>Fee then</th><th>Total then</th></tr></thead><tbody id="sched"></tbody></table></div>
+<h3>Copy-ready letters</h3>
+<p>Pick the tone that fits how late the invoice is and how the customer has responded so far. Every letter includes the invoice number, the balance, the fee, the total and - if you ticked the box above - the waive-if-paid-in-7-days offer with its deadline. Read it once before sending, add your payment link or bank details where the letter says to, and keep a copy with the invoice.</p>
+<div class="letter"><h3>Polite reminder</h3><textarea id="letterPolite" readonly></textarea><button class="btn" type="button" data-copy="letterPolite">Copy polite letter</button></div>
+<div class="letter"><h3>Firm reminder</h3><textarea id="letterFirm" readonly></textarea><button class="btn" type="button" data-copy="letterFirm">Copy firm letter</button></div>
+<div class="letter"><h3>Final notice</h3><textarea id="letterFinal" readonly></textarea><button class="btn" type="button" data-copy="letterFinal">Copy final notice</button></div>
+<div class="letter"><h3>Short text / SMS version</h3><textarea id="letterSms" class="sms" readonly></textarea><button class="btn" type="button" data-copy="letterSms">Copy text message</button></div>
+<p class="status" id="status" aria-live="polite"></p>
+<noscript><p class="warn">JavaScript is off, so the calculator and letters cannot run. The formula and worked example below still show how to work the fee out by hand: subtract any partial payment, subtract the grace days from the days late, then charge your monthly rate divided by 30 for each remaining day.</p></noscript>
+</div>
+<script>
+function money(n){return "$"+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function feeFor(balance,method,rate,flat,daysLate,grace){
+  var chargeable=Math.max(0,daysLate-grace);
+  var fee=0;
+  if(chargeable>0&&balance>0){
+    if(method==="daily"){fee=balance*(rate/100)/30*chargeable;}
+    else if(method==="started"){fee=balance*(rate/100)*Math.ceil(chargeable/30);}
+    else{fee=flat;}
+  }
+  return {chargeable:chargeable,fee:Math.round(fee*100)/100};
+}
+function calcLateFee(amount,partial,method,rate,flat,daysLate,grace){
+  var balance=Math.round((amount-partial)*100)/100;
+  var r=feeFor(balance,method,rate,flat,daysLate,grace);
+  var daily=(method==="daily"&&balance>0)?balance*(rate/100)/30:0;
+  return {balance:balance,chargeable:r.chargeable,fee:r.fee,total:Math.round((balance+r.fee)*100)/100,daily:Math.round(daily*100)/100};
+}
+function addDays(base,n){var d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+n);return d;}
+function fmtDate(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});}
+function buildLetters(o){
+  var waiveLine=o.waive?(" If you pay the balance of "+money(o.balance)+" by "+o.waiveDate+", I will waive the "+money(o.fee)+" late fee in full."):"";
+  var waiveSms=o.waive?(" Pay "+money(o.balance)+" by "+o.waiveDate+" and I will waive the fee."):"";
+  var paidLine=o.partial>0?(" Thank you for the "+money(o.partial)+" already paid; the fee is charged only on the remaining balance."):"";
+  var polite="Subject: Friendly reminder - invoice #"+o.invNo+" ("+money(o.total)+" due)\n\nHi "+o.customer+",\n\nI hope you are well. This is a friendly reminder that invoice #"+o.invNo+" is now "+o.daysLate+" days past its due date."+paidLine+" The balance is "+money(o.balance)+", the late fee under our agreed terms is "+money(o.fee)+", so the total due is "+money(o.total)+"."+waiveLine+"\n\nIf you have already sent payment, please ignore this message and thank you. Otherwise, you can pay using the payment details on the invoice. If anything looks wrong, just reply and I will check it straight away.\n\nThanks very much,\n"+o.business;
+  var firm="Subject: Payment overdue - invoice #"+o.invNo+" ("+money(o.total)+" due)\n\nHi "+o.customer+",\n\nInvoice #"+o.invNo+" is now "+o.daysLate+" days overdue and still unpaid."+paidLine+" The balance is "+money(o.balance)+" and the late fee under our agreed terms is "+money(o.fee)+", making the total due "+money(o.total)+". The fee will keep growing while the invoice stays unpaid."+waiveLine+"\n\nPlease arrange payment this week using the payment details on the invoice, or reply today with a firm payment date. If there is a problem with the invoice, tell me now so we can sort it out.\n\nRegards,\n"+o.business;
+  var final="Subject: Final notice - invoice #"+o.invNo+" ("+money(o.total)+" due)\n\nHi "+o.customer+",\n\nThis is a final notice for invoice #"+o.invNo+", now "+o.daysLate+" days overdue."+paidLine+" The balance is "+money(o.balance)+", the late fee under our agreed terms is "+money(o.fee)+", and the total due is "+money(o.total)+"."+waiveLine+"\n\nPlease pay in full, or contact me immediately to agree a payment plan. If I do not hear from you, I may pause further work and look at the other options open to me for recovering the amount owed.\n\nRegards,\n"+o.business;
+  var sms="Hi "+o.customer+", a quick reminder that invoice #"+o.invNo+" is "+o.daysLate+" days overdue. Balance "+money(o.balance)+" + late fee "+money(o.fee)+" = "+money(o.total)+" due."+waiveSms+" Please pay using the details on the invoice, or reply if you have already paid. Thanks, "+o.business;
+  return {polite:polite,firm:firm,final:final,sms:sms};
+}
+if(typeof document!=="undefined"){
+  var ids=["amount","partial","method","rate","flat","daysLate","grace","invNo","customer","business","waive"];
+  function num(id){return parseFloat(document.getElementById(id).value);}
+  function calc(){
+    var amount=num("amount"),partial=num("partial"),method=document.getElementById("method").value;
+    var rate=num("rate"),flat=num("flat"),daysLate=num("daysLate"),grace=num("grace");
+    var err=document.getElementById("err"),out=document.getElementById("out");
+    var msg="";
+    if(!isFinite(amount)||amount<=0){msg="Enter an invoice amount above $0.";}
+    else if(!isFinite(partial)||partial<0){msg="Partial payment cannot be negative. Enter 0 if nothing has been paid yet.";}
+    else if(partial>amount){msg="The partial payment is bigger than the invoice amount. Check both numbers - if the customer overpaid, there is no balance to charge a fee on.";}
+    else if(method!=="flat"&&(!isFinite(rate)||rate<0||rate>100)){msg="Enter a monthly late fee rate between 0% and 100%, taken from your agreed terms.";}
+    else if(method==="flat"&&(!isFinite(flat)||flat<0)){msg="Enter the flat fee amount from your agreed terms, or 0 if there is none.";}
+    else if(!isFinite(daysLate)||daysLate<0||daysLate>3650||Math.floor(daysLate)!==daysLate){msg="Days late must be a whole number between 0 and 3,650.";}
+    else if(!isFinite(grace)||grace<0||grace>365||Math.floor(grace)!==grace){msg="Grace period must be a whole number of days between 0 and 365.";}
+    if(msg){err.textContent=msg;err.style.display="block";out.innerHTML="Fix the highlighted problem above and the fee, letters and reminder dates will update.";document.getElementById("sched").innerHTML="";return;}
+    err.style.display="none";err.textContent="";
+    var r=calcLateFee(amount,partial,method,rate,flat,daysLate,grace);
+    var today=new Date();
+    var waiveDate=fmtDate(addDays(today,7));
+    var html="<span class=\"big\">Total due: "+money(r.total)+"</span><br>";
+    html+="Invoice "+money(amount)+" - partial payment "+money(partial)+" = balance <strong>"+money(r.balance)+"</strong>. ";
+    html+=daysLate+" days late - "+grace+" grace days = <strong>"+r.chargeable+" chargeable days</strong>. ";
+    if(r.chargeable===0){html+="The invoice is still inside its grace period, so no fee is charged yet.";}
+    else if(method==="daily"){html+="At "+rate+"% per month prorated daily, the fee grows by <strong>"+money(r.daily)+" per day</strong>, so the fee today is <strong>"+money(r.fee)+"</strong>.";}
+    else if(method==="started"){html+="At "+rate+"% per started month, that is "+Math.ceil(r.chargeable/30)+" started month(s), so the fee today is <strong>"+money(r.fee)+"</strong>.";}
+    else{html+="Your flat fee is <strong>"+money(r.fee)+"</strong>.";}
+    if(document.getElementById("waive").checked&&r.fee>0){html+="<br>Waive offer: pay the "+money(r.balance)+" balance by <strong>"+waiveDate+"</strong> and the "+money(r.fee)+" fee is waived.";}
+    out.innerHTML=html;
+    var plan=[[1,"Polite reminder"],[7,"Firm reminder (waive deadline)"],[14,"Firm reminder, phone call too"],[30,"Final notice"]];
+    var rows="";
+    for(var i=0;i<plan.length;i++){
+      var d=addDays(today,plan[i][0]);
+      var f=feeFor(r.balance,method,rate,flat,daysLate+plan[i][0],grace);
+      rows+="<tr><td>In "+plan[i][0]+(plan[i][0]===1?" day":" days")+"</td><td>"+fmtDate(d)+"</td><td>"+plan[i][1]+"</td><td>"+money(f.fee)+"</td><td>"+money(r.balance+f.fee)+"</td></tr>";
+    }
+    document.getElementById("sched").innerHTML=rows;
+    var letters=buildLetters({invNo:document.getElementById("invNo").value.trim()||"___",customer:document.getElementById("customer").value.trim()||"there",business:document.getElementById("business").value.trim()||"___",daysLate:daysLate,partial:partial,balance:r.balance,fee:r.fee,total:r.total,waive:document.getElementById("waive").checked,waiveDate:waiveDate});
+    document.getElementById("letterPolite").value=letters.polite;
+    document.getElementById("letterFirm").value=letters.firm;
+    document.getElementById("letterFinal").value=letters.final;
+    document.getElementById("letterSms").value=letters.sms;
+  }
+  ids.forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",calc);el.addEventListener("change",calc);});
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var ta=document.getElementById(btn.getAttribute("data-copy"));
+      var status=document.getElementById("status");
+      function done(){status.textContent="Copied. Paste it into your email or messaging app, add your payment details, and read it once before sending.";}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand("copy");done();});}
+      else{ta.select();document.execCommand("copy");done();}
+    });
+  });
+  calc();
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={calcLateFee:calcLateFee,feeFor:feeFor,buildLetters:buildLetters,money:money};}
+</script>
+<h2 class="sec">How to use it</h2>
+<p>Start with the full invoice amount, then enter any partial payment the customer has already made. The fee is worked out on the balance that is left, never on money you have already received - charging a fee on the full invoice after a part payment is the fastest way to turn a slow payer into an angry one. Next, pick how your agreed terms charge the fee: a monthly percentage prorated by the day, a full monthly percentage for each started month, or one flat fee. Enter the rate or flat amount from those terms, how many days late the invoice is today, and how many grace days your terms allow after the due date. The result shows the balance, the chargeable days, the fee today, the total due and, for the daily method, how much the total grows each extra day.</p>
+<p>Then add the invoice number, the customer's name and your own name or business so the letters are ready to send. Decide on the waive offer: ticking the box adds a sentence promising to drop the whole fee if the balance is paid within 7 days, with the exact calendar deadline. Many small businesses find this works better than letting the fee grow, because the customer gets a clear saving for paying now and you get the balance a week sooner. Untick it for repeat late payers or if your terms do not allow waiving. Finally, copy the letter that matches the situation - polite for a first chase or a good customer, firm when a polite reminder has been ignored, final when you are ready to pause work or take the next step - or use the short text version for a quick nudge.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Balance = invoice amount - partial payment received
+Chargeable days = days late - grace days (never below 0)
+Daily method: fee = balance x monthly rate / 30 x chargeable days
+Started-month method: fee = balance x monthly rate x started months
+  where started months = chargeable days / 30, rounded up
+Flat method: fee = your flat fee (once chargeable days reach 1)
+Total due = balance + fee</div>
+<p>The daily method divides the monthly rate by 30, so a 1.5% monthly rate on a $2,400 balance adds $2,400 x 1.5% / 30 = $1.20 for each chargeable day. The started-month method charges the whole month as soon as a new 30-day block begins, which some invoice terms use; it makes the fee jump in steps instead of growing smoothly, so check your wording before choosing it. The reminder table re-runs the same formula at 1, 7, 14 and 30 days from today, so the projected fee and total always match the method you picked. Nothing is compounded: the fee is charged on the balance only, not on earlier fees, unless your agreed terms clearly say otherwise.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The defaults are a $2,400 invoice with nothing paid yet, a 1.5% per month fee prorated daily, 34 days late and a 5-day grace period. The balance is the full $2,400. Chargeable days are 34 - 5 = 29. The daily fee is $2,400 x 1.5% / 30 = $1.20 a day, so the fee today is $1.20 x 29 = <strong>$34.80</strong> and the total due is $2,400 + $34.80 = <strong>$2,434.80</strong>. Every extra day adds another $1.20, which is why the reminder table shows the total reaching $2,470.80 in 30 days if nothing is paid. With the waive box ticked, the letters offer to drop the $34.80 fee if the $2,400 balance arrives within 7 days.</p>
+<p>Now suppose the customer had already paid $1,000 of that invoice. Enter it as the partial payment and the balance falls to $1,400. The daily fee falls with it, to $1,400 x 1.5% / 30 = $0.70 a day, so the fee for the same 29 chargeable days is $0.70 x 29 = $20.30 and the total due is $1,420.30. The letters also change: they thank the customer for the $1,000 already paid and make clear the fee applies only to what is left. That one sentence prevents most arguments about the fee.</p>
+<h2 class="sec">Choosing the tone and timing</h2>
+<p>Most late invoices are forgetfulness, a missing purchase order or a cash-flow squeeze, not a refusal to pay, so start polite and assume good faith. Send the polite reminder as soon as the grace period ends, the firm version about a week later if there is no reply, and add a phone call at the 14-day point - a two-minute call often surfaces the real problem, such as the invoice going to the wrong inbox. Keep the final notice for when you mean it: pausing further work, holding deliveries or starting a formal recovery step. A final notice sent every week stops being final. Whatever the tone, every message should carry the same four facts - invoice number, balance, fee and total - plus one clear action and one clear date. The letters here are built that way, and the text version keeps the same facts short enough for a phone screen.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Charging a fee that was never agreed.</strong> If the rate, grace period and start point were not in the terms the customer accepted, do not add the fee to this invoice; put the clause in your terms for the next one instead. <strong>Charging on the full invoice after a partial payment,</strong> which overstates the fee and invites a dispute about the whole bill. <strong>Counting the grace days as chargeable,</strong> or starting the clock on the invoice date instead of the due date. <strong>Mixing methods</strong> - quoting a daily-prorated fee in one email and a started-month fee in the next, so the total jumps without explanation. <strong>Letting the fee grow silently</strong> for months and then presenting one large number; small, regular reminders with the running total collect better. <strong>Threatening steps you will not take</strong> in the final notice, which teaches the customer to ignore the next one.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This tool does arithmetic on the numbers and terms you enter; it cannot tell you whether your fee is enforceable. Whether a late fee is allowed, how high it can be, and what notice you must give depend on your contract and on state law, which varies - some states cap interest or fees for certain kinds of transactions, and consumer invoices are often treated differently from business-to-business ones. The Consumer Financial Protection Bureau (consumerfinance.gov) explains in its consumer education material that late fees generally depend on the agreement between the parties, and your state attorney general or small business development center can point you to the rules that apply to you. The 1.5% pre-filled here is an example for checking the math, not a safe or legal rate for your situation. This page is general information, not legal advice; for a large or disputed amount, talk to a local attorney or a collections professional before acting. The tool also assumes one invoice and one partial payment; for several overdue invoices from the same customer, run each invoice separately so every fee ties back to its own due date and terms.</p>
+<p>Related tools: <a href="/p/invoice-generator.html">Invoice Generator</a> to create the invoice with clear payment terms in the first place, <a href="/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> if you also sell through Etsy, Amazon or eBay, and <a href="/p/minimum-payment-calculator.html">Minimum Payment Calculator</a> for the cost of paying a card balance slowly.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How do I calculate a late fee on an invoice?</strong><br>Subtract any partial payment from the invoice amount, subtract the grace days from the days late, then charge your monthly rate divided by 30 for each remaining day. On a $2,400 balance at 1.5% per month that is $1.20 a day, so 29 chargeable days give a $34.80 fee and a $2,434.80 total.</p>
+<p><strong>Should the fee be charged on the full invoice or the balance left?</strong><br>On the balance left after partial payments. If $1,000 of a $2,400 invoice is already paid, the fee runs on $1,400 - at 1.5% per month prorated daily that is $0.70 a day, or $20.30 for 29 chargeable days, for a $1,420.30 total.</p>
+<p><strong>Can I charge a late fee if it was not in my terms?</strong><br>Only charge a fee the customer agreed to in advance in the contract, quote or invoice terms. A fee added after the due date without that agreement is hard to enforce. Rules also vary by state and by whether the customer is a consumer or a business, so check your state guidance - this tool is not legal advice.</p>
+<p><strong>Is 1.5% per month the right late fee rate?</strong><br>It is only the pre-filled example used to check the math, not a legal maximum or a recommendation. Use the rate written in your own agreed terms, and check your state rules before setting a rate for future invoices.</p>
+<p><strong>Does offering to waive the fee actually help?</strong><br>Often, yes. A clear saving for paying within 7 days gives the customer a reason to pay your invoice before others, and you receive the balance sooner. The letters here add the offer with the exact deadline date; untick the box if you do not want to offer it.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Sources named for general guidance: Consumer Financial Protection Bureau consumer education material (consumerfinance.gov) on late fees depending on the parties' agreement; state contract and interest rules vary by state - check your state attorney general. Estimates only, not legal advice. Enter the rate and grace period from your own agreed terms.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Late Fee Calculator + Reminder Letters", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a late fee on an invoice?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract any partial payment from the invoice amount, subtract the grace days from the days late, then charge your monthly rate divided by 30 for each remaining day. On a $2,400 balance at 1.5% per month that is $1.20 a day, so 29 chargeable days give a $34.80 fee and a $2,434.80 total."}}, {"@type": "Question", "name": "Should the fee be charged on the full invoice or the balance left?", "acceptedAnswer": {"@type": "Answer", "text": "On the balance left after partial payments. If $1,000 of a $2,400 invoice is already paid, the fee runs on $1,400 - at 1.5% per month prorated daily that is $0.70 a day, or $20.30 for 29 chargeable days, for a $1,420.30 total."}}, {"@type": "Question", "name": "Can I charge a late fee if it was not in my terms?", "acceptedAnswer": {"@type": "Answer", "text": "Only charge a fee the customer agreed to in advance in the contract, quote or invoice terms. A fee added after the due date without that agreement is hard to enforce. Rules also vary by state and by whether the customer is a consumer or a business, so check your state guidance - this tool is not legal advice."}}, {"@type": "Question", "name": "Is 1.5% per month the right late fee rate?", "acceptedAnswer": {"@type": "Answer", "text": "It is only the pre-filled example used to check the math, not a legal maximum or a recommendation. Use the rate written in your own agreed terms, and check your state rules before setting a rate for future invoices."}}, {"@type": "Question", "name": "Does offering to waive the fee actually help?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. A clear saving for paying within 7 days gives the customer a reason to pay your invoice before others, and you receive the balance sooner. The letters here add the offer with the exact deadline date; untick the box if you do not want to offer it."}}]}</script>

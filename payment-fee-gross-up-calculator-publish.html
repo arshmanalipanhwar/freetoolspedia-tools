@@ -1,0 +1,152 @@
+<!-- Suggested title: Payment Fee Gross-Up Calculator | FreeToolsPedia -->
+<!-- Search description: Find what to charge to receive $1,000 after Stripe, PayPal or Square fees. Compare plans, monthly fees, refund loss and copy an invoice line. -->
+<!-- Slug: payment-fee-gross-up-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): receive $1,000 gross-up charges - Stripe standard online 2.9%+$0.30 = $1,030.18; PayPal/Venmo wallet 3.49%+$0.49 = $1,036.67; card through PayPal Checkout 2.99%+$0.49 = $1,031.33; Square Online (Free plan) 3.3%+30c = $1,034.44; Square in-person (Free plan) 2.6%+15c = $1,026.85. Fee-on-amount $1,000: Stripe fee $29.30, you keep $970.70. Monthly $10,000 volume, $100 average ticket (100 payments): Stripe $320.00, PayPal wallet $398.00, Square Online Free $360.00. Rates from official Stripe, PayPal and Square US pricing pages, checked Dec 15 2026; rates may change. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.copybtn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px}.copybtn:hover{background:#1d6b3c}textarea.summary{width:100%;min-height:74px;padding:12px;font-size:14px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;background:#fbfdfb}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}table.sched th{background:#14532d;color:#fff}table.sched td.num{text-align:right;font-weight:700;white-space:nowrap}table.sched tr.sel td{background:#eaf7ee}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>To receive exactly $1,000 after fees, charge $1,030.18 on Stripe, $1,036.67 with a PayPal or Venmo wallet payment, $1,031.33 for a card through PayPal Checkout, $1,034.44 on Square Online (Free plan), or $1,026.85 for Square in-person (Free plan).</strong> This free calculator does that gross-up math for any amount, compares Stripe, PayPal and Square side by side, and also works in reverse: enter a charge and see the fee taken and what you actually keep. No sign-up, no upload - it runs in your browser.</p>
+
+<div class="card">
+<h2>What should I charge?</h2>
+<div class="controls">
+<div><label for="mode">Mode</label>
+<select id="mode">
+<option value="gross" selected>Gross up: I want to receive this amount</option>
+<option value="fee">Fee on amount: I will charge this amount</option>
+</select></div>
+<div><label for="amount" id="amountLabel">Amount you want to receive ($)</label>
+<input id="amount" type="number" min="0.01" step="0.01" value="1000"></div>
+<div><label for="proc">Processor and plan (for invoice line, monthly and refund)</label>
+<select id="proc">
+<option value="0" selected>Stripe - standard online card (2.9% + $0.30)</option>
+<option value="1">Stripe Terminal - in-person (2.7% + $0.05)</option>
+<option value="2">PayPal / Venmo wallet (3.49% + $0.49)</option>
+<option value="3">Card through PayPal Checkout (2.99% + $0.49)</option>
+<option value="4">PayPal Pay Later (4.99% + $0.49)</option>
+<option value="5">Square Online / invoice - Free plan (3.3% + 30c)</option>
+<option value="6">Square in-person tap, dip, swipe - Free plan (2.6% + 15c)</option>
+<option value="7">Square manual entry - Free plan (3.5% + 15c)</option>
+<option value="8">Square Online - Plus / Premium plan (2.9% + 30c)</option>
+<option value="9">Custom rate (enter below)</option>
+</select></div>
+<div><label for="refundPct">If refunded: refund percent of this payment (%)</label>
+<input id="refundPct" type="number" min="0" max="100" step="1" value="100"></div>
+<div><label for="customRate">Custom rate (%) - only for Custom</label>
+<input id="customRate" type="number" min="0" max="50" step="0.01" value="2.9"></div>
+<div><label for="customFixed">Custom fixed fee ($) - only for Custom</label>
+<input id="customFixed" type="number" min="0" max="100" step="0.01" value="0.30"></div>
+<div><label for="volume">Monthly card volume ($)</label>
+<input id="volume" type="number" min="0" step="1" value="10000"></div>
+<div><label for="ticket">Average payment / ticket ($)</label>
+<input id="ticket" type="number" min="0.01" step="0.01" value="100"></div>
+</div>
+<div class="result" id="result" aria-live="polite"></div>
+<div class="tblwrap"><table class="sched">
+<thead><tr><th>Processor and plan</th><th>Rate</th><th id="colCharge">Charge this</th><th>Fee</th><th>Monthly fees</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p class="note">Monthly fees use your monthly volume and average ticket above: volume x percent rate, plus number of payments x fixed fee. At the defaults - $10,000 a month in $100 payments, so 100 payments - Stripe costs $320.00 a month, a PayPal wallet payment mix costs $398.00, and Square Online on the Free plan costs $360.00. Small average tickets make the fixed 30c or 49c matter much more than the percent rate, which is why the ticket size is an input and not a guess.</p>
+<h3>Copy-ready invoice line</h3>
+<textarea class="summary" id="invoiceLine" readonly></textarea>
+<button class="copybtn" id="copyBtn" type="button">Copy invoice line</button>
+<p class="note" id="copyMsg"></p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example still holds: to receive $1,000, charge $1,030.18 on Stripe standard online, $1,036.67 for PayPal/Venmo wallet, $1,031.33 for a card through PayPal Checkout, $1,034.44 on Square Online (Free plan), or $1,026.85 for Square in-person (Free plan).</div></noscript>
+
+<h2 class="sec">How the gross-up formula works</h2>
+<p>The common mistake is adding the fee percent on top: $1,000 plus 2.9% is $1,029, but Stripe then takes 2.9% of $1,029 plus 30c, which is $30.14, and you keep only $998.86. The fee is charged on the whole amount the customer pays, including the part you added to cover the fee. So the correct math divides instead of adds:</p>
+<div class="formula">Charge = (amount you want to receive + fixed fee) / (1 - percent rate)
+Stripe example: (1000 + 0.30) / (1 - 0.029) = 1000.30 / 0.971 = $1,030.18
+Fee = charge - amount received = 1030.18 - 1000 = $30.18
+Fee-on-amount mode: fee = charge x rate + fixed fee; you keep = charge - fee</div>
+<p>The charge is rounded up to the next cent, so you receive at least your target rather than a cent under it. In fee-on-amount mode the same rates run the other way: charge $1,000 on Stripe and the fee is $29.30, so $970.70 reaches you; charge $1,000 to a PayPal wallet and the fee is $35.39, so you keep $964.61. Use gross-up mode when a price is agreed net - a freelancer who must clear $1,000, a seller passing the fee on - and fee-on-amount mode when the sticker price is fixed and you want to know your real margin.</p>
+
+<h2 class="sec">Which processor is cheapest here?</h2>
+<p>It depends on how the customer pays, not just the brand. In person, Square on the Free plan at 2.6% + 15c and Stripe Terminal at 2.7% + 5c are the cheapest rows in the table: to receive $1,000 in person you charge $1,026.85 or $1,027.81, several dollars less than any online option. Online, Stripe standard and Square Online on a Plus or Premium plan tie at 2.9% + 30c, while Square Online on the Free plan costs more at 3.3% + 30c - the plan label matters, so check which Square plan you are actually on before quoting a price. PayPal splits two ways that are often confused: a customer paying from a PayPal or Venmo wallet costs you 3.49% + 49c, but a card entered through PayPal Checkout costs 2.99% + 49c. Calling both of them simply "PayPal Checkout" at 3.49% overstates the card cost by about $5.34 on a $1,000 receipt. Pay Later is the most expensive at 4.99% + 49c, which is the price of offering installments. International cards, currency conversion and manually keyed cards usually add extra percent on top of these US domestic rates - Stripe, for example, adds 1.5% for international cards - so use the custom rate row if most of your customers are outside the US.</p>
+
+<h2 class="sec">The refund cost nobody budgets for</h2>
+<p>When you refund a payment, the customer gets their money back, but the original processing fee is generally not returned to you - check your processor's current policy, because this has changed over time and varies by provider. That makes a refunded sale worse than no sale: on the default Stripe example, refunding the full $1,030.18 charge leaves you out the $30.18 fee, plus whatever product or shipping you cannot recover. The calculator shows this loss for your selected processor and refund percent, so a partial refund of half the payment shows roughly half the fee lost. If refunds are common in your business - sized goods, deposits, events - price that expected loss in: even a 5% refund rate on $10,000 of monthly volume quietly adds about $16 a month in unreturned Stripe fees at the default ticket size. This is also why grossing up and then refunding the grossed-up total stings twice: the customer was charged extra for the fee, and you still lose that fee on the way back.</p>
+
+<div class="warn"><strong>Before you pass fees to customers:</strong> card network rules and some state laws limit surcharging, debit card surcharges are generally not allowed, and disclosure rules apply. This calculator only does the arithmetic - it is not legal advice. Check your processor agreement and your state rules, or build the fee into your price for everyone instead of adding a card line.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="card faq">
+<p><strong>How much should I charge to receive $1,000 after Stripe fees?</strong><br>Charge $1,030.18. Stripe standard online pricing is 2.9% + $0.30, and (1000 + 0.30) / 0.971 = $1,030.18, of which $30.18 is the fee and $1,000 reaches you.</p>
+<p><strong>Why is PayPal shown twice, at 3.49% and 2.99%?</strong><br>Because they are two different US rates. Paying from a PayPal or Venmo wallet costs 3.49% + $0.49, so receiving $1,000 means charging $1,036.67. A debit or credit card entered through PayPal Checkout costs 2.99% + $0.49, so the charge is $1,031.33. Which one applies depends on how your customer chooses to pay.</p>
+<p><strong>What is the difference between Square Free and Plus or Premium online rates?</strong><br>On the Free plan, Square Online and invoice payments cost 3.3% + 30c, so receiving $1,000 means charging $1,034.44. On Plus or Premium plans the online rate is 2.9% + 30c, the same as Stripe standard, so the charge is $1,030.18. In-person tap, dip or swipe on the Free plan is 2.6% + 15c, a $1,026.85 charge.</p>
+<p><strong>Do I get the processing fee back when I refund?</strong><br>Generally no - the original fee is usually kept by the processor even when the customer is refunded in full, though policies vary and change, so confirm yours. Refunding the default $1,030.18 Stripe charge therefore leaves you about $30.18 out of pocket, which the refund line in the calculator shows for your amount.</p>
+<p><strong>How do monthly fees change with small tickets?</strong><br>The fixed fee is charged per payment, so splitting the same volume into smaller payments costs more. $10,000 a month at a $100 average ticket is 100 payments and $320.00 in Stripe fees; at a $20 ticket it is 500 payments and $440.00, because the 30c is paid 500 times. Enter your real average ticket to see your own number.</p>
+</div>
+
+<div class="privacy"><strong>Private by design:</strong> every number is calculated in your browser. Nothing you type is sent anywhere, and there is no sign-up, limit or watermark.</div>
+
+<p>Related free tools: build the invoice itself with the <a href="/p/invoice-generator.html">Invoice Generator</a>, check what a late payment should cost with the <a href="/p/late-fee-calculator.html">Late Fee Calculator</a>, and compare selling fees across platforms with the <a href="/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a>.</p>
+<p class="note">Sources: Stripe US pricing (stripe.com/payments/pricing) - standard online 2.9% + $0.30, Terminal in-person 2.7% + $0.05, international cards +1.5%, currency conversion +1%, manually entered cards +0.5%. PayPal US merchant fees (paypal.com) - PayPal/Venmo wallet 3.49% + $0.49, card through PayPal Checkout 2.99% + $0.49, Pay Later 4.99% + $0.49. Square US pricing (squareup.com) - Free plan online/invoice 3.3% + 30c, in-person 2.6% + 15c, manual entry 3.5% + 15c; Plus/Premium online 2.9% + 30c. Last updated: December 15, 2026. Verify before you quote a price - processor rates, plans and refund policies may change, and your account may have custom or extra fees. Estimate only, not financial or legal advice.</p>
+
+<script>
+var PROCS=[
+{name:"Stripe - standard online card",rate:0.029,fixed:0.30},
+{name:"Stripe Terminal - in-person",rate:0.027,fixed:0.05},
+{name:"PayPal / Venmo wallet",rate:0.0349,fixed:0.49},
+{name:"Card through PayPal Checkout",rate:0.0299,fixed:0.49},
+{name:"PayPal Pay Later",rate:0.0499,fixed:0.49},
+{name:"Square Online / invoice - Free plan",rate:0.033,fixed:0.30},
+{name:"Square in-person tap, dip, swipe - Free plan",rate:0.026,fixed:0.15},
+{name:"Square manual entry - Free plan",rate:0.035,fixed:0.15},
+{name:"Square Online - Plus / Premium plan",rate:0.029,fixed:0.30}
+];
+function money(x){return "$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function ceilCent(x){return Math.ceil(x*100-1e-9)/100;}
+function calc(){
+  var mode=document.getElementById("mode").value;
+  var amount=parseFloat(document.getElementById("amount").value);
+  var sel=parseInt(document.getElementById("proc").value,10);
+  var refundPct=parseFloat(document.getElementById("refundPct").value);
+  var volume=parseFloat(document.getElementById("volume").value);
+  var ticket=parseFloat(document.getElementById("ticket").value);
+  var result=document.getElementById("result");
+  document.getElementById("amountLabel").textContent=(mode==="gross"?"Amount you want to receive ($)":"Amount you will charge ($)");
+  document.getElementById("colCharge").textContent=(mode==="gross"?"Charge this":"You keep");
+  if(!(amount>0)||amount>10000000){result.innerHTML="Enter an amount above $0 (up to $10,000,000).";document.getElementById("rows").innerHTML="";document.getElementById("invoiceLine").value="";return;}
+  if(!(volume>=0)||volume>100000000){volume=0;}
+  if(!(ticket>0)){ticket=amount;}
+  if(!(refundPct>=0)){refundPct=0;}
+  if(refundPct>100){refundPct=100;}
+  var list=PROCS.slice();
+  var cr=parseFloat(document.getElementById("customRate").value);
+  var cf=parseFloat(document.getElementById("customFixed").value);
+  if(!(cr>=0&&cr<=50)){cr=0;}
+  if(!(cf>=0&&cf<=100)){cf=0;}
+  list.push({name:"Custom rate",rate:cr/100,fixed:cf});
+  var payments=volume>0?volume/ticket:0;
+  var html="",chosen=null;
+  for(var i=0;i<list.length;i++){
+    var p=list[i],charge,fee,keep;
+    if(mode==="gross"){charge=ceilCent((amount+p.fixed)/(1-p.rate));fee=charge-amount;keep=amount;}
+    else{charge=amount;fee=charge*p.rate+p.fixed;keep=charge-fee;}
+    var monthly=volume*p.rate+payments*p.fixed;
+    if(i===sel){chosen={p:p,charge:charge,fee:fee,keep:keep,monthly:monthly};}
+    html+="<tr"+(i===sel?' class="sel"':"")+"><td>"+p.name+"</td><td>"+(p.rate*100).toFixed(2).replace(/0$/,"")+"% + "+money(p.fixed)+"</td><td class=\"num\">"+money(mode==="gross"?charge:keep)+"</td><td class=\"num\">"+money(fee)+"</td><td class=\"num\">"+money(monthly)+"</td></tr>";
+  }
+  document.getElementById("rows").innerHTML=html;
+  var refundLoss=chosen.fee*refundPct/100;
+  var refundBack=chosen.charge*refundPct/100;
+  if(mode==="gross"){
+    result.innerHTML="<span class=\"big\">Charge "+money(chosen.charge)+"</span><br>on "+chosen.p.name+" to receive "+money(amount)+" after a "+money(chosen.fee)+" fee.<br>Monthly: "+money(volume)+" volume at a "+money(ticket)+" average ticket ("+Math.round(payments)+" payments) costs about "+money(chosen.monthly)+" in fees, leaving "+money(volume-chosen.monthly)+".<br>Refund loss: refunding "+refundPct+"% ("+money(refundBack)+" back to the customer) leaves about "+money(refundLoss)+" in fee not returned to you, if your processor does not refund fees.";
+    document.getElementById("invoiceLine").value="Card payment total: "+money(chosen.charge)+" (includes "+money(chosen.fee)+" card processing via "+chosen.p.name+"). Cash / bank transfer total: "+money(amount)+".";
+  }else{
+    result.innerHTML="<span class=\"big\">You keep "+money(chosen.keep)+"</span><br>from a "+money(chosen.charge)+" charge on "+chosen.p.name+"; the fee is "+money(chosen.fee)+".<br>Monthly: "+money(volume)+" volume at a "+money(ticket)+" average ticket ("+Math.round(payments)+" payments) costs about "+money(chosen.monthly)+" in fees, leaving "+money(volume-chosen.monthly)+".<br>Refund loss: refunding "+refundPct+"% ("+money(refundBack)+" back to the customer) leaves about "+money(refundLoss)+" in fee not returned to you, if your processor does not refund fees.";
+    document.getElementById("invoiceLine").value="Total due: "+money(chosen.charge)+". Card processing ("+chosen.p.name+") is included in this total.";
+  }
+}
+var ids=["mode","amount","proc","refundPct","customRate","customFixed","volume","ticket"];
+for(var j=0;j<ids.length;j++){document.getElementById(ids[j]).addEventListener("input",calc);document.getElementById(ids[j]).addEventListener("change",calc);}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var ta=document.getElementById("invoiceLine");ta.select();
+  var msg=document.getElementById("copyMsg");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent="Copied. Paste it on your invoice.";},function(){msg.textContent="Selected - press Ctrl+C to copy.";});}
+  else{msg.textContent="Selected - press Ctrl+C to copy.";}
+});
+calc();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Payment Fee Gross-Up Calculator - Stripe, PayPal and Square", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I charge to receive $1,000 after Stripe fees?", "acceptedAnswer": {"@type": "Answer", "text": "Charge $1,030.18. Stripe standard online pricing is 2.9% + $0.30, and (1000 + 0.30) / 0.971 = $1,030.18, of which $30.18 is the fee and $1,000 reaches you."}}, {"@type": "Question", "name": "Why is PayPal shown twice, at 3.49% and 2.99%?", "acceptedAnswer": {"@type": "Answer", "text": "Because they are two different US rates. Paying from a PayPal or Venmo wallet costs 3.49% + $0.49, so receiving $1,000 means charging $1,036.67. A debit or credit card entered through PayPal Checkout costs 2.99% + $0.49, so the charge is $1,031.33. Which one applies depends on how your customer chooses to pay."}}, {"@type": "Question", "name": "What is the difference between Square Free and Plus or Premium online rates?", "acceptedAnswer": {"@type": "Answer", "text": "On the Free plan, Square Online and invoice payments cost 3.3% + 30c, so receiving $1,000 means charging $1,034.44. On Plus or Premium plans the online rate is 2.9% + 30c, the same as Stripe standard, so the charge is $1,030.18. In-person tap, dip or swipe on the Free plan is 2.6% + 15c, a $1,026.85 charge."}}, {"@type": "Question", "name": "Do I get the processing fee back when I refund?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no - the original fee is usually kept by the processor even when the customer is refunded in full, though policies vary and change, so confirm yours. Refunding the default $1,030.18 Stripe charge therefore leaves you about $30.18 out of pocket, which the refund line in the calculator shows for your amount."}}, {"@type": "Question", "name": "How do monthly fees change with small tickets?", "acceptedAnswer": {"@type": "Answer", "text": "The fixed fee is charged per payment, so splitting the same volume into smaller payments costs more. $10,000 a month at a $100 average ticket is 100 payments and $320.00 in Stripe fees; at a $20 ticket it is 500 payments and $440.00, because the 30c is paid 500 times. Enter your real average ticket to see your own number."}}]}</script>

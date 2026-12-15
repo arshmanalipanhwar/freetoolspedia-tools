@@ -1,0 +1,191 @@
+<!-- Suggested title: Break-Even Calculator With Price Solver | FreeToolsPedia -->
+<!-- Search description: Free break-even calculator with profit target and price solver. Add owner pay and card fees, see units to sell and margin. No sign-up. -->
+<!-- Slug: break-even-calculator | data-cat: money -->
+<!-- Verified test: fixed $4,150 incl. owner pay, price $6.00, variable $1.58 + 3% card fee $0.18 = $1.76, contribution $4.24, break-even 979 units, $1,000 profit 1,215 units, price solver at 1,200 units exact $6.0533, rounded UP to $6.06 (not $6.05, which earns only $996.20). -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}.chart{margin:12px 0}.chart svg{width:100%;height:auto;display:block}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>How many units must you sell each month before your small business stops losing money?</strong> Enter monthly fixed costs, including a separate line for your own pay, price and cost per unit. Get break-even units, units for a profit target, and the price you need at a set sales volume.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Break-Even Calculator</h2>
+<h3 class="sec">Monthly fixed costs</h3>
+<div class="controls">
+<div><label for="rent">Rent or mortgage ($/month)</label><input id="rent" type="number" min="0" step="1" value="1200"></div>
+<div><label for="ownerPay">Your own pay as owner ($/month)</label><input id="ownerPay" type="number" min="0" step="1" value="2000"></div>
+<div><label for="utilities">Utilities and phone ($/month)</label><input id="utilities" type="number" min="0" step="1" value="250"></div>
+<div><label for="insurance">Insurance and licences ($/month)</label><input id="insurance" type="number" min="0" step="1" value="200"></div>
+<div><label for="software">Software and subscriptions ($/month)</label><input id="software" type="number" min="0" step="1" value="150"></div>
+<div><label for="marketing">Marketing ($/month)</label><input id="marketing" type="number" min="0" step="1" value="200"></div>
+<div><label for="otherFixed">Other fixed costs ($/month)</label><input id="otherFixed" type="number" min="0" step="1" value="150"></div>
+</div>
+<h3 class="sec">Price and cost per unit</h3>
+<div class="controls">
+<div><label for="price">Selling price per unit ($)</label><input id="price" type="number" min="0" step="0.01" value="6"></div>
+<div><label for="varCost">Variable cost per unit before card fee ($)</label><input id="varCost" type="number" min="0" step="0.01" value="1.58"></div>
+<div><label for="cardPct">Card or payment fee (% of price)</label><input id="cardPct" type="number" min="0" max="50" step="0.1" value="3"></div>
+<div><label for="profitTarget">Monthly profit target ($)</label><input id="profitTarget" type="number" min="0" step="1" value="1000"></div>
+<div><label for="expectedUnits">Units you expect to sell (price solver)</label><input id="expectedUnits" type="number" min="1" step="1" value="1200"></div>
+</div>
+<div id="out"></div>
+<p class="note">Variable cost rises with each sale: materials, packaging, shipping you pay and commission. The card fee percentage is added automatically. If your provider also charges a fixed amount per transaction, add it to variable cost per unit.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function analyzeBreakEven(fixedLines,price,varCost,cardPct,profitTarget,expectedUnits){
+  var fixed=0,i;
+  for(i=0;i<fixedLines.length;i++){fixed+=fixedLines[i];}
+  var cardFee=price*cardPct/100;
+  var totalVar=varCost+cardFee;
+  var contribution=price-totalVar;
+  var marginPct=price>0?contribution/price*100:null;
+  var breakEvenExact=contribution>0?fixed/contribution:null;
+  var breakEvenUnits=breakEvenExact===null?null:Math.ceil(breakEvenExact);
+  var targetExact=contribution>0?(fixed+profitTarget)/contribution:null;
+  var targetUnits=targetExact===null?null:Math.ceil(targetExact);
+  var solverExact=null,solverPrice=null;
+  if(expectedUnits>0&&cardPct<100){
+    solverExact=(varCost+(fixed+profitTarget)/expectedUnits)/(1-cardPct/100);
+    solverPrice=Math.ceil(solverExact*100)/100;
+  }
+  function profitAt(units,p){
+    var c=p-varCost-p*cardPct/100;
+    return units*c-fixed;
+  }
+  var sensitivity=[];
+  var changes=[-10,-5,0,5,10];
+  for(i=0;i<changes.length;i++){
+    var p=price*(1+changes[i]/100);
+    var c=p-varCost-p*cardPct/100;
+    sensitivity.push({change:changes[i],price:p,contribution:c,
+      breakEvenUnits:c>0?Math.ceil(fixed/c):null,
+      profitAtExpected:profitAt(expectedUnits,p)});
+  }
+  return{fixed:fixed,cardFee:cardFee,totalVar:totalVar,contribution:contribution,
+    marginPct:marginPct,breakEvenExact:breakEvenExact,breakEvenUnits:breakEvenUnits,
+    breakEvenRevenue:breakEvenUnits===null?null:breakEvenUnits*price,
+    profitAtBreakEven:breakEvenUnits===null?null:profitAt(breakEvenUnits,price),
+    targetExact:targetExact,targetUnits:targetUnits,
+    profitAtTarget:targetUnits===null?null:profitAt(targetUnits,price),
+    solverExact:solverExact,solverPrice:solverPrice,
+    profitAtExpected:profitAt(expectedUnits,price),
+    profitAtSolver:solverPrice===null?null:profitAt(expectedUnits,solverPrice),
+    sensitivity:sensitivity};
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return Math.round(n).toLocaleString("en-US");}
+function calc(){
+  var fixedIds=["rent","ownerPay","utilities","insurance","software","marketing","otherFixed"];
+  var out=document.getElementById("out"),i,v={};
+  var ids=fixedIds.concat(["price","varCost","cardPct","profitTarget","expectedUnits"]);
+  for(i=0;i<ids.length;i++){v[ids[i]]=+document.getElementById(ids[i]).value;}
+  var fixedLines=fixedIds.map(function(id){return v[id];});
+  var valid=v.price>0&&v.price<=1000000&&v.varCost>=0&&v.varCost<=1000000&&
+    v.cardPct>=0&&v.cardPct<=50&&v.profitTarget>=0&&v.profitTarget<=100000000&&
+    v.expectedUnits>0&&v.expectedUnits<=100000000;
+  fixedLines.forEach(function(x){if(!(x>=0)||x>100000000){valid=false;}});
+  if(!valid){
+    out.innerHTML="<div class='warn'>Enter fixed costs of $0 or more, a price above $0, a variable cost of $0 or more, a card fee between 0% and 50%, a profit target of $0 or more, and expected units above zero.</div>";
+    return;
+  }
+  var r=analyzeBreakEven(fixedLines,v.price,v.varCost,v.cardPct,v.profitTarget,v.expectedUnits);
+  if(r.contribution<=0){
+    out.innerHTML="<div class='warn'><strong>You never break even at this price.</strong> Each sale contributes "+fmt(r.contribution)+" after variable cost "+fmt(v.varCost)+" and card fee "+fmt(r.cardFee)+" on a "+fmt(v.price)+" price, so selling more units does not cover fixed costs of "+fmt(r.fixed)+". Raise the price, cut the variable cost, or both. The price solver below in the worked example shows how to find a price that works.</div>";
+    return;
+  }
+  var rows="";
+  r.sensitivity.forEach(function(s){
+    var label=s.change===0?"Current price":(s.change>0?"Price +"+s.change+"%":"Price "+s.change+"%");
+    rows+="<tr><td>"+label+"</td><td>"+fmt(s.price)+"</td><td>"+fmt(s.contribution)+"</td><td>"+
+      (s.breakEvenUnits===null?"Never":fmt0(s.breakEvenUnits))+"</td><td>"+fmt(s.profitAtExpected)+"</td></tr>";
+  });
+  var maxAbs=1;
+  r.sensitivity.forEach(function(s){maxAbs=Math.max(maxAbs,Math.abs(s.profitAtExpected));});
+  var bars="",y=8;
+  r.sensitivity.forEach(function(s){
+    var w=Math.max(2,Math.abs(s.profitAtExpected)/maxAbs*220);
+    var x=s.profitAtExpected>=0?260:260-w;
+    var color=s.profitAtExpected>=0?"#14532d":"#b3261e";
+    var label=(s.change>0?"+":"")+s.change+"%";
+    bars+="<text x='0' y='"+(y+14)+"' font-size='12' fill='#1c2b1c'>"+label+"</text>"+
+      "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='16' fill='"+color+"'></rect>"+
+      "<text x='"+(s.profitAtExpected>=0?x+w+6:Math.max(40,x-6))+"' y='"+(y+14)+"' font-size='12' fill='#1c2b1c'"+(s.profitAtExpected>=0?"":" text-anchor='end'")+">"+fmt(s.profitAtExpected)+"</text>";
+    y+=26;
+  });
+  var chart="<div class='chart'><strong>Monthly profit at "+fmt0(v.expectedUnits)+" units if the price changes</strong>"+
+    "<svg viewBox='0 0 640 140' role='img' aria-label='Bar chart of monthly profit at the expected units for prices 10 percent lower to 10 percent higher'>"+
+    "<line x1='260' y1='0' x2='260' y2='138' stroke='#9db89d'></line>"+bars+"</svg></div>";
+  out.innerHTML="<div class='result'><div class='big'>Break even at "+fmt0(r.breakEvenUnits)+" units a month</div>"+
+  "At "+fmt(v.price)+" a unit, each sale leaves "+fmt(r.contribution)+" toward fixed costs, so "+fmt0(r.breakEvenUnits)+
+  " units ("+fmt(r.breakEvenRevenue)+" in sales) cover fixed costs of "+fmt(r.fixed)+", including your own pay of "+fmt(v.ownerPay)+"."+
+  "<table>"+
+  "<tr><td>Total monthly fixed costs (owner pay included)</td><td>"+fmt(r.fixed)+"</td></tr>"+
+  "<tr><td>Card fee per unit ("+v.cardPct+"% of price, added automatically)</td><td>"+fmt(r.cardFee)+"</td></tr>"+
+  "<tr><td>Total variable cost per unit</td><td>"+fmt(r.totalVar)+"</td></tr>"+
+  "<tr><td>Contribution per unit (price - variable cost)</td><td>"+fmt(r.contribution)+"</td></tr>"+
+  "<tr><td>Contribution margin</td><td>"+r.marginPct.toFixed(2)+"%</td></tr>"+
+  "<tr><td>Break-even units (exact "+r.breakEvenExact.toFixed(2)+", rounded up)</td><td>"+fmt0(r.breakEvenUnits)+"</td></tr>"+
+  "<tr><td>Profit at break-even units</td><td>"+fmt(r.profitAtBreakEven)+"</td></tr>"+
+  "<tr><td>Units for "+fmt(v.profitTarget)+" monthly profit (exact "+r.targetExact.toFixed(2)+", rounded up)</td><td>"+fmt0(r.targetUnits)+"</td></tr>"+
+  "<tr><td>Profit at those units</td><td>"+fmt(r.profitAtTarget)+"</td></tr>"+
+  "<tr><td>Profit at "+fmt0(v.expectedUnits)+" units and the current price</td><td>"+fmt(r.profitAtExpected)+"</td></tr>"+
+  "</table>"+
+  "<strong>Price solver:</strong> if you will sell "+fmt0(v.expectedUnits)+" units and still want "+fmt(v.profitTarget)+
+  " profit, the exact price needed is $"+r.solverExact.toFixed(4)+". Charge at least <strong>"+fmt(r.solverPrice)+
+  "</strong> - the exact price rounded UP to the next cent, not to the nearest cent, so the target is actually met. At "+fmt(r.solverPrice)+
+  " your monthly profit would be "+fmt(r.profitAtSolver)+"."+
+  chart+
+  "<strong>Price sensitivity</strong> - what happens to break-even units and to profit at "+fmt0(v.expectedUnits)+" units if only the price changes. The card fee moves with the price."+
+  "<div class='tblwrap'><table class='sched'><tr><th>Scenario</th><th>Price</th><th>Contribution</th><th>Break-even units</th><th>Profit at expected units</th></tr>"+rows+"</table></div>"+
+  "</div>";
+}
+["rent","ownerPay","utilities","insurance","software","marketing","otherFixed","price","varCost","cardPct","profitTarget","expectedUnits"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">Why owner pay belongs in fixed costs</h2>
+<p>Many calculators leave out the owner, making a business look profitable when it only buys its owner an unpaid job. Here your own pay has its own fixed-cost line, so break-even means the business covers its bills <em>and</em> pays you. Set it to what you need to earn, not whatever is left over. If the units needed then look unrealistic, the price, unit cost or fixed costs must change. If you sell time instead, our <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">freelance rate calculator</a> turns a salary goal into an hourly rate, and the <a href="https://www.freetoolspedia.com/p/invoice-generator.html">free invoice generator</a> helps you bill for the work.</p>
+<h2 class="sec">How to use it</h2>
+<p>List monthly fixed costs - what you pay even if you sell nothing - dividing yearly bills by 12. Enter the price and the variable cost per unit before card fees: materials, packaging, postage you cover and per-sale commission. Enter the card fee as a percentage of price; the tool adds it to variable cost and recalculates it at any test price, where hand calculations often go wrong. Then set a profit target and the units you honestly expect to sell. To check what a provider takes per sale, see the <a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">payment fee gross-up calculator</a>.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Total fixed costs = rent + owner pay + utilities + insurance
+  + software + marketing + other fixed costs
+Card fee per unit = price x card fee % / 100
+Total variable cost = variable cost before card fee + card fee per unit
+Contribution per unit = price - total variable cost
+Contribution margin % = contribution per unit / price x 100
+Break-even units = total fixed costs / contribution per unit, rounded UP
+Units for profit target = (fixed costs + profit target) / contribution, rounded UP
+Price solver exact price = (variable cost before card fee
+  + (fixed costs + profit target) / expected units) / (1 - card fee % / 100)
+Price to charge = exact price rounded UP to the next cent</div>
+<p>Units and the solved price are always rounded up, never to the nearest value, so you are not left short. This follows the U.S. Small Business Administration (SBA) method: fixed costs divided by price minus variable costs. The SBA notes break-even is a planning estimate, not a substitute for real accounts.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults are a small product business. Fixed costs are rent $1,200, owner pay $2,000, utilities $250, insurance $200, software $150, marketing $200 and other fixed costs $150, which total <strong>$4,150 a month</strong>. The price is $6.00. Variable cost before card fees is $1.58, and the card fee is 3% of the price, which is $0.18, so total variable cost is <strong>$1.76 a unit</strong>. Contribution is $6.00 - $1.76 = $4.24 a unit, a margin of 70.67%.</p>
+<p>Break-even is $4,150 / $4.24 = 978.77 units, rounded up to <strong>979 units a month</strong>, or $5,874 in sales. At 979 units profit is $0.96, just above zero, which confirms the rounding. For a $1,000 monthly profit target, units needed are ($4,150 + $1,000) / $4.24 = 1,214.62, rounded up to <strong>1,215 units</strong>, giving $1,001.60 profit.</p>
+<p>Now the price solver. Suppose only 1,200 units will sell, but the $1,000 profit target stays. The exact price is ($1.58 + $5,150 / 1,200) / (1 - 0.03) = $6.0533. Rounded to the nearest cent that is $6.05, but $6.05 is not enough: at $6.05 the card fee is $0.1815, contribution is $4.2885, and 1,200 units earn only $996.20 profit. Rounded <strong>up</strong> to <strong>$6.06</strong>, profit is $1,007.84 and the target is met. Always round a solved price up, and check the profit at the price you will actually charge.</p>
+<h2 class="sec">Limits to keep in mind</h2>
+<p>This is a single-product, single-price model. For several products, run it per product or use weighted-average price and cost, and re-check when the mix changes. Fixed costs can step up with sales (bigger premises, extra staff), pushing break-even higher. Tax, loan repayments, stock, refunds, seasonality and discounts are ignored and reduce real profit. The card fee is a percentage only; if your provider adds a fixed amount per transaction, add it into variable cost per unit. Compare the result with your actual monthly accounts. General information, not financial advice.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is a break-even point?</strong><br>It is the sales volume where total revenue equals total costs, so profit is zero. Below it you lose money, above it each extra sale adds its contribution to profit. Here it is shown in units per month, with owner pay counted as a cost.</p>
+<p><strong>Should I include my own pay in fixed costs?</strong><br>Yes, if you want break-even to mean the business supports you. Leaving owner pay out flatters the result and hides the fact that you are working for free. Enter the monthly amount you need to take from the business on its own line.</p>
+<p><strong>Why is the card fee added to variable cost?</strong><br>Because it is charged on every sale as a percentage of the price, so it behaves like any other per-unit cost. Adding it automatically also means it is recalculated correctly when you test a new price or use the price solver.</p>
+<p><strong>How does the price solver work?</strong><br>Enter the units you expect to sell and your profit target. The tool works backwards from fixed costs, variable cost and the card fee percentage to the exact price needed, then rounds that price up to the next cent so the target is met, not nearly met.</p>
+<p><strong>What if contribution per unit is zero or negative?</strong><br>Then you never break even, however many units you sell, because each sale adds nothing toward fixed costs or loses money. Raise the price, reduce variable cost, or stop selling that item at that price. The calculator warns you instead of showing a meaningless unit count.</p>
+</div>
+<p class="note">Sources: U.S. Small Business Administration (SBA), Break-even point calculator and guidance, sba.gov - fixed costs divided by price minus variable costs, monthly basis, break-even as a planning estimate. Last updated: December 15, 2026. Estimates only, not financial advice.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Free Invoice Generator</a> &middot; <a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Break-Even Calculator With Price Solver","url":"https://www.freetoolspedia.com/p/break-even-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free break-even calculator with profit target and price solver. Add owner pay and card fees, see units to sell and margin. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a break-even point?","acceptedAnswer":{"@type":"Answer","text":"It is the sales volume where total revenue equals total costs, so profit is zero. Below it you lose money, above it each extra sale adds its contribution to profit. Here it is shown in units per month, with owner pay counted as a cost."}},
+{"@type":"Question","name":"Should I include my own pay in fixed costs?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you want break-even to mean the business supports you. Leaving owner pay out flatters the result and hides the fact that you are working for free. Enter the monthly amount you need to take from the business on its own line."}},
+{"@type":"Question","name":"Why is the card fee added to variable cost?","acceptedAnswer":{"@type":"Answer","text":"Because it is charged on every sale as a percentage of the price, so it behaves like any other per-unit cost. Adding it automatically also means it is recalculated correctly when you test a new price or use the price solver."}},
+{"@type":"Question","name":"How does the price solver work?","acceptedAnswer":{"@type":"Answer","text":"Enter the units you expect to sell and your profit target. The tool works backwards from fixed costs, variable cost and the card fee percentage to the exact price needed, then rounds that price up to the next cent so the target is met, not nearly met."}},
+{"@type":"Question","name":"What if contribution per unit is zero or negative?","acceptedAnswer":{"@type":"Answer","text":"Then you never break even, however many units you sell, because each sale adds nothing toward fixed costs or loses money. Raise the price, reduce variable cost, or stop selling that item at that price. The calculator warns you instead of showing a meaningless unit count."}}
+]}
+</script>
