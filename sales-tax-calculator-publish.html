@@ -1,0 +1,192 @@
+<!-- Suggested title: Sales Tax Calculator by State - Add or Remove Tax | FreeToolsPedia -->
+<!-- Search description: Free sales tax calculator by state: 2026 base rates for all 50 states + DC, add local tax and quantity, or reverse tax. No sign-up. -->
+<!-- Slug: sales-tax-calculator | data-cat: tax -->
+<!-- Defaults (worked example): California 7.25% state base + 1.75% local = 9.00% combined, $100.00 per item x 2, add-tax mode = $200.00 subtotal + $18.00 tax = $218.00 total -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child,table.sched th:nth-child(3),table.sched td:nth-child(3){text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>How much sales tax will you actually pay in your state?</strong> Pick any of the 50 states or Washington, DC to load its statewide base rate, add your city or county local rate if you know it, then enter a price and quantity. Use add-tax mode to go from a shelf price to the checkout total, or reverse mode to pull the tax back out of a tax-included total on a receipt, invoice or marketplace payout. The result breaks out the subtotal, the state part, the local part and the final total, so you can see exactly where every cent comes from before you buy, price a product or check a bill.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Sales Tax Calculator by State</h2><div class="controls">
+<div><label for="state">State (state base rate only)</label><select id="state">
+<option value="4" data-name="Alabama">Alabama - 4% state base rate</option>
+<option value="0" data-name="Alaska">Alaska - 0% state base rate</option>
+<option value="5.6" data-name="Arizona">Arizona - 5.6% state base rate</option>
+<option value="6.5" data-name="Arkansas">Arkansas - 6.5% state base rate</option>
+<option value="7.25" data-name="California" selected>California - 7.25% state base rate</option>
+<option value="2.9" data-name="Colorado">Colorado - 2.9% state base rate</option>
+<option value="6.35" data-name="Connecticut">Connecticut - 6.35% state base rate</option>
+<option value="0" data-name="Delaware">Delaware - 0% state base rate</option>
+<option value="6" data-name="District of Columbia">District of Columbia - 6% state base rate</option>
+<option value="6" data-name="Florida">Florida - 6% state base rate</option>
+<option value="4" data-name="Georgia">Georgia - 4% state base rate</option>
+<option value="4" data-name="Hawaii">Hawaii - 4% state base rate</option>
+<option value="6" data-name="Idaho">Idaho - 6% state base rate</option>
+<option value="6.25" data-name="Illinois">Illinois - 6.25% state base rate</option>
+<option value="7" data-name="Indiana">Indiana - 7% state base rate</option>
+<option value="6" data-name="Iowa">Iowa - 6% state base rate</option>
+<option value="6.5" data-name="Kansas">Kansas - 6.5% state base rate</option>
+<option value="6" data-name="Kentucky">Kentucky - 6% state base rate</option>
+<option value="5" data-name="Louisiana">Louisiana - 5% state base rate</option>
+<option value="5.5" data-name="Maine">Maine - 5.5% state base rate</option>
+<option value="6" data-name="Maryland">Maryland - 6% state base rate</option>
+<option value="6.25" data-name="Massachusetts">Massachusetts - 6.25% state base rate</option>
+<option value="6" data-name="Michigan">Michigan - 6% state base rate</option>
+<option value="6.875" data-name="Minnesota">Minnesota - 6.875% state base rate</option>
+<option value="7" data-name="Mississippi">Mississippi - 7% state base rate</option>
+<option value="4.225" data-name="Missouri">Missouri - 4.225% state base rate</option>
+<option value="0" data-name="Montana">Montana - 0% state base rate</option>
+<option value="5.5" data-name="Nebraska">Nebraska - 5.5% state base rate</option>
+<option value="6.85" data-name="Nevada">Nevada - 6.85% state base rate</option>
+<option value="0" data-name="New Hampshire">New Hampshire - 0% state base rate</option>
+<option value="6.625" data-name="New Jersey">New Jersey - 6.625% state base rate</option>
+<option value="4.875" data-name="New Mexico">New Mexico - 4.875% state base rate</option>
+<option value="4" data-name="New York">New York - 4% state base rate</option>
+<option value="4.75" data-name="North Carolina">North Carolina - 4.75% state base rate</option>
+<option value="5" data-name="North Dakota">North Dakota - 5% state base rate</option>
+<option value="5.75" data-name="Ohio">Ohio - 5.75% state base rate</option>
+<option value="4.5" data-name="Oklahoma">Oklahoma - 4.5% state base rate</option>
+<option value="0" data-name="Oregon">Oregon - 0% state base rate</option>
+<option value="6" data-name="Pennsylvania">Pennsylvania - 6% state base rate</option>
+<option value="7" data-name="Rhode Island">Rhode Island - 7% state base rate</option>
+<option value="6" data-name="South Carolina">South Carolina - 6% state base rate</option>
+<option value="4.2" data-name="South Dakota">South Dakota - 4.2% state base rate</option>
+<option value="7" data-name="Tennessee">Tennessee - 7% state base rate</option>
+<option value="6.25" data-name="Texas">Texas - 6.25% state base rate</option>
+<option value="6.1" data-name="Utah">Utah - 6.1% state base rate</option>
+<option value="6" data-name="Vermont">Vermont - 6% state base rate</option>
+<option value="5.3" data-name="Virginia">Virginia - 5.3% state base rate</option>
+<option value="6.5" data-name="Washington">Washington - 6.5% state base rate</option>
+<option value="6" data-name="West Virginia">West Virginia - 6% state base rate</option>
+<option value="5" data-name="Wisconsin">Wisconsin - 5% state base rate</option>
+<option value="4" data-name="Wyoming">Wyoming - 4% state base rate</option>
+</select></div>
+<div><label for="mode">Calculation mode</label><select id="mode"><option value="add" selected>Add tax to price</option><option value="reverse">Reverse: price already includes tax</option></select></div>
+<div><label for="price">Price per item ($)</label><input id="price" type="number" min="0" step="0.01" value="100"></div>
+<div><label for="qty">Quantity</label><input id="qty" type="number" min="1" step="1" value="2"></div>
+<div><label for="local">Local add-on rate - city / county / district (%)</label><input id="local" type="number" min="0" step="0.001" value="1.75"></div>
+<div><label for="combinedShow">Combined rate used (%)</label><input id="combinedShow" type="text" value="9.00" readonly></div>
+</div><div id="out"></div><p class="note">The state selector loads the <strong>state base rate only</strong>. Most shoppers also pay a local rate added by a city, county, transit district or special district, and that local part varies by exact address. Enter it in the local add-on box if you know it from a receipt or your state revenue department; leave it at 0 to see the state-only amount. In reverse mode, the price you enter is treated as already including tax.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: a $200.00 subtotal at a 9.00% combined rate has $18.00 of tax and a $218.00 total.</div></noscript>
+<script>
+//PURE START
+function salesTax(price,qty,stateRate,localRate,mode){
+  var combined=stateRate+localRate;
+  var entered=price*qty;
+  var subtotal,tax,total;
+  if(mode==="reverse"){
+    total=entered;
+    subtotal=combined>0?total/(1+combined/100):total;
+    tax=total-subtotal;
+  }else{
+    subtotal=entered;
+    tax=subtotal*combined/100;
+    total=subtotal+tax;
+  }
+  var stateTax=combined>0?tax*stateRate/combined:0;
+  var localTax=tax-stateTax;
+  return{combined:combined,subtotal:subtotal,tax:tax,total:total,
+    stateTax:stateTax,localTax:localTax,
+    taxPerItem:qty>0?tax/qty:0,totalPerItem:qty>0?total/qty:0,
+    subtotalPerItem:qty>0?subtotal/qty:0};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+  var stateEl=document.getElementById("state");
+  var stateRate=+stateEl.value;
+  var stateName=stateEl.options[stateEl.selectedIndex].getAttribute("data-name");
+  var mode=document.getElementById("mode").value;
+  var price=+document.getElementById("price").value;
+  var qty=+document.getElementById("qty").value;
+  var local=+document.getElementById("local").value;
+  var out=document.getElementById("out");
+  document.getElementById("combinedShow").value=(isFinite(stateRate+local)?(stateRate+local).toFixed(3).replace(/0+$/,"").replace(/\.$/,".00"):"-");
+  if(!(price>=0)||price>1000000||!(qty>=1)||qty>10000||Math.floor(qty)!==qty||!(local>=0)||local>15||!(stateRate>=0)||stateRate>15){
+    out.innerHTML="<div class='warn'>Enter a price of $0 or more, a whole-number quantity between 1 and 10,000, and a local add-on rate between 0% and 15%. If you do not know your local rate, use 0 to see the state base amount only.</div>";return;
+  }
+  var r=salesTax(price,qty,stateRate,local,mode);
+  var modeTxt=mode==="reverse"?"Tax included in your entered total":"Total with tax added";
+  var explain=mode==="reverse"?
+    "Your entered amount already includes tax, so the pre-tax subtotal is the total divided by (1 + combined rate).":
+    "Tax is the subtotal multiplied by the combined state plus local rate.";
+  out.innerHTML="<div class='result'><div class='big'>"+modeTxt+": "+fmt(r.total)+"</div>"+
+  explain+" Combined rate for "+stateName+": <strong>"+r.combined.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+"%</strong> ("+stateRate+"% state base + "+local+"% local)."+
+  "<table>"+
+  "<tr><td>Subtotal before tax ("+qty+" x "+fmt(r.subtotalPerItem)+")</td><td>"+fmt(r.subtotal)+"</td></tr>"+
+  "<tr><td>State tax at "+stateRate+"%</td><td>"+fmt(r.stateTax)+"</td></tr>"+
+  "<tr><td>Local tax at "+local+"%</td><td>"+fmt(r.localTax)+"</td></tr>"+
+  "<tr><td>Total sales tax ("+fmt(r.taxPerItem)+" per item)</td><td>"+fmt(r.tax)+"</td></tr>"+
+  "<tr><td>Total ("+fmt(r.totalPerItem)+" per item)</td><td>"+fmt(r.total)+"</td></tr>"+
+  "</table><span class='note'>Estimate only, rounded to cents for display. Local taxes vary by exact address and some items are taxed differently or exempt, so your checkout or receipt total can differ.</span></div>";
+}
+["state","mode","price","qty","local"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">How to use this sales tax calculator</h2>
+<p>Start by choosing the state where the sale is taxed. That is usually where the buyer receives the goods, although some states use origin-based rules for certain in-state sales, so sellers should confirm the sourcing rule that applies to them. The dropdown fills in the statewide base rate for 2026. Next, add the local rate for the city, county or district if you know it. A recent receipt from the same area is the fastest source: many receipts print the combined rate, and subtracting the state base rate leaves the local part. If you only want a quick state-only estimate, set the local box to 0 and read the answer as a floor, not the final checkout amount.</p>
+<p>Then enter the price per item and the quantity. In add-tax mode the price is the shelf or list price before tax, which is what you need when budgeting for a purchase, setting a price, or preparing a quote. In reverse mode the price is a tax-included amount, which is what you need when a receipt, invoice or payout shows only one total and you want to know how much of it was tax and how much was the actual sale. Both modes use the same combined rate, so switching between them with the same numbers should take you back to where you started, apart from a possible cent of rounding.</p>
+<h2 class="sec">Formula and worked example</h2>
+<div class="formula">Combined rate = state base rate + local add-on rate
+Add-tax mode:  Subtotal = price per item x quantity
+               Tax = subtotal x combined rate / 100
+               Total = subtotal + tax
+Reverse mode:  Total = tax-included price per item x quantity
+               Subtotal = total / (1 + combined rate / 100)
+               Tax = total - subtotal</div>
+<p><strong>Worked example (the defaults above).</strong> California has a 7.25% statewide base rate. Suppose the local district taxes where you shop add another 1.75%, giving a combined rate of 9.00%. You buy 2 items at $100.00 each, so the subtotal is $200.00. The tax is $200.00 x 9.00% = $18.00, split into $14.50 at the state base rate and $3.50 at the local rate. The total is $200.00 + $18.00 = <strong>$218.00</strong>, or $109.00 per item. Those are exactly the numbers the calculator shows when the page loads.</p>
+<p><strong>Reverse example.</strong> Now suppose a receipt shows $218.00 for those same two items and you want the pre-tax amount. Divide by 1.09: $218.00 / 1.09 = $200.00. The tax inside the total is $218.00 - $200.00 = $18.00. A common mistake is to subtract 9% of $218.00, which gives $19.62 and understates the subtotal. That is wrong because the 9% was charged on the $200.00 subtotal, not on the $218.00 total. Reverse mode does the division for you, which matters for expense reports, refunds, bookkeeping and checking whether a seller charged the right amount.</p>
+<h2 class="sec">State base rate versus the rate you actually pay</h2>
+<p>The single most important thing to understand about US sales tax is that the state rate is only the starting point. In most states, cities, counties, school districts, transit authorities and special districts can add their own percentages on top. Two shoppers in the same state can pay noticeably different combined rates a few miles apart, and a move across a county line can change the tax on a car, appliance or large online order by hundreds of dollars. That is why this calculator labels the dropdown clearly as the state base rate only and gives you a separate local add-on box instead of pretending one number fits a whole state.</p>
+<p>Texas shows the pattern clearly: the state rate is 6.25% and local jurisdictions can add up to 2%, so the combined rate can reach 8.25%. New York starts at 4% statewide, but local taxes take New York City to 8.875%. Florida starts at 6% and many counties add a discretionary surtax. California starts at 7.25%, which already includes mandatory statewide local components, and district taxes push many areas higher. A handful of states, including Connecticut, Indiana, Kentucky, Maryland, Massachusetts, Michigan and Rhode Island, have no general local sales tax, so the state rate is normally the whole rate there. If your state is not in that group, always check the local part before treating an estimate as exact.</p>
+<h2 class="sec">2026 state base rates for all 50 states and DC</h2>
+<p>The table below lists the statewide base rate loaded by the dropdown for every state and the District of Columbia. Rates are the Tax Foundation midyear 2026 statewide rates, in effect July 1, 2026, checked December 15, 2026. They do not include city, county or district taxes except where a published statewide rate already includes a mandatory uniform local component, as in California, Utah and Virginia. Hawaii, New Mexico and Arizona use related taxes with different names and bases - a general excise tax, a gross receipts tax and a transaction privilege tax - so the general rate shown is a starting point and the taxable base can be wider than in a conventional sales tax state.</p>
+<div class="tblwrap"><table class="sched"><tr><th>State</th><th>State base rate</th><th>State</th><th>State base rate</th></tr>
+<tr><td>Alabama</td><td>4%</td><td>Alaska</td><td>0%</td></tr>
+<tr><td>Arizona</td><td>5.6%</td><td>Arkansas</td><td>6.5%</td></tr>
+<tr><td>California</td><td>7.25%</td><td>Colorado</td><td>2.9%</td></tr>
+<tr><td>Connecticut</td><td>6.35%</td><td>Delaware</td><td>0%</td></tr>
+<tr><td>District of Columbia</td><td>6%</td><td>Florida</td><td>6%</td></tr>
+<tr><td>Georgia</td><td>4%</td><td>Hawaii</td><td>4%</td></tr>
+<tr><td>Idaho</td><td>6%</td><td>Illinois</td><td>6.25%</td></tr>
+<tr><td>Indiana</td><td>7%</td><td>Iowa</td><td>6%</td></tr>
+<tr><td>Kansas</td><td>6.5%</td><td>Kentucky</td><td>6%</td></tr>
+<tr><td>Louisiana</td><td>5%</td><td>Maine</td><td>5.5%</td></tr>
+<tr><td>Maryland</td><td>6%</td><td>Massachusetts</td><td>6.25%</td></tr>
+<tr><td>Michigan</td><td>6%</td><td>Minnesota</td><td>6.875%</td></tr>
+<tr><td>Mississippi</td><td>7%</td><td>Missouri</td><td>4.225%</td></tr>
+<tr><td>Montana</td><td>0%</td><td>Nebraska</td><td>5.5%</td></tr>
+<tr><td>Nevada</td><td>6.85%</td><td>New Hampshire</td><td>0%</td></tr>
+<tr><td>New Jersey</td><td>6.625%</td><td>New Mexico</td><td>4.875%</td></tr>
+<tr><td>New York</td><td>4%</td><td>North Carolina</td><td>4.75%</td></tr>
+<tr><td>North Dakota</td><td>5%</td><td>Ohio</td><td>5.75%</td></tr>
+<tr><td>Oklahoma</td><td>4.5%</td><td>Oregon</td><td>0%</td></tr>
+<tr><td>Pennsylvania</td><td>6%</td><td>Rhode Island</td><td>7%</td></tr>
+<tr><td>South Carolina</td><td>6%</td><td>South Dakota</td><td>4.2%</td></tr>
+<tr><td>Tennessee</td><td>7%</td><td>Texas</td><td>6.25%</td></tr>
+<tr><td>Utah</td><td>6.1%</td><td>Vermont</td><td>6%</td></tr>
+<tr><td>Virginia</td><td>5.3%</td><td>Washington</td><td>6.5%</td></tr>
+<tr><td>West Virginia</td><td>6%</td><td>Wisconsin</td><td>5%</td></tr>
+<tr><td>Wyoming</td><td>4%</td><td></td><td></td></tr>
+</table></div>
+<p>Five states have no statewide sales tax: Alaska, Delaware, Montana, New Hampshire and Oregon. That does not always mean a purchase is tax-free. Alaska towns and cities can charge local sales tax, and some Montana resort areas charge a local resort tax, while Delaware, New Hampshire and Oregon charge no general sales tax at all. At the other end, California has the highest statewide base rate at 7.25%, followed by Indiana, Mississippi, Rhode Island and Tennessee at 7.00%. The lowest nonzero state rate is Colorado at 2.90%, but Colorado local taxes are comparatively high, which is another reminder that ranking states by the base rate alone can mislead. What matters at the till is always the combined rate at the exact address.</p>
+<h2 class="sec">What is taxed can matter as much as the rate</h2>
+<p>Even with the right combined rate, the answer can be off if the item itself is treated specially. Many states exempt most groceries or tax them at a reduced rate, while prepared food and restaurant meals are usually taxed in full. Clothing is exempt or partly exempt in some states and fully taxed in others. Prescription medicine is commonly exempt, while over-the-counter items often are not. Services are the biggest trap: some states tax only a short list of services, while others tax many services, repairs, admissions, lodging or digital goods. Shipping and delivery charges, coupons, trade-ins, gift cards and installation fees also follow state-specific rules. This calculator assumes the full price you enter is taxable at the combined rate, so for a mixed basket, run the taxable and exempt parts separately and add the results.</p>
+<p>Online shopping follows the same basic idea. Large marketplaces generally collect tax based on the delivery address, and remote sellers may have to collect in states where they pass an economic nexus threshold, often around $100,000 of sales, although the exact rule differs by state. If an online seller does not charge tax, that does not always mean no tax is due: many states have a matching use tax that the buyer is supposed to report. For a personal budget the checkout total is what matters, but for a business the collection and filing rules matter just as much as the arithmetic, and a state revenue department or tax professional is the right source for those decisions.</p>
+<h2 class="sec">Practical tips for shoppers and sellers</h2>
+<p>For a big purchase, compare the combined rate, not just the sticker price. A $2,000 appliance costs $140 of tax at 7% and $180 at 9%, a $40 difference that can wipe out a small discount. When a store advertises that it will pay your sales tax, use reverse mode to see what the item would cost without tax and whether the deal is really better than a straight percentage discount. For returns, the tax refund should normally match the tax charged on the returned item at the original rate, so keeping the receipt rate handy helps you spot a short refund.</p>
+<p>Sellers and freelancers can use the calculator to sanity-check invoices and point-of-sale settings. Price a product, add the combined rate for the customer location, and confirm the invoice total matches. If you quote tax-included prices, reverse mode shows how much of each sale is tax you are holding for the state rather than revenue you earned, which is essential for clean bookkeeping. Never spend collected sales tax as if it were income: it is money held in trust for the tax authority, and falling behind on it creates penalties that are much harder to fix than a pricing mistake. Keep the rate, location and date with each transaction record so a later rate change does not confuse your books.</p>
+<div class="faq">
+<h2 class="sec">Frequently asked questions</h2>
+<p><strong>Does this calculator include local city and county tax?</strong><br>Only if you enter it. The state dropdown loads the state base rate only, because local rates vary by exact address. Add your city, county or district rate in the local add-on box, or leave it at 0 for a state-only estimate.</p>
+<p><strong>How do I remove sales tax from a total?</strong><br>Choose reverse mode and enter the tax-included price. The calculator divides by 1 plus the combined rate to find the pre-tax subtotal, then subtracts to find the tax. For example, $218.00 at 9% contains $18.00 of tax and a $200.00 subtotal.</p>
+<p><strong>Which states have no statewide sales tax?</strong><br>Alaska, Delaware, Montana, New Hampshire and Oregon. Alaska cities and some Montana resort areas can still charge local tax, so a 0% state rate does not guarantee a tax-free purchase everywhere in those states.</p>
+<p><strong>Why is my checkout tax higher than the state rate?</strong><br>Local taxes are usually the reason. Cities, counties and special districts add their own percentages on top of the state base rate, so the combined rate on a receipt is often several points higher than the state rate alone.</p>
+<p><strong>Are groceries and clothing always taxed?</strong><br>No. Many states exempt most groceries or tax them at a lower rate, and clothing rules differ by state. This calculator assumes the price you enter is fully taxable, so calculate exempt items separately.</p>
+<p><strong>How current are these state rates?</strong><br>They are the Tax Foundation midyear 2026 statewide base rates in effect July 1, 2026, checked December 15, 2026. Rates can change by law, so confirm with your state revenue department when the exact amount matters.</p>
+</div>
+<div class="warn"><strong>Estimate disclaimer:</strong> This calculator gives an estimate for planning and checking only and is not tax advice. Local taxes vary by exact address, rates change, and exemptions or special rules may apply to your item or transaction. Confirm the combined rate and taxability with your state revenue department or a qualified tax professional before filing, collecting or relying on a figure.</div>
+<p class="note">Sources: Tax Foundation, State and Local Sales Tax Rates, Midyear 2026 (statewide rates as of July 1, 2026; underlying data from the Sales Tax Clearinghouse and state revenue department websites), checked December 15, 2026. District of Columbia statewide rate shown as 6.00%. Last updated: December 15, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sales Tax Calculator by State","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free sales tax calculator with 2026 state base rates for all 50 states and DC, a local add-on rate, quantity, add-tax and reverse tax-included modes."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this calculator include local city and county tax?","acceptedAnswer":{"@type":"Answer","text":"Only if you enter it. The state dropdown loads the state base rate only, because local rates vary by exact address. Add your city, county or district rate in the local add-on box, or leave it at 0 for a state-only estimate."}},{"@type":"Question","name":"How do I remove sales tax from a total?","acceptedAnswer":{"@type":"Answer","text":"Choose reverse mode and enter the tax-included price. The calculator divides by 1 plus the combined rate to find the pre-tax subtotal, then subtracts to find the tax. For example, $218.00 at 9% contains $18.00 of tax and a $200.00 subtotal."}},{"@type":"Question","name":"Which states have no statewide sales tax?","acceptedAnswer":{"@type":"Answer","text":"Alaska, Delaware, Montana, New Hampshire and Oregon. Alaska cities and some Montana resort areas can still charge local tax, so a 0% state rate does not guarantee a tax-free purchase everywhere in those states."}},{"@type":"Question","name":"Why is my checkout tax higher than the state rate?","acceptedAnswer":{"@type":"Answer","text":"Local taxes are usually the reason. Cities, counties and special districts add their own percentages on top of the state base rate, so the combined rate on a receipt is often several points higher than the state rate alone."}},{"@type":"Question","name":"Are groceries and clothing always taxed?","acceptedAnswer":{"@type":"Answer","text":"No. Many states exempt most groceries or tax them at a lower rate, and clothing rules differ by state. This calculator assumes the price you enter is fully taxable, so calculate exempt items separately."}},{"@type":"Question","name":"How current are these state rates?","acceptedAnswer":{"@type":"Answer","text":"They are the Tax Foundation midyear 2026 statewide base rates in effect July 1, 2026, checked December 15, 2026. Rates can change by law, so confirm with your state revenue department when the exact amount matters."}}]}</script>

@@ -1,0 +1,202 @@
+<!-- Suggested title: Water Intake Calculator in Liters and Cups | FreeToolsPedia -->
+<!-- Search description: Estimate daily water by weight and activity in liters, cups and ounces, with an hourly plan and the National Academies reference beside it. -->
+<!-- Slug: water-intake-calculator | data-cat: everyday -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.checks label{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45}.checks input{width:18px;height:18px;margin-top:2px;flex:0 0 auto}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td,.result th{padding:6px 4px;border-bottom:1px solid #cfe3d2;text-align:left}.result td:last-child,.result th:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}a{color:#14532d}@media(max-width:640px){.controls,.checks{grid-template-columns:1fr}.result .big{font-size:21px}}</style>
+<p class="sub"><strong>How much water should you drink in a day?</strong> This calculator estimates your total water from body weight and activity, then splits it into the part that usually comes from food and the part to aim for from drinks. It shows liters, fluid ounces, cups, 500 ml bottles and a simple hourly plan, and puts the official National Academies reference beside your number so you can judge it instead of trusting one exact-looking figure.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="warn"><strong>Estimate only - not medical advice.</strong> For most healthy adults, thirst is a useful guide and needs vary with heat, exercise, illness and body size. If you have kidney or heart disease, take medicines that affect fluids, are pregnant or breastfeeding, or a clinician has given you a fluid limit, follow that clinician's advice instead of this estimate. Drinking far more water than you need can also be harmful - see the overhydration warning below.</div>
+<div class="card"><h2>Water Intake Calculator</h2><div class="controls">
+<div><label for="sex">Sex (for the official reference)</label><select id="sex"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+<div><label for="weight">Weight</label><input id="weight" type="number" min="1" step="0.1" value="70"></div>
+<div><label for="unit">Weight unit</label><select id="unit"><option value="kg" selected>Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select></div>
+<div><label for="activity">Exercise or active minutes a day</label><input id="activity" type="number" min="0" max="600" step="5" value="30"></div>
+<div><label for="climate">Climate today</label><select id="climate"><option value="temperate" selected>Temperate / mostly indoors</option><option value="hot">Hot, or sweating a lot</option></select></div>
+<div><label for="wake">Wake-up time (for the hourly plan)</label><input id="wake" type="time" value="07:00"></div>
+<div><label for="awake">Awake hours to spread drinks over</label><input id="awake" type="number" min="6" max="20" step="1" value="14"></div>
+</div>
+<div class="checks">
+<label><input id="altitude" type="checkbox"> High altitude (roughly above 2,500 m / 8,200 ft) - adds an estimated 500 ml</label>
+<label><input id="pregnancy" type="checkbox"> Pregnant (women) - adds an estimated 300 ml</label>
+<label><input id="breastfeeding" type="checkbox"> Breastfeeding (women) - adds an estimated 1,100 ml</label>
+</div>
+<p class="note">The altitude, pregnancy and breastfeeding amounts are labelled estimates, not prescriptions. The pregnancy and breastfeeding additions mirror the difference between the National Academies reference values below. If both are ticked, only the larger breastfeeding addition is counted, so the same need is not added twice.</p>
+<div class="result" id="result" aria-live="polite"></div></div>
+<h2 class="sec">How the estimate works</h2>
+<p>The starting point is a common weight-based estimate of <strong>35 ml of total water per kilogram of body weight per day</strong>. That figure sits at the top of a commonly used 30 to 35 ml per kg range, so the result also shows a low-to-high range instead of pretending the answer is exact. Total water means all of it: plain water, other drinks, and the water inside food. It is not a target for plain water alone.</p>
+<div class="formula">base = weight in kg x 35 ml (range uses 30 to 35 ml per kg)<br>activity = 350 ml per 30 active minutes (range 250 to 450 ml)<br>hot climate = + 500 ml (estimate)<br>total water = base + activity + heat + any ticked adjustment<br>drinking target = about 80% of total; food usually supplies about 20%</div>
+<p>Activity is added at 350 ml for every 30 minutes, with a 250 to 450 ml range in the low-to-high figures, because sweat losses differ a lot between a gentle walk and hard exercise in heat. A hot climate adds a flat estimated 500 ml. These are transparent allowances chosen for this tool, not official figures, and your real losses can be well outside them on an extreme day.</p>
+<p>Food matters more than most people expect. The National Academies report that about 80 percent of total water typically comes from drinking water and other beverages and about 20 percent from food, especially fruit, vegetables, soups and other water-rich foods. That is why this page shows two numbers: total water, and the smaller drinking target after the usual food share is taken out. Milk, tea, coffee and other drinks count toward the drinking part; it does not all have to be plain water, although the CDC notes that choosing plain water instead of sugary drinks is a simple way to cut calories.</p>
+<h2 class="sec">The official reference, and what it does not say</h2>
+<p>The National Academies of Sciences, Engineering, and Medicine, in the Institute of Medicine report <em>Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate</em>, set an Adequate Intake (AI) for <strong>total water</strong> of about <strong>3.7 liters a day for adult men</strong> and <strong>2.7 liters a day for adult women</strong>, counting all beverages and food together. The same report gives 3.0 liters in pregnancy and 3.8 liters while breastfeeding. An Adequate Intake is the level observed in generally healthy, adequately hydrated people; it is a reference for a population, not a minimum you must hit or a personal prescription, and the report says most healthy people meet their needs by letting thirst guide them.</p>
+<table class="plain"><tr><th>Group (adults)</th><th>Total water AI</th><th>Usual drinks part, about 80%</th></tr>
+<tr><td>Men</td><td>3.7 L (about 125 fl oz)</td><td>about 3.0 L (about 13 cups)</td></tr>
+<tr><td>Women</td><td>2.7 L (about 91 fl oz)</td><td>about 2.2 L (about 9 cups)</td></tr>
+<tr><td>Pregnancy</td><td>3.0 L (about 101 fl oz)</td><td>about 2.3 L (about 10 cups)</td></tr>
+<tr><td>Breastfeeding</td><td>3.8 L (about 128 fl oz)</td><td>about 3.1 L (about 13 cups)</td></tr></table>
+<p>The CDC does not publish one daily glass count for everyone. Its guidance says daily water needs vary by age, sex, pregnancy and breastfeeding status and activity level, that plain drinking water counts toward the total, and that water-rich foods add to fluid intake. The famous "8 glasses of 8 ounces" rule is a handy memory aid, but it is <strong>not an official recommendation</strong> from the National Academies or the CDC, and it ignores body size, food water and activity completely.</p>
+<h2 class="sec">Worked example: 70 kg, 30 active minutes</h2>
+<p>The defaults on this page are the worked example. A 70 kg adult has a base of 70 x 35 ml, which is <strong>2.45 liters</strong>. Thirty active minutes add 350 ml, or 0.35 liters. In a temperate climate with no extra adjustments, total water is therefore <strong>2.80 liters a day</strong>, with a low-to-high range of about 2.35 to 2.90 liters once the 30 to 35 ml per kg base range and the 250 to 450 ml activity range are used.</p>
+<p>If about 20 percent comes from food, that is roughly 0.56 liters from food and a <strong>drinking target of about 2.24 liters</strong> - about 76 fluid ounces, 9.5 cups, four and a half 500 ml bottles, or about nine 250 ml glasses spread through the day. For a woman, that 2.80 liter total sits just above the National Academies AI of 2.7 liters; for a man of the same weight it sits below the 3.7 liter AI, which is a reminder that the weight formula and the population reference answer slightly different questions. Neither number overrides thirst, common sense, or medical advice.</p>
+<h2 class="sec">Spreading it through the day</h2>
+<p>Drinking the whole target in one or two sittings is uncomfortable and unnecessary. The hourly plan above divides the drinking target evenly across your awake hours - at the defaults, about 160 ml an hour over 14 hours, roughly two-thirds of a glass - and shows two-hour checkpoints from your wake-up time. Treat it as a pacing guide, not a schedule to force: drink with meals, keep a bottle where you can see it, drink more when you are sweating, and ease off if you are constantly needing the toilet and your urine is completely clear all day. Pale yellow urine and drinking when thirsty are practical everyday checks for most healthy adults.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Treating total water as plain water.</strong> The 3.7 and 2.7 liter figures include food and every other drink. Trying to drink that much plain water on top of normal meals and drinks overshoots the reference by a wide margin.</p>
+<p><strong>Following 8 x 8 as if it were official.</strong> Eight 8-ounce glasses is about 1.9 liters, which may be plenty for a smaller, sedentary person once food water is counted, and far too little for a large person training in heat. Body size and the day you are having matter.</p>
+<p><strong>Forcing water past thirst on a rigid schedule.</strong> More is not automatically better. Drinking very large volumes quickly, especially during long endurance exercise without replacing sodium, can dilute blood sodium - a dangerous condition called hyponatremia. Headache, nausea, confusion or vomiting after heavy drinking or long exercise need urgent medical care.</p>
+<p><strong>Ignoring the day.</strong> Fever, vomiting, diarrhea, hot weather, altitude and hard training all raise losses, sometimes by liters. A calculator cannot see those; on such days follow thirst, replace losses steadily, and get medical advice if you cannot keep fluids down.</p>
+<p><strong>Using a general estimate over a medical fluid limit.</strong> Some people with kidney or heart conditions are told to restrict fluids. That instruction always wins over any online calculator, including this one.</p>
+<h2 class="sec">Limits of this calculator</h2>
+<p>This tool is for generally healthy adults. It does not cover children, and the weight formula is a rough estimate that can mislead at very low or very high body weights, where body composition matters. It cannot measure sweat rate, sodium losses, illness, medication effects or kidney function. Pregnancy and breastfeeding additions are estimates based on population reference differences, so discuss your own needs with your clinician or midwife, and do the same for kidney or heart disease, diabetes insipidus, or any condition affecting fluids. If you feel persistently very thirsty, urinate far more or less than usual, or feel dizzy or confused, seek medical advice rather than adjusting a calculator.</p>
+<div class="warn"><strong>Sources.</strong> National Academies of Sciences, Engineering, and Medicine (Institute of Medicine), <em>Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate</em> - Adequate Intake for total water 3.7 L/day for men and 2.7 L/day for women, 3.0 L in pregnancy and 3.8 L while breastfeeding, about 80% from beverages and 20% from food: <a href="https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk">nationalacademies.org</a>. CDC, "About Water and Healthier Drinks" - needs vary by age, sex, pregnancy, breastfeeding and activity; plain water counts toward the total and water-rich foods add fluid: <a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html">cdc.gov</a>. The 30 to 35 ml per kg base, 350 ml per 30 active minutes, 500 ml heat and altitude allowances are this tool's labelled estimates, not official figures. Last updated: December 15, 2026.</div>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much water should I drink a day?</strong><br>Estimate total water from weight and activity, then aim for about 80% of it from drinks, since food usually supplies about 20%. At 70 kg with 30 active minutes that is 2.80 liters total and about 2.24 liters from drinks. The National Academies reference is 3.7 liters total for men and 2.7 liters for women.</p>
+<p><strong>Does food really count toward water intake?</strong><br>Yes. The National Academies report that about 20 percent of total water typically comes from food, especially fruit, vegetables and soups, and about 80 percent from drinking water and other beverages. That is why the drinking target here is smaller than the total.</p>
+<p><strong>Is the 8 glasses a day rule official?</strong><br>No. The 8 x 8 rule is a memory aid, not an official recommendation from the National Academies or the CDC. Official guidance is the total-water Adequate Intake, and the CDC says needs vary by age, sex, pregnancy, breastfeeding and activity.</p>
+<p><strong>Do tea, coffee and milk count?</strong><br>Yes, other beverages count toward the drinks part of total water. The CDC lists plain coffee and tea, sparkling water and milk among healthier drink options, and suggests choosing plain water over sugary drinks to reduce calories.</p>
+<p><strong>Can drinking too much water be dangerous?</strong><br>Yes. Very large volumes, especially drunk quickly or during long endurance exercise without sodium, can dilute blood sodium and cause hyponatremia, which can be life-threatening. Drink to thirst, spread intake through the day, and get urgent care for confusion, vomiting or severe headache.</p>
+<p><strong>Who should not rely on this calculator?</strong><br>Children, and anyone with kidney or heart disease, a clinician-set fluid limit, or a condition or medicine affecting fluids, should follow individual medical advice. Pregnant and breastfeeding users should also check their own needs with a clinician.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> multiply your weight in kg by 35 ml, add 350 ml for every 30 active minutes and 500 ml on a hot day to estimate total water. About 80% usually comes from drinks and 20% from food, so a 70 kg adult with 30 active minutes needs about 2.80 liters total and about 2.24 liters from drinks. Enable JavaScript for your own estimate and hourly plan.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - body mass index and healthy weight range.</p>
+<p><a href="https://www.freetoolspedia.com/p/calorie-calculator.html">Calorie Calculator</a> - maintenance calories with an honest range.</p>
+<p><a href="https://www.freetoolspedia.com/p/sleep-calculator.html">Sleep Calculator</a> - best bedtime and wake-up time.</p>
+<p><a href="https://www.freetoolspedia.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - weekly food budget by household size.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+/*PURE-START*/
+function waterCalc(o){
+var kg=Math.max(0,o.kg||0);
+var act=Math.max(0,Math.min(600,o.activityMin||0));
+var baseMl=kg*35;
+var activityMl=act/30*350;
+var heatMl=o.hot?500:0;
+var lifeMl=0;
+if(o.sex==='female'){lifeMl=Math.max(o.pregnancy?300:0,o.breastfeeding?1100:0);}
+var adjustMl=(o.altitude?500:0)+lifeMl;
+var totalMl=baseMl+activityMl+heatMl+adjustMl;
+var lowMl=kg*30+act/30*250+heatMl+adjustMl;
+var highMl=kg*35+act/30*450+heatMl+adjustMl;
+var drinkMl=totalMl*0.8;
+var foodMl=totalMl*0.2;
+var aiMl=o.sex==='male'?3700:(o.breastfeeding?3800:(o.pregnancy?3000:2700));
+return{kg:kg,baseMl:baseMl,activityMl:activityMl,heatMl:heatMl,adjustMl:adjustMl,totalMl:totalMl,lowMl:lowMl,highMl:highMl,drinkMl:drinkMl,foodMl:foodMl,aiMl:aiMl,diffMl:totalMl-aiMl,
+totalL:totalMl/1000,drinkL:drinkMl/1000,totalOz:totalMl/29.5735,drinkOz:drinkMl/29.5735,totalCups:totalMl/236.588,drinkCups:drinkMl/236.588,bottles:drinkMl/500,glasses:drinkMl/250};
+}
+function lbToKg(lb){return lb*0.45359237;}
+function kgToLb(kg){return kg/0.45359237;}
+/*PURE-END*/
+function fmtL(ml){return (ml/1000).toFixed(2)+' L';}
+function fmtTime(mins){mins=((mins%1440)+1440)%1440;var h=Math.floor(mins/60),m=mins%60;var ap=h<12?'AM':'PM';var h12=h%12;if(h12===0)h12=12;return h12+':'+(m<10?'0':'')+m+' '+ap;}
+var lastUnit='kg';
+function calc(){
+var unit=$('unit').value;
+if(unit!==lastUnit){
+var w=num('weight');
+if(w>0){$('weight').value=(unit==='lb'?kgToLb(w):lbToKg(w)).toFixed(1);}
+lastUnit=unit;
+}
+var weight=num('weight');
+var kg=unit==='lb'?lbToKg(weight):weight;
+var r=waterCalc({kg:kg,sex:$('sex').value,activityMin:num('activity'),hot:$('climate').value==='hot',altitude:$('altitude').checked,pregnancy:$('pregnancy').checked,breastfeeding:$('breastfeeding').checked});
+if(kg<25||kg>350){$('result').innerHTML='<div class="big">Enter a weight between about 25 and 350 kg</div><p>This estimate is for generally healthy adults and is not reliable outside that range.</p>';return;}
+var awake=Math.max(6,Math.min(20,num('awake')||14));
+var perHour=r.drinkMl/awake;
+var wakeParts=($('wake').value||'07:00').split(':');
+var wakeMin=(parseInt(wakeParts[0],10)||7)*60+(parseInt(wakeParts[1],10)||0);
+var rows='';
+var marks=[];for(var t=0;t<awake;t+=2){marks.push(t);}marks.push(awake);
+marks.forEach(function(t){
+var cum=Math.min(r.drinkMl,perHour*t);
+rows+='<tr><td>'+fmtTime(wakeMin+t*60)+'</td><td>about '+Math.round(cum)+' ml by then ('+(cum/250).toFixed(1)+' glasses)</td></tr>';
+});
+var diffTxt=(r.diffMl>=0?fmtL(r.diffMl)+' above':fmtL(-r.diffMl)+' below');
+$('result').innerHTML='<div class="big">Total water about '+r.totalL.toFixed(2)+' liters a day</div>'
++'<p>Honest range about '+fmtL(r.lowMl)+' to '+fmtL(r.highMl)+'. Drinking target about <strong>'+r.drinkL.toFixed(2)+' liters</strong> ('+Math.round(r.drinkOz)+' fl oz, '+r.drinkCups.toFixed(1)+' cups, '+r.bottles.toFixed(1)+' x 500 ml bottles, about '+r.glasses.toFixed(1)+' glasses of 250 ml), with about '+fmtL(r.foodMl)+' usually coming from food.</p>'
++'<table><tr><td>Base ('+r.kg.toFixed(1)+' kg x 35 ml)</td><td>'+fmtL(r.baseMl)+'</td></tr>'
++'<tr><td>Activity</td><td>'+fmtL(r.activityMl)+'</td></tr>'
++(r.heatMl?'<tr><td>Hot climate (estimate)</td><td>'+fmtL(r.heatMl)+'</td></tr>':'')
++(r.adjustMl?'<tr><td>Altitude / pregnancy / breastfeeding (estimate)</td><td>'+fmtL(r.adjustMl)+'</td></tr>':'')
++'<tr><td>Total water (food + drinks)</td><td>'+fmtL(r.totalMl)+' / '+Math.round(r.totalOz)+' fl oz / '+r.totalCups.toFixed(1)+' cups</td></tr>'
++'<tr><td>From drinks, about 80%</td><td>'+fmtL(r.drinkMl)+'</td></tr>'
++'<tr><td>From food, about 20%</td><td>'+fmtL(r.foodMl)+'</td></tr>'
++'<tr><td>National Academies AI for your group</td><td>'+fmtL(r.aiMl)+' total - your estimate is '+diffTxt+' it</td></tr></table>'
++'<p><strong>Hourly plan:</strong> about '+Math.round(perHour)+' ml an hour over '+awake+' awake hours from '+fmtTime(wakeMin)+'. Two-hour checkpoints:</p>'
++'<table>'+rows+'</table>'
++'<p>Drink to thirst and spread it out - the plan is a pacing guide, not a quota to force.</p>';
+}
+['sex','weight','unit','activity','climate','wake','awake','altitude','pregnancy','breastfeeding'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much water should I drink a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Estimate total water from weight and activity, then aim for about 80% of it from drinks, since food usually supplies about 20%. At 70 kg with 30 active minutes that is 2.80 liters total and about 2.24 liters from drinks. The National Academies reference is 3.7 liters total for men and 2.7 liters for women."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does food really count toward water intake?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The National Academies report that about 20 percent of total water typically comes from food, especially fruit, vegetables and soups, and about 80 percent from drinking water and other beverages. That is why the drinking target here is smaller than the total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the 8 glasses a day rule official?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 8 x 8 rule is a memory aid, not an official recommendation from the National Academies or the CDC. Official guidance is the total-water Adequate Intake, and the CDC says needs vary by age, sex, pregnancy, breastfeeding and activity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do tea, coffee and milk count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, other beverages count toward the drinks part of total water. The CDC lists plain coffee and tea, sparkling water and milk among healthier drink options, and suggests choosing plain water over sugary drinks to reduce calories."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can drinking too much water be dangerous?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Very large volumes, especially drunk quickly or during long endurance exercise without sodium, can dilute blood sodium and cause hyponatremia, which can be life-threatening. Drink to thirst, spread intake through the day, and get urgent care for confusion, vomiting or severe headache."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who should not rely on this calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Children, and anyone with kidney or heart disease, a clinician-set fluid limit, or a condition or medicine affecting fluids, should follow individual medical advice. Pregnant and breastfeeding users should also check their own needs with a clinician."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Water Intake Calculator",
+  "url": "https://www.freetoolspedia.com/p/water-intake-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Estimate daily water by weight and activity in liters, cups and ounces, with an hourly plan and the National Academies reference beside it."
+}
+</script>

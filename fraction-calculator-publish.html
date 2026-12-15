@@ -1,0 +1,293 @@
+<!-- Suggested title: Fraction Calculator - Mixed Numbers & Steps | FreeToolsPedia -->
+<!-- Search description: Free fraction calculator: add, subtract, multiply and divide fractions and mixed numbers with steps, simplify, compare, decimal and percent. -->
+<!-- Slug: fraction-calculator | data-cat: everyday -->
+<!-- Verified test (Node, pure functions, 54 pass): defaults 1 3/4 + 2/3 = 7/4 + 2/3, LCD 12, 21/12 + 8/12 = 29/12 = 2 5/12, about 2.416667, about 241.6667%; subtract 13/12, multiply 7/6, divide 21/8; 1/2+1/3=5/6, 2/3x3/4=1/2, negatives incl -1 3/4=-7/4 and 3/-4=-3/4, simplify 6/8=3/4, improper<->mixed both ways, compare cross 21 vs 8 diff 13/12, zero denominator and divide-by-zero-fraction rejected, practice accepts 29/12, 2 5/12, 58/24 and decimal 2.42. -->
+<style>*{box-sizing:border-box}.fr-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.fr-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.fr-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.fr-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.fr-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.fr-card p,p.fr-p{margin:8px 0;line-height:1.6}.fr-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}.fr-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.fr-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.fr-card input[type=number],.fr-card input[type=text],.fr-card select{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.fr-card input:focus,.fr-card select:focus{outline:2px solid #22a35a;border-color:#22a35a}.fr-note{font-size:13px;color:#6b7a6b;line-height:1.55}.fr-faq p{margin:4px 0 14px;line-height:1.6}.fr-faq strong{color:#14532d}.fr-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.fr-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.fr-privacy strong{color:#14532d}.fr-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.fr-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.fr-btn:hover,.fr-btn2:hover{opacity:.88}.fr-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.7}.fr-result b{color:#14532d}.fr-big{font-size:22px;font-weight:700;color:#14532d;line-height:1.4}.fr-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:13.5px;overflow-x:auto;white-space:pre-wrap;line-height:1.7}.fr-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}.fr-table th,.fr-table td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}.fr-table th{background:#14532d;color:#fff}.fr-card a,p.fr-p a,.fr-more a{color:#14532d}.fr-steps{margin:8px 0;padding-left:22px;line-height:1.7}.fr-op{font-size:20px;font-weight:700;color:#14532d;text-align:center;padding-bottom:8px}@media(max-width:640px){.fr-card{padding:16px}.fr-grid{grid-template-columns:1fr}.fr-op{padding:0}.fr-btn,.fr-btn2{padding:10px 12px;font-size:14px}.fr-table{font-size:13px}}</style>
+<p class="fr-sub"><strong>Add, subtract, multiply, and divide fractions and mixed numbers, with every step shown.</strong> Type two fractions, pick the operation, and read the simplified answer as an improper fraction, a mixed number, a decimal, and a percent, plus a comparison of the two fractions.</p>
+<div class="fr-privacy"><strong>Private and free:</strong> no sign-up or watermark. It runs in your browser and your numbers are not uploaded. Made for homework practice and checking, cooking measures, and everyday amounts like 3/4 cup plus 2/3 cup.</div>
+<div class="fr-card"><h2>Fraction Calculator</h2>
+<p class="fr-p">For a plain fraction, leave the whole number box at 0. For a mixed number like 1 3/4, type whole 1, numerator 3, denominator 4. For a negative mixed number, put the minus sign on the whole number only: -1 3/4 means -(1 + 3/4). For a negative plain fraction, put the minus sign on the numerator, like -3/4.</p>
+<div class="fr-grid">
+<div><h3 class="fr-sec">First fraction</h3><div class="fr-grid3">
+<div><label for="frAW">Whole</label><input type="number" id="frAW" step="1" value="1"></div>
+<div><label for="frAN">Numerator</label><input type="number" id="frAN" step="1" value="3"></div>
+<div><label for="frAD">Denominator</label><input type="number" id="frAD" step="1" value="4"></div>
+</div></div>
+<div><label for="frOp">Operation</label>
+<select id="frOp">
+<option value="add" selected>Add (+)</option>
+<option value="subtract">Subtract (-)</option>
+<option value="multiply">Multiply (x)</option>
+<option value="divide">Divide (/)</option>
+</select></div>
+<div><h3 class="fr-sec">Second fraction</h3><div class="fr-grid3">
+<div><label for="frBW">Whole</label><input type="number" id="frBW" step="1" value="0"></div>
+<div><label for="frBN">Numerator</label><input type="number" id="frBN" step="1" value="2"></div>
+<div><label for="frBD">Denominator</label><input type="number" id="frBD" step="1" value="3"></div>
+</div></div>
+</div>
+<label><input type="checkbox" id="frPractice"> Practice check mode: hide the answer and check my own answer first</label>
+<div id="frPracticeBox" style="display:none">
+<label for="frGuess">Your answer (fraction, mixed number, or decimal, for example 29/12, 2 5/12, or 2.42)</label>
+<input type="text" id="frGuess" placeholder="Type your answer, then check">
+<div><button type="button" class="fr-btn" id="frCheck">Check my answer</button><button type="button" class="fr-btn2" id="frHint">Show a hint (method only)</button><button type="button" class="fr-btn2" id="frReveal">Reveal answer</button></div>
+<div id="frPracticeMsg" aria-live="polite"></div>
+</div>
+<div id="frOut" aria-live="polite"></div>
+<p class="fr-note">The denominator can never be zero, and you cannot divide by a fraction that equals zero. Answers are exact fractions; decimals marked with "about" are rounded because the decimal repeats.</p>
+</div>
+<noscript><div class="fr-warn">This calculator needs JavaScript for the answers and steps. The worked example below still works by hand: 1 3/4 + 2/3 = 7/4 + 2/3 = 21/12 + 8/12 = 29/12 = 2 5/12, which is about 2.416667, or about 241.6667%.</div></noscript>
+<h2 class="fr-sec">How to Use It</h2>
+<p class="fr-p">Enter each number in three boxes: whole number, numerator (the top number), and denominator (the bottom number). A plain fraction uses whole 0, so 2/3 is whole 0, numerator 2, denominator 3. A mixed number uses all three boxes, so 1 3/4 is whole 1, numerator 3, denominator 4. An improper fraction, where the top is bigger than the bottom, works too: 7/4 is whole 0, numerator 7, denominator 4, and the tool shows it back as 1 3/4 in the table. Results update as you type, so you can change one number and watch the steps change with it.</p>
+<p class="fr-p">For homework practice, turn on practice check mode before you look at the answer. The result, the steps, and the comparison hide. Work the problem on paper, type your answer as a fraction like 29/12, a mixed number like 2 5/12, or a decimal like 2.42, and the tool checks it. Fraction and mixed answers must be exactly equal in value, so an unsimplified 58/24 also counts as correct, while a decimal answer is accepted within 0.01 to allow for rounding. The hint gives the method, such as the least common denominator, without giving the answer away.</p>
+<h2 class="fr-sec">Methods and Formulas Used</h2>
+<div class="fr-formula">Mixed to improper: whole a/b = (whole x b + a) / b
+Improper to mixed: divide top by bottom; quotient is the whole, remainder is the new top
+Add or subtract: rewrite both with the LCD, then add or subtract the tops only
+Multiply: (a/b) x (c/d) = (a x c) / (b x d)
+Divide: (a/b) / (c/d) = (a/b) x (d/c), flip the second fraction
+Simplify: divide top and bottom by their greatest common divisor (GCD)
+Decimal: numerator / denominator; Percent: decimal x 100
+Compare: a/b vs c/d by cross-multiplying a x d and c x b</div>
+<p class="fr-p">Adding and subtracting need a common denominator because you can only add pieces of the same size: quarters and thirds are different sized pieces, twelfths are the same size. The least common denominator (LCD) is the least common multiple of the two denominators, and this tool finds it for you and shows how each fraction is scaled up to reach it. Multiplying needs no common denominator at all, which is the most common point of confusion: you simply multiply straight across the top and straight across the bottom. Dividing is multiplying by the reciprocal, so the second fraction flips and then the same straight-across rule applies.</p>
+<p class="fr-p">Simplifying means dividing the numerator and denominator by their greatest common divisor, the largest whole number that divides both exactly. Our <a href="https://www.freetoolspedia.com/p/lcm-hcf-calculator.html">LCM and HCF Calculator</a> finds those two numbers on their own if you want to practice that part separately. A fraction is in simplest form when the GCD is 1, and the steps say so when that happens instead of leaving you guessing whether another division is possible.</p>
+<h2 class="fr-sec">Worked Example</h2>
+<p class="fr-p">The calculator opens with 1 3/4 + 2/3, like combining 1 3/4 cups of flour with another 2/3 cup. First the mixed number becomes an improper fraction: 1 3/4 = (1 x 4 + 3) / 4 = 7/4. The denominators are 4 and 3, so the least common denominator is 12. Scale both fractions to twelfths: 7/4 = 21/12 (multiply top and bottom by 3) and 2/3 = 8/12 (multiply top and bottom by 4). Now the pieces match, so add the numerators and keep the denominator: (21 + 8) / 12 = 29/12. The GCD of 29 and 12 is 1, so 29/12 is already in simplest form. As a mixed number it is 2 5/12, because 12 goes into 29 twice with 5 left over. As a decimal it is about 2.416667, and as a percent about 241.6667%. The comparison shows 1 3/4 is the larger of the two starting fractions, by 13/12, or 1 1/12.</p>
+<h2 class="fr-sec">Mixed Numbers, Improper Fractions, and Negatives</h2>
+<p class="fr-p">A mixed number and an improper fraction are the same amount written two ways. Mixed numbers are easier to picture, because 2 5/12 clearly sits just above 2, while improper fractions are easier to calculate with, because there is a single numerator to work on. That is why the steps always convert to improper form first and convert back at the end, and why the table shows both forms for each starting fraction and for the result. If you type an unsimplified fraction such as 6/8, the tool notes that it simplifies to 3/4 and calculates with 3/4, so the steps stay as small as possible.</p>
+<p class="fr-p">Negative fractions follow the same rules with one extra care: the minus sign belongs to the whole amount. The mixed number -1 3/4 means -(1 + 3/4) = -7/4, not -1 + 3/4, which would be -1/4. In this tool you type the minus sign on the whole number box for a negative mixed number, or on the numerator for a negative plain fraction like -3/4, and the tool rejects a minus sign in both places so the meaning is never ambiguous. Subtracting a negative fraction adds its positive value, and the steps show that with parentheses, for example (21 - (-8)) / 12. A negative denominator is moved to the numerator, so 3/-4 is treated as -3/4, which is the standard way to write it.</p>
+<h2 class="fr-sec">Comparing Fractions, Decimals, and Percents</h2>
+<p class="fr-p">The comparison under the answer tells you which starting fraction is larger without converting to decimals. It cross-multiplies: to compare 7/4 and 2/3, compare 7 x 3 = 21 with 2 x 4 = 8, and because 21 is greater than 8, 7/4 is greater than 2/3. This works whenever both denominators are positive, which the tool guarantees by normalizing signs first. The difference between the two fractions is also shown, which is handy for questions that ask how much bigger one amount is than another. For percent work beyond a single fraction, use the <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a>.</p>
+<p class="fr-p">Every fraction is also a division, so the decimal form is simply the numerator divided by the denominator, and the percent form is that decimal multiplied by 100. Some decimals end exactly, like 3/4 = 0.75 = 75%, and those are shown without any rounding note. Others repeat forever, like 2/3 = 0.666..., and those are rounded to six decimal places and marked with "about" so you know the fraction, not the decimal, is the exact answer. In a recipe or a measurement, the mixed number is usually the most useful form; in money or data work, the decimal or percent usually is.</p>
+<h2 class="fr-sec">Common Mistakes</h2>
+<p class="fr-p">The classic error is adding straight across: 1/2 + 1/3 is not 2/5. The denominators must match first, giving 3/6 + 2/6 = 5/6. A second error is using a common denominator for multiplication, which is never needed and only makes the numbers bigger. A third is flipping the first fraction when dividing instead of the second: only the fraction you are dividing by flips. A fourth is forgetting to simplify at the end, or simplifying only the numerator or only the denominator, which changes the value. Finally, a denominator of zero is never allowed, because dividing by zero has no defined answer, and this tool stops with an explanation rather than showing a wrong number. Practice the methods with the <a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> or <a href="https://www.freetoolspedia.com/p/quiz-maker.html">Quiz Maker</a>, and see the <a href="https://www.freetoolspedia.com/p/geometry-calculator.html">Geometry Calculator</a> for area and volume work.</p>
+<h2 class="fr-sec">Frequently Asked Questions</h2>
+<div class="fr-faq">
+<p><strong>How do you add fractions with different denominators?</strong><br>Rewrite both fractions with the least common denominator, then add the numerators and keep the denominator. For 7/4 + 2/3 the LCD is 12, giving 21/12 + 8/12 = 29/12.</p>
+<p><strong>How do you divide fractions?</strong><br>Flip the second fraction (its reciprocal) and multiply straight across. Dividing by 2/3 is the same as multiplying by 3/2.</p>
+<p><strong>What is the difference between an improper fraction and a mixed number?</strong><br>They are the same amount written two ways. 29/12 is improper because the top is bigger than the bottom; 2 5/12 is the mixed number form, with a whole part and a proper fraction part.</p>
+<p><strong>Can the denominator be zero?</strong><br>No. A fraction with denominator zero means dividing by zero, which is undefined, so this tool asks you to fix it instead of calculating.</p>
+<p><strong>How do I turn a fraction into a percent?</strong><br>Divide the numerator by the denominator to get a decimal, then multiply by 100. For example 3/4 = 0.75 = 75%, and 29/12 is about 2.416667, or about 241.6667%.</p>
+<p><strong>How do I compare two fractions without a decimal?</strong><br>Cross-multiply: compare a x d with c x b for a/b versus c/d. The larger product belongs to the larger fraction, as long as both denominators are positive.</p>
+<p><strong>Is this calculator free, and does it upload my numbers?</strong><br>Yes, free with no sign-up. It runs in your browser; your fractions are not uploaded.</p>
+</div>
+<p class="fr-note">Last updated: December 15, 2026. Fraction arithmetic methods follow OpenStax Prealgebra 2e (fractions and mixed numbers). Fraction answers are exact; repeating decimals and percents are rounded and marked with "about".</p>
+<h2 class="fr-sec">More Free Tools</h2>
+<p class="fr-p fr-more"><a href="https://www.freetoolspedia.com/p/lcm-hcf-calculator.html">LCM and HCF Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/geometry-calculator.html">Geometry Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a> &middot; <a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> &middot; <a href="https://www.freetoolspedia.com/p/quiz-maker.html">Quiz Maker</a></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fraction Calculator","url":"https://www.freetoolspedia.com/p/fraction-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free fraction calculator: add, subtract, multiply and divide fractions and mixed numbers with steps, simplify, compare, decimal and percent."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you add fractions with different denominators?","acceptedAnswer":{"@type":"Answer","text":"Rewrite both fractions with the least common denominator, then add the numerators and keep the denominator. For 7/4 + 2/3 the LCD is 12, giving 21/12 + 8/12 = 29/12."}},{"@type":"Question","name":"How do you divide fractions?","acceptedAnswer":{"@type":"Answer","text":"Flip the second fraction (its reciprocal) and multiply straight across. Dividing by 2/3 is the same as multiplying by 3/2."}},{"@type":"Question","name":"What is the difference between an improper fraction and a mixed number?","acceptedAnswer":{"@type":"Answer","text":"They are the same amount written two ways. 29/12 is improper because the top is bigger than the bottom; 2 5/12 is the mixed number form, with a whole part and a proper fraction part."}},{"@type":"Question","name":"Can the denominator be zero?","acceptedAnswer":{"@type":"Answer","text":"No. A fraction with denominator zero means dividing by zero, which is undefined, so this tool asks you to fix it instead of calculating."}},{"@type":"Question","name":"How do I turn a fraction into a percent?","acceptedAnswer":{"@type":"Answer","text":"Divide the numerator by the denominator to get a decimal, then multiply by 100. For example 3/4 = 0.75 = 75%, and 29/12 is about 2.416667, or about 241.6667%."}},{"@type":"Question","name":"How do I compare two fractions without a decimal?","acceptedAnswer":{"@type":"Answer","text":"Cross-multiply: compare a x d with c x b for a/b versus c/d. The larger product belongs to the larger fraction, as long as both denominators are positive."}},{"@type":"Question","name":"Is this calculator free, and does it upload my numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes, free with no sign-up. It runs in your browser; your fractions are not uploaded."}}]}</script>
+<script>
+//PURE START
+function fracGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function fracLcm(a,b){if(a===0||b===0){return 0;}return Math.abs(a*b)/fracGcd(a,b);}
+function fracNormalize(n,d){if(d<0){n=-n;d=-d;}if(n===0){return{n:0,d:1};}var g=fracGcd(n,d);return{n:n/g,d:d/g};}
+function fracIsInt(v){return typeof v==="number"&&isFinite(v)&&Math.floor(v)===v;}
+function fracFromMixed(whole,num,den){
+  if(!fracIsInt(whole)||!fracIsInt(num)||!fracIsInt(den)){return{ok:false,error:"Use whole numbers in the whole, numerator, and denominator boxes."};}
+  if(den===0){return{ok:false,error:"The denominator cannot be zero, because dividing by zero is undefined. Change the denominator to a number other than zero."};}
+  if(whole!==0&&num<0){return{ok:false,error:"Put the minus sign in one place only: on the whole number for a negative mixed number, or on the numerator for a negative plain fraction."};}
+  var sign=1;
+  if(whole<0||num<0){sign=-sign;}
+  if(den<0){sign=-sign;}
+  var rawN=sign*(Math.abs(whole)*Math.abs(den)+Math.abs(num));
+  var rawD=Math.abs(den);
+  if(!Number.isSafeInteger(rawN)){return{ok:false,error:"Those numbers are too large to calculate exactly. Use smaller whole numbers."};}
+  var s=fracNormalize(rawN,rawD);
+  return{ok:true,whole:whole,num:num,den:den,rawN:rawN,rawD:rawD,n:s.n,d:s.d};
+}
+function fracToMixed(n,d){
+  var s=fracNormalize(n,d),sign=s.n<0?-1:1,a=Math.abs(s.n);
+  return{sign:sign,whole:Math.floor(a/s.d),num:a%s.d,den:s.d};
+}
+function fracText(n,d){var s=fracNormalize(n,d);if(s.d===1){return String(s.n);}return s.n+"/"+s.d;}
+function fracRawText(n,d){if(d===1){return String(n);}return n+"/"+d;}
+function fracMixedText(n,d){
+  var m=fracToMixed(n,d);
+  if(m.num===0){return String(m.sign*m.whole);}
+  var core=m.whole>0?(m.whole+" "+m.num+"/"+m.den):(m.num+"/"+m.den);
+  return (m.sign<0?"-":"")+core;
+}
+function fracInputText(f){
+  if(f.whole!==0&&f.num!==0){return f.whole+" "+Math.abs(f.num)+"/"+Math.abs(f.den);}
+  if(f.whole!==0){return String(f.whole);}
+  return fracRawText(f.num,f.den);
+}
+function fracIsTerminating(d){var x=Math.abs(d);while(x%2===0){x=x/2;}while(x%5===0){x=x/5;}return x===1;}
+function fracFmtDecimal(n,d){
+  var v=n/d,s;
+  if(fracIsTerminating(fracNormalize(n,d).d)){s=v.toFixed(10);}
+  else{s=v.toFixed(6);}
+  if(s.indexOf(".")>=0){s=s.replace(/0+$/,"").replace(/\.$/,"");}
+  if(s==="-0"){s="0";}
+  return s;
+}
+function fracDecimalText(n,d){
+  var s=fracNormalize(n,d);
+  return (fracIsTerminating(s.d)?"":"about ")+fracFmtDecimal(s.n,s.d);
+}
+function fracPercentText(n,d){
+  var s=fracNormalize(n*100,d);
+  if(fracIsTerminating(s.d)){return fracFmtDecimal(s.n,s.d)+"%";}
+  var t=(s.n/s.d).toFixed(4);
+  if(t.indexOf(".")>=0){t=t.replace(/0+$/,"").replace(/\.$/,"");}
+  return "about "+t+"%";
+}
+function fracSimplifyStep(rawN,rawD){
+  var s=fracNormalize(rawN,rawD);
+  if(rawN===0){return "The result is 0.";}
+  var g=fracGcd(rawN,rawD);
+  if(g===1){return fracRawText(rawN,rawD)+" is already in simplest form, because the GCD of "+Math.abs(rawN)+" and "+rawD+" is 1.";}
+  return "Simplify: divide the top and bottom by their GCD, "+g+": "+fracRawText(rawN,rawD)+" = "+fracText(s.n,s.d)+".";
+}
+function fracCalc(A,B,op){
+  var steps=[],rawN,rawD,lcd=null,i;
+  var aT=fracText(A.n,A.d),bT=fracText(B.n,B.d);
+  if(op==="add"||op==="subtract"){
+    lcd=fracLcm(A.d,B.d);
+    var aScale=lcd/A.d,bScale=lcd/B.d;
+    var aNum=A.n*aScale,bNum=B.n*bScale;
+    rawN=(op==="add")?(aNum+bNum):(aNum-bNum);
+    rawD=lcd;
+    steps.push("Write both fractions in simplest improper form: "+aT+" and "+bT+".");
+    steps.push("Least common denominator of "+A.d+" and "+B.d+" is "+lcd+".");
+    steps.push("Rewrite both with denominator "+lcd+": "+aT+" = "+fracRawText(aNum,lcd)+" (multiply top and bottom by "+aScale+"); "+bT+" = "+fracRawText(bNum,lcd)+" (multiply top and bottom by "+bScale+").");
+    if(op==="add"){steps.push("Add the numerators and keep the denominator: ("+aNum+" + "+bNum+") / "+lcd+" = "+fracRawText(rawN,rawD)+".");}
+    else{steps.push("Subtract the numerators and keep the denominator: ("+aNum+" - ("+bNum+")) / "+lcd+" = "+fracRawText(rawN,rawD)+".");}
+  }else if(op==="multiply"){
+    rawN=A.n*B.n;rawD=A.d*B.d;
+    steps.push("Write both fractions in simplest improper form: "+aT+" and "+bT+". No common denominator is needed for multiplication.");
+    steps.push("Multiply straight across: ("+A.n+" x "+B.n+") / ("+A.d+" x "+B.d+") = "+fracRawText(rawN,rawD)+".");
+  }else if(op==="divide"){
+    if(B.n===0){return{ok:false,error:"You cannot divide by zero. The second fraction equals zero, so change it to a non-zero fraction."};}
+    var rec=fracNormalize(B.d,B.n);
+    rawN=A.n*rec.n;rawD=A.d*rec.d;
+    steps.push("Write both fractions in simplest improper form: "+aT+" and "+bT+".");
+    steps.push("Flip the second fraction: dividing by "+bT+" is the same as multiplying by "+fracText(rec.n,rec.d)+".");
+    steps.push("Multiply straight across: ("+A.n+" x "+rec.n+") / ("+A.d+" x "+rec.d+") = "+fracRawText(rawN,rawD)+".");
+  }else{
+    return{ok:false,error:"Unknown operation."};
+  }
+  if(!Number.isSafeInteger(rawN)||!Number.isSafeInteger(rawD)){return{ok:false,error:"Those numbers are too large to calculate exactly. Use smaller whole numbers."};}
+  var result=fracNormalize(rawN,rawD);
+  steps.push(fracSimplifyStep(rawN,rawD));
+  var m=fracToMixed(result.n,result.d);
+  if(m.whole>0&&m.num>0){steps.push("As a mixed number: "+fracText(result.n,result.d)+" = "+fracMixedText(result.n,result.d)+".");}
+  return{ok:true,op:op,lcd:lcd,rawN:rawN,rawD:rawD,result:result,steps:steps,decimal:result.n/result.d,percent:result.n/result.d*100};
+}
+function fracCompare(A,B){
+  var left=A.n*B.d,right=B.n*A.d;
+  var cmp=left>right?1:(left<right?-1:0);
+  var diff=fracNormalize(A.n*B.d-B.n*A.d,A.d*B.d);
+  return{cmp:cmp,left:left,right:right,diff:diff};
+}
+function fracParseAnswer(str){
+  if(typeof str!=="string"){return{ok:false};}
+  var s=str.trim().replace(/\s+/g," ");
+  var m=s.match(/^([+-]?\d+) (\d+)\/(\d+)$/);
+  if(m){
+    var w=parseInt(m[1],10),num=parseInt(m[2],10),den=parseInt(m[3],10);
+    if(den===0){return{ok:false};}
+    var sign=w<0?-1:1;
+    var f=fracNormalize(sign*(Math.abs(w)*den+num),den);
+    return{ok:true,isDecimal:false,n:f.n,d:f.d};
+  }
+  m=s.match(/^([+-]?\d+)\/([+-]?\d+)$/);
+  if(m){
+    var n=parseInt(m[1],10),d=parseInt(m[2],10);
+    if(d===0){return{ok:false};}
+    var g=fracNormalize(n,d);
+    return{ok:true,isDecimal:false,n:g.n,d:g.d};
+  }
+  if(/^[+-]?\d+$/.test(s)){return{ok:true,isDecimal:false,n:parseInt(s,10),d:1};}
+  if(/^[+-]?(\d+\.\d*|\.\d+)$/.test(s)){return{ok:true,isDecimal:true,value:parseFloat(s)};}
+  return{ok:false};
+}
+function fracCheckAnswer(str,result){
+  var p=fracParseAnswer(str);
+  if(!p.ok){return{ok:false};}
+  if(p.isDecimal){
+    var diff=Math.abs(p.value-result.n/result.d);
+    return{ok:true,isDecimal:true,correct:diff<=0.01};
+  }
+  return{ok:true,isDecimal:false,correct:(p.n*result.d===result.n*p.d)};
+}
+function fracHint(A,B,op){
+  if(op==="add"||op==="subtract"){
+    return "Convert any mixed number to an improper fraction first. The least common denominator of "+A.d+" and "+B.d+" is "+fracLcm(A.d,B.d)+": rewrite both fractions with that denominator, then "+(op==="add"?"add":"subtract")+" the numerators only, and simplify.";
+  }
+  if(op==="multiply"){return "Convert any mixed number to an improper fraction first. No common denominator is needed: multiply the numerators, multiply the denominators, then simplify by the GCD.";}
+  return "Convert any mixed number to an improper fraction first. Flip the second fraction, multiply straight across, then simplify by the GCD.";
+}
+//PURE END
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var outEl=$("frOut"),practiceEl=$("frPractice"),practiceBox=$("frPracticeBox"),guessEl=$("frGuess"),msgEl=$("frPracticeMsg");
+  var last=null,lastA=null,lastB=null,revealed=false;
+  var SYM={add:"+",subtract:"-",multiply:"x",divide:"/"};
+  function readFrac(prefix){
+    return fracFromMixed(parseFloat($(prefix+"W").value),parseFloat($(prefix+"N").value),parseFloat($(prefix+"D").value));
+  }
+  function row(label,n,d){
+    return "<tr><td>"+label+"</td><td>"+fracText(n,d)+"</td><td>"+fracMixedText(n,d)+"</td><td>"+fracDecimalText(n,d)+"</td><td>"+fracPercentText(n,d)+"</td></tr>";
+  }
+  function update(){
+    var A=readFrac("frA"),B=readFrac("frB"),op=$("frOp").value;
+    last=null;lastA=null;lastB=null;
+    if(!A.ok){outEl.innerHTML='<div class="fr-warn">First fraction: '+A.error+"</div>";return;}
+    if(!B.ok){outEl.innerHTML='<div class="fr-warn">Second fraction: '+B.error+"</div>";return;}
+    var res=fracCalc(A,B,op);
+    if(!res.ok){outEl.innerHTML='<div class="fr-warn">'+res.error+"</div>";return;}
+    last=res;lastA=A;lastB=B;
+    if(practiceEl.checked&&!revealed){
+      outEl.innerHTML='<div class="fr-result">Answer hidden for practice. Work out <b>'+fracInputText(A)+" "+SYM[op]+" "+fracInputText(B)+'</b> on paper, type your answer above, and check. The full steps appear when you reveal the answer.</div>';
+      return;
+    }
+    var r=res.result,html="";
+    html+='<div class="fr-result"><div class="fr-big">'+fracInputText(A)+" "+SYM[op]+" "+fracInputText(B)+" = "+fracText(r.n,r.d);
+    if(fracMixedText(r.n,r.d)!==fracText(r.n,r.d)){html+=" = "+fracMixedText(r.n,r.d);}
+    html+="</div>Decimal: <b>"+fracDecimalText(r.n,r.d)+"</b> &middot; Percent: <b>"+fracPercentText(r.n,r.d)+"</b></div>";
+    var notes=[];
+    if(A.whole!==0&&A.num!==0){notes.push(fracInputText(A)+" as an improper fraction is "+fracRawText(A.rawN,A.rawD)+".");}
+    if(B.whole!==0&&B.num!==0){notes.push(fracInputText(B)+" as an improper fraction is "+fracRawText(B.rawN,B.rawD)+".");}
+    if(fracRawText(A.rawN,A.rawD)!==fracText(A.n,A.d)){notes.push(fracRawText(A.rawN,A.rawD)+" simplifies to "+fracText(A.n,A.d)+".");}
+    if(fracRawText(B.rawN,B.rawD)!==fracText(B.n,B.d)){notes.push(fracRawText(B.rawN,B.rawD)+" simplifies to "+fracText(B.n,B.d)+".");}
+    if(notes.length){html+='<p class="fr-p">'+notes.join(" ")+"</p>";}
+    html+='<h3 class="fr-sec">Step by Step</h3><ol class="fr-steps">';
+    for(var i=0;i<res.steps.length;i++){html+="<li>"+res.steps[i]+"</li>";}
+    html+="</ol>";
+    html+='<table class="fr-table"><tr><th>Amount</th><th>Improper / simplest</th><th>Mixed number</th><th>Decimal</th><th>Percent</th></tr>';
+    html+=row("First: "+fracInputText(A),A.n,A.d);
+    html+=row("Second: "+fracInputText(B),B.n,B.d);
+    html+=row("Result",r.n,r.d);
+    html+="</table>";
+    var cmp=fracCompare(A,B);
+    var rel=cmp.cmp>0?"is greater than":(cmp.cmp<0?"is less than":"is equal to");
+    var sym=cmp.cmp>0?">":(cmp.cmp<0?"<":"=");
+    html+='<div class="fr-result"><b>Compare:</b> '+fracInputText(A)+" "+sym+" "+fracInputText(B)+" ("+fracInputText(A)+" "+rel+" "+fracInputText(B)+"). Cross-multiply "+fracText(A.n,A.d)+" and "+fracText(B.n,B.d)+": "+A.n+" x "+B.d+" = "+cmp.left+" and "+B.n+" x "+A.d+" = "+cmp.right+". Difference (first - second) = "+fracText(cmp.diff.n,cmp.diff.d);
+    if(fracMixedText(cmp.diff.n,cmp.diff.d)!==fracText(cmp.diff.n,cmp.diff.d)){html+=" = "+fracMixedText(cmp.diff.n,cmp.diff.d);}
+    html+=" ("+fracDecimalText(cmp.diff.n,cmp.diff.d)+").</div>";
+    outEl.innerHTML=html;
+  }
+  function onInput(){
+    if(practiceEl.checked){revealed=false;msgEl.innerHTML="";}
+    update();
+  }
+  var ids=["frAW","frAN","frAD","frBW","frBN","frBD"];
+  for(var i=0;i<ids.length;i++){$(ids[i]).addEventListener("input",onInput);}
+  $("frOp").addEventListener("change",onInput);
+  practiceEl.addEventListener("change",function(){practiceBox.style.display=practiceEl.checked?"block":"none";revealed=false;msgEl.innerHTML="";update();});
+  $("frCheck").addEventListener("click",function(){
+    if(!last){msgEl.innerHTML='<div class="fr-warn">Fix the fractions first.</div>';return;}
+    var chk=fracCheckAnswer(guessEl.value,last.result);
+    if(!chk.ok){msgEl.innerHTML='<div class="fr-warn">Type your answer as a fraction like 29/12, a mixed number like 2 5/12, or a decimal like 2.42.</div>';return;}
+    if(chk.correct){msgEl.innerHTML='<div class="fr-privacy"><strong>Correct.</strong> The answer is '+fracText(last.result.n,last.result.d)+(fracMixedText(last.result.n,last.result.d)!==fracText(last.result.n,last.result.d)?" = "+fracMixedText(last.result.n,last.result.d):"")+". Reveal the answer to see every step.</div>";}
+    else{msgEl.innerHTML='<div class="fr-warn">Not quite. Check the hint for the method, watch the least common denominator and the signs, and try again.</div>';}
+  });
+  $("frHint").addEventListener("click",function(){
+    if(!last){return;}
+    msgEl.innerHTML='<div class="fr-privacy"><strong>Hint:</strong> '+fracHint(lastA,lastB,last.op)+"</div>";
+  });
+  $("frReveal").addEventListener("click",function(){revealed=true;update();});
+  update();
+})();
+</script>

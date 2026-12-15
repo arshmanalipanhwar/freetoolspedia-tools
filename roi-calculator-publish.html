@@ -1,0 +1,198 @@
+<!-- Suggested title: ROI Calculator: Annualized Return and Compare Investments | FreeToolsPedia -->
+<!-- Search description: Free ROI calculator: total and annualized return, net profit, compare two investments, and solve the return needed for a target. No sign-up. -->
+<!-- Slug: roi-calculator | data-cat: money -->
+<!-- Defaults (worked example): A initial $10,000, final $15,000, 5 years, extra costs $0 = net profit $5,000, total ROI 50.00%, annualized ROI 8.45%, money multiple 1.50x, break-even final $10,000. B initial $8,000, final $12,000, 3 years, extra costs $0 = net profit $4,000, total ROI 50.00%, annualized ROI 14.47%. Solver: target $20,000 in 5 years from A base $10,000 = required gain $10,000, required total ROI 100.00%, required annualized ROI 14.87%. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}.chart{margin:12px 0}.chart svg{width:100%;height:auto;display:block}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>What return did your money actually earn, and how fast did it earn it?</strong> Enter the amount invested, the final value or net gain, and the number of years. Get total ROI, annualized ROI and net profit, compare a second investment side by side, and solve the return you would need to reach a target amount.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>ROI Calculator</h2>
+<h3 class="sec">Investment A</h3>
+<div class="controls">
+<div><label for="aInitial">Initial investment ($)</label><input id="aInitial" type="number" min="0" step="1" value="10000"></div>
+<div><label for="aMode">I know the...</label><select id="aMode"><option value="final" selected>Final value</option><option value="gain">Net gain (profit after costs)</option></select></div>
+<div><label for="aAmount">Final value or net gain ($)</label><input id="aAmount" type="number" step="1" value="15000"></div>
+<div><label for="aYears">Years held (fractions allowed, e.g. 2.5)</label><input id="aYears" type="number" min="0" step="0.1" value="5"></div>
+<div><label for="aCosts">Extra costs and fees paid ($, optional)</label><input id="aCosts" type="number" min="0" step="1" value="0"></div>
+</div>
+<h3 class="sec">Investment B - compare</h3>
+<div class="controls">
+<div><label for="bInitial">Initial investment ($)</label><input id="bInitial" type="number" min="0" step="1" value="8000"></div>
+<div><label for="bMode">I know the...</label><select id="bMode"><option value="final" selected>Final value</option><option value="gain">Net gain (profit after costs)</option></select></div>
+<div><label for="bAmount">Final value or net gain ($)</label><input id="bAmount" type="number" step="1" value="12000"></div>
+<div><label for="bYears">Years held (fractions allowed, e.g. 2.5)</label><input id="bYears" type="number" min="0" step="0.1" value="3"></div>
+<div><label for="bCosts">Extra costs and fees paid ($, optional)</label><input id="bCosts" type="number" min="0" step="1" value="0"></div>
+</div>
+<h3 class="sec">Break-even and required return solver</h3>
+<p class="note">Uses Investment A as the starting point: its initial investment plus extra costs is the base. Enter where you want to end up and how long you have.</p>
+<div class="controls">
+<div><label for="target">Target final value ($)</label><input id="target" type="number" min="0" step="1" value="20000"></div>
+<div><label for="targetYears">Years to reach the target</label><input id="targetYears" type="number" min="0" step="0.1" value="5"></div>
+</div>
+<div id="out"></div>
+<p class="note">Extra costs are money you paid on top of the initial investment, such as buying fees, commissions or repair costs on a property. They are added to your cost base, so the break-even final value is the initial investment plus those costs. If a cost was already taken out of the final value, do not enter it again.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function analyzeROI(initial,amount,mode,years,costs){
+  var base=initial+costs;
+  var finalValue=(mode==="gain")?base+amount:amount;
+  var net=finalValue-base;
+  var totalROI=base>0?net/base*100:null;
+  var annualized=null;
+  if(base>0&&years>0){
+    annualized=(finalValue<=0)?-100:(Math.pow(finalValue/base,1/years)-1)*100;
+  }
+  return{base:base,finalValue:finalValue,net:net,totalROI:totalROI,
+    annualized:annualized,multiple:base>0?finalValue/base:null,
+    breakEvenFinal:base,years:years};
+}
+function requiredReturn(base,target,years){
+  var gain=target-base;
+  var totalROI=base>0?gain/base*100:null;
+  var annualized=null;
+  if(base>0&&years>0){
+    annualized=(target<=0)?-100:(Math.pow(target/base,1/years)-1)*100;
+  }
+  return{gain:gain,totalROI:totalROI,annualized:annualized,
+    breakEvenFinal:base,multiple:base>0?target/base:null};
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(n){return (n>0?"+":"")+n.toFixed(2)+"%";}
+function num(id){return +document.getElementById(id).value;}
+function validInvestment(initial,amount,mode,years,costs){
+  if(!isFinite(initial)||!isFinite(amount)||!isFinite(years)||!isFinite(costs)){return false;}
+  if(initial<=0||initial>1000000000){return false;}
+  if(costs<0||costs>1000000000){return false;}
+  if(years<=0||years>100){return false;}
+  if(mode==="final"&&(amount<0||amount>1000000000000)){return false;}
+  if(mode==="gain"&&(amount>1000000000000||initial+costs+amount<0)){return false;}
+  return true;
+}
+function calc(){
+  var out=document.getElementById("out");
+  var aMode=document.getElementById("aMode").value;
+  var bMode=document.getElementById("bMode").value;
+  var aInit=num("aInitial"),aAmt=num("aAmount"),aYrs=num("aYears"),aCost=num("aCosts");
+  var bInit=num("bInitial"),bAmt=num("bAmount"),bYrs=num("bYears"),bCost=num("bCosts");
+  var target=num("target"),targetYears=num("targetYears");
+  if(!validInvestment(aInit,aAmt,aMode,aYrs,aCost)||!validInvestment(bInit,bAmt,bMode,bYrs,bCost)){
+    out.innerHTML="<div class='warn'>For both investments, enter an initial investment above $0, years above 0 and up to 100, extra costs of $0 or more, and a final value of $0 or more. A net gain can be negative, but not larger than everything you put in.</div>";
+    return;
+  }
+  if(!isFinite(target)||!isFinite(targetYears)||target<0||target>1000000000000||targetYears<=0||targetYears>100){
+    out.innerHTML="<div class='warn'>For the solver, enter a target final value of $0 or more and years above 0 and up to 100.</div>";
+    return;
+  }
+  var a=analyzeROI(aInit,aAmt,aMode,aYrs,aCost);
+  var b=analyzeROI(bInit,bAmt,bMode,bYrs,bCost);
+  var s=requiredReturn(a.base,target,targetYears);
+  var annWinner=a.annualized===b.annualized?"A and B tie":(a.annualized>b.annualized?"Investment A":"Investment B");
+  var netWinner=a.net===b.net?"A and B tie":(a.net>b.net?"Investment A":"Investment B");
+  function bestClass(x,y){return x>y?" class='best'":"";}
+  var compareRows=
+    "<tr><td>Cost base (initial + extra costs)</td><td>"+fmt(a.base)+"</td><td>"+fmt(b.base)+"</td></tr>"+
+    "<tr><td>Final value</td><td>"+fmt(a.finalValue)+"</td><td>"+fmt(b.finalValue)+"</td></tr>"+
+    "<tr><td>Net profit</td><td"+bestClass(a.net,b.net)+">"+fmt(a.net)+"</td><td"+bestClass(b.net,a.net)+">"+fmt(b.net)+"</td></tr>"+
+    "<tr><td>Years held</td><td>"+aYrs+"</td><td>"+bYrs+"</td></tr>"+
+    "<tr><td>Total ROI</td><td"+bestClass(a.totalROI,b.totalROI)+">"+pct(a.totalROI)+"</td><td"+bestClass(b.totalROI,a.totalROI)+">"+pct(b.totalROI)+"</td></tr>"+
+    "<tr><td>Annualized ROI</td><td"+bestClass(a.annualized,b.annualized)+">"+pct(a.annualized)+"</td><td"+bestClass(b.annualized,a.annualized)+">"+pct(b.annualized)+"</td></tr>"+
+    "<tr><td>Money multiple</td><td>"+a.multiple.toFixed(2)+"x</td><td>"+b.multiple.toFixed(2)+"x</td></tr>"+
+    "<tr><td>Break-even final value</td><td>"+fmt(a.breakEvenFinal)+"</td><td>"+fmt(b.breakEvenFinal)+"</td></tr>";
+  var maxAbs=Math.max(1,Math.abs(a.annualized),Math.abs(b.annualized));
+  function bar(label,value,y){
+    var w=Math.max(2,Math.abs(value)/maxAbs*220);
+    var x=value>=0?260:260-w;
+    var color=value>=0?"#14532d":"#b3261e";
+    return "<text x='0' y='"+(y+14)+"' font-size='12' fill='#1c2b1c'>"+label+"</text>"+
+      "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='16' fill='"+color+"'></rect>"+
+      "<text x='"+(value>=0?x+w+6:Math.max(40,x-6))+"' y='"+(y+14)+"' font-size='12' fill='#1c2b1c'"+(value>=0?"":" text-anchor='end'")+">"+pct(value)+"</text>";
+  }
+  var chart="<div class='chart'><strong>Annualized ROI compared</strong>"+
+    "<svg viewBox='0 0 640 70' role='img' aria-label='Bar chart comparing annualized ROI of investment A and investment B'>"+
+    "<line x1='260' y1='0' x2='260' y2='68' stroke='#9db89d'></line>"+
+    bar("Investment A",a.annualized,8)+bar("Investment B",b.annualized,38)+"</svg></div>";
+  var solverText;
+  if(target>a.base){
+    solverText="To grow "+fmt(a.base)+" to "+fmt(target)+" in "+targetYears+" years you need a gain of <strong>"+fmt(s.gain)+
+      "</strong>, a total ROI of <strong>"+pct(s.totalROI)+"</strong>, which is an annualized ROI of <strong>"+pct(s.annualized)+
+      " a year</strong> ("+s.multiple.toFixed(2)+"x your money). Break-even is a final value of "+fmt(s.breakEvenFinal)+
+      " - anything below that is a loss, anything above it is profit.";
+  }else if(target===a.base){
+    solverText="Your target of "+fmt(target)+" is exactly break-even for Investment A: gain $0.00, total ROI 0.00%, annualized ROI 0.00% a year. Any final value above "+fmt(s.breakEvenFinal)+" is profit and any below it is a loss.";
+  }else{
+    solverText="Your target of "+fmt(target)+" is below break-even ("+fmt(s.breakEvenFinal)+") for Investment A. Reaching only that amount in "+targetYears+
+      " years would be a loss of <strong>"+fmt(Math.abs(s.gain))+"</strong>, a total ROI of <strong>"+pct(s.totalROI)+
+      "</strong> and an annualized ROI of <strong>"+pct(s.annualized)+" a year</strong>.";
+  }
+  out.innerHTML="<div class='result'><div class='big'>Investment A: "+pct(a.totalROI)+" total ROI, "+pct(a.annualized)+" a year</div>"+
+  fmt(a.base)+" became "+fmt(a.finalValue)+" in "+aYrs+" years, a net profit of <strong>"+fmt(a.net)+"</strong> ("+a.multiple.toFixed(2)+"x your money)."+
+  "<table>"+
+  "<tr><td>Cost base (initial "+fmt(aInit)+" + extra costs "+fmt(aCost)+")</td><td>"+fmt(a.base)+"</td></tr>"+
+  "<tr><td>Final value</td><td>"+fmt(a.finalValue)+"</td></tr>"+
+  "<tr><td>Net profit</td><td>"+fmt(a.net)+"</td></tr>"+
+  "<tr><td>Total ROI</td><td>"+pct(a.totalROI)+"</td></tr>"+
+  "<tr><td>Annualized ROI (per year, compounded)</td><td>"+pct(a.annualized)+"</td></tr>"+
+  "<tr><td>Money multiple</td><td>"+a.multiple.toFixed(2)+"x</td></tr>"+
+  "<tr><td>Break-even final value</td><td>"+fmt(a.breakEvenFinal)+"</td></tr>"+
+  "</table>"+
+  "<strong>Compare two investments</strong> - the better figure in each row is highlighted. Total ROI ignores time; annualized ROI does not, so it is the fairer comparison when the years differ."+
+  "<div class='tblwrap'><table class='sched'><tr><th>Measure</th><th>Investment A</th><th>Investment B</th></tr>"+compareRows+"</table></div>"+
+  chart+
+  "<p><strong>"+annWinner+"</strong> wins on annualized ROI ("+pct(a.annualized)+" vs "+pct(b.annualized)+" a year). <strong>"+netWinner+"</strong> wins on net profit dollars ("+fmt(a.net)+" vs "+fmt(b.net)+"). Those two answers can differ, because a bigger investment can make more dollars at a slower rate.</p>"+
+  "<strong>Break-even and required return solver</strong><p>"+solverText+"</p>"+
+  "</div>";
+}
+["aInitial","aMode","aAmount","aYears","aCosts","bInitial","bMode","bAmount","bYears","bCosts","target","targetYears"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">Total ROI is not the whole story</h2>
+<p>Return on investment, or ROI, answers a simple question: for every dollar you put in, how many dollars of profit did you get back? A 50% ROI means you made fifty cents of profit for each dollar invested, before considering how long it took. That missing piece, time, is why this calculator always shows annualized ROI next to total ROI. Earning 50% in three years is a much stronger result than earning the same 50% in ten years, because your money was free to be used again sooner and because it beat inflation by a wider margin each year. Annualized ROI converts any holding period into a per-year rate, assuming the growth compounded smoothly, so investments held for different lengths of time can be compared fairly. It is the same compounding idea the U.S. Securities and Exchange Commission explains for investors on Investor.gov: growth builds on earlier growth, so the yearly rate is found with a root, not by simply dividing the total return by the number of years. Dividing 50% by 5 years gives 10% a year, which overstates the true 8.45% a year, because 10% compounded for five years would actually grow money by about 61%, not 50%.</p>
+<h2 class="sec">How to use it</h2>
+<p>For Investment A, enter what you put in at the start. Then choose whether you know the final value, meaning what the investment is worth or what you sold it for, or the net gain, meaning the profit alone. Enter that amount and how many years you held it; fractions are allowed, so eighteen months is 1.5 years. If you paid extra costs on top, such as a buying commission, closing costs or repairs, add them in the extra costs field so they count against your profit. Then do the same for Investment B, which could be a second stock, a rental property, a business purchase, a course, or simply the same money left in a savings account. The comparison table highlights the better figure in each row, and the chart compares the annualized rates. Finally, use the solver: enter a target final value and the years you have, and it works backwards from Investment A's cost base to the gain, total ROI and annualized ROI you would need. To see growth year by year instead, try our <a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">compound interest calculator with withdrawals</a>.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Cost base = initial investment + extra costs and fees
+Net profit = final value - cost base
+  (if you enter net gain instead: final value = cost base + net gain)
+Total ROI % = net profit / cost base x 100
+Annualized ROI % = ((final value / cost base) ^ (1 / years) - 1) x 100
+Money multiple = final value / cost base
+Break-even final value = cost base
+Required gain = target final value - cost base
+Required total ROI % = required gain / cost base x 100
+Required annualized ROI % = ((target / cost base) ^ (1 / years) - 1) x 100</div>
+<p>The annualized formula is the compound annual growth rate: the steady yearly rate that would take the cost base to the final value in exactly the years entered. Real investments rarely grow steadily, so treat it as an average speed, not a record of what happened in any single year. This matches the compounding method described by the U.S. Securities and Exchange Commission on Investor.gov, where returns are applied to a growing balance rather than added up as simple interest.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults compare two investments that look identical at first glance. Investment A starts with $10,000, has no extra costs, and is worth $15,000 after 5 years. Net profit is $15,000 - $10,000 = <strong>$5,000</strong>. Total ROI is $5,000 / $10,000 x 100 = <strong>50.00%</strong>, and the money multiple is 1.50x. Annualized ROI is (1.50 ^ (1 / 5) - 1) x 100 = <strong>8.45% a year</strong>. Break-even was a final value of $10,000; anything below that would have been a loss.</p>
+<p>Investment B starts with $8,000 and reaches $12,000 in only 3 years. Net profit is $4,000 and total ROI is also <strong>50.00%</strong>, so a basic ROI calculator would call the two investments equal. They are not. Annualized ROI for B is (1.50 ^ (1 / 3) - 1) x 100 = <strong>14.47% a year</strong>, far faster than A's 8.45% a year. A made more dollars, $5,000 against $4,000, simply because more money was invested, but B's money worked much harder. Which one you prefer depends on whether you care about total dollars or the rate, and on the risk taken to earn it, which ROI alone cannot show.</p>
+<p>Now the solver. Suppose the goal is to turn Investment A's $10,000 cost base into $20,000 in 5 years. The required gain is $20,000 - $10,000 = $10,000, a required total ROI of <strong>100.00%</strong>, or 2.00x your money. Annualized, that is (2.00 ^ (1 / 5) - 1) x 100 = <strong>14.87% a year</strong>, every year, compounded. Seeing that number is the point of the solver: doubling money in five years sounds modest until you realise it needs a return most investments do not deliver reliably, so the target, the timeline or the amount saved may need to change. For a business version of the same break-even thinking, see our <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">break-even calculator</a>.</p>
+<h2 class="sec">Limits to keep in mind</h2>
+<p>ROI is a blunt measure and this calculator inherits its limits. It assumes one amount in at the start and one value at the end, with nothing added or taken out in between. If you invested monthly, received dividends, or collected rent along the way, the timing of those cash flows matters and a measure such as internal rate of return would describe the result better. Taxes are not included, and neither is inflation, so a positive ROI can still mean your money buys less than before if prices rose faster than your return. Fees only count if you enter them as extra costs or they were already deducted from the final value. Annualizing a very short period can mislead: a 5% gain in one month annualizes to about 79.59%, which nobody should expect to repeat all year. Losses are also asymmetric, because a 50% loss needs a 100% gain just to get back to break-even, which the solver will show you if you set the target accordingly. Above all, ROI says nothing about risk, effort or how likely a past return is to happen again. General information only, not financial advice.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is ROI?</strong><br>ROI, or return on investment, is net profit divided by the total cost, shown as a percentage. If $10,000 becomes $15,000, the $5,000 profit is a 50% ROI. It tells you how much profit each dollar invested produced.</p>
+<p><strong>What is the difference between total ROI and annualized ROI?</strong><br>Total ROI ignores time, while annualized ROI converts the result into a per-year compounded rate. A 50% total ROI over 3 years is 14.47% a year, but the same 50% over 5 years is only 8.45% a year, so annualized ROI is the fairer comparison.</p>
+<p><strong>Should I enter the final value or the net gain?</strong><br>Either works. Choose final value if you know what the investment is worth or sold for, or net gain if you only know the profit. The calculator converts between them using your cost base, which is the initial investment plus any extra costs.</p>
+<p><strong>How do extra costs and fees affect ROI?</strong><br>They increase your cost base, which lowers net profit, total ROI and annualized ROI, and raises the break-even final value. Enter costs you paid on top of the initial investment, but do not enter a fee again if it was already deducted from the final value.</p>
+<p><strong>How does the required return solver work?</strong><br>Enter a target final value and the years you have. Using Investment A's cost base as the starting point, the solver calculates the gain needed, the required total ROI, and the annualized ROI you would need to earn every year, plus the break-even final value.</p>
+<p><strong>Can ROI be negative?</strong><br>Yes. If the final value is below your cost base, net profit and ROI are negative. A final value of $0 is a -100% ROI. Remember that a 50% loss needs a 100% gain afterwards just to return to break-even.</p>
+</div>
+<p class="note">Sources: U.S. Securities and Exchange Commission, Investor.gov - compound interest and compound growth guidance, investor.gov, for the annualized (compounded) return method; ROI itself is standard arithmetic, net profit divided by total cost. Last updated: December 15, 2026. Estimates only, not financial advice.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator With Withdrawals</a> &middot; <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">Break-Even Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ROI Calculator: Annualized Return and Compare Investments","url":"https://www.freetoolspedia.com/p/roi-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free ROI calculator: total and annualized return, net profit, compare two investments, and solve the return needed for a target. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is ROI?","acceptedAnswer":{"@type":"Answer","text":"ROI, or return on investment, is net profit divided by the total cost, shown as a percentage. If $10,000 becomes $15,000, the $5,000 profit is a 50% ROI. It tells you how much profit each dollar invested produced."}},
+{"@type":"Question","name":"What is the difference between total ROI and annualized ROI?","acceptedAnswer":{"@type":"Answer","text":"Total ROI ignores time, while annualized ROI converts the result into a per-year compounded rate. A 50% total ROI over 3 years is 14.47% a year, but the same 50% over 5 years is only 8.45% a year, so annualized ROI is the fairer comparison."}},
+{"@type":"Question","name":"Should I enter the final value or the net gain?","acceptedAnswer":{"@type":"Answer","text":"Either works. Choose final value if you know what the investment is worth or sold for, or net gain if you only know the profit. The calculator converts between them using your cost base, which is the initial investment plus any extra costs."}},
+{"@type":"Question","name":"How do extra costs and fees affect ROI?","acceptedAnswer":{"@type":"Answer","text":"They increase your cost base, which lowers net profit, total ROI and annualized ROI, and raises the break-even final value. Enter costs you paid on top of the initial investment, but do not enter a fee again if it was already deducted from the final value."}},
+{"@type":"Question","name":"How does the required return solver work?","acceptedAnswer":{"@type":"Answer","text":"Enter a target final value and the years you have. Using Investment A's cost base as the starting point, the solver calculates the gain needed, the required total ROI, and the annualized ROI you would need to earn every year, plus the break-even final value."}},
+{"@type":"Question","name":"Can ROI be negative?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the final value is below your cost base, net profit and ROI are negative. A final value of $0 is a -100% ROI. Remember that a 50% loss needs a 100% gain afterwards just to return to break-even."}}
+]}
+</script>

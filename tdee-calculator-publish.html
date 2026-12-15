@@ -1,0 +1,234 @@
+<!-- Suggested title: TDEE Calculator - Macros & Goal Calories | FreeToolsPedia -->
+<!-- Search description: Free TDEE and macro calculator: BMR, maintenance calories, safe lose or gain targets, and protein, carbs and fat in grams per day. -->
+<!-- Slug: tdee-calculator | data-cat: everyday -->
+<!-- Verified test (Node, pure functions): defaults male age 30, 180 lb, 5 ft 10 in, moderate activity, lose 0.5 lb/week, balanced macros give BMR 1783, TDEE 2763, goal 2513 kcal/day; protein 157.1 g, carbs 282.7 g, fat 83.8 g; protein 0.87 g/lb and 1.92 g/kg; weekly goal 17592 kcal. Female equation, metric conversion, maintain/gain goals, custom macro validation, activity table and invalid inputs also tested. -->
+<style>*{box-sizing:border-box}.td-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.td-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.td-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.td-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.td-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.td-card p,p.td-p{margin:8px 0;line-height:1.6}.td-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.td-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.td-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.td-card input[type=number],.td-card select{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.td-card input:focus,.td-card select:focus{outline:2px solid #22a35a;border-color:#22a35a}.td-note{font-size:13px;color:#6b7a6b;line-height:1.55}.td-faq p{margin:4px 0 14px;line-height:1.6}.td-faq strong{color:#14532d}.td-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.td-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.td-privacy strong{color:#14532d}.td-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.td-btn:hover{opacity:.88}.td-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.7}.td-result b{color:#14532d}.td-big{font-size:26px;font-weight:800;color:#14532d}.td-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:13.5px;overflow-x:auto;white-space:pre-wrap;line-height:1.7}.td-tablewrap{overflow-x:auto}.td-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}.td-table th,.td-table td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}.td-table th{background:#14532d;color:#fff}.td-table tr.td-hl td{background:#eaf7ee;font-weight:700}.td-bar{height:12px;background:#dce5dc;border-radius:6px;overflow:hidden;margin:3px 0 9px}.td-bar span{display:block;height:100%;background:#14532d}.td-card a,p.td-p a,.td-more a{color:#14532d}@media(max-width:640px){.td-card{padding:16px}.td-grid,.td-grid3{grid-template-columns:1fr}.td-big{font-size:22px}}</style>
+<p class="td-sub"><strong>Find your maintenance calories (TDEE), a sensible lose or gain target, and your protein, carbs, and fat in grams per day.</strong> This calculator uses the Mifflin-St Jeor equation for BMR, shows every activity level side by side so you can see how much the activity guess matters, checks your protein against your body weight, and gives a weekly calorie view for people who plan food by the week instead of by the day.</p>
+<div class="td-privacy"><strong>Private and free:</strong> no sign-up, no watermark, and no food diary to fill in. It runs in your browser and the numbers you type are not uploaded. Results are estimates, not medical advice; read the limits section below before changing how you eat.</div>
+<div class="td-card"><h2>TDEE and Macro Calculator</h2>
+<div class="td-grid">
+<div><label for="tdSex">Sex (used by the BMR equation)</label>
+<select id="tdSex"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
+<div><label for="tdAge">Age (years, adults)</label><input type="number" id="tdAge" step="1" min="18" max="100" value="30"></div>
+<div><label for="tdUnits">Units</label>
+<select id="tdUnits"><option value="us" selected>US (lb, feet and inches)</option><option value="metric">Metric (kg, cm)</option></select></div>
+<div><label for="tdWeight" id="tdWeightLabel">Weight (lb)</label><input type="number" id="tdWeight" step="any" min="0" value="180"></div>
+</div>
+<div class="td-grid" id="tdHeightUs">
+<div><label for="tdFeet">Height (feet)</label><input type="number" id="tdFeet" step="1" min="0" value="5"></div>
+<div><label for="tdInches">Height (extra inches)</label><input type="number" id="tdInches" step="any" min="0" max="11.9" value="10"></div>
+</div>
+<div id="tdHeightMetric" style="display:none"><label for="tdCm">Height (cm)</label><input type="number" id="tdCm" step="any" min="0" value="178"></div>
+<div class="td-grid">
+<div><label for="tdActivity">Activity level</label>
+<select id="tdActivity">
+<option value="1.2">Sedentary (desk job, little exercise)</option>
+<option value="1.375">Light (exercise 1-3 days a week)</option>
+<option value="1.55" selected>Moderate (exercise 3-5 days a week)</option>
+<option value="1.725">Active (exercise 6-7 days a week)</option>
+<option value="1.9">Athlete (hard training or physical job)</option>
+</select></div>
+<div><label for="tdGoal">Goal</label>
+<select id="tdGoal"><option value="lose" selected>Lose weight</option><option value="maintain">Maintain weight</option><option value="gain">Gain weight</option></select></div>
+<div><label for="tdRate">Rate (lb per week)</label><select id="tdRate"></select></div>
+<div><label for="tdSplit">Macro split</label>
+<select id="tdSplit">
+<option value="balanced" selected>Balanced (25% protein, 45% carbs, 30% fat)</option>
+<option value="highprotein">High-protein (35% protein, 35% carbs, 30% fat)</option>
+<option value="lowcarb">Low-carb (30% protein, 20% carbs, 50% fat)</option>
+<option value="custom">Custom percentages</option>
+</select></div>
+</div>
+<div class="td-grid3" id="tdCustom" style="display:none">
+<div><label for="tdCustomP">Protein %</label><input type="number" id="tdCustomP" step="any" min="0" max="100" value="30"></div>
+<div><label for="tdCustomC">Carbs %</label><input type="number" id="tdCustomC" step="any" min="0" max="100" value="40"></div>
+<div><label for="tdCustomF">Fat %</label><input type="number" id="tdCustomF" step="any" min="0" max="100" value="30"></div>
+</div>
+<div id="tdOut" aria-live="polite"></div>
+<button type="button" class="td-btn" id="tdCopy">Copy my results</button>
+<span class="td-note" id="tdCopyMsg"></span>
+<p class="td-note">Not sure about activity? Most people overestimate it. Pick the lower level if your job is at a desk and exercise is your only movement, then adjust after two or three weeks of real weigh-ins.</p>
+</div>
+<noscript><div class="td-warn">This calculator needs JavaScript for instant results. The worked example below still works by hand: a 30-year-old man, 180 lb, 5 ft 10 in, moderately active, has a BMR of about 1,783 kcal and a TDEE of about 2,763 kcal a day.</div></noscript>
+<h2 class="td-sec">How to Use It</h2>
+<p class="td-p">Enter your sex, age, weight, and height, then choose the activity level that matches a normal week, not your best week. Sedentary means a desk job and little planned exercise. Light is one to three workouts a week, moderate is three to five, active is six or seven, and athlete is hard daily training or a physical job such as construction. Next pick a goal. For weight loss the CDC describes a gradual, steady rate of about 1 to 2 pounds per week as the pace most likely to keep weight off, and slower rates such as half a pound per week are easier to stick to and protect muscle. For gaining, a quarter to half a pound per week is plenty for most people; faster gains are usually more fat than muscle.</p>
+<p class="td-p">Finally choose a macro split. Balanced keeps all three macros inside the USDA acceptable ranges described below. High-protein suits people lifting weights or dieting, who want protein near the top of that range. Low-carb deliberately drops carbs below the USDA range and raises fat above it, which some people prefer, but it is a choice, not a requirement for weight loss. Custom lets you type your own percentages; they must add up to exactly 100. The result updates as you type, and the copy button puts a plain-text summary on your clipboard for your notes or meal plan.</p>
+<h2 class="td-sec">The Formulas, and Where They Come From</h2>
+<div class="td-formula">BMR, men   = 10 x weight(kg) + 6.25 x height(cm) - 5 x age + 5
+BMR, women = 10 x weight(kg) + 6.25 x height(cm) - 5 x age - 161
+TDEE = BMR x activity multiplier (1.2 to 1.9)
+Goal calories = TDEE - deficit (lose) or TDEE + surplus (gain)
+Daily deficit or surplus = rate in lb/week x 500 kcal
+Protein grams = goal kcal x protein % / 4
+Carb grams    = goal kcal x carb % / 4
+Fat grams     = goal kcal x fat % / 9</div>
+<p class="td-p">BMR is your basal metabolic rate: the energy your body uses at complete rest. The equation above is the Mifflin-St Jeor equation, published by Mifflin and co-authors in the American Journal of Clinical Nutrition in 1990, and it is the equation most dietitians start from because it tested more accurate for modern adults than the older Harris-Benedict formula. Multiplying BMR by an activity factor gives TDEE, total daily energy expenditure, your estimated maintenance calories. Those activity multipliers are long-used estimates, not measurements, which is why this page shows your TDEE at all five levels: the gap between neighbouring levels is often 250 to 300 kcal, bigger than many diet adjustments, so an honest activity choice matters more than decimal places.</p>
+<p class="td-p">The rate conversion uses the common approximation that one pound of body fat stores roughly 3,500 kcal, so half a pound per week is about 250 kcal a day and one pound per week about 500 kcal a day. Real bodies adapt, water weight moves the scale, and the true energy in a pound of lost weight varies, so treat the projection as a starting line. Weigh yourself a few mornings a week, average each week, and if after three weeks the trend is not moving at roughly your chosen rate, adjust calories by 100 to 200 a day rather than starting over. Macro grams use the standard energy values of 4 kcal per gram of protein and carbohydrate and 9 kcal per gram of fat.</p>
+<h2 class="td-sec">Worked Example (the Default Numbers)</h2>
+<p class="td-p">The calculator opens with a 30-year-old man who weighs 180 lb and is 5 ft 10 in tall, moderately active, aiming to lose half a pound per week on the balanced split. His weight is 81.6 kg and his height is 177.8 cm, so BMR = 10 x 81.6 + 6.25 x 177.8 - 5 x 30 + 5 = about 1,783 kcal a day. Moderate activity multiplies that by 1.55, giving a TDEE of about 2,763 kcal a day to maintain 180 lb. Losing half a pound per week needs roughly a 250 kcal daily deficit, so his goal is about 2,513 kcal a day, or 17,592 kcal across the week.</p>
+<p class="td-p">On the balanced split, 25 percent protein is 628 kcal, which is 157.1 g of protein. Carbs at 45 percent are 1,131 kcal, or 282.7 g. Fat at 30 percent is 754 kcal, or 83.8 g. His protein works out to 0.87 g per pound of body weight, or 1.92 g per kilogram, which sits inside the 1.4 to 2.0 g per kilogram range the International Society of Sports Nutrition recommends for most people who exercise. Spread over three meals, that is roughly 52 g protein, 94 g carbs, and 28 g fat per meal, a useful check when building a plate. At half a pound per week the simple projection is about 2 lb in four weeks and 6 lb in twelve weeks, though real loss usually slows as he gets lighter and his TDEE falls, which is why re-running the numbers every 10 lb or so is a good habit.</p>
+<h2 class="td-sec">Macro Ranges: What the USDA Recommends</h2>
+<p class="td-p">The Dietary Guidelines for Americans, published by the U.S. Department of Agriculture and the Department of Health and Human Services, give Acceptable Macronutrient Distribution Ranges (AMDR) for adults: 45 to 65 percent of calories from carbohydrate, 10 to 35 percent from protein, and 20 to 35 percent from fat. The balanced preset here (25/45/30) sits inside all three ranges, and high-protein (35/35/30) puts protein at the top of its range while carbs fall below theirs. Low-carb (30/20/50) is outside the AMDR for both carbs and fat. That does not make it automatically unsafe, but it does mean it is a deliberate departure from federal guidance, and anyone with kidney disease, diabetes medication, or a history of eating disorders should talk to a clinician before using a high-protein or low-carb split, or any calorie target well below maintenance.</p>
+<p class="td-p">Percentages alone can mislead, which is why this tool also checks protein per pound of body weight. A small person eating few calories can hit 25 percent protein and still get too little protein in absolute grams, while a large active person can exceed needs at a modest percentage. If your protein check comes out under about 0.6 g per pound and you train or are dieting, consider the high-protein split or a custom split with more protein. If it is far above 1 g per pound, extra protein is mostly just expensive calories, and moving some of that share to carbs often makes training and hunger easier to manage.</p>
+<h2 class="td-sec">Common Mistakes</h2>
+<p class="td-p">The biggest mistake is choosing an activity level for the life you intend to live next month instead of the one you lived last week; one level too high can erase a half-pound-per-week deficit entirely. The second is eating below your BMR for long stretches without medical supervision: the tool warns you when a goal drops under BMR, because very low intakes make it hard to get enough protein, fiber, and micronutrients, and the CDC rate guidance exists precisely because faster loss tends to come back. Third, people set macros once and never revisit them; as weight falls, TDEE falls, so the same calories that produced a deficit at 180 lb may only maintain at 160 lb. Fourth, weekend eating quietly cancels weekday deficits, which is what the weekly view is for: a 250 kcal deficit five days a week is only 1,250 kcal, and two days 600 kcal over maintenance wipe it out. Finally, do not chase daily scale changes; water, salt, and digestion move weight by pounds overnight, so judge by weekly averages over at least three weeks.</p>
+<h2 class="td-sec">Limits of This Estimate</h2>
+<p class="td-p">Every TDEE equation is a population average. Your true maintenance can differ by a few hundred calories because of muscle mass, genetics, medications, thyroid conditions, sleep, and how much you fidget or walk outside workouts, none of which the equation can see. That is why the result includes a rough plus-or-minus 10 percent range around TDEE: plan inside it, measure what actually happens, and adjust. This calculator is for adults and is not designed for children, pregnancy, or breastfeeding, where energy needs follow different guidance. It is an educational estimate, not medical advice, and it does not diagnose or treat anything. If you have a medical condition, take medication affected by diet, or plan to eat at a large deficit, get advice from a doctor or registered dietitian first. For a simpler maintenance-only view, our <a href="https://www.freetoolspedia.com/p/calorie-calculator.html">Calorie Calculator</a> shows the same BMR math as a range, and the <a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> gives a quick weight-for-height screen to read alongside these numbers.</p>
+<h2 class="td-sec">Frequently Asked Questions</h2>
+<div class="td-faq">
+<p><strong>What is the difference between BMR and TDEE?</strong><br>BMR is calories burned at complete rest. TDEE is BMR multiplied by activity, your estimated maintenance calories for a normal day.</p>
+<p><strong>How many calories should I cut to lose one pound a week?</strong><br>Roughly 500 kcal a day below TDEE, using the approximation that a pound of fat is about 3,500 kcal. The CDC describes about 1 to 2 pounds per week as a gradual, steady rate.</p>
+<p><strong>Which macro split is best for weight loss?</strong><br>The one you can stick to at your calorie target. Balanced fits USDA ranges, high-protein helps protect muscle and hunger while dieting, and low-carb suits some people; total calories drive the loss.</p>
+<p><strong>How much protein do I need per pound of body weight?</strong><br>This tool shows your grams per pound and per kilogram. The International Society of Sports Nutrition suggests 1.4 to 2.0 g per kilogram per day for most people who exercise.</p>
+<p><strong>Why did my weight loss stall on the same calories?</strong><br>A lighter body burns fewer calories, so TDEE falls as you lose. Re-run the calculator at your new weight and adjust by 100 to 200 kcal if weekly averages have stalled for three weeks.</p>
+<p><strong>Is this calculator free, and does it upload my numbers?</strong><br>Yes, free with no sign-up. It runs in your browser; your age, weight, and height are not uploaded.</p>
+</div>
+<p class="td-note">Last updated: December 15, 2026. Sources: Mifflin MD et al., American Journal of Clinical Nutrition, 1990 (BMR equation); U.S. Department of Agriculture and U.S. Department of Health and Human Services, Dietary Guidelines for Americans (AMDR ranges: carbohydrate 45-65%, protein 10-35%, fat 20-35% of calories); Centers for Disease Control and Prevention, healthy weight loss guidance (gradual loss of about 1-2 lb per week); International Society of Sports Nutrition position stand on protein (1.4-2.0 g/kg/day for most exercising individuals). Activity multipliers and the 3,500 kcal per pound figure are widely used approximations, not measurements. Estimate only, not medical advice.</p>
+<h2 class="td-sec">More Free Tools</h2>
+<p class="td-p td-more"><a href="https://www.freetoolspedia.com/p/calorie-calculator.html">Calorie Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TDEE and Macro Calculator","url":"https://www.freetoolspedia.com/p/tdee-calculator.html","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free TDEE and macro calculator: BMR, maintenance calories, safe lose or gain targets, and protein, carbs and fat in grams per day."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between BMR and TDEE?","acceptedAnswer":{"@type":"Answer","text":"BMR is calories burned at complete rest. TDEE is BMR multiplied by activity, your estimated maintenance calories for a normal day."}},{"@type":"Question","name":"How many calories should I cut to lose one pound a week?","acceptedAnswer":{"@type":"Answer","text":"Roughly 500 kcal a day below TDEE, using the approximation that a pound of fat is about 3,500 kcal. The CDC describes about 1 to 2 pounds per week as a gradual, steady rate."}},{"@type":"Question","name":"Which macro split is best for weight loss?","acceptedAnswer":{"@type":"Answer","text":"The one you can stick to at your calorie target. Balanced fits USDA ranges, high-protein helps protect muscle and hunger while dieting, and low-carb suits some people; total calories drive the loss."}},{"@type":"Question","name":"How much protein do I need per pound of body weight?","acceptedAnswer":{"@type":"Answer","text":"This tool shows your grams per pound and per kilogram. The International Society of Sports Nutrition suggests 1.4 to 2.0 g per kilogram per day for most people who exercise."}},{"@type":"Question","name":"Why did my weight loss stall on the same calories?","acceptedAnswer":{"@type":"Answer","text":"A lighter body burns fewer calories, so TDEE falls as you lose. Re-run the calculator at your new weight and adjust by 100 to 200 kcal if weekly averages have stalled for three weeks."}},{"@type":"Question","name":"Is this calculator free, and does it upload my numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes, free with no sign-up. It runs in your browser; your age, weight, and height are not uploaded."}}]}</script>
+<script>
+//PURE START
+var TD_ACTIVITY=[
+{mult:1.2,label:"Sedentary",desc:"Desk job, little exercise"},
+{mult:1.375,label:"Light",desc:"Exercise 1-3 days a week"},
+{mult:1.55,label:"Moderate",desc:"Exercise 3-5 days a week"},
+{mult:1.725,label:"Active",desc:"Exercise 6-7 days a week"},
+{mult:1.9,label:"Athlete",desc:"Hard training or physical job"}
+];
+var TD_SPLITS={
+balanced:{p:25,c:45,f:30},
+highprotein:{p:35,c:35,f:30},
+lowcarb:{p:30,c:20,f:50}
+};
+function tdRound(n,d){var m=Math.pow(10,d||0);return Math.round(n*m)/m;}
+function tdFmt(n,d){if(!isFinite(n)){return "-";}return tdRound(n,d||0).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function tdBmr(sex,age,weightKg,heightCm){
+  var base=10*weightKg+6.25*heightCm-5*age;
+  return sex==="female"?base-161:base+5;
+}
+function tdCalc(o){
+  if(o.sex!=="male"&&o.sex!=="female"){return{ok:false,error:"Choose male or female for the BMR equation."};}
+  if(!(o.age>=18&&o.age<=100)){return{ok:false,error:"Enter an adult age from 18 to 100. This calculator is not designed for children."};}
+  if(!(o.weightKg>25&&o.weightKg<400)){return{ok:false,error:"Enter a weight in a realistic adult range."};}
+  if(!(o.heightCm>100&&o.heightCm<250)){return{ok:false,error:"Enter a height in a realistic adult range."};}
+  var actOk=false,i;
+  for(i=0;i<TD_ACTIVITY.length;i++){if(TD_ACTIVITY[i].mult===o.activity){actOk=true;}}
+  if(!actOk){return{ok:false,error:"Choose an activity level."};}
+  if(o.goal!=="lose"&&o.goal!=="maintain"&&o.goal!=="gain"){return{ok:false,error:"Choose a goal."};}
+  var rate=(o.goal==="maintain")?0:o.rateLb;
+  if(o.goal==="lose"&&!(rate>0&&rate<=2)){return{ok:false,error:"Choose a loss rate up to 2 lb per week."};}
+  if(o.goal==="gain"&&!(rate>0&&rate<=1)){return{ok:false,error:"Choose a gain rate up to 1 lb per week."};}
+  var split=o.split;
+  if(!split||!(split.p>=0&&split.c>=0&&split.f>=0)){return{ok:false,error:"Macro percentages cannot be negative."};}
+  if(Math.abs(split.p+split.c+split.f-100)>0.01){return{ok:false,error:"Macro percentages must add up to 100. Yours add up to "+tdFmt(split.p+split.c+split.f,1)+"."};}
+  var bmr=tdBmr(o.sex,o.age,o.weightKg,o.heightCm);
+  var tdee=bmr*o.activity;
+  var dailyChange=rate*500;
+  var goalKcal=tdee+(o.goal==="lose"?-dailyChange:(o.goal==="gain"?dailyChange:0));
+  if(!(goalKcal>0)){return{ok:false,error:"That target is not workable. Choose a slower rate."};}
+  var proteinG=goalKcal*split.p/100/4;
+  var carbsG=goalKcal*split.c/100/4;
+  var fatG=goalKcal*split.f/100/9;
+  var weightLb=o.weightKg/0.45359237;
+  var table=[];
+  for(i=0;i<TD_ACTIVITY.length;i++){
+    table.push({label:TD_ACTIVITY[i].label,desc:TD_ACTIVITY[i].desc,mult:TD_ACTIVITY[i].mult,tdee:bmr*TD_ACTIVITY[i].mult,selected:TD_ACTIVITY[i].mult===o.activity});
+  }
+  var warnings=[];
+  if(goalKcal<bmr){warnings.push("Your goal calories are below your BMR. Eating below BMR for long is hard to sustain and can leave too little room for protein and nutrients. Consider a slower rate or talk to a doctor or dietitian first.");}
+  if(o.goal==="lose"&&rate>1){warnings.push("That is a fast loss rate. The CDC describes about 1 to 2 lb per week as gradual, and the top of that range suits larger bodies better than smaller ones.");}
+  if(split.p<10||split.p>35||split.c<45||split.c>65||split.f<20||split.f>35){warnings.push("This split sits outside one or more USDA AMDR ranges (protein 10-35%, carbs 45-65%, fat 20-35%). That can be a deliberate choice, but know that it departs from federal guidance.");}
+  return{ok:true,bmr:bmr,tdee:tdee,tdeeLow:tdee*0.9,tdeeHigh:tdee*1.1,goalKcal:goalKcal,dailyChange:dailyChange,weeklyGoal:goalKcal*7,weeklyTdee:tdee*7,weeklyChange:dailyChange*7,proteinG:proteinG,carbsG:carbsG,fatG:fatG,proteinKcal:goalKcal*split.p/100,carbsKcal:goalKcal*split.c/100,fatKcal:goalKcal*split.f/100,proteinPerLb:proteinG/weightLb,proteinPerKg:proteinG/o.weightKg,weightLb:weightLb,weightKg:o.weightKg,heightCm:o.heightCm,rateLb:rate,goal:o.goal,split:split,table:table,warnings:warnings,proj4:rate*4,proj12:rate*12};
+}
+//PURE END
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var ids=["tdSex","tdAge","tdUnits","tdWeight","tdFeet","tdInches","tdCm","tdActivity","tdGoal","tdRate","tdSplit","tdCustomP","tdCustomC","tdCustomF"];
+  var last=null,lastText="";
+  function buildRates(){
+    var goal=$("tdGoal").value,sel=$("tdRate"),prev=sel.value,opts=[],i;
+    if(goal==="lose"){opts=[[0.25,"0.25 lb per week (gentle)"],[0.5,"0.5 lb per week (steady)"],[1,"1 lb per week (CDC gradual range)"],[1.5,"1.5 lb per week (fast)"],[2,"2 lb per week (fastest CDC range)"]];}
+    else if(goal==="gain"){opts=[[0.25,"0.25 lb per week (lean gain)"],[0.5,"0.5 lb per week (steady gain)"],[1,"1 lb per week (fast gain)"]];}
+    else{opts=[[0,"No change (eat at TDEE)"]];}
+    sel.innerHTML="";
+    for(i=0;i<opts.length;i++){
+      var op=document.createElement("option");op.value=opts[i][0];op.textContent=opts[i][1];sel.appendChild(op);
+    }
+    var want=(prev!==""&&goal!=="maintain")?prev:(goal==="lose"?"0.5":(goal==="gain"?"0.25":"0"));
+    for(i=0;i<sel.options.length;i++){if(sel.options[i].value===String(want)){sel.selectedIndex=i;break;}}
+    sel.disabled=(goal==="maintain");
+  }
+  function syncUnits(){
+    var us=$("tdUnits").value==="us";
+    $("tdWeightLabel").textContent=us?"Weight (lb)":"Weight (kg)";
+    $("tdHeightUs").style.display=us?"grid":"none";
+    $("tdHeightMetric").style.display=us?"none":"block";
+  }
+  function readInput(){
+    var us=$("tdUnits").value==="us";
+    var w=parseFloat($("tdWeight").value);
+    var weightKg=us?w*0.45359237:w;
+    var heightCm=us?(parseFloat($("tdFeet").value)*12+parseFloat($("tdInches").value))*2.54:parseFloat($("tdCm").value);
+    var splitKey=$("tdSplit").value,split;
+    if(splitKey==="custom"){split={p:parseFloat($("tdCustomP").value),c:parseFloat($("tdCustomC").value),f:parseFloat($("tdCustomF").value)};}
+    else{split=TD_SPLITS[splitKey];}
+    return{sex:$("tdSex").value,age:parseFloat($("tdAge").value),weightKg:weightKg,heightCm:heightCm,activity:parseFloat($("tdActivity").value),goal:$("tdGoal").value,rateLb:parseFloat($("tdRate").value),split:split};
+  }
+  function proteinNote(r){
+    if(r.proteinPerKg>=1.4&&r.proteinPerKg<=2.0){return "inside the 1.4-2.0 g/kg range the ISSN suggests for most people who exercise";}
+    if(r.proteinPerKg<1.4){return "below the 1.4-2.0 g/kg ISSN range for people who exercise; fine for a sedentary goal, low if you train or diet hard";}
+    return "above the 1.4-2.0 g/kg ISSN range; extra protein is mostly extra calories, so some share could move to carbs";
+  }
+  function update(){
+    syncUnits();
+    $("tdCustom").style.display=$("tdSplit").value==="custom"?"grid":"none";
+    var r=tdCalc(readInput());last=r;
+    if(!r.ok){$("tdOut").innerHTML='<div class="td-warn">'+r.error+'</div>';lastText="";return;}
+    var goalWord=r.goal==="lose"?"to lose "+r.rateLb+" lb/week":(r.goal==="gain"?"to gain "+r.rateLb+" lb/week":"to maintain weight");
+    var html='<div class="td-result">';
+    html+='<div>Goal calories '+goalWord+':<br><span class="td-big">'+tdFmt(r.goalKcal)+' kcal/day</span></div>';
+    html+='<div>BMR (at rest): <b>'+tdFmt(r.bmr)+' kcal/day</b> &middot; TDEE (maintenance): <b>'+tdFmt(r.tdee)+' kcal/day</b> (rough range '+tdFmt(r.tdeeLow)+' to '+tdFmt(r.tdeeHigh)+')</div>';
+    if(r.goal!=="maintain"){html+='<div>Daily '+(r.goal==="lose"?"deficit":"surplus")+': <b>'+tdFmt(r.dailyChange)+' kcal</b> &middot; Simple projection: about '+tdFmt(r.proj4,1)+' lb in 4 weeks, '+tdFmt(r.proj12,1)+' lb in 12 weeks (real change slows as weight changes).</div>';}
+    html+='</div>';
+    html+='<div class="td-tablewrap"><table class="td-table"><tr><th>Macro</th><th>Share</th><th>Grams/day</th><th>Calories</th><th>Per meal (3 meals)</th></tr>';
+    html+='<tr><td>Protein</td><td>'+tdFmt(r.split.p)+'%</td><td><b>'+tdFmt(r.proteinG,1)+' g</b></td><td>'+tdFmt(r.proteinKcal)+'</td><td>'+tdFmt(r.proteinG/3,1)+' g</td></tr>';
+    html+='<tr><td>Carbs</td><td>'+tdFmt(r.split.c)+'%</td><td><b>'+tdFmt(r.carbsG,1)+' g</b></td><td>'+tdFmt(r.carbsKcal)+'</td><td>'+tdFmt(r.carbsG/3,1)+' g</td></tr>';
+    html+='<tr><td>Fat</td><td>'+tdFmt(r.split.f)+'%</td><td><b>'+tdFmt(r.fatG,1)+' g</b></td><td>'+tdFmt(r.fatKcal)+'</td><td>'+tdFmt(r.fatG/3,1)+' g</td></tr></table></div>';
+    html+='<div>Protein check: <b>'+tdFmt(r.proteinPerLb,2)+' g per lb</b> of body weight ('+tdFmt(r.proteinPerKg,2)+' g/kg), '+proteinNote(r)+'.</div>';
+    html+='<div>Protein share</div><div class="td-bar"><span style="width:'+r.split.p+'%"></span></div>';
+    html+='<div>Carb share</div><div class="td-bar"><span style="width:'+r.split.c+'%"></span></div>';
+    html+='<div>Fat share</div><div class="td-bar"><span style="width:'+r.split.f+'%"></span></div>';
+    html+='<h3 class="td-sec">Weekly View</h3>';
+    html+='<div class="td-tablewrap"><table class="td-table"><tr><th>Weekly total</th><th>Calories</th></tr>';
+    html+='<tr><td>Maintenance (TDEE x 7)</td><td>'+tdFmt(r.weeklyTdee)+' kcal/week</td></tr>';
+    html+='<tr><td>Goal (goal calories x 7)</td><td><b>'+tdFmt(r.weeklyGoal)+' kcal/week</b></td></tr>';
+    if(r.goal!=="maintain"){html+='<tr><td>Weekly '+(r.goal==="lose"?"deficit":"surplus")+'</td><td>'+tdFmt(r.weeklyChange)+' kcal/week</td></tr>';}
+    html+='</table></div><p class="td-note">Planning by the week lets a bigger weekend meal fit, as long as the weekly total still matches the goal.</p>';
+    html+='<h3 class="td-sec">Your TDEE at Every Activity Level</h3>';
+    html+='<div class="td-tablewrap"><table class="td-table"><tr><th>Activity level</th><th>Multiplier</th><th>TDEE (kcal/day)</th></tr>';
+    var i;
+    for(i=0;i<r.table.length;i++){
+      html+='<tr'+(r.table[i].selected?' class="td-hl"':'')+'><td>'+r.table[i].label+' - '+r.table[i].desc+(r.table[i].selected?' (selected)':'')+'</td><td>x '+r.table[i].mult+'</td><td>'+tdFmt(r.table[i].tdee)+'</td></tr>';
+    }
+    html+='</table></div><p class="td-note">One activity level up or down moves maintenance by roughly 250-300 kcal. If your weight trend disagrees with the estimate after three weeks, your true level is probably a row away.</p>';
+    for(i=0;i<r.warnings.length;i++){html+='<div class="td-warn">'+r.warnings[i]+'</div>';}
+    $("tdOut").innerHTML=html;
+    lastText="TDEE and macros (FreeToolsPedia estimate, not medical advice)\nBMR: "+tdFmt(r.bmr)+" kcal/day\nTDEE: "+tdFmt(r.tdee)+" kcal/day\nGoal: "+tdFmt(r.goalKcal)+" kcal/day ("+goalWord+")\nProtein: "+tdFmt(r.proteinG,1)+" g/day ("+tdFmt(r.proteinPerLb,2)+" g/lb)\nCarbs: "+tdFmt(r.carbsG,1)+" g/day\nFat: "+tdFmt(r.fatG,1)+" g/day\nWeekly goal: "+tdFmt(r.weeklyGoal)+" kcal/week";
+  }
+  var i;
+  for(i=0;i<ids.length;i++){
+    $(ids[i]).addEventListener("input",update);
+    $(ids[i]).addEventListener("change",update);
+  }
+  $("tdGoal").addEventListener("change",function(){buildRates();update();});
+  $("tdCopy").addEventListener("click",function(){
+    if(!lastText){$("tdCopyMsg").textContent="Fix the inputs first.";return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastText).then(function(){$("tdCopyMsg").textContent="Copied.";},function(){$("tdCopyMsg").textContent="Copy was blocked by the browser.";});
+    }else{$("tdCopyMsg").textContent="Copy is not available in this browser.";}
+  });
+  buildRates();update();
+})();
+</script>

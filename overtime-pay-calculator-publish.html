@@ -1,0 +1,189 @@
+<!-- Suggested title: Overtime Pay Calculator - Time and a Half | FreeToolsPedia -->
+<!-- Search description: Free overtime pay calculator: time-and-a-half or double time, weekly to annual gross, premium split, second-week compare and salary-to-hourly. -->
+<!-- Slug: overtime-pay-calculator | data-cat: money -->
+<!-- Verified test (Node, pure functions): defaults $20/hr, 40 regular + 10 overtime hrs at 1.5x = regular $800, overtime rate $30, overtime pay $300, premium portion $100, weekly gross $1,100, effective $22.00/hr; biweekly repeat $2,200, monthly $4,766.67, annual $57,200; week 2 (40 + 4) $920, difference -$180, two-week total $2,020; double time weekly $1,200, premium $200; custom 1.75x weekly $1,150, premium $150; salary $52,000 / (40 x 52) = $25.00/hr, overtime rate $37.50 at 1.5x. -->
+<style>*{box-sizing:border-box}.ot-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.ot-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.ot-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.ot-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.ot-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.ot-card p,p.ot-p{margin:8px 0;line-height:1.6}.ot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ot-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.ot-card input[type=number],.ot-card select{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.ot-card input:focus,.ot-card select:focus{outline:2px solid #22a35a;border-color:#22a35a}.ot-note{font-size:13px;color:#6b7a6b;line-height:1.55}.ot-faq p{margin:4px 0 14px;line-height:1.6}.ot-faq strong{color:#14532d}.ot-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.ot-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.ot-privacy strong{color:#14532d}.ot-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.ot-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.ot-btn:hover,.ot-btn2:hover{opacity:.88}.ot-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.7}.ot-result b{color:#14532d;font-size:17px}.ot-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:13.5px;overflow-x:auto;white-space:pre-wrap;line-height:1.7}.ot-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}.ot-table th,.ot-table td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}.ot-table th{background:#14532d;color:#fff}.ot-card a,p.ot-p a,.ot-more a{color:#14532d}@media(max-width:640px){.ot-card{padding:16px}.ot-grid{grid-template-columns:1fr}.ot-btn,.ot-btn2{padding:10px 12px;font-size:14px}.ot-table{font-size:13.5px}}</style>
+<p class="ot-sub"><strong>Work out time-and-a-half, double time, or a custom overtime rate, and see exactly how much of the extra pay is the premium.</strong> Enter your hourly rate (or convert a salary), your regular and overtime hours, and read weekly, biweekly, monthly, and annual gross pay, with a second week to compare against.</p>
+<div class="ot-privacy"><strong>Private and free:</strong> no sign-up or watermark. It runs in your browser and your pay numbers are not uploaded. Results are gross pay before taxes and deductions, and are an estimate only, not payroll or legal advice.</div>
+<div class="ot-card"><h2>Overtime Pay Calculator</h2>
+<label for="otMode">How are you paid?</label>
+<select id="otMode">
+<option value="hourly" selected>Hourly rate</option>
+<option value="salary">Salary: convert to an hourly rate first</option>
+</select>
+<div id="otHourlyBox">
+<label for="otRate">Regular hourly rate ($)</label>
+<input type="number" id="otRate" step="any" min="0" value="20">
+</div>
+<div id="otSalaryBox" style="display:none">
+<div class="ot-grid">
+<div><label for="otSalary">Annual salary ($)</label><input type="number" id="otSalary" step="any" min="0" value="52000"></div>
+<div><label for="otSalHours">Hours per week the salary covers</label><input type="number" id="otSalHours" step="any" min="0" value="40"></div>
+<div><label for="otSalWeeks">Paid weeks per year</label><input type="number" id="otSalWeeks" step="any" min="0" value="52"></div>
+</div>
+<p class="ot-note">Hourly rate = annual salary / (hours per week x paid weeks). The converted rate is then used for both regular and overtime hours below. Whether a salaried worker is legally owed overtime depends on exempt or nonexempt status; this mode only does the arithmetic.</p>
+</div>
+<div class="ot-grid">
+<div><label for="otRegHours">Regular hours this week</label><input type="number" id="otRegHours" step="any" min="0" value="40"></div>
+<div><label for="otOtHours">Overtime hours this week</label><input type="number" id="otOtHours" step="any" min="0" value="10"></div>
+<div><label for="otMultSel">Overtime multiplier</label>
+<select id="otMultSel">
+<option value="1.5" selected>Time and a half (1.5x)</option>
+<option value="2">Double time (2x)</option>
+<option value="custom">Custom multiplier</option>
+</select></div>
+<div id="otCustomBox" style="display:none"><label for="otCustom">Custom multiplier (for example 1.75)</label><input type="number" id="otCustom" step="any" min="1" value="1.75"></div>
+</div>
+<div id="otOut" aria-live="polite"></div>
+<div><button type="button" class="ot-btn" id="otCopy">Copy summary</button><button type="button" class="ot-btn2" id="otReset">Reset to example</button></div>
+<div id="otCopyMsg" aria-live="polite"></div>
+<p class="ot-note">Split your hours the way your employer splits them on the pay stub: regular hours in the first box, overtime hours in the second. Under the federal rule, overtime generally starts after 40 hours worked in a workweek (see below).</p>
+</div>
+<div class="ot-card"><h2>Compare a Second Week</h2>
+<p class="ot-p">Overtime is rarely the same two weeks in a row. Enter a second week at the same rate and multiplier to see the two-week (biweekly) total you would actually be paid, and how much more or less week 2 brings than week 1.</p>
+<div class="ot-grid">
+<div><label for="otReg2">Week 2 regular hours</label><input type="number" id="otReg2" step="any" min="0" value="40"></div>
+<div><label for="otOt2">Week 2 overtime hours</label><input type="number" id="otOt2" step="any" min="0" value="4"></div>
+</div>
+<div id="otOut2" aria-live="polite"></div>
+</div>
+<noscript><div class="ot-warn">This calculator needs JavaScript for live answers. The worked example below still works by hand: at $20 an hour with 40 regular and 10 overtime hours at time and a half, regular pay is $800, the overtime rate is $30, overtime pay is $300, and weekly gross pay is $1,100.</div></noscript>
+<h2 class="ot-sec">How to Use It</h2>
+<p class="ot-p">Start with your regular hourly rate from your pay stub, not the overtime rate. Then split the week: how many hours were paid at the regular rate, and how many at the overtime rate? Choose time and a half, double time, or type a custom multiplier if your contract, union agreement, or employer policy pays something else, such as 1.75 times the rate for a holiday shift. Answers update as you type, so you can test a schedule before you accept it: add five overtime hours and watch the weekly gross, the premium, and the effective hourly rate move.</p>
+<p class="ot-p">If you are salaried, switch the first menu to salary mode. The tool divides your annual salary by your weekly hours and paid weeks to get an hourly rate, then applies the same overtime math. The example salary of $52,000 at 40 hours a week for 52 weeks converts to exactly $25.00 an hour, so time and a half is $37.50 an hour. This is useful for comparing a salary offer with an hourly job, or for checking what an extra shift would be worth if it were paid at an overtime rate.</p>
+<h2 class="ot-sec">The Federal 40-Hour Rule (FLSA)</h2>
+<p class="ot-p">The U.S. Department of Labor states that under the Fair Labor Standards Act (FLSA), covered, nonexempt employees must receive overtime pay of at least one and one-half times their regular rate of pay for hours worked over 40 in a workweek. A workweek is a fixed, regularly recurring period of 168 hours, meaning seven consecutive 24-hour periods; it does not have to start on a Monday, and each workweek stands alone. That last point matters: 50 hours one week and 30 the next is 10 overtime hours under the federal rule, even though the two weeks average 40. You cannot average across weeks to make the overtime disappear, which is why this page calculates one week at a time and then adds a second week separately instead of blending them.</p>
+<p class="ot-p">The FLSA does not require overtime for weekends, holidays, or regular days off by themselves; premium pay for those days comes from an employer policy, a contract, or a state law, unless the hours also push the week past 40. Some workers are exempt from the federal overtime rule, and special rules apply in some industries, so the 40-hour rule is the starting point for the math, not a promise about any one job. Bonuses, shift differentials, and other pay can also change the legal "regular rate" used for overtime, which is one more reason a pay stub may not match a simple rate-times-hours estimate to the cent.</p>
+<h2 class="ot-sec">Formula Used</h2>
+<div class="ot-formula">Overtime rate = regular hourly rate x multiplier
+Regular pay = regular hours x regular hourly rate
+Overtime pay = overtime hours x overtime rate
+Weekly gross = regular pay + overtime pay
+Premium portion = overtime hours x rate x (multiplier - 1)
+Effective hourly rate = weekly gross / total hours
+Biweekly (same week twice) = weekly gross x 2
+Monthly (same week all year) = weekly gross x 52 / 12
+Annual (same week all year) = weekly gross x 52
+Salary to hourly = annual salary / (hours per week x paid weeks)</div>
+<p class="ot-p">Monthly pay is not weekly pay times four. A year has 52 weeks but only 12 months, so the honest conversion is weekly gross times 52, divided by 12. Using times four quietly drops about two weeks of pay a year, a common mistake when comparing a weekly-paid job with a monthly salary.</p>
+<h2 class="ot-sec">Worked Example: $20 an Hour, 50-Hour Week</h2>
+<p class="ot-p">The calculator opens with a $20 hourly rate, 40 regular hours, and 10 overtime hours at time and a half. Regular pay is 40 x $20 = $800. The overtime rate is $20 x 1.5 = $30 an hour, so overtime pay is 10 x $30 = $300. Weekly gross is $800 + $300 = <strong>$1,100</strong> for 50 hours, an effective rate of $22.00 for every hour worked. If that same week repeated all year, gross pay would be $2,200 biweekly, about $4,766.67 a month, and $57,200 a year, before taxes and deductions.</p>
+<p class="ot-p">Now look at the premium portion, the part people most often overestimate. Of the $300 in overtime pay, $200 is the straight-time value of those 10 hours (10 x $20) that you would have earned at the regular rate anyway. Only the remaining $100, the extra half-rate on each overtime hour, is the true premium for working past 40. That split answers practical questions: giving up the 10 overtime hours costs the full $300, but the bonus for those hours being overtime, rather than regular hours at another job, is $100. At double time the same week pays $1,200 with a $200 premium; at a custom 1.75 multiplier it pays $1,150 with a $150 premium. Try all three in the multiplier menu and watch the premium line.</p>
+<h2 class="ot-sec">Comparing Two Different Weeks</h2>
+<p class="ot-p">The second-week card opens with 40 regular hours and only 4 overtime hours at the same $20 rate: $800 + 4 x $30 = $920. That is $180 less than the $1,100 first week, and the two weeks together pay $2,020, an average of $1,010 a week. Notice the difference from the "biweekly" figure in the main result: $2,200 assumes the heavy 50-hour week repeats, while $2,020 is what these two actual weeks add up to. For budgeting on a biweekly paycheck, the second number is the safer one when overtime comes and goes. Use our <a href="https://www.freetoolspedia.com/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a> to plan around the smaller check, and treat heavy-overtime checks as a bonus rather than the baseline.</p>
+<h2 class="ot-sec">State Daily-Overtime Rules: A Note Only</h2>
+<p class="ot-p">This calculator splits hours the way you enter them; it does not decide which hours legally count as overtime in your state. That matters because some states add daily overtime on top of the federal weekly rule. California, for most occupations, requires time and a half for hours over 8 in a workday (up to 12) and double time over 12 in a day, with extra rules for a seventh consecutive day of work, according to the California Department of Industrial Relations. The U.S. Department of Labor state table also lists daily premium thresholds for states such as Alaska (after 8 hours a day), Colorado (after 12 hours a day, in covered industries), and Nevada (after 8 hours a day for employees earning less than 1.5 times the state minimum wage). Each of these has exceptions, industry rules, and alternative-schedule provisions, so treat this paragraph as a prompt to check your state labor department, not as a complete statement of any state's law. Where both state and federal rules apply, the worker is entitled to whichever standard pays more. If a daily rule moves some of your hours into overtime, simply enter those hours in the overtime box here, using double time for hours your state pays at twice the rate.</p>
+<h2 class="ot-sec">Common Mistakes</h2>
+<p class="ot-p">The biggest mistake is averaging two weeks together: 50 hours plus 30 hours is not "40 a week, no overtime" under the federal rule. The second is entering your overtime rate as the hourly rate and then multiplying again, which inflates every answer. The third is forgetting that gross is not take-home: taxes, retirement contributions, and other deductions still come out, so run the gross figure through our <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a> before spending it. Salaried workers should also check whether they are exempt or nonexempt before assuming overtime is owed, and anyone whose regular rate includes bonuses or differentials should expect small differences from this estimate. Finally, check the split itself: if your regular-hours box says more than 40, some of those hours probably belong in the overtime box, and the calculator will warn you.</p>
+<h2 class="ot-sec">Frequently Asked Questions</h2>
+<div class="ot-faq">
+<p><strong>How is time and a half calculated?</strong><br>Multiply your regular hourly rate by 1.5 to get the overtime rate, then multiply by your overtime hours. At $20 an hour, time and a half is $30 an hour, so 10 overtime hours pay $300.</p>
+<p><strong>When does overtime start under federal law?</strong><br>For covered, nonexempt employees, the FLSA requires at least 1.5 times the regular rate for hours worked over 40 in a workweek, per the U.S. Department of Labor. Some states also require daily overtime.</p>
+<p><strong>What is the premium portion of overtime pay?</strong><br>The extra amount above straight time: overtime hours x rate x (multiplier - 1). In the example, $100 of the $300 overtime pay is premium and $200 is the straight-time value of the hours.</p>
+<p><strong>Can I calculate overtime from a salary?</strong><br>Yes. Salary mode divides annual salary by weekly hours and paid weeks. A $52,000 salary at 40 hours for 52 weeks is $25.00 an hour, so time and a half is $37.50. Whether overtime is legally owed depends on exempt status.</p>
+<p><strong>Why is monthly pay not weekly pay times four?</strong><br>Because 52 weeks divided by 12 months is about 4.33 weeks per month. Monthly gross here is weekly gross x 52 / 12, assuming the same week repeats all year.</p>
+<p><strong>Is this calculator free, and does it upload my numbers?</strong><br>Yes, free with no sign-up. It runs in your browser; your pay numbers are not uploaded. Results are gross-pay estimates, not payroll or legal advice.</p>
+</div>
+<p class="ot-note">Last updated: December 15, 2026. Sources: U.S. Department of Labor, Wage and Hour Division, <a href="https://www.dol.gov/agencies/whd/overtime">Overtime Pay</a> (FLSA rule: at least 1.5 times the regular rate after 40 hours in a workweek) and <a href="https://www.dol.gov/agencies/whd/minimum-wage/state">State Minimum Wage Laws</a> table (daily premium thresholds); California Department of Industrial Relations worker guidance on daily overtime and double time. State rules have exceptions; check your state labor department for your situation. Estimate only, not payroll or legal advice.</p>
+<h2 class="ot-sec">More Free Tools</h2>
+<p class="ot-p ot-more"><a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/minimum-wage-calculator.html">Minimum Wage Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/employee-cost-calculator.html">Employee Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/job-worth-calculator.html">Job Worth Calculator</a></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Overtime Pay Calculator","url":"https://www.freetoolspedia.com/p/overtime-pay-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free overtime pay calculator: time-and-a-half or double time, weekly to annual gross, premium split, second-week compare and salary-to-hourly."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is time and a half calculated?","acceptedAnswer":{"@type":"Answer","text":"Multiply your regular hourly rate by 1.5 to get the overtime rate, then multiply by your overtime hours. At $20 an hour, time and a half is $30 an hour, so 10 overtime hours pay $300."}},{"@type":"Question","name":"When does overtime start under federal law?","acceptedAnswer":{"@type":"Answer","text":"For covered, nonexempt employees, the FLSA requires at least 1.5 times the regular rate for hours worked over 40 in a workweek, per the U.S. Department of Labor. Some states also require daily overtime."}},{"@type":"Question","name":"What is the premium portion of overtime pay?","acceptedAnswer":{"@type":"Answer","text":"The extra amount above straight time: overtime hours x rate x (multiplier - 1). In the example, $100 of the $300 overtime pay is premium and $200 is the straight-time value of the hours."}},{"@type":"Question","name":"Can I calculate overtime from a salary?","acceptedAnswer":{"@type":"Answer","text":"Yes. Salary mode divides annual salary by weekly hours and paid weeks. A $52,000 salary at 40 hours for 52 weeks is $25.00 an hour, so time and a half is $37.50. Whether overtime is legally owed depends on exempt status."}},{"@type":"Question","name":"Why is monthly pay not weekly pay times four?","acceptedAnswer":{"@type":"Answer","text":"Because 52 weeks divided by 12 months is about 4.33 weeks per month. Monthly gross here is weekly gross x 52 / 12, assuming the same week repeats all year."}},{"@type":"Question","name":"Is this calculator free, and does it upload my numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes, free with no sign-up. It runs in your browser; your pay numbers are not uploaded. Results are gross-pay estimates, not payroll or legal advice."}}]}</script>
+<script>
+//PURE START
+function otMoney(n){if(!isFinite(n)){return "-";}var neg=n<0;var s=Math.abs(n).toFixed(2);var parts=s.split(".");parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return (neg?"-$":"$")+parts.join(".");}
+function otNum(n){if(!isFinite(n)){return "-";}return String(Math.round(n*100)/100);}
+function otCalc(rate,regHours,otHours,mult){
+  if(!(rate>0)||!isFinite(rate)){return{ok:false,error:"Enter a regular hourly rate above zero."};}
+  if(!(regHours>=0)||!isFinite(regHours)){return{ok:false,error:"Enter regular hours as zero or more."};}
+  if(!(otHours>=0)||!isFinite(otHours)){return{ok:false,error:"Enter overtime hours as zero or more."};}
+  if(!(mult>=1)||!isFinite(mult)){return{ok:false,error:"The overtime multiplier must be 1 or more (1.5 for time and a half, 2 for double time)."};}
+  if(regHours+otHours>168){return{ok:false,error:"Regular plus overtime hours cannot pass 168, the hours in a week."};}
+  if(regHours+otHours===0){return{ok:false,error:"Enter at least some hours for the week."};}
+  var otRate=rate*mult;
+  var regPay=regHours*rate;
+  var otPay=otHours*otRate;
+  var premium=otHours*rate*(mult-1);
+  var straightOt=otHours*rate;
+  var weekly=regPay+otPay;
+  var totalHours=regHours+otHours;
+  return{ok:true,rate:rate,regHours:regHours,otHours:otHours,mult:mult,otRate:otRate,regPay:regPay,otPay:otPay,premium:premium,straightOt:straightOt,weekly:weekly,totalHours:totalHours,effective:weekly/totalHours,biweekly:weekly*2,monthly:weekly*52/12,annual:weekly*52};
+}
+function otSalaryHourly(annual,hoursPerWeek,weeksPerYear){
+  if(!(annual>0)||!isFinite(annual)){return{ok:false,error:"Enter an annual salary above zero."};}
+  if(!(hoursPerWeek>0)||!isFinite(hoursPerWeek)){return{ok:false,error:"Enter the hours per week the salary covers, above zero."};}
+  if(!(weeksPerYear>0)||weeksPerYear>53||!isFinite(weeksPerYear)){return{ok:false,error:"Enter paid weeks per year, between 1 and 53."};}
+  return{ok:true,hourly:annual/(hoursPerWeek*weeksPerYear),annualHours:hoursPerWeek*weeksPerYear};
+}
+function otCompare(week1,week2){
+  if(!week1.ok||!week2.ok){return{ok:false};}
+  var diff=week2.weekly-week1.weekly;
+  return{ok:true,diff:diff,diffPct:week1.weekly>0?diff/week1.weekly*100:0,twoWeek:week1.weekly+week2.weekly,average:(week1.weekly+week2.weekly)/2};
+}
+//PURE END
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var ids=["otMode","otRate","otSalary","otSalHours","otSalWeeks","otRegHours","otOtHours","otMultSel","otCustom","otReg2","otOt2"];
+  var lastSummary="";
+  function currentRate(){
+    if($("otMode").value==="salary"){
+      var s=otSalaryHourly(parseFloat($("otSalary").value),parseFloat($("otSalHours").value),parseFloat($("otSalWeeks").value));
+      if(!s.ok){return s;}
+      return{ok:true,rate:s.hourly,salaryInfo:s};
+    }
+    return{ok:true,rate:parseFloat($("otRate").value),salaryInfo:null};
+  }
+  function currentMult(){
+    if($("otMultSel").value==="custom"){return parseFloat($("otCustom").value);}
+    return parseFloat($("otMultSel").value);
+  }
+  function warnHtml(r){
+    var h="";
+    if(r.regHours>40){h+='<div class="ot-warn">Regular hours are above 40. Under the federal FLSA rule, hours over 40 in a workweek are generally overtime for covered, nonexempt workers, so some of these hours may belong in the overtime box. The math below uses your split as entered.</div>';}
+    if(r.otHours>0&&r.regHours<40){h+='<div class="ot-warn">Overtime hours with fewer than 40 regular hours can be right under a state daily-overtime rule, a contract, or employer policy, but it is not the federal weekly pattern. The math below uses your split as entered.</div>';}
+    return h;
+  }
+  function update(){
+    $("otHourlyBox").style.display=$("otMode").value==="salary"?"none":"block";
+    $("otSalaryBox").style.display=$("otMode").value==="salary"?"block":"none";
+    $("otCustomBox").style.display=$("otMultSel").value==="custom"?"block":"none";
+    var cr=currentRate();
+    if(!cr.ok){$("otOut").innerHTML='<div class="ot-warn">'+cr.error+'</div>';$("otOut2").innerHTML="";lastSummary="";return;}
+    var mult=currentMult();
+    var r=otCalc(cr.rate,parseFloat($("otRegHours").value),parseFloat($("otOtHours").value),mult);
+    if(!r.ok){$("otOut").innerHTML='<div class="ot-warn">'+r.error+'</div>';$("otOut2").innerHTML="";lastSummary="";return;}
+    var html='<div class="ot-result">';
+    if(cr.salaryInfo){html+='<div>Converted hourly rate: <b>'+otMoney(cr.rate)+'/hr</b> <span class="ot-note">('+otMoney(parseFloat($("otSalary").value))+' / '+otNum(cr.salaryInfo.annualHours)+' hours a year)</span></div>';}
+    html+='<div>Weekly gross pay: <b>'+otMoney(r.weekly)+'</b> for '+otNum(r.totalHours)+' hours (effective '+otMoney(r.effective)+'/hr)</div>';
+    html+='<table class="ot-table"><tr><th>Part</th><th>Math</th><th>Pay</th></tr>';
+    html+='<tr><td>Regular pay</td><td>'+otNum(r.regHours)+' hrs x '+otMoney(r.rate)+'</td><td>'+otMoney(r.regPay)+'</td></tr>';
+    html+='<tr><td>Overtime pay at '+otNum(r.mult)+'x ('+otMoney(r.otRate)+'/hr)</td><td>'+otNum(r.otHours)+' hrs x '+otMoney(r.otRate)+'</td><td>'+otMoney(r.otPay)+'</td></tr>';
+    html+='<tr><td>&nbsp;&nbsp;of which straight-time value</td><td>'+otNum(r.otHours)+' hrs x '+otMoney(r.rate)+'</td><td>'+otMoney(r.straightOt)+'</td></tr>';
+    html+='<tr><td>&nbsp;&nbsp;of which premium portion</td><td>'+otNum(r.otHours)+' hrs x '+otMoney(r.rate)+' x '+otNum(r.mult-1)+'</td><td><b>'+otMoney(r.premium)+'</b></td></tr>';
+    html+='</table>';
+    html+='<div>If this same week repeats: biweekly <b>'+otMoney(r.biweekly)+'</b> &middot; monthly <b>'+otMoney(r.monthly)+'</b> &middot; annual <b>'+otMoney(r.annual)+'</b> gross.</div>';
+    html+='</div>'+warnHtml(r);
+    $("otOut").innerHTML=html;
+    var r2=otCalc(cr.rate,parseFloat($("otReg2").value),parseFloat($("otOt2").value),mult);
+    if(!r2.ok){$("otOut2").innerHTML='<div class="ot-warn">'+r2.error+'</div>';lastSummary="";return;}
+    var cmp=otCompare(r,r2);
+    var diffText=(cmp.diff>=0?"+":"")+otMoney(cmp.diff);
+    $("otOut2").innerHTML='<div class="ot-result"><div>Week 2 gross: <b>'+otMoney(r2.weekly)+'</b> ('+otNum(r2.regHours)+' regular + '+otNum(r2.otHours)+' overtime hrs, premium '+otMoney(r2.premium)+')</div><div>Week 2 vs week 1: <b>'+diffText+'</b> ('+(cmp.diffPct>=0?"+":"")+otNum(cmp.diffPct)+'%)</div><div>Two-week total actually paid: <b>'+otMoney(cmp.twoWeek)+'</b> (average '+otMoney(cmp.average)+' a week)</div></div>'+warnHtml(r2);
+    lastSummary="Overtime pay estimate: "+otMoney(r.rate)+"/hr, "+otNum(r.regHours)+" regular + "+otNum(r.otHours)+" overtime hrs at "+otNum(r.mult)+"x. Weekly gross "+otMoney(r.weekly)+" (regular "+otMoney(r.regPay)+", overtime "+otMoney(r.otPay)+", premium portion "+otMoney(r.premium)+"). Week 2 "+otMoney(r2.weekly)+", two-week total "+otMoney(cmp.twoWeek)+". Gross before taxes, estimate only.";
+  }
+  var i;
+  for(i=0;i<ids.length;i++){$(ids[i]).addEventListener("input",update);$(ids[i]).addEventListener("change",update);}
+  $("otCopy").addEventListener("click",function(){
+    if(!lastSummary){$("otCopyMsg").innerHTML='<div class="ot-warn">Fix the inputs first, then copy.</div>';return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(function(){$("otCopyMsg").innerHTML='<div class="ot-privacy"><strong>Copied.</strong> '+lastSummary+'</div>';},function(){$("otCopyMsg").innerHTML='<div class="ot-privacy">'+lastSummary+'</div>';});
+    }else{$("otCopyMsg").innerHTML='<div class="ot-privacy">'+lastSummary+'</div>';}
+  });
+  $("otReset").addEventListener("click",function(){
+    $("otMode").value="hourly";$("otRate").value="20";$("otSalary").value="52000";$("otSalHours").value="40";$("otSalWeeks").value="52";
+    $("otRegHours").value="40";$("otOtHours").value="10";$("otMultSel").value="1.5";$("otCustom").value="1.75";$("otReg2").value="40";$("otOt2").value="4";
+    $("otCopyMsg").innerHTML="";update();
+  });
+  update();
+})();
+</script>

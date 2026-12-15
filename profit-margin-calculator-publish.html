@@ -1,0 +1,154 @@
+<!-- Suggested title: Profit Margin + Markup Calculator | FreeToolsPedia -->
+<!-- Search description: Free profit margin and markup calculator. Find profit, margin %, markup %, and the price for a target margin or markup. No sign-up. -->
+<!-- Slug: profit-margin-calculator | data-cat: money -->
+<!-- Verified defaults: cost $48.00, price $80.00, profit $32.00, margin 40.00%, markup 66.67%. Target margin 50% needs price $96.00 (profit $48.00, markup 100.00%). Target markup 50% needs price $72.00 (profit $24.00, margin 33.33%). -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched tr.hl td{background:#d9f2e0;font-weight:700;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>Margin and markup are not the same number, and mixing them up quietly underprices your product.</strong> Enter what one unit costs you and the price you charge to see profit in dollars, profit margin as a percentage of price, and markup as a percentage of cost. Then use the reverse solver to find the exact price needed for a target margin or a target markup, so you can price with the number you actually meant.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card" data-cat="money"><h2>Profit Margin and Markup Calculator</h2>
+<div class="controls">
+<div><label for="pmCost">Cost per unit ($)</label><input id="pmCost" type="number" min="0.01" step="0.01" value="48"></div>
+<div><label for="pmPrice">Selling price per unit ($)</label><input id="pmPrice" type="number" min="0.01" step="0.01" value="80"></div>
+<div><label for="pmTargetMargin">Target margin for price solver (%)</label><input id="pmTargetMargin" type="number" min="0" max="99.99" step="0.1" value="50"></div>
+<div><label for="pmTargetMarkup">Target markup for price solver (%)</label><input id="pmTargetMarkup" type="number" min="0" step="0.1" value="50"></div>
+</div>
+<div id="pmOut"></div>
+<p class="note">Cost per unit should include everything that rises with each sale: the product itself, packaging, shipping you pay, marketplace commission and payment fees. If you leave fees out of cost, both margin and markup will look better than they really are. Fixed costs such as rent are not in this per-unit cost; use the break-even calculator linked below to check whether your total margin covers them.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers with a pocket calculator.</div></noscript>
+<script>
+//PURE START
+function analyzeMargin(cost,price,targetMargin,targetMarkup){
+  var profit=price-cost;
+  var marginPct=profit/price*100;
+  var markupPct=profit/cost*100;
+  var priceForMargin=cost/(1-targetMargin/100);
+  var priceForMarginRounded=Math.ceil(priceForMargin*100)/100;
+  var priceForMarkup=cost*(1+targetMarkup/100);
+  var priceForMarkupRounded=Math.ceil(priceForMarkup*100)/100;
+  var markups=[10,25,50,75,100,150,200];
+  var comparison=[];
+  for(var i=0;i<markups.length;i++){
+    var m=markups[i];
+    var p=cost*(1+m/100);
+    comparison.push({markup:m,price:p,profit:p-cost,margin:m/(100+m)*100});
+  }
+  return{profit:profit,marginPct:marginPct,markupPct:markupPct,
+    costSharePct:cost/price*100,
+    priceForMargin:priceForMargin,priceForMarginRounded:priceForMarginRounded,
+    profitAtMarginPrice:priceForMarginRounded-cost,
+    marginAtMarginPrice:(priceForMarginRounded-cost)/priceForMarginRounded*100,
+    markupAtMarginPrice:(priceForMarginRounded-cost)/cost*100,
+    priceForMarkup:priceForMarkup,priceForMarkupRounded:priceForMarkupRounded,
+    profitAtMarkupPrice:priceForMarkupRounded-cost,
+    marginAtMarkupPrice:(priceForMarkupRounded-cost)/priceForMarkupRounded*100,
+    markupAtMarkupPrice:(priceForMarkupRounded-cost)/cost*100,
+    comparison:comparison};
+}
+//PURE END
+function pmFmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pmPct(n){return n.toFixed(2)+"%";}
+function pmCalc(){
+  var cost=+document.getElementById("pmCost").value;
+  var price=+document.getElementById("pmPrice").value;
+  var targetMargin=+document.getElementById("pmTargetMargin").value;
+  var targetMarkup=+document.getElementById("pmTargetMarkup").value;
+  var out=document.getElementById("pmOut");
+  if(!(cost>0)||cost>1000000||!(price>0)||price>1000000){
+    out.innerHTML="<div class='warn'>Enter a cost and a selling price above $0 (up to $1,000,000 each). Cost cannot be zero, because markup is profit divided by cost.</div>";
+    return;
+  }
+  if(!(targetMargin>=0)||targetMargin>=100){
+    out.innerHTML="<div class='warn'>Target margin must be 0% or more and below 100%. A margin of 100% or more is impossible when cost is above zero, because profit can never be the whole price or more. Try 50% to see the price that leaves half of every sale as gross profit.</div>";
+    return;
+  }
+  if(!(targetMarkup>=0)||targetMarkup>10000){
+    out.innerHTML="<div class='warn'>Target markup must be between 0% and 10,000%. Markup can pass 100% - a 150% markup means profit is one and a half times the cost - but check for a typing error if it is very large.</div>";
+    return;
+  }
+  var r=analyzeMargin(cost,price,targetMargin,targetMarkup);
+  var rows="";
+  r.comparison.forEach(function(c){
+    var hl=(c.markup===targetMarkup)?" class='hl'":"";
+    rows+="<tr"+hl+"><td>"+c.markup+"% markup</td><td>"+pmFmt(c.price)+"</td><td>"+pmFmt(c.profit)+"</td><td>"+pmPct(c.margin)+"</td></tr>";
+  });
+  var lossNote="";
+  if(r.profit<0){
+    lossNote="<div class='warn'><strong>You lose "+pmFmt(-r.profit)+" on every unit at this price.</strong> Price is below cost, so margin and markup are both negative. The price solvers below show what to charge instead for your target margin or markup.</div>";
+  }else if(r.profit===0){
+    lossNote="<div class='warn'><strong>Price equals cost, so profit, margin and markup are all zero.</strong> Nothing is left for rent, fees, tax or your own pay. Use the price solvers below to set a price with room in it.</div>";
+  }
+  out.innerHTML=lossNote+"<div class='result'><div class='big'>"+pmFmt(r.profit)+" profit per unit - "+pmPct(r.marginPct)+" margin, "+pmPct(r.markupPct)+" markup</div>"+
+  "At a cost of "+pmFmt(cost)+" and a price of "+pmFmt(price)+", cost takes "+pmPct(r.costSharePct)+" of the price and profit takes the other "+pmPct(r.marginPct)+". The same "+pmFmt(r.profit)+" is "+pmPct(r.markupPct)+" of the smaller cost figure, which is why markup is always the bigger percentage when you make a profit."+
+  "<table>"+
+  "<tr><td>Cost per unit</td><td>"+pmFmt(cost)+"</td></tr>"+
+  "<tr><td>Selling price per unit</td><td>"+pmFmt(price)+"</td></tr>"+
+  "<tr><td>Profit per unit (price - cost)</td><td>"+pmFmt(r.profit)+"</td></tr>"+
+  "<tr><td>Profit margin (profit / price)</td><td>"+pmPct(r.marginPct)+"</td></tr>"+
+  "<tr><td>Markup (profit / cost)</td><td>"+pmPct(r.markupPct)+"</td></tr>"+
+  "</table>"+
+  "<strong>Reverse solver - price for a "+targetMargin+"% margin:</strong> exact price $"+r.priceForMargin.toFixed(4)+", so charge at least <strong>"+pmFmt(r.priceForMarginRounded)+"</strong> (rounded up to the next cent). At that price profit is "+pmFmt(r.profitAtMarginPrice)+", margin is "+pmPct(r.marginAtMarginPrice)+" and markup is "+pmPct(r.markupAtMarginPrice)+".<br>"+
+  "<strong>Reverse solver - price for a "+targetMarkup+"% markup:</strong> exact price $"+r.priceForMarkup.toFixed(4)+", so charge at least <strong>"+pmFmt(r.priceForMarkupRounded)+"</strong> (rounded up to the next cent). At that price profit is "+pmFmt(r.profitAtMarkupPrice)+", margin is "+pmPct(r.marginAtMarkupPrice)+" and markup is "+pmPct(r.markupAtMarkupPrice)+"."+
+  "<p><strong>Margin vs markup comparison at your cost of "+pmFmt(cost)+"</strong> - each markup on the left only earns the smaller margin on the right:</p>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Markup added to cost</th><th>Price</th><th>Profit</th><th>Margin you actually get</th></tr>"+rows+"</table></div>"+
+  "</div>";
+}
+["pmCost","pmPrice","pmTargetMargin","pmTargetMarkup"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",pmCalc);
+  document.getElementById(id).addEventListener("change",pmCalc);
+});
+pmCalc();
+</script>
+<h2 class="sec">Margin vs markup: the one difference that matters</h2>
+<p>Both percentages describe the same profit dollars, but they divide by different numbers. <strong>Margin divides profit by the selling price.</strong> It answers: out of every dollar the customer pays, how many cents do I keep as gross profit? A 40% margin means 40 cents of each sales dollar is gross profit and 60 cents pays for the product. Margin can never reach 100% while cost is above zero, because profit is only part of the price.</p>
+<p><strong>Markup divides profit by the cost.</strong> It answers: how much did I add on top of what the item cost me? A 66.67% markup means profit equals two thirds of the cost. Markup has no ceiling: double the cost as profit and markup is 200%, even though margin at that price is only 66.67%. Because cost is smaller than price whenever you make a profit, markup is always the larger-looking percentage. That is exactly why confusing the two is so expensive: the number that sounds bigger delivers less.</p>
+<p>Suppliers, wholesalers and marketplaces often talk in markup, while accountants, lenders and the U.S. Small Business Administration (SBA) usually talk in margin and gross profit. When someone says a product carries 50%, always ask: 50% of what - cost or price? The answer changes the price by a lot, as the worked example shows.</p>
+<h2 class="sec">How to use this calculator</h2>
+<p>First enter your true cost per unit. For a product you buy and resell, that is the landed cost: purchase price plus freight, duty, packaging, and an allowance for damaged or returned units. For something you make, include materials and the direct labor that goes into one unit. Then add per-sale charges such as marketplace commission and card fees, either as dollars in the cost or by testing a lower effective price. Leaving fees out is the fastest way to believe a margin you do not have.</p>
+<p>Next enter the price you charge, or a price you are thinking of charging. The result shows profit per unit, margin and markup together, plus what share of the price cost consumes. Then set the two solver targets. If a lender, a course or your own plan says you need a 50% margin, put 50 in the target margin box and read the price. If your supplier suggests a 50% markup, put 50 in the target markup box instead. Comparing the two solved prices side by side is the quickest way to see that they are different promises.</p>
+<p>Finally, check the comparison table at your own cost. It lists common markups from 10% to 200%, the price each one gives, the profit, and the margin that markup really earns. If your target markup is one of the listed values, its row is highlighted. Use the table when negotiating: if a wholesaler offers a product at a cost that only allows a 25% markup at the going retail price, you can see immediately that your margin would be 20%, before rent, wages, advertising and tax.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Profit per unit = price - cost
+Profit margin % = profit / price x 100
+Markup % = profit / cost x 100
+Price for a target margin = cost / (1 - target margin % / 100)
+Price for a target markup = cost x (1 + target markup % / 100)
+Margin from markup = markup % / (100 + markup %) x 100
+Markup from margin = margin % / (100 - margin %) x 100</div>
+<p>These are the standard accounting definitions of gross margin and markup: gross profit is revenue minus cost of goods sold, margin expresses that gross profit as a share of revenue, and markup expresses it as a share of cost. The SBA uses the same gross margin idea in its pricing and break-even guidance for small businesses. Solved prices are rounded up to the next cent, never to the nearest cent, so the price you charge meets the target instead of falling a fraction short. This is gross profit per unit, before fixed costs such as rent, salaries, insurance, software and advertising, and before tax. A healthy margin on each unit still has to sell in enough volume to cover those fixed costs, which is what our <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">break-even calculator</a> checks.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults are a product that costs <strong>$48.00</strong> per unit all-in and sells for <strong>$80.00</strong>. Profit is $80.00 - $48.00 = <strong>$32.00</strong> per unit. Margin is $32.00 / $80.00 = <strong>40.00%</strong>: forty cents of every sales dollar is gross profit, and cost takes the other 60.00%. Markup is $32.00 / $48.00 = <strong>66.67%</strong>: profit is two thirds of the cost. Same $32, two different percentages, because the denominators differ.</p>
+<p>Now the reverse solver. Suppose you want a <strong>50% margin</strong> on this $48.00 cost. The price must be $48.00 / (1 - 0.50) = $48.00 / 0.50 = <strong>$96.00</strong>. At $96.00 profit is $48.00, exactly half the price, and markup is $48.00 / $48.00 = 100.00%. So a 50% margin and a 100% markup are the same price stated two ways.</p>
+<p>Suppose instead you add a <strong>50% markup</strong> to the same cost. The price is $48.00 x 1.50 = <strong>$72.00</strong>, profit is $24.00, and margin is $24.00 / $72.00 = <strong>33.33%</strong>. The comparison table shows the same pattern at other levels: a 10% markup earns only a 9.09% margin, a 25% markup earns 20.00%, a 100% markup earns 50.00%, and even a 200% markup, where profit is double the cost, earns a 66.67% margin. Going the other way, a 20% margin needs a 25% markup, a 40% margin needs a 66.67% markup, and a 60% margin needs a 150% markup.</p>
+<h2 class="sec">The common mistake that costs real money</h2>
+<p>The classic error is deciding you need a 50% margin, then pricing by adding 50% to cost. On the $48.00 product above, that gives a $72.00 price instead of the $96.00 a true 50% margin requires. You collect $24.00 less gross profit on every unit. Sell 100 units and you are $2,400 short of plan; sell 1,000 and you are $24,000 short, often without noticing, because the price still looks like it has a healthy percentage built in. The business then blames advertising or rent, when the real problem was set on the price tag on day one.</p>
+<p>The same trap appears in discounts. If your margin is 40% and you run a 40% off sale, you have not given away your profit and broken even; you have gone below cost, because the discount comes off the larger price while margin was measured on that same price only before the cut. On the $80.00 example, 40% off is $48.00, exactly cost, leaving nothing for fees or fixed costs. Any deeper discount loses money on every order. Before a promotion, run the discounted price through this calculator and look at the margin that remains.</p>
+<p>A second mistake is using an incomplete cost. If the $48.00 above forgot $4.00 of shipping and fees, true cost is $52.00, profit at $80.00 is $28.00, and margin is 35.00%, not 40.00%. Small missing costs move margin more than most owners expect, so rebuild cost per unit whenever freight, commission or packaging prices change.</p>
+<h2 class="sec">What margin do you need?</h2>
+<p>There is no single correct margin. It depends on how much fixed cost each unit must carry and how fast stock turns over. A grocery item can survive on a thin margin because it sells every day; a slow, seasonal or service-heavy product needs a fat margin because each sale must pay for weeks of shelf space and support. Work backwards: add up monthly fixed costs including your own pay, divide by the units you realistically sell, and that is the gross profit each unit must contribute. Then use the solver to turn that requirement into a margin and a price. If the market will not pay that price, the honest options are cheaper sourcing, a different product, higher volume, or lower fixed costs - not pretending markup is margin. For service work, our <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">freelance rate calculator</a> and <a href="https://www.freetoolspedia.com/p/employee-cost-calculator.html">true employee cost calculator</a> help put labor into cost properly, and the <a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">payment fee gross-up calculator</a> shows the price that survives card fees.</p>
+<h2 class="sec">Limits to keep in mind</h2>
+<p>This tool works one unit at a time with one cost and one price. It does not model volume discounts, tiered pricing, bundles, refunds, chargebacks, unsold stock, sales tax you collect for the government, or income tax. Margin here is gross margin; net margin, after every expense, will be lower, sometimes much lower. Prices also affect how many units sell, which no formula here predicts: a higher solved price only helps if customers still buy. Treat the result as a pricing check and a negotiation aid, then compare it with your real monthly accounts. General information, not financial advice.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is the difference between profit margin and markup?</strong><br>Margin is profit divided by selling price, so it shows what share of each sales dollar you keep. Markup is profit divided by cost, so it shows how much you added on top of cost. The same profit gives a bigger markup percentage than margin percentage whenever price is above cost.</p>
+<p><strong>How do I price for a 50% margin?</strong><br>Divide cost by 0.50, which is the same as doubling the cost. A product costing $48.00 needs a $96.00 price for a 50% margin, leaving $48.00 profit. Adding 50% to cost gives only $72.00 and a 33.33% margin, which is the common mistake this calculator prevents.</p>
+<p><strong>Can margin be more than 100%?</strong><br>No, not with a positive cost. Profit is part of the price, so margin stays below 100% and only approaches it as cost gets close to zero. Markup can pass 100% easily: profit equal to cost is a 100% markup and a 50% margin.</p>
+<p><strong>How do I convert markup to margin?</strong><br>Use margin = markup / (100 + markup) x 100. A 50% markup becomes 50 / 150 x 100 = 33.33% margin, and a 100% markup becomes 50% margin. The comparison table in the calculator does this conversion at your own cost.</p>
+<p><strong>What should I include in cost per unit?</strong><br>Everything that rises with each sale: product or materials, direct labor, packaging, shipping you pay, marketplace commission and payment fees. Fixed costs such as rent belong in a break-even check, not in per-unit cost, but your margin must still be high enough in total to cover them.</p>
+<p><strong>What if my price is below cost?</strong><br>Profit, margin and markup all turn negative, and the calculator warns you with the loss per unit. Selling more units then loses more money. Raise the price using the target margin or target markup solver, cut the cost, or stop selling that item at that price.</p>
+</div>
+<p class="note">Sources: standard accounting definitions of gross profit, gross margin (gross profit as a share of revenue) and markup (gross profit as a share of cost), consistent with U.S. Small Business Administration (SBA) pricing and break-even guidance, sba.gov. Last updated: December 15, 2026. Estimates only, not financial advice.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/break-even-calculator.html">Break-Even Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/employee-cost-calculator.html">True Employee Cost Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Profit Margin + Markup Calculator","url":"https://www.freetoolspedia.com/p/profit-margin-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free profit margin and markup calculator. Find profit, margin %, markup %, and the price for a target margin or markup. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between profit margin and markup?","acceptedAnswer":{"@type":"Answer","text":"Margin is profit divided by selling price, so it shows what share of each sales dollar you keep. Markup is profit divided by cost, so it shows how much you added on top of cost. The same profit gives a bigger markup percentage than margin percentage whenever price is above cost."}},
+{"@type":"Question","name":"How do I price for a 50% margin?","acceptedAnswer":{"@type":"Answer","text":"Divide cost by 0.50, which is the same as doubling the cost. A product costing $48.00 needs a $96.00 price for a 50% margin, leaving $48.00 profit. Adding 50% to cost gives only $72.00 and a 33.33% margin, which is the common mistake this calculator prevents."}},
+{"@type":"Question","name":"Can margin be more than 100%?","acceptedAnswer":{"@type":"Answer","text":"No, not with a positive cost. Profit is part of the price, so margin stays below 100% and only approaches it as cost gets close to zero. Markup can pass 100% easily: profit equal to cost is a 100% markup and a 50% margin."}},
+{"@type":"Question","name":"How do I convert markup to margin?","acceptedAnswer":{"@type":"Answer","text":"Use margin = markup / (100 + markup) x 100. A 50% markup becomes 50 / 150 x 100 = 33.33% margin, and a 100% markup becomes 50% margin. The comparison table in the calculator does this conversion at your own cost."}},
+{"@type":"Question","name":"What should I include in cost per unit?","acceptedAnswer":{"@type":"Answer","text":"Everything that rises with each sale: product or materials, direct labor, packaging, shipping you pay, marketplace commission and payment fees. Fixed costs such as rent belong in a break-even check, not in per-unit cost, but your margin must still be high enough in total to cover them."}},
+{"@type":"Question","name":"What if my price is below cost?","acceptedAnswer":{"@type":"Answer","text":"Profit, margin and markup all turn negative, and the calculator warns you with the loss per unit. Selling more units then loses more money. Raise the price using the target margin or target markup solver, cut the cost, or stop selling that item at that price."}}
+]}
+</script>

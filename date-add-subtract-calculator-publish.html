@@ -1,0 +1,292 @@
+<!-- Suggested title: Date Add Subtract Calculator: Business Days | FreeToolsPedia -->
+<!-- Search description: Add or subtract years, months, weeks and days from any date. Business-day mode skips weekends and US federal holidays, with repeat billing dates. -->
+<!-- Slug: date-add-subtract-calculator | data-cat: everyday -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.controls label,.controls4 label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls4 input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus,.controls4 input:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px}.check input{width:20px;height:20px;margin-top:2px;accent-color:#14532d;flex:none}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.presets button{background:#14532d;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}.presets button:hover{background:#1d6b3c}.copybtn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px}textarea.summary{width:100%;min-height:96px;padding:12px;font-size:14px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;background:#fbfdfb}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:460px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}table.sched th{background:#14532d;color:#fff}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.controls4{grid-template-columns:1fr 1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>What date is 30 days from now - and what if those are business days, not calendar days?</strong> Add or subtract years, months, weeks and days from any start date to find a deadline, a due date, a notice end date, a delivery estimate or the day a trial, warranty or subscription renews. Switch on business-day mode and weekends are skipped; tick the holiday box and U.S. federal holidays are skipped too. Preset chips cover the common jumps, a repeat table lists the next six billing-cycle dates, and the result is copy-ready for an email, invoice or calendar note.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs entirely in your browser - your dates stay in your browser and are not uploaded.</div>
+<div class="card"><h2>Date Add / Subtract Calculator</h2>
+<div class="controls">
+<div><label for="startDate">Start date</label><input id="startDate" type="date" min="2000-01-01" max="2100-12-31" value="2026-12-15"></div>
+<div><label for="direction">Add or subtract?</label><select id="direction"><option value="add" selected>Add to the start date</option><option value="subtract">Subtract from the start date</option></select></div>
+</div>
+<h3>Amount</h3>
+<div class="controls4">
+<div><label for="years">Years</label><input id="years" type="number" min="0" max="100" step="1" value="0"></div>
+<div><label for="months">Months</label><input id="months" type="number" min="0" max="1200" step="1" value="0"></div>
+<div><label for="weeks">Weeks</label><input id="weeks" type="number" min="0" max="5200" step="1" value="0"></div>
+<div><label for="days">Days</label><input id="days" type="number" min="0" max="10000" step="1" value="30"></div>
+</div>
+<p class="note">Quick presets (calendar days, counted from the start date above):</p>
+<div class="presets">
+<button type="button" data-preset="30d">+30 days</button>
+<button type="button" data-preset="90d">+90 days</button>
+<button type="button" data-preset="-14d">-14 days</button>
+<button type="button" data-preset="1y">+1 year</button>
+</div>
+<label class="check"><input id="businessMode" type="checkbox"><span><strong>Business-days mode:</strong> the weeks and days part steps only over Monday-Friday, skipping Saturdays and Sundays. Years and months are still applied first as calendar months (see the method below).</span></label>
+<label class="check"><input id="skipHolidays" type="checkbox" checked><span>Also skip U.S. federal holidays in business-days mode (observed dates for 2026-2027 are built in, per the U.S. Office of Personnel Management schedule; other years use the same federal rules). Untick if your workplace works through federal holidays.</span></label>
+<label class="check"><input id="showCountdown" type="checkbox" checked><span>Show a countdown from today to the result date (deadline countdown).</span></label>
+<div id="resultOut"></div>
+<h3>Repeat dates - next 6 occurrences</h3>
+<div class="controls">
+<div><label for="repeatEvery">Repeat every (days)</label><input id="repeatEvery" type="number" min="1" max="3660" step="1" value="30"></div>
+</div>
+<p class="note">For billing cycles, rent, subscriptions and reminders: the next six dates, stepping from the start date by this many days each time. In business-days mode each step skips weekends (and holidays, if ticked).</p>
+<div id="repeatOut"></div>
+<h3>Copy-ready result</h3>
+<textarea id="summary" class="summary" readonly aria-label="Copy-ready result"></textarea>
+<button type="button" class="copybtn" id="copyBtn">Copy result</button>
+<span class="note" id="copyMsg"></span>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the counting method by hand: December 15, 2026 plus 30 calendar days is Thursday, January 14, 2027.</div></noscript>
+<script>
+//PURE START
+var HOLIDAYS_2026_2027={
+"2026-01-01":"New Year's Day","2026-01-19":"Birthday of Martin Luther King, Jr.",
+"2026-02-16":"Washington's Birthday","2026-05-25":"Memorial Day",
+"2026-06-19":"Juneteenth National Independence Day","2026-07-03":"Independence Day (observed)",
+"2026-09-07":"Labor Day","2026-10-12":"Columbus Day","2026-11-11":"Veterans Day",
+"2026-11-26":"Thanksgiving Day","2026-12-25":"Christmas Day",
+"2027-01-01":"New Year's Day","2027-01-18":"Birthday of Martin Luther King, Jr.",
+"2027-02-15":"Washington's Birthday","2027-05-31":"Memorial Day",
+"2027-06-18":"Juneteenth National Independence Day (observed)","2027-07-05":"Independence Day (observed)",
+"2027-09-06":"Labor Day","2027-10-11":"Columbus Day","2027-11-11":"Veterans Day",
+"2027-11-25":"Thanksgiving Day","2027-12-24":"Christmas Day (observed)",
+"2027-12-31":"New Year's Day 2028 (observed)"};
+function parseISO(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return null;
+  var p=s.split("-"),y=+p[0],m=+p[1],d=+p[2];
+  var t=new Date(Date.UTC(y,m-1,d));
+  if(t.getUTCFullYear()!==y||t.getUTCMonth()!==m-1||t.getUTCDate()!==d)return null;
+  if(y<2000||y>2100)return null;
+  return t;
+}
+function toISO(t){
+  function pad(n){return (n<10?"0":"")+n;}
+  return t.getUTCFullYear()+"-"+pad(t.getUTCMonth()+1)+"-"+pad(t.getUTCDate());
+}
+function addCalendarDays(t,n){return new Date(t.getTime()+n*86400000);}
+function daysInMonth(y,m){return new Date(Date.UTC(y,m+1,0)).getUTCDate();}
+function addMonthsClamped(t,n){
+  var total=(t.getUTCFullYear()*12+t.getUTCMonth())+n;
+  var y=Math.floor(total/12),m=total-y*12;
+  var d=Math.min(t.getUTCDate(),daysInMonth(y,m));
+  return new Date(Date.UTC(y,m,d));
+}
+function nthWeekday(year,month,weekday,n){
+  var t=new Date(Date.UTC(year,month,1));
+  var shift=(weekday-t.getUTCDay()+7)%7;
+  return new Date(Date.UTC(year,month,1+shift+(n-1)*7));
+}
+function lastWeekday(year,month,weekday){
+  var t=new Date(Date.UTC(year,month+1,0));
+  var shift=(t.getUTCDay()-weekday+7)%7;
+  return new Date(Date.UTC(year,month+1,0-shift));
+}
+function federalHolidays(year){
+  var list=[];
+  function fixed(month,day,name){
+    var t=new Date(Date.UTC(year,month,day)),dow=t.getUTCDay();
+    if(dow===6)list.push({date:toISO(addCalendarDays(t,-1)),name:name+" (observed)"});
+    else if(dow===0)list.push({date:toISO(addCalendarDays(t,1)),name:name+" (observed)"});
+    else list.push({date:toISO(t),name:name});
+  }
+  function plain(t,name){list.push({date:toISO(t),name:name});}
+  fixed(0,1,"New Year's Day");
+  plain(nthWeekday(year,0,1,3),"Birthday of Martin Luther King, Jr.");
+  plain(nthWeekday(year,1,1,3),"Washington's Birthday");
+  plain(lastWeekday(year,4,1),"Memorial Day");
+  if(year>=2021)fixed(5,19,"Juneteenth National Independence Day");
+  fixed(6,4,"Independence Day");
+  plain(nthWeekday(year,8,1,1),"Labor Day");
+  plain(nthWeekday(year,9,1,2),"Columbus Day");
+  fixed(10,11,"Veterans Day");
+  plain(nthWeekday(year,10,4,4),"Thanksgiving Day");
+  fixed(11,25,"Christmas Day");
+  return list;
+}
+function holidayNameOn(t){
+  var iso=toISO(t);
+  if(HOLIDAYS_2026_2027[iso])return HOLIDAYS_2026_2027[iso];
+  var y=t.getUTCFullYear();
+  if(y===2026||y===2027)return null;
+  var found=null;
+  [y-1,y,y+1].forEach(function(yy){
+    federalHolidays(yy).forEach(function(h){if(h.date===iso)found=h.name;});
+  });
+  return found;
+}
+function isBusinessDay(t,skipHolidays){
+  var dow=t.getUTCDay();
+  if(dow===0||dow===6)return false;
+  if(skipHolidays&&holidayNameOn(t))return false;
+  return true;
+}
+function addBusinessDays(base,n,skipHolidays){
+  var step=n>=0?1:-1,left=Math.abs(n),t=new Date(base.getTime());
+  while(left>0){
+    t=addCalendarDays(t,step);
+    if(isBusinessDay(t,skipHolidays))left--;
+  }
+  return t;
+}
+function shiftDate(start,sign,years,months,weeks,days,businessMode,skipHolidays){
+  var t=addMonthsClamped(start,sign*(years*12+months));
+  var dayPart=sign*(weeks*7+days);
+  t=businessMode?addBusinessDays(t,dayPart,skipHolidays):addCalendarDays(t,dayPart);
+  return t;
+}
+function repeatDates(start,every,count,businessMode,skipHolidays){
+  var out=[],t=new Date(start.getTime());
+  for(var i=0;i<count;i++){
+    t=businessMode?addBusinessDays(t,every,skipHolidays):addCalendarDays(t,every);
+    out.push(new Date(t.getTime()));
+  }
+  return out;
+}
+function diffDays(from,to){return Math.round((to-from)/86400000);}
+function validAmount(n,max){return isFinite(n)&&Math.floor(n)===n&&n>=0&&n<=max;}
+//PURE END
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function fmtDate(t){return DAYS[t.getUTCDay()]+", "+MONTHS[t.getUTCMonth()]+" "+t.getUTCDate()+", "+t.getUTCFullYear();}
+function el(id){return document.getElementById(id);}
+function todayUTC(){
+  var n=new Date();
+  return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()));
+}
+function calc(){
+  var start=parseISO(el("startDate").value);
+  var sign=el("direction").value==="subtract"?-1:1;
+  var years=+el("years").value,months=+el("months").value;
+  var weeks=+el("weeks").value,days=+el("days").value;
+  var businessMode=el("businessMode").checked,skipHolidays=el("skipHolidays").checked;
+  var repeatEvery=+el("repeatEvery").value;
+  var out=el("resultOut"),rep=el("repeatOut"),summary=el("summary");
+  if(!start||!validAmount(years,100)||!validAmount(months,1200)||
+     !validAmount(weeks,5200)||!validAmount(days,10000)){
+    out.innerHTML="<div class='warn'>Enter a start date (years 2000-2100) and whole-number amounts: years 0-100, months 0-1200, weeks 0-5200, days 0-10000.</div>";
+    rep.innerHTML="";summary.value="";return;
+  }
+  var result=shiftDate(start,sign,years,months,weeks,days,businessMode,skipHolidays);
+  var total=diffDays(start,result);
+  var absTotal=Math.abs(total);
+  var parts=[];
+  if(years)parts.push(years+(years===1?" year":" years"));
+  if(months)parts.push(months+(months===1?" month":" months"));
+  if(weeks)parts.push(weeks+(weeks===1?" week":" weeks"));
+  if(days)parts.push(days+(days===1?" day":" days"));
+  if(!parts.length)parts.push("0 days");
+  var amountText=parts.join(", ");
+  var modeText=businessMode?" (weeks/days counted as business days, weekends"+(skipHolidays?" and federal holidays":"")+" skipped)":" (calendar days)";
+  var html="<div class='result'><div class='big'>"+fmtDate(result)+"</div>"+
+    "<p>"+fmtDate(start)+" "+(sign<0?"minus":"plus")+" "+amountText+modeText+".</p>"+
+    "<div class='tblwrap'><table class='sched'>"+
+    "<tr><td>Result date (ISO)</td><td>"+toISO(result)+"</td></tr>"+
+    "<tr><td>Weekday</td><td>"+DAYS[result.getUTCDay()]+"</td></tr>"+
+    "<tr><td>Total difference from start date</td><td>"+(total>0?"+":"")+total+" days</td></tr>"+
+    "<tr><td>That is</td><td>"+Math.floor(absTotal/7)+" weeks, "+(absTotal%7)+" days</td></tr>"+
+    "</table></div>";
+  var hol=holidayNameOn(result),dow=result.getUTCDay();
+  if(dow===0||dow===6)html+="<p>Note: the result falls on a weekend ("+DAYS[dow]+"). If it must land on a working day, switch on business-days mode or check your contract.</p>";
+  if(hol)html+="<p>Note: the result falls on a U.S. federal holiday: "+hol+".</p>";
+  var countdownText="";
+  if(el("showCountdown").checked){
+    var cd=diffDays(todayUTC(),result);
+    if(cd>0)countdownText="Countdown from today: "+cd+" days to go ("+Math.floor(cd/7)+" weeks, "+(cd%7)+" days).";
+    else if(cd===0)countdownText="Countdown from today: the result date is today.";
+    else countdownText="Countdown from today: the result date was "+Math.abs(cd)+" days ago.";
+    html+="<p>"+countdownText+"</p>";
+  }
+  html+="</div>";
+  out.innerHTML=html;
+  var summaryText=fmtDate(start)+" "+(sign<0?"minus":"plus")+" "+amountText+modeText+" = "+fmtDate(result)+
+    " ("+toISO(result)+"), a total difference of "+(total>0?"+":"")+total+" days.";
+  if(countdownText)summaryText+=" "+countdownText;
+  if(!validAmount(repeatEvery,3660)||repeatEvery<1){
+    rep.innerHTML="<div class='warn'>For repeat dates, enter a whole number of days from 1 to 3660.</div>";
+  }else{
+    var dates=repeatDates(start,repeatEvery,6,businessMode,skipHolidays);
+    var rows=dates.map(function(t,i){
+      var h=holidayNameOn(t);
+      return "<tr><td>"+(i+1)+"</td><td>"+fmtDate(t)+"</td><td>"+toISO(t)+"</td><td>+"+diffDays(start,t)+" days"+(h?" - "+h:"")+"</td></tr>";
+    }).join("");
+    rep.innerHTML="<div class='tblwrap'><table class='sched'><tr><th>#</th><th>Date</th><th>ISO</th><th>From start</th></tr>"+rows+"</table></div>";
+    summaryText+=" Repeat every "+repeatEvery+" days: "+dates.map(toISO).join(", ")+".";
+  }
+  summary.value=summaryText;
+}
+["startDate","direction","years","months","weeks","days","businessMode","skipHolidays","showCountdown","repeatEvery"].forEach(function(id){
+  el(id).addEventListener("input",calc);
+  el(id).addEventListener("change",calc);
+});
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var p=btn.getAttribute("data-preset");
+    el("years").value=0;el("months").value=0;el("weeks").value=0;el("days").value=0;
+    el("businessMode").checked=false;
+    if(p==="30d"){el("direction").value="add";el("days").value=30;}
+    if(p==="90d"){el("direction").value="add";el("days").value=90;}
+    if(p==="-14d"){el("direction").value="subtract";el("days").value=14;}
+    if(p==="1y"){el("direction").value="add";el("years").value=1;}
+    calc();
+  });
+});
+el("copyBtn").addEventListener("click",function(){
+  var s=el("summary");s.select();
+  function done(){el("copyMsg").textContent="Copied.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(s.value).then(done,function(){document.execCommand("copy");done();});
+  }else{document.execCommand("copy");done();}
+});
+calc();
+</script>
+<h2 class="sec">Why adding days goes wrong so often</h2>
+<p>Most date mistakes are not arithmetic mistakes - they are counting-rule mistakes. "Net 30" on an invoice means 30 calendar days, so an invoice issued December 15 is due January 14 even though Christmas and New Year sit in between. "30 business days" from the same start date lands on January 29, more than two weeks later, because weekends and two federal holidays do not count. A "one month" notice period is different again: one calendar month after January 31 is February 28, not March 3, because February has no 31st. This calculator makes each of those rules explicit - you choose calendar or business counting, you see the weekday of the result, the total day difference, and a warning if the answer lands on a weekend or a federal holiday - so the date you agree in writing is the date you actually meant.</p>
+<h2 class="sec">How to use it</h2>
+<p>Pick a start date, choose add or subtract, and enter any combination of years, months, weeks and days - for example 1 month and 15 days for a warranty check, or 2 weeks for a two-week notice period. The preset chips set the common jumps in one tap: +30 days and +90 days for invoice terms, -14 days to find the last day to start something two weeks before a deadline, and +1 year for renewals and anniversaries. Switch on business-days mode when a contract, employer or court counts working days only, and leave the holiday box ticked unless your workplace works through federal holidays. The repeat table then lists the next six dates stepping from your start date - set it to 30 for a monthly-ish billing cycle, 14 for biweekly pay, or 7 for a weekly reminder. Finally, copy the result and paste it where the date needs to be agreed.</p>
+<h2 class="sec">Method and formula</h2>
+<div class="formula">Step 1: years and months are added as calendar months.
+  Month-end clamp: if the target month is shorter,
+  the day is pulled back to its last day.
+  Example: Jan 31 + 1 month = Feb 28 (Feb 29 in a leap year)
+Step 2: weeks x 7 + days are added as single days.
+  Calendar mode: every day counts.
+  Business mode: step one day at a time, counting only
+  Mon-Fri days (and skipping federal holidays if ticked).
+  The start date itself is never counted.
+Total difference = result date - start date, in days.
+Observed holiday: Saturday holiday -&gt; Friday before
+                  Sunday holiday   -&gt; Monday after</div>
+<p>The order matters when you mix units, so it is fixed and stated here: months first, then days. Adding 1 month and 30 days to January 31 first clamps to February 28, then adds 30 days to reach March 30. All arithmetic is done on whole calendar dates, so daylight saving changes can never add or steal a day, and the weekday shown is the true weekday of the result date.</p>
+<h2 class="sec">Worked example: December 15, 2026 plus 30 days</h2>
+<p>The pre-filled example starts on <strong>Tuesday, December 15, 2026</strong> and adds 30 calendar days. December has 31 days, so 16 days reach December 31 and the remaining 14 days land on <strong>Thursday, January 14, 2027</strong> - a total difference of exactly +30 days, or 4 weeks and 2 days. That is the classic Net 30 invoice due date, and the repeat table shows the cycle continuing every 30 days: January 14, February 13, March 15, April 14, May 14 and June 13, 2027 - note how a fixed 30-day cycle drifts against the calendar months, which is why monthly billing usually repeats on the same day of the month instead. The other presets from the same start date: +90 days is Monday, March 15, 2027; -14 days is Tuesday, December 1, 2026; and +1 year is Wednesday, December 15, 2027.</p>
+<h2 class="sec">Calendar days vs business days</h2>
+<div class="tblwrap"><table class="sched">
+<tr><th>From Tue, Dec 15, 2026</th><th>Calendar mode</th><th>Business mode (holidays skipped)</th></tr>
+<tr><td>+10 days</td><td>Friday, December 25, 2026 (Christmas Day)</td><td>Wednesday, December 30, 2026</td></tr>
+<tr><td>+30 days</td><td>Thursday, January 14, 2027</td><td>Friday, January 29, 2027</td></tr>
+<tr><td>-14 days</td><td>Tuesday, December 1, 2026</td><td>Tuesday, November 24, 2026</td></tr>
+</table></div>
+<p>Business mode from December 15 skips the weekends plus Christmas Day (Friday, December 25) and New Year's Day (Friday, January 1), which is why +10 business days lands on December 30 rather than December 29 - untick the holiday box and it moves a day earlier. Going backwards, -14 business days also skips Thanksgiving Day (Thursday, November 26), landing on November 24. If a deadline document just says "days" without saying business days, calendar counting is the usual reading; if it says "business days," "working days" or "banking days," use business mode and check which holidays the document counts.</p>
+<h2 class="sec">Month-end and leap-year rules</h2>
+<p>Adding months or years clamps to the end of a shorter month instead of spilling into the next one: January 31, 2026 plus 1 month is February 28, 2026, and in a leap year January 31, 2028 plus 1 month is February 29, 2028. The same clamp applies to years - February 29, 2028 plus 1 year is February 28, 2029 - and to subtraction, so March 31 minus 1 month is February 28. One side effect to know: clamping is not reversible. January 31 plus 1 month, then minus 1 month, gives January 28, not January 31, because the clamped February 28 has forgotten the original 31st. If a contract or subscription renews on the last day of the month, set each cycle from the original anchor date rather than chaining clamped results.</p>
+<h2 class="sec">U.S. federal holidays built in</h2>
+<p>The holiday skip list uses the 11 federal holidays set by law (5 U.S.C. 6103) on their observed dates from the U.S. Office of Personnel Management (OPM) schedule: a Saturday holiday is observed the Friday before, a Sunday holiday the Monday after. In 2026 that moves Independence Day to Friday, July 3. In 2027 three holidays shift - Juneteenth to Friday, June 18, Independence Day to Monday, July 5, and Christmas to Friday, December 24 - and because January 1, 2028 is a Saturday, New Year's Day 2028 is observed on Friday, December 31, 2027, so late-December 2027 business counts skip that day too. The 2026-2027 observed dates are built into the tool; for other years the same federal rules are applied automatically. Inauguration Day is not included because it applies only to federal employees in the Washington, DC area.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Treating 30 days as one month:</strong> from January 15, +30 days is February 14 but +1 month is February 15 - in February the gap is bigger. <strong>Counting the start date:</strong> "14 days from December 15" ends December 29, not December 28; the start date is day zero, which is how this tool counts. <strong>Forgetting observed holidays:</strong> a business-day deadline near July 4 or Christmas can shift by a day in years when the holiday falls on a weekend. <strong>Chaining month-end dates:</strong> January 31 plus 1 month plus 1 month gives March 28 via the clamp, while January 31 plus 2 months in one step gives March 31 - enter the full amount at once. <strong>Assuming every employer closes on federal holidays:</strong> many private employers work through Columbus Day or Veterans Day, so untick the holiday box if yours does.</p>
+<h2 class="sec">Limits of this tool</h2>
+<p>This is a counting aid, not legal advice. Court filing deadlines, tax deadlines, lease notice rules and contract terms can define "business day," holiday rollovers and the start of the clock differently - some count state holidays, some exclude the trigger day, some roll a weekend deadline backwards instead of forwards. Always check the document that governs your date. State, school and company holidays are not included, extra one-off federal closures declared by executive order are not predicted, and times of day and time zones are out of scope - the tool works on whole dates only. Sources: U.S. Office of Personnel Management, Federal Holidays schedules for 2026 and 2027 (opm.gov), and 5 U.S.C. 6103 for the holiday list and observed-date rule, checked December 15, 2026.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/days-between-calculator.html">Days Between Calculator</a>, <a href="https://www.freetoolspedia.com/p/age-calculator.html">Age Calculator</a>, <a href="https://www.freetoolspedia.com/p/study-planner.html">Study Planner</a>, <a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a>, <a href="https://www.freetoolspedia.com/p/late-fee-calculator.html">Late Fee Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What date is 30 days after December 15, 2026?</strong><br>Thursday, January 14, 2027. December has 31 days, so 16 days reach December 31 and 14 more reach January 14. In business-days mode with federal holidays skipped, +30 business days from the same start date is Friday, January 29, 2027.</p>
+<p><strong>What is the difference between adding 1 month and adding 30 days?</strong><br>One month keeps the same day number where possible - January 15 plus 1 month is February 15 - while 30 days always moves exactly 30 calendar days, landing on February 14. At month-end, adding a month clamps: January 31 plus 1 month is February 28, or February 29 in a leap year.</p>
+<p><strong>How does business-days mode work with months and weeks?</strong><br>Years and months are applied first as calendar months with the month-end clamp, then the weeks and days part steps one day at a time counting only Monday to Friday, skipping U.S. federal holidays too if that box is ticked. The start date itself is never counted.</p>
+<p><strong>Which holidays are skipped?</strong><br>The 11 U.S. federal holidays on their observed dates from the OPM schedule - for example Independence Day counts on Friday, July 3, 2026 because July 4 is a Saturday, and New Year's Day 2028 is observed on Friday, December 31, 2027. State and company holidays are not included; untick the box to skip weekends only.</p>
+<p><strong>How do I find repeat billing dates?</strong><br>Set the start date to the first billing date and "Repeat every" to your cycle length - 30 for a 30-day cycle, 14 for biweekly, 7 for weekly. The table lists the next six dates with their weekdays, so you can spot cycles that land on weekends or holidays before they surprise you.</p>
+<p><strong>Does the countdown use my time zone?</strong><br>The countdown compares whole calendar dates using your device's local today, so it changes at your midnight. The date arithmetic itself is time-zone proof: adding days to a date always gives the same result date and weekday wherever you are.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Counting aid only, not legal advice - check your contract or filing rules for how deadlines are defined.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Date Add Subtract Calculator - Business Days and Deadlines", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What date is 30 days after December 15, 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Thursday, January 14, 2027. December has 31 days, so 16 days reach December 31 and 14 more reach January 14. In business-days mode with federal holidays skipped, +30 business days from the same start date is Friday, January 29, 2027."}}, {"@type": "Question", "name": "What is the difference between adding 1 month and adding 30 days?", "acceptedAnswer": {"@type": "Answer", "text": "One month keeps the same day number where possible - January 15 plus 1 month is February 15 - while 30 days always moves exactly 30 calendar days, landing on February 14. At month-end, adding a month clamps: January 31 plus 1 month is February 28, or February 29 in a leap year."}}, {"@type": "Question", "name": "How does business-days mode work with months and weeks?", "acceptedAnswer": {"@type": "Answer", "text": "Years and months are applied first as calendar months with the month-end clamp, then the weeks and days part steps one day at a time counting only Monday to Friday, skipping U.S. federal holidays too if that box is ticked. The start date itself is never counted."}}, {"@type": "Question", "name": "Which holidays are skipped?", "acceptedAnswer": {"@type": "Answer", "text": "The 11 U.S. federal holidays on their observed dates from the OPM schedule - for example Independence Day counts on Friday, July 3, 2026 because July 4 is a Saturday, and New Year's Day 2028 is observed on Friday, December 31, 2027. State and company holidays are not included; untick the box to skip weekends only."}}, {"@type": "Question", "name": "How do I find repeat billing dates?", "acceptedAnswer": {"@type": "Answer", "text": "Set the start date to the first billing date and Repeat every to your cycle length - 30 for a 30-day cycle, 14 for biweekly, 7 for weekly. The table lists the next six dates with their weekdays, so you can spot cycles that land on weekends or holidays before they surprise you."}}, {"@type": "Question", "name": "Does the countdown use my time zone?", "acceptedAnswer": {"@type": "Answer", "text": "The countdown compares whole calendar dates using your device's local today, so it changes at your midnight. The date arithmetic itself is time-zone proof: adding days to a date always gives the same result date and weekday wherever you are."}}]}</script>

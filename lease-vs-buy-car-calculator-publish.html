@@ -1,0 +1,207 @@
+<!-- Suggested title: Lease vs Buy Car Calculator - Total Cost | FreeToolsPedia -->
+<!-- Search description: Compare leasing vs buying a car over 6 years: loan interest, resale value, lease fees, excess mileage, break-even resale and monthly cost. -->
+<!-- Slug: lease-vs-buy-car-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Should you lease or buy your next car?</strong> A lease payment looks cheaper month to month, but that is not the whole cost. This calculator puts both choices on the same clock - 6 years by default - and counts loan interest, the resale value you keep when you buy, repeat lease signings, disposition fees and excess-mileage charges when you lease. Change the horizon to 3 years and the answer can flip, which is exactly why the time period matters more than the monthly payment.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Runs in your browser; numbers are not uploaded. Every starting number below is a labelled worked example only, not a current rate or quote - replace each one with your own dealer, lender and lease figures before you decide.</div>
+<div class="card"><h2>Lease vs Buy Car Calculator</h2>
+<h3>Comparison period</h3>
+<div class="controls">
+<div><label for="horizonYears">Compare over (years)</label><input id="horizonYears" type="number" min="1" max="15" step="1" value="6"></div>
+<div><label for="sharedYr">Insurance + fuel, same either way, per year ($) - optional</label><input id="sharedYr" type="number" min="0" step="10" value="0"></div>
+</div>
+<h3>Buy with a loan</h3>
+<div class="controls">
+<div><label for="price">Car price, out the door ($)</label><input id="price" type="number" min="0" step="100" value="35000"></div>
+<div><label for="down">Down payment ($)</label><input id="down" type="number" min="0" step="100" value="5000"></div>
+<div><label for="apr">Loan APR (%)</label><input id="apr" type="number" min="0" max="40" step="0.1" value="7"></div>
+<div><label for="buyTerm">Loan term (months)</label><input id="buyTerm" type="number" min="1" max="120" step="1" value="60"></div>
+<div><label for="resalePct">Resale value at end of period (% of price)</label><input id="resalePct" type="number" min="0" max="100" step="1" value="45"></div>
+<div><label for="buyMaint">Maintenance and repairs if you buy, per year ($)</label><input id="buyMaint" type="number" min="0" step="10" value="900"></div>
+</div>
+<h3>Lease, then lease again</h3>
+<div class="controls">
+<div><label for="leasePmt">Lease payment per month ($)</label><input id="leasePmt" type="number" min="0" step="5" value="450"></div>
+<div><label for="dueSigning">Due at signing, each lease ($)</label><input id="dueSigning" type="number" min="0" step="50" value="3000"></div>
+<div><label for="leaseTerm">Lease term (months)</label><input id="leaseTerm" type="number" min="6" max="84" step="1" value="36"></div>
+<div><label for="disposition">Disposition fee at each lease end ($)</label><input id="disposition" type="number" min="0" step="10" value="400"></div>
+<div><label for="milesYr">Miles you drive per year</label><input id="milesYr" type="number" min="0" step="500" value="12000"></div>
+<div><label for="allowance">Lease mileage allowance per year</label><input id="allowance" type="number" min="0" step="500" value="10000"></div>
+<div><label for="perMile">Excess mileage charge per mile ($)</label><input id="perMile" type="number" min="0" step="0.01" value="0.25"></div>
+<div><label for="leaseMaint">Maintenance if you lease, per year ($)</label><input id="leaseMaint" type="number" min="0" step="10" value="400"></div>
+</div>
+<div class="result" id="out"></div>
+<p class="note">The lease repeats at the same payment, due-at-signing amount and fees until the comparison period ends - two back-to-back 36-month leases fill 6 years. Insurance and fuel are excluded unless you enter the optional same-cost amount, because they are usually similar either way and cancel out of the difference; add them only if you want full ownership totals. Taxes and dealer fees belong inside the out-the-door price and the lease figures you enter.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method with the same starting numbers.</div></noscript>
+<script>
+//PURE START
+function leaseVsBuy(o){
+  function n(x){x=+x;return isFinite(x)&&x>0?x:0;}
+  var years=Math.min(15,Math.max(1,Math.round(n(o.horizonYears)||6)));
+  var months=years*12;
+  var price=n(o.price),down=n(o.down),apr=Math.min(40,n(o.apr));
+  var buyTerm=Math.min(120,Math.max(1,Math.round(n(o.buyTerm)||60)));
+  var resalePct=Math.min(100,n(o.resalePct));
+  var principal=Math.max(0,price-down);
+  var r=apr/1200;
+  var pmt=principal<=0?0:(r>0?principal*r/(1-Math.pow(1+r,-buyTerm)):principal/buyTerm);
+  function balanceAfter(k){
+    k=Math.min(k,buyTerm);
+    if(principal<=0||k>=buyTerm)return 0;
+    if(r>0)return Math.max(0,principal*Math.pow(1+r,k)-pmt*((Math.pow(1+r,k)-1)/r));
+    return Math.max(0,principal-pmt*k);
+  }
+  var paidMonths=Math.min(months,buyTerm);
+  var loanPaid=pmt*paidMonths;
+  var balance=balanceAfter(months);
+  var interestPaid=loanPaid-(principal-balance);
+  var interestFull=pmt*buyTerm-principal;
+  var resale=price*resalePct/100;
+  var equity=resale-balance;
+  var buyMaintTotal=n(o.buyMaint)*years;
+  var sharedTotal=n(o.sharedYr)*years;
+  var buyTotal=down+loanPaid+balance-resale+buyMaintTotal+sharedTotal;
+  var leaseTerm=Math.min(84,Math.max(6,Math.round(n(o.leaseTerm)||36)));
+  var leasesStarted=Math.ceil(months/leaseTerm);
+  var leasesCompleted=Math.floor(months/leaseTerm);
+  var leasePayments=n(o.leasePmt)*months;
+  var dueTotal=n(o.dueSigning)*leasesStarted;
+  var dispositionTotal=n(o.disposition)*leasesCompleted;
+  var excessPerYear=Math.max(0,n(o.milesYr)-n(o.allowance));
+  var excessMiles=excessPerYear*years;
+  var excessCost=excessMiles*n(o.perMile);
+  var leaseMaintTotal=n(o.leaseMaint)*years;
+  var leaseTotal=leasePayments+dueTotal+dispositionTotal+excessCost+leaseMaintTotal+sharedTotal;
+  var leaseNoExcess=leaseTotal-excessCost;
+  var breakEvenResale=down+loanPaid+balance+buyMaintTotal+sharedTotal-leaseTotal;
+  var breakEvenResalePct=price>0?breakEvenResale/price*100:null;
+  var excessNeeded=buyTotal-leaseNoExcess;
+  var breakEvenMiles=(n(o.perMile)>0&&excessNeeded>=0)?n(o.allowance)+excessNeeded/(years*n(o.perMile)):null;
+  var yearly=[];
+  for(var y=1;y<=years;y++){
+    var m=y*12;
+    var buyCash=down+pmt*Math.min(m,buyTerm)+n(o.buyMaint)*y+n(o.sharedYr)*y;
+    var leaseCash=n(o.leasePmt)*m+n(o.dueSigning)*Math.ceil(m/leaseTerm)
+      +n(o.disposition)*Math.floor(m/leaseTerm)+excessPerYear*n(o.perMile)*y
+      +n(o.leaseMaint)*y+n(o.sharedYr)*y;
+    yearly.push({year:y,buyCash:buyCash,leaseCash:leaseCash,
+      cashDiff:leaseCash-buyCash,balance:balanceAfter(m)});
+  }
+  var scenarios=[8000,10000,12000,15000,20000];
+  var whatIf=scenarios.map(function(miles){
+    var lt=leaseNoExcess+Math.max(0,miles-n(o.allowance))*years*n(o.perMile);
+    return{miles:miles,leaseTotal:lt,diff:lt-buyTotal};
+  });
+  return{years:years,months:months,principal:principal,pmt:pmt,paidMonths:paidMonths,
+    loanPaid:loanPaid,balance:balance,interestPaid:interestPaid,interestFull:interestFull,
+    resale:resale,equity:equity,buyMaintTotal:buyMaintTotal,sharedTotal:sharedTotal,
+    buyTotal:buyTotal,buyMonthly:buyTotal/months,leaseTerm:leaseTerm,
+    leasesStarted:leasesStarted,leasesCompleted:leasesCompleted,
+    leasePayments:leasePayments,dueTotal:dueTotal,dispositionTotal:dispositionTotal,
+    excessPerYear:excessPerYear,excessMiles:excessMiles,excessCost:excessCost,
+    leaseMaintTotal:leaseMaintTotal,leaseTotal:leaseTotal,leaseMonthly:leaseTotal/months,
+    diff:leaseTotal-buyTotal,breakEvenResale:breakEvenResale,
+    breakEvenResalePct:breakEvenResalePct,breakEvenMiles:breakEvenMiles,
+    yearly:yearly,whatIf:whatIf};
+}
+//PURE END
+function fmt(x){var s=x<0?"-$":"$";return s+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(x){return Math.round(x).toLocaleString("en-US");}
+function val(id){return +document.getElementById(id).value||0;}
+function calc(){
+  var r=leaseVsBuy({horizonYears:val("horizonYears"),sharedYr:val("sharedYr"),
+    price:val("price"),down:val("down"),apr:val("apr"),buyTerm:val("buyTerm"),
+    resalePct:val("resalePct"),buyMaint:val("buyMaint"),leasePmt:val("leasePmt"),
+    dueSigning:val("dueSigning"),leaseTerm:val("leaseTerm"),disposition:val("disposition"),
+    milesYr:val("milesYr"),allowance:val("allowance"),perMile:val("perMile"),
+    leaseMaint:val("leaseMaint")});
+  var verdict=r.diff>0?"Buying is cheaper over "+r.years+" years by "+fmt(r.diff)
+    :(r.diff<0?"Leasing is cheaper over "+r.years+" years by "+fmt(-r.diff)
+    :"Buying and leasing cost the same over "+r.years+" years");
+  var html="<div class='big'>"+verdict+"</div><table>"+
+  "<tr><td>Net cost to buy over "+r.years+" years (after resale credit)</td><td>"+fmt(r.buyTotal)+"</td></tr>"+
+  "<tr><td>Total cost to lease over "+r.years+" years ("+r.leasesStarted+" lease(s) started)</td><td>"+fmt(r.leaseTotal)+"</td></tr>"+
+  "<tr><td>Monthly equivalent, buy</td><td>"+fmt(r.buyMonthly)+"</td></tr>"+
+  "<tr><td>Monthly equivalent, lease</td><td>"+fmt(r.leaseMonthly)+"</td></tr>"+
+  "<tr><td>Difference (positive means buying saves)</td><td>"+fmt(r.diff)+"</td></tr>"+
+  "<tr><td>Loan amount financed</td><td>"+fmt(r.principal)+"</td></tr>"+
+  "<tr><td>Loan payment per month ("+r.paidMonths+" payment(s) inside the period)</td><td>"+fmt(r.pmt)+"</td></tr>"+
+  "<tr><td>Loan interest paid inside the period</td><td>"+fmt(r.interestPaid)+"</td></tr>"+
+  "<tr><td>Loan interest over the full loan term</td><td>"+fmt(r.interestFull)+"</td></tr>"+
+  "<tr><td>Loan balance still owed at the end of the period</td><td>"+fmt(r.balance)+"</td></tr>"+
+  "<tr><td>Resale value credited to buying</td><td>"+fmt(r.resale)+"</td></tr>"+
+  "<tr><td>Equity at the end (resale minus loan balance)</td><td>"+fmt(r.equity)+"</td></tr>"+
+  "<tr><td>Buy maintenance total</td><td>"+fmt(r.buyMaintTotal)+"</td></tr>"+
+  "<tr><td>Lease payments total ("+r.months+" months)</td><td>"+fmt(r.leasePayments)+"</td></tr>"+
+  "<tr><td>Due at signing, all leases</td><td>"+fmt(r.dueTotal)+"</td></tr>"+
+  "<tr><td>Disposition fees ("+r.leasesCompleted+" lease end(s) inside the period)</td><td>"+fmt(r.dispositionTotal)+"</td></tr>"+
+  "<tr><td>Excess mileage ("+num(r.excessMiles)+" miles over the allowance)</td><td>"+fmt(r.excessCost)+"</td></tr>"+
+  "<tr><td>Lease maintenance total</td><td>"+fmt(r.leaseMaintTotal)+"</td></tr>"+
+  "<tr><td>Insurance + fuel added to both sides</td><td>"+fmt(r.sharedTotal)+"</td></tr></table>";
+  if(r.breakEvenResale<=0){
+    html+="<p><strong>Break-even resale:</strong> buying wins on these inputs even if the car is worth $0 at the end of the period. The resale value would have to be negative ("+fmt(r.breakEvenResale)+") for leasing to tie.</p>";
+  }else if(r.breakEvenResalePct!==null){
+    html+="<p><strong>Break-even resale:</strong> buying and leasing tie if the car is worth "+fmt(r.breakEvenResale)+" at the end of the period, which is "+r.breakEvenResalePct.toFixed(2)+"% of the price. Expect more than that and buying wins; expect less and leasing wins, holding everything else fixed.</p>";
+  }
+  if(r.breakEvenMiles!==null){
+    html+="<p><strong>Break-even mileage:</strong> leasing ties buying at about "+num(r.breakEvenMiles)+" miles per year. Drive more than that and the excess-mileage charges push leasing above buying.</p>";
+  }else{
+    html+="<p><strong>Break-even mileage:</strong> there is none above the allowance on these inputs - buying is already cheaper even with zero excess-mileage charges, or the per-mile charge is $0. Driving less cannot make leasing win; only a lower lease payment or due-at-signing amount can.</p>";
+  }
+  if(r.balance>0)html+="<p><strong>Loan still running:</strong> the period ends before the loan does, so "+fmt(r.balance)+" is still owed. The net buy cost above settles that balance against the resale value, which is the fair comparison against handing a leased car back.</p>";
+  html+="<h3>Year by year: cash paid so far</h3><div class='tblwrap'><table class='sched'><tr><th>End of year</th><th>Buy cash paid</th><th>Lease cash paid</th><th>Lease minus buy</th><th>Loan balance</th></tr>";
+  r.yearly.forEach(function(row){
+    html+="<tr><td>Year "+row.year+"</td><td>"+fmt(row.buyCash)+"</td><td>"+fmt(row.leaseCash)+"</td><td>"+fmt(row.cashDiff)+"</td><td>"+fmt(row.balance)+"</td></tr>";
+  });
+  html+="</table></div><p class='note'>Cash paid is money out of pocket up to that year: down payment and loan payments for buying; payments, due-at-signing amounts, disposition fees and accrued excess mileage for leasing. The resale credit only lands at the end of the full period, which is why leasing can look cheaper in cash terms for years and still lose overall.</p>";
+  html+="<h3>What if you drive more or less?</h3><div class='tblwrap'><table class='sched'><tr><th>Miles per year</th><th>Lease total</th><th>Lease minus buy</th><th>Cheaper</th></tr>";
+  r.whatIf.forEach(function(row){
+    html+="<tr><td>"+num(row.miles)+"</td><td>"+fmt(row.leaseTotal)+"</td><td>"+fmt(row.diff)+"</td><td class='best'>"+(row.diff>0?"Buy":(row.diff<0?"Lease":"Tie"))+"</td></tr>";
+  });
+  html+="</table></div>";
+  document.getElementById("out").innerHTML=html;
+}
+document.querySelectorAll("input,select").forEach(function(el){el.addEventListener("input",calc);});calc();
+</script>
+<h2 class="sec">Why the monthly payment misleads</h2>
+<p>A lease payment is usually lower than a loan payment on the same car, and that is the number dealers advertise. But the two payments buy different things. As the Consumer Financial Protection Bureau (CFPB) puts it, leasing is like renting: your payments cover the value the car loses during the term plus a rent charge, and they do not build ownership unless the contract has a purchase option. A loan payment is higher because it pays down the whole car, and every payment builds equity. At the end of a 36-month lease you hand the car back and start again - new due-at-signing money, new fees - while the buyer who keeps driving a paid-off car has no payment at all. Comparing $450 a month with $594 a month tells you nothing until you fix a time period, count every signing and fee, and credit the buyer with what the car is still worth.</p>
+<p>The horizon is the decision. Over 3 years, leasing often wins because the buyer has paid the steepest depreciation and still owes a large loan balance. Over 6 years with two leases back to back, buying usually pulls ahead because the second lease restarts the expensive early years while the bought car keeps getting cheaper to own. Neither answer is a rule - it depends on your payment, your mileage and the resale value - so run your own numbers at 3, 6 and 9 years and watch where the verdict flips.</p>
+<h2 class="sec">How to use it</h2>
+<p>Start with the period you honestly expect to keep a car, not the lease term a dealer offers. For buying, enter the out-the-door price (including tax and fees), your down payment, the APR and term from a real lender quote, and a resale percentage you can defend - check what the same model from the target year sells for today. For leasing, enter the payment, everything due at signing, the term, the disposition fee from the contract, and your real annual mileage against the allowance. Maintenance is separate on each side because a leased car is usually under warranty while an owned car ages; set both to your own estimates. Read the difference, the two monthly equivalents, and the break-even resale first. If the break-even resale percentage looks easy to beat, buying has a cushion; if it looks optimistic, leasing is safer than the headline difference suggests.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Loan payment = P x r / (1 - (1 + r)^-n)
+  P = price - down payment, r = APR / 1200, n = loan months
+  (at 0% APR the payment is simply P / n)
+Balance after k payments = P(1 + r)^k - payment x ((1 + r)^k - 1) / r
+Net buy cost = down + loan payments inside period + balance still owed
+  - resale value + buy maintenance + shared insurance/fuel
+Lease total = payment x months + due at signing x leases started
+  + disposition fee x lease ends inside period
+  + max(0, miles - allowance) x years x per-mile charge
+  + lease maintenance + shared insurance/fuel
+Break-even resale = buy cost before resale credit - lease total</div>
+<p>Two details keep the comparison honest. First, if the period ends before the loan does, the remaining balance is added to the buy cost and the resale value is subtracted, so you are comparing settled positions: cash spent and nothing owed on either side. Second, a repeat lease is charged a fresh due-at-signing amount each time a new lease starts inside the period, and a disposition fee each time a lease ends inside it. Excess mileage is accrued every year even though the bill arrives at lease end, so a short period does not hide it.</p>
+<h2 class="sec">Worked example</h2>
+<p>The starting numbers are an example to replace, not a market quote. Buying: a $35,000 car with $5,000 down finances $30,000 at 7% APR over 60 months. The payment is <strong>$594.04</strong> a month, total interest over the loan is $5,642.16, and after 6 years the loan is long finished, so the balance is $0. Cash out is $5,000 down plus $35,642.16 of payments plus $900 a year of maintenance for 6 years ($5,400), which is $46,042.16. The car is assumed to be worth 45% of its price, a $15,750 resale credit, so the net buy cost is <strong>$30,292.16</strong>, or $420.72 a month over 72 months.</p>
+<p>Leasing the same 6 years means two 36-month leases. Payments are $450 x 72 = $32,400. Due at signing is $3,000 twice, $6,000. Two disposition fees add $800. Driving 12,000 miles a year against a 10,000-mile allowance is 2,000 excess miles a year, 12,000 over the period, at $0.25 a mile = $3,000. Maintenance at $400 a year adds $2,400. The lease total is <strong>$44,600</strong>, or $619.44 a month. Buying is cheaper by <strong>$14,307.84</strong> on these inputs - a large gap, driven by paying due-at-signing money twice and never owning anything. The break-even resale value is only $1,442.16, or 4.12% of the price: the bought car could be nearly worthless after 6 years and buying would still tie. There is no break-even mileage, because leasing already costs more even at zero excess miles ($41,600 at 10,000 miles a year or less). At 15,000 miles a year the lease total rises to $49,100 and at 20,000 miles to $56,600.</p>
+<p>Notice the year-by-year cash table: leasing is ahead on cash paid every single year, by $1,442.16 even at the end of year 6, because the $15,750 resale credit has not landed yet. That is the trap in dealer comparisons - cash flow favors leasing while total cost favors buying. If cash flow is your real constraint, that matters, but name it as a cash-flow choice, not a saving.</p>
+<h2 class="sec">The mileage trap</h2>
+<p>The CFPB notes most leases restrict mileage to 10,000 to 15,000 miles per year, with fees for excess mileage and excess wear. The what-if table shows how fast this bites: every 1,000 miles a year over the allowance, at $0.25 a mile over 6 years, adds $1,500. A driver doing 15,000 miles a year on a 10,000-mile lease is not getting the advertised deal. If you lease, buying extra miles up front in the contract is usually cheaper per mile than paying the penalty at the end - ask for the price of a higher allowance and compare it with the penalty rate. Buying has no mileage cap; high miles only reduce the resale value, which you can model by lowering the resale percentage.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Comparing one lease with a full loan.</strong> A 36-month lease against a 60-month loan compares 3 years of driving with 5. Fix one horizon and repeat the lease to fill it. <strong>Forgetting the second signing.</strong> Due-at-signing money is not a one-time cost if you lease again; over 6 years it is paid twice. <strong>Ignoring resale value.</strong> The owned car is an asset at the end; leaving it out makes buying look thousands worse than it is. <strong>Using fantasy resale.</strong> The opposite error: assuming 60% after 6 years and high miles. Check real listings for the older model year. <strong>Underestimating miles.</strong> Use last year's odometer readings, not a hopeful guess, and include the commute change you are planning. <strong>Skipping wear and early-exit charges.</strong> Excess wear, damage and early termination can be expensive on a lease and are not in the payment; if your life may change mid-lease, that risk belongs in the decision. <strong>Negotiating only the payment.</strong> The FTC advises knowing the total cost, not just the monthly payment, and getting the out-the-door price in writing - a lower payment can hide a longer term or more money due at signing.</p>
+<h2 class="sec">Limits</h2>
+<p>These are estimates from your inputs, not financial advice and not a lease or loan quote. The repeat lease is assumed to cost the same as the first, which will not be exactly true; future payments, fees and car prices change. Resale value is a single percentage you choose, and real values swing with condition, miles, accidents and the used-car market. Taxes are included only inside the figures you enter, and tax treatment of leases versus purchases varies by state. Wear-and-tear charges, early termination, purchase-option prices, gap insurance, registration differences and the opportunity cost of the down payment are excluded. Maintenance is a flat yearly estimate on each side, while real repair costs arrive in lumps, usually after the warranty ends. Read the full lease contract - capitalized cost, residual value, money factor, mileage and wear terms - before signing, and get loan quotes from more than one lender.</p>
+<p>Sources: Consumer Financial Protection Bureau, <a href="https://www.consumerfinance.gov/ask-cfpb/what-should-i-know-about-leasing-versus-buying-a-car-en-815/">What should I know about leasing versus buying a car?</a> (last reviewed September 12, 2023); Federal Trade Commission, <a href="https://consumer.ftc.gov/articles/financing-or-leasing-car?icid=content-_-difference%20between%20car%20loans%20and%20car%20financing-_-understanding.finance">Financing or Leasing a Car</a>. All prices, rates and fees in the calculator are your inputs.</p>
+<p>Related tools: <a href="/p/car-payment-calculator.html">Car Payment Calculator</a>, <a href="/p/auto-loan-extra-payment-calculator.html">Auto Loan Extra Payment Calculator</a>, <a href="/p/gas-trip-cost-calculator.html">Gas Trip Cost Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/employee-cost-calculator.html">Employee Cost Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is it cheaper to lease or buy a car?</strong><br>It depends on the horizon. Over 3 years leasing often costs less; over 6 years buying usually wins because a second lease repeats the due-at-signing money and fees while the bought car builds equity. In the worked example buying costs $30,292.16 against $44,600 for two leases over 6 years.</p>
+<p><strong>Why is the lease payment lower than the loan payment?</strong><br>Because a lease payment covers only the value the car loses during the term plus a rent charge, taxes and fees, while a loan payment pays for the whole car. You return the leased car at the end; you own the bought car.</p>
+<p><strong>What is break-even resale value?</strong><br>The resale value at which buying and leasing tie over your chosen period. In the example it is $1,442.16, or 4.12% of the $35,000 price. If you expect the car to be worth more than that, buying wins on these inputs.</p>
+<p><strong>How much do excess miles cost on a lease?</strong><br>Excess miles times the per-mile charge in your contract. Driving 12,000 miles a year on a 10,000-mile allowance at $0.25 a mile costs $500 a year, or $3,000 over 6 years. At 20,000 miles a year it is $15,000 over 6 years.</p>
+<p><strong>What happens if the comparison period ends before the loan does?</strong><br>The calculator adds the loan balance still owed and subtracts the resale value, so both sides end settled. For example, after 36 payments on the example loan the balance is $13,267.85, and that amount is counted against the car's value at that point.</p>
+<p><strong>Are insurance and fuel included?</strong><br>Not by default, because they are usually similar whether you lease or buy and cancel out of the difference. Enter the optional same-cost yearly amount if you want full ownership totals; it is added equally to both sides and does not change which is cheaper.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial advice.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lease vs Buy Car Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it cheaper to lease or buy a car?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the horizon. Over 3 years leasing often costs less; over 6 years buying usually wins because a second lease repeats the due-at-signing money and fees while the bought car builds equity. In the worked example buying costs $30,292.16 against $44,600 for two leases over 6 years."}}, {"@type": "Question", "name": "Why is the lease payment lower than the loan payment?", "acceptedAnswer": {"@type": "Answer", "text": "Because a lease payment covers only the value the car loses during the term plus a rent charge, taxes and fees, while a loan payment pays for the whole car. You return the leased car at the end; you own the bought car."}}, {"@type": "Question", "name": "What is break-even resale value?", "acceptedAnswer": {"@type": "Answer", "text": "The resale value at which buying and leasing tie over your chosen period. In the example it is $1,442.16, or 4.12% of the $35,000 price. If you expect the car to be worth more than that, buying wins on these inputs."}}, {"@type": "Question", "name": "How much do excess miles cost on a lease?", "acceptedAnswer": {"@type": "Answer", "text": "Excess miles times the per-mile charge in your contract. Driving 12,000 miles a year on a 10,000-mile allowance at $0.25 a mile costs $500 a year, or $3,000 over 6 years. At 20,000 miles a year it is $15,000 over 6 years."}}, {"@type": "Question", "name": "What happens if the comparison period ends before the loan does?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator adds the loan balance still owed and subtracts the resale value, so both sides end settled. For example, after 36 payments on the example loan the balance is $13,267.85, and that amount is counted against the car's value at that point."}}, {"@type": "Question", "name": "Are insurance and fuel included?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default, because they are usually similar whether you lease or buy and cancel out of the difference. Enter the optional same-cost yearly amount if you want full ownership totals; it is added equally to both sides and does not change which is cheaper."}}]}</script>

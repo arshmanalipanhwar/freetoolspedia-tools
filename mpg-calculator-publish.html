@@ -1,0 +1,250 @@
+<!-- Suggested title: MPG Calculator - Fuel Cost & L/100km | FreeToolsPedia -->
+<!-- Search description: Free MPG calculator: fuel economy from miles and gallons, trip fuel cost, cost per mile, commute cost, compare two cars and L/100km. -->
+<!-- Slug: mpg-calculator | data-cat: money -->
+<!-- Verified test (Node, pure functions): defaults 360 mi / 12 gal = 30 MPG, 7.84 L/100km, 3.33 gal/100 mi, $0.12 per mile at example $3.60/gal; odometer 45200 to 45560 = 360 mi; trip 300 mi x2 at 30 MPG = 20 gal, $72.00; commute 15 mi x2 x5 days, 48 weeks = $18.00/wk, $72.00/mo, $864.00/yr; compare 25 vs 35 MPG over 12,000 mi/yr saves 137.14 gal and $493.71/yr, $2,468.57 over 5 years; solver budget $72 / 600 mi / 30 MPG gives max price $3.60, required 30 MPG, max 600 miles. Gas price is a user-entered example, not a current price. -->
+<style>*{box-sizing:border-box}.mp-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.mp-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.mp-card h2{font-size:21px;margin:0 0 8px;color:#14532d}.mp-card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.mp-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.mp-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.mp-card p,p.mp-p{margin:8px 0;line-height:1.6}.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mp-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.mp-card input[type=number],.mp-card select{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.mp-card input:focus,.mp-card select:focus{outline:2px solid #22a35a;border-color:#22a35a}.mp-note{font-size:13px;color:#6b7a6b;line-height:1.55}.mp-faq p{margin:4px 0 14px;line-height:1.6}.mp-faq strong{color:#14532d}.mp-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.mp-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.mp-privacy strong{color:#14532d}.mp-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.7}.mp-result b{color:#14532d}.mp-big{font-size:24px;font-weight:800;color:#14532d}.mp-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:13.5px;overflow-x:auto;white-space:pre-wrap;line-height:1.7}.mp-tablewrap{overflow-x:auto;margin:12px 0}.mp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:480px}.mp-table th,.mp-table td{border:1px solid #dce5dc;padding:8px 10px;text-align:right;vertical-align:top}.mp-table th{background:#14532d;color:#fff}.mp-table th:first-child,.mp-table td:first-child{text-align:left}.mp-card a,p.mp-p a,.mp-more a{color:#14532d}@media(max-width:640px){.mp-card{padding:16px}.mp-grid{grid-template-columns:1fr}.mp-big{font-size:20px}}</style>
+<p class="mp-sub"><strong>Measure your real MPG, then turn it into money.</strong> This MPG calculator works out fuel economy from miles driven and gallons used, converts it to L/100km, and prices a trip, a monthly and yearly commute, and the savings from choosing a more efficient car. A budget solver also works backwards: the highest gas price, the MPG, or the miles that fit the money you have.</p>
+<div class="mp-privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser and your numbers are not uploaded. The pre-filled $3.60 per gallon is only an example so the math can be checked - replace it with the pump price you actually pay. This tool never invents a current gas price for you.</div>
+<div class="mp-card"><h2>1. Your MPG From Miles and Gallons</h2>
+<div class="mp-grid">
+<div><label for="mpMode">How do you know the miles?</label>
+<select id="mpMode"><option value="miles" selected>Miles driven on this tank</option><option value="odo">Odometer readings (start and end)</option></select></div>
+<div><label for="mpGallons">Gallons used to refill (US gallons)</label><input type="number" id="mpGallons" step="any" min="0" value="12"></div>
+<div id="mpMilesWrap"><label for="mpMiles">Miles driven</label><input type="number" id="mpMiles" step="any" min="0" value="360"></div>
+<div id="mpOdoWrap" style="display:none"><label for="mpOdoStart">Odometer at last fill-up (miles)</label><input type="number" id="mpOdoStart" step="any" min="0" value="45200">
+<label for="mpOdoEnd">Odometer now (miles)</label><input type="number" id="mpOdoEnd" step="any" min="0" value="45560"></div>
+<div><label for="mpPrice">Gas price you pay ($ per gallon, example)</label><input type="number" id="mpPrice" step="any" min="0" value="3.60"></div>
+</div>
+<div id="mpOut1" aria-live="polite"></div>
+<p class="mp-note">Best method: fill the tank, reset the trip odometer, drive as usual, then fill again. The gallons on the second receipt and the trip miles give your real MPG. One tank can mislead if the pump shut off early, so average two or three fill-ups for a number you can trust.</p>
+</div>
+<div class="mp-card"><h2>2. Trip Fuel Cost and Commute Cost</h2>
+<div class="mp-grid">
+<div><label for="mpTripMpg">Fuel economy for trip and commute (MPG)</label><input type="number" id="mpTripMpg" step="any" min="0" value="30"></div>
+<div><label for="mpTripPrice">Gas price ($ per gallon, example)</label><input type="number" id="mpTripPrice" step="any" min="0" value="3.60"></div>
+</div>
+<h3>Trip</h3>
+<div class="mp-grid">
+<div><label for="mpTripDist">Trip distance, one way (miles)</label><input type="number" id="mpTripDist" step="any" min="0" value="300"></div>
+<div><label for="mpTripType">One way or round trip?</label>
+<select id="mpTripType"><option value="2" selected>Round trip (double it)</option><option value="1">One way</option></select></div>
+</div>
+<h3>Commute</h3>
+<div class="mp-grid">
+<div><label for="mpComDist">Commute distance, one way (miles)</label><input type="number" id="mpComDist" step="any" min="0" value="15"></div>
+<div><label for="mpComDays">Commute days per week</label><input type="number" id="mpComDays" step="any" min="0" value="5"></div>
+<div><label for="mpComWeeks">Weeks you commute per year</label><input type="number" id="mpComWeeks" step="any" min="0" value="48"></div>
+</div>
+<div id="mpOut2" aria-live="polite"></div>
+<p class="mp-note">Monthly commute cost is the yearly total divided by 12, so vacation weeks are already allowed for. Enter 48 weeks if you take about four weeks off, or 52 only if you truly drive every week. To split a trip with passengers and add tolls, use the <a href="https://www.freetoolspedia.com/p/gas-trip-cost-calculator.html">Gas Trip Cost Calculator</a>.</p>
+</div>
+<div class="mp-card"><h2>3. Compare Two Cars: MPG Savings</h2>
+<div class="mp-grid">
+<div><label for="mpCarA">Car A fuel economy (MPG)</label><input type="number" id="mpCarA" step="any" min="0" value="25"></div>
+<div><label for="mpCarB">Car B fuel economy (MPG)</label><input type="number" id="mpCarB" step="any" min="0" value="35"></div>
+<div><label for="mpAnnualMiles">Miles you drive per year</label><input type="number" id="mpAnnualMiles" step="any" min="0" value="12000"></div>
+<div><label for="mpComparePrice">Gas price ($ per gallon, example)</label><input type="number" id="mpComparePrice" step="any" min="0" value="3.60"></div>
+<div><label for="mpYears">Years you will keep the car</label><input type="number" id="mpYears" step="any" min="0" value="5"></div>
+</div>
+<div id="mpOut3" aria-live="polite"></div>
+<p class="mp-note">Compare cars on gallons and dollars per year, not on the MPG gap alone. A jump from 15 to 20 MPG saves far more fuel than a jump from 35 to 40 MPG, even though both are plus 5 MPG - the worked example below shows why.</p>
+</div>
+<div class="mp-card"><h2>4. Convert MPG and L/100km, and Solve a Fuel Budget</h2>
+<h3>Fuel economy converter</h3>
+<div class="mp-grid">
+<div><label for="mpConvValue">Value to convert</label><input type="number" id="mpConvValue" step="any" min="0" value="30"></div>
+<div><label for="mpConvFrom">Unit of that value</label>
+<select id="mpConvFrom">
+<option value="mpgUS" selected>MPG (US gallon)</option>
+<option value="l100">Liters per 100 km (L/100km)</option>
+<option value="kml">Kilometers per liter (km/L)</option>
+<option value="mpgUK">MPG (UK / imperial gallon)</option>
+<option value="gal100">Gallons per 100 miles (US)</option>
+</select></div>
+</div>
+<div id="mpOut4" aria-live="polite"></div>
+<h3>Budget solver: work backwards</h3>
+<div class="mp-grid">
+<div><label for="mpSolveType">What do you want to find?</label>
+<select id="mpSolveType">
+<option value="price" selected>Highest gas price that fits my budget</option>
+<option value="mpg">MPG my car needs to fit my budget</option>
+<option value="miles">Miles I can drive on my budget</option>
+</select></div>
+<div><label for="mpBudget">Fuel budget ($)</label><input type="number" id="mpBudget" step="any" min="0" value="72"></div>
+<div><label for="mpSolveMiles">Miles to drive</label><input type="number" id="mpSolveMiles" step="any" min="0" value="600"></div>
+<div><label for="mpSolveMpg">Fuel economy (MPG)</label><input type="number" id="mpSolveMpg" step="any" min="0" value="30"></div>
+<div><label for="mpSolvePrice">Gas price ($ per gallon, example)</label><input type="number" id="mpSolvePrice" step="any" min="0" value="3.60"></div>
+</div>
+<div id="mpOut5" aria-live="polite"></div>
+<p class="mp-note">The value you solve for is ignored in the calculation, so you can leave it as it is. Example: with a $72 budget for 600 miles at 30 MPG, gas must cost no more than $3.60 a gallon.</p>
+</div>
+<noscript><div class="mp-warn">This calculator needs JavaScript for the live answers. The formulas and worked example below still work by hand: 360 miles on 12 gallons is 360 / 12 = 30 MPG, and a 600-mile trip at 30 MPG uses 20 gallons.</div></noscript>
+<h2 class="mp-sec">How to Measure MPG Accurately</h2>
+<p class="mp-p">Your dashboard average is a useful guide, but a fill-up check is the ground truth. Fill the tank until the pump clicks off, reset the trip odometer, and drive normally. At the next fill-up, fill the same way and note the gallons on the receipt: those gallons replaced exactly what you burned, so miles divided by gallons is your MPG for that tank. City stop-and-go driving, short trips, cold weather, roof boxes, heavy loads, and fast highway speeds all pull the number down, while a long steady highway run pulls it up. That is why one tank is a snapshot, not a verdict. Average the total miles and total gallons over three fill-ups - total miles divided by total gallons, not the average of three MPG figures - before you judge the car or compare it with the window sticker.</p>
+<p class="mp-p">The sticker figure itself needs context. Fuel economy ratings published through <a href="https://www.fueleconomy.gov/">fueleconomy.gov</a>, the US Department of Energy (DOE) and US Environmental Protection Agency (EPA) fuel economy site, come from standardized laboratory tests. The EPA notes that these ratings are estimates for comparing vehicles, and that your actual mileage will vary with how and where you drive, vehicle condition, and weather. So a car rated at 30 MPG combined that returns 27 MPG in winter city driving is not necessarily broken; it is being driven in harder conditions than the test. Use the rating to compare cars before you buy, and your measured MPG to budget after you own one.</p>
+<h2 class="mp-sec">Formulas Used</h2>
+<div class="mp-formula">MPG = miles driven / gallons used
+Gallons for a trip = trip miles / MPG
+Trip fuel cost = gallons x price per gallon
+Cost per mile = price per gallon / MPG
+Commute yearly cost = one-way miles x 2 x days per week
+  x weeks per year / MPG x price per gallon
+Commute monthly cost = yearly cost / 12
+Yearly gallons for a car = miles per year / MPG
+L/100km = 235.215 / MPG (US gallon)
+MPG (US) = 235.215 / L/100km
+Gallons per 100 miles = 100 / MPG
+Highest price in budget = budget x MPG / miles
+MPG needed for budget = miles x price / budget
+Miles on a budget = budget / price x MPG</div>
+<p class="mp-p">The 235.215 conversion constant comes from exact unit definitions: one US gallon is 3.785411784 liters and one mile is 1.609344 kilometers, so L/100km = 100 x 3.785411784 / (1.609344 x MPG), which is 235.215 / MPG. Watch the gallon trap: a UK or imperial gallon is 4.54609 liters, about 20 percent bigger, so the same car shows a higher MPG figure in the UK. A car at 30 MPG (US) is 7.84 L/100km, 12.75 km/L, and about 36.0 MPG (UK). Mixing up US and UK gallons is the most common reason an online MPG figure looks too good to be true. Note also that L/100km runs the opposite way to MPG: higher MPG is better, lower L/100km is better.</p>
+<h2 class="mp-sec">Worked Example: The Pre-Filled Numbers</h2>
+<p class="mp-p">The calculator opens with a driver who covered 360 miles and refilled with 12 gallons, so MPG = 360 / 12 = <strong>30 MPG</strong>. That is 3.33 gallons per 100 miles and 7.84 L/100km. At the example price of $3.60 a gallon, cost per mile = $3.60 / 30 = <strong>$0.12 per mile</strong>, or $12.00 per 100 miles. The trip example is 300 miles each way: 600 miles at 30 MPG burns 20 gallons and costs 20 x $3.60 = <strong>$72.00</strong>. The commute example is 15 miles each way, 5 days a week, 48 weeks a year: 150 miles and 5 gallons a week cost $18.00 a week, which is <strong>$864.00 a year or $72.00 a month</strong> for fuel alone. In the car comparison, 12,000 miles a year at 25 MPG uses 480 gallons ($1,728.00 a year), while 35 MPG uses about 342.86 gallons ($1,234.29 a year), so the efficient car saves about 137.14 gallons and <strong>$493.71 a year, or $2,468.57 over five years</strong>. Replace every default, especially the gas price, with your own numbers.</p>
+<h2 class="mp-sec">Why Equal MPG Gains Do Not Save Equal Fuel</h2>
+<p class="mp-p">MPG is a distance-per-fuel figure, so equal steps save less fuel as MPG climbs. Over 12,000 miles, improving from 15 to 20 MPG cuts use from 800 to 600 gallons, saving 200 gallons. Improving from 35 to 40 MPG cuts use from about 342.86 to 300 gallons, saving only about 42.86 gallons. Both are plus 5 MPG, but the first saves more than four times as much fuel and money. This is why the EPA fuel economy label also shows gallons per 100 miles, a consumption figure that compares directly: the bigger the drop in gallons per 100 miles, the bigger the saving. When you shop for a car, run both candidates through the comparison above with your real yearly miles. A driver covering 6,000 miles a year gains half as much from efficiency as the 12,000-mile example, so a cheaper, thirstier car can still win on total cost once the purchase price is counted - check that side with the <a href="https://www.freetoolspedia.com/p/car-payment-calculator.html">Car Payment Calculator</a>.</p>
+<h2 class="mp-sec">Common Mistakes</h2>
+<p class="mp-p"><strong>Dividing gallons by miles.</strong> MPG is miles divided by gallons; the reverse gives gallons per mile, a tiny number that looks wrong because it is. <strong>Using the tank size instead of gallons refilled.</strong> If you refill at a quarter tank, you replaced only what you burned, not a full tank. <strong>Trusting one short fill-up.</strong> A pump that clicks off a gallon early on a 150-mile tank swings MPG wildly; longer distances between fills shrink the error. <strong>Entering round-trip miles and choosing round trip,</strong> which doubles the drive twice - enter one-way miles and let the selector double them. <strong>Counting 52 commute weeks</strong> when holidays and vacation mean fewer; the monthly figure is only honest if the weeks are. <strong>Comparing US and UK MPG</strong> as if the gallons were the same. <strong>Budgeting on sticker MPG</strong> instead of your measured average, then wondering why the fuel bill is higher than planned.</p>
+<h2 class="mp-sec">Limits of This Estimate</h2>
+<p class="mp-p">This is a planning estimate, not a quote. It assumes one steady MPG and one gas price for the whole trip or year; real economy varies with speed, terrain, weather, load, and traffic, and prices differ between stations and states. It prices fuel only - not tolls, parking, depreciation, maintenance, tires, or insurance - so the true cost per mile of owning and driving a car is higher than the fuel cost per mile shown here. For a trip split with passengers including tolls, use the <a href="https://www.freetoolspedia.com/p/gas-trip-cost-calculator.html">Gas Trip Cost Calculator</a>; if you drive electric instead, compare with the <a href="https://www.freetoolspedia.com/p/ev-home-charging-cost-calculator.html">EV Home Charging Cost Calculator</a>, which prices charging the same way this tool prices gallons.</p>
+<h2 class="mp-sec">Frequently Asked Questions</h2>
+<div class="mp-faq">
+<p><strong>How do I calculate MPG?</strong><br>Divide miles driven by gallons used. If you drive 360 miles and refill with 12 gallons, your fuel economy is 360 / 12 = 30 MPG. Fill the tank, reset the trip odometer, then divide by the gallons at the next fill-up.</p>
+<p><strong>How much does a trip cost in gas?</strong><br>Divide trip miles by MPG to get gallons, then multiply by the price per gallon. A 600-mile round trip at 30 MPG uses 20 gallons, which costs $72.00 at an example $3.60 a gallon.</p>
+<p><strong>What is my cost per mile for fuel?</strong><br>Divide the price per gallon by your MPG. At an example $3.60 a gallon and 30 MPG, fuel costs $0.12 per mile, or $12.00 per 100 miles. This is fuel only, before tolls, maintenance, and depreciation.</p>
+<p><strong>How do I convert MPG to L/100km?</strong><br>Divide 235.215 by the US MPG figure. So 30 MPG (US) is 235.215 / 30 = 7.84 L/100km. To go back, divide 235.215 by the L/100km value. UK MPG uses a bigger gallon, so it needs a different constant.</p>
+<p><strong>How much does my commute cost per month?</strong><br>Price one week of commuting, multiply by the weeks you actually commute, then divide by 12. The example commute of 15 miles each way, 5 days a week at 30 MPG costs $18.00 a week over 48 weeks, which is $864.00 a year or $72.00 a month.</p>
+<p><strong>How much can a more fuel-efficient car save?</strong><br>Compare yearly gallons, not just the MPG gap. Over 12,000 miles a year at an example $3.60 a gallon, a 35 MPG car uses about 137 gallons less than a 25 MPG car, saving about $493.71 a year or $2,468.57 over five years.</p>
+</div>
+<p class="mp-note">Last updated: December 15, 2026. Sources: fueleconomy.gov, run by the US Department of Energy (DOE) with the US Environmental Protection Agency (EPA), for fuel economy ratings and the note that EPA ratings are laboratory-test estimates and actual mileage varies; exact unit definitions of 3.785411784 liters per US gallon and 1.609344 km per mile for the 235.215 L/100km conversion. Estimates only - enter your own pump price and measured MPG.</p>
+<h2 class="mp-sec">More Free Tools</h2>
+<p class="mp-p mp-more"><a href="https://www.freetoolspedia.com/p/gas-trip-cost-calculator.html">Gas Trip Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/ev-home-charging-cost-calculator.html">EV Home Charging Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/car-payment-calculator.html">Car Payment Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/auto-loan-extra-payment-calculator.html">Auto Loan Extra Payment Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MPG Calculator - Fuel Cost and L/100km","url":"https://www.freetoolspedia.com/p/mpg-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free MPG calculator: fuel economy from miles and gallons, trip fuel cost, cost per mile, commute cost, compare two cars and L/100km."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate MPG?","acceptedAnswer":{"@type":"Answer","text":"Divide miles driven by gallons used. If you drive 360 miles and refill with 12 gallons, your fuel economy is 360 / 12 = 30 MPG. Fill the tank, reset the trip odometer, then divide by the gallons at the next fill-up."}},{"@type":"Question","name":"How much does a trip cost in gas?","acceptedAnswer":{"@type":"Answer","text":"Divide trip miles by MPG to get gallons, then multiply by the price per gallon. A 600-mile round trip at 30 MPG uses 20 gallons, which costs $72.00 at an example $3.60 a gallon."}},{"@type":"Question","name":"What is my cost per mile for fuel?","acceptedAnswer":{"@type":"Answer","text":"Divide the price per gallon by your MPG. At an example $3.60 a gallon and 30 MPG, fuel costs $0.12 per mile, or $12.00 per 100 miles. This is fuel only, before tolls, maintenance, and depreciation."}},{"@type":"Question","name":"How do I convert MPG to L/100km?","acceptedAnswer":{"@type":"Answer","text":"Divide 235.215 by the US MPG figure. So 30 MPG (US) is 235.215 / 30 = 7.84 L/100km. To go back, divide 235.215 by the L/100km value. UK MPG uses a bigger gallon, so it needs a different constant."}},{"@type":"Question","name":"How much does my commute cost per month?","acceptedAnswer":{"@type":"Answer","text":"Price one week of commuting, multiply by the weeks you actually commute, then divide by 12. The example commute of 15 miles each way, 5 days a week at 30 MPG costs $18.00 a week over 48 weeks, which is $864.00 a year or $72.00 a month."}},{"@type":"Question","name":"How much can a more fuel-efficient car save?","acceptedAnswer":{"@type":"Answer","text":"Compare yearly gallons, not just the MPG gap. Over 12,000 miles a year at an example $3.60 a gallon, a 35 MPG car uses about 137 gallons less than a 25 MPG car, saving about $493.71 a year or $2,468.57 over five years."}}]}</script>
+<script>
+//PURE START
+var MP_L100_CONST=235.21458333333334;
+function mpPos(n,max){return isFinite(n)&&n>0&&n<=max;}
+function mpCalcMpg(x){
+  var miles=x.mode==="odo"?(x.odoEnd-x.odoStart):x.miles;
+  if(!mpPos(miles,100000)){return{ok:false,error:"Enter miles driven above zero. With odometer readings, the end reading must be higher than the start reading."};}
+  if(!mpPos(x.gallons,1000)){return{ok:false,error:"Enter gallons used above zero, from the refill receipt."};}
+  if(!mpPos(x.price,30)){return{ok:false,error:"Enter the gas price per gallon above zero."};}
+  var mpg=miles/x.gallons;
+  return{ok:true,miles:miles,mpg:mpg,l100:MP_L100_CONST/mpg,kml:mpg*0.425143707,mpgUK:mpg*1.200949926,gal100:100/mpg,costPerMile:x.price/mpg,costPer100:x.price/mpg*100,tankCost:x.gallons*x.price};
+}
+function mpCalcTripCommute(x){
+  if(!mpPos(x.mpg,150)){return{ok:false,error:"Enter fuel economy (MPG) above zero."};}
+  if(!mpPos(x.price,30)){return{ok:false,error:"Enter the gas price per gallon above zero."};}
+  if(!mpPos(x.tripDist,10000)||(x.tripType!==1&&x.tripType!==2)){return{ok:false,error:"Enter a one-way trip distance above zero."};}
+  if(!mpPos(x.comDist,1000)){return{ok:false,error:"Enter a one-way commute distance above zero."};}
+  if(!mpPos(x.comDays,7)){return{ok:false,error:"Commute days per week must be above zero and no more than 7."};}
+  if(!mpPos(x.comWeeks,52)){return{ok:false,error:"Commute weeks per year must be above zero and no more than 52."};}
+  var tripMiles=x.tripDist*x.tripType;
+  var tripGallons=tripMiles/x.mpg;
+  var weeklyMiles=x.comDist*2*x.comDays;
+  var weeklyGallons=weeklyMiles/x.mpg;
+  var weeklyCost=weeklyGallons*x.price;
+  var yearlyCost=weeklyCost*x.comWeeks;
+  return{ok:true,tripMiles:tripMiles,tripGallons:tripGallons,tripCost:tripGallons*x.price,costPerMile:x.price/x.mpg,weeklyMiles:weeklyMiles,weeklyGallons:weeklyGallons,weeklyCost:weeklyCost,monthlyCost:yearlyCost/12,yearlyCost:yearlyCost,yearlyMiles:weeklyMiles*x.comWeeks,yearlyGallons:weeklyGallons*x.comWeeks};
+}
+function mpCompareCars(x){
+  if(!mpPos(x.carA,150)||!mpPos(x.carB,150)){return{ok:false,error:"Enter MPG above zero for both cars."};}
+  if(!mpPos(x.annualMiles,200000)){return{ok:false,error:"Enter miles driven per year above zero."};}
+  if(!mpPos(x.price,30)){return{ok:false,error:"Enter the gas price per gallon above zero."};}
+  if(!mpPos(x.years,50)){return{ok:false,error:"Enter years you will keep the car, above zero."};}
+  var galA=x.annualMiles/x.carA,galB=x.annualMiles/x.carB;
+  var costA=galA*x.price,costB=galB*x.price;
+  var galSaved=galA-galB,costSaved=costA-costB;
+  return{ok:true,galA:galA,galB:galB,costA:costA,costB:costB,gal100A:100/x.carA,gal100B:100/x.carB,galSaved:galSaved,costSaved:costSaved,monthlySaved:costSaved/12,totalSaved:costSaved*x.years,totalGalSaved:galSaved*x.years};
+}
+function mpConvert(x){
+  if(!mpPos(x.value,100000)){return{ok:false,error:"Enter a value above zero to convert."};}
+  var mpg;
+  if(x.from==="mpgUS"){mpg=x.value;}
+  else if(x.from==="l100"){mpg=MP_L100_CONST/x.value;}
+  else if(x.from==="kml"){mpg=x.value/0.425143707;}
+  else if(x.from==="mpgUK"){mpg=x.value/1.200949926;}
+  else if(x.from==="gal100"){mpg=100/x.value;}
+  else{return{ok:false,error:"Choose a unit to convert from."};}
+  if(!mpPos(mpg,1000)){return{ok:false,error:"That value gives an MPG outside the sensible range. Check the unit."};}
+  return{ok:true,mpgUS:mpg,l100:MP_L100_CONST/mpg,kml:mpg*0.425143707,mpgUK:mpg*1.200949926,gal100:100/mpg};
+}
+function mpSolveBudget(x){
+  if(!mpPos(x.budget,1000000)){return{ok:false,error:"Enter a fuel budget above zero."};}
+  if(x.type==="price"){
+    if(!mpPos(x.miles,100000)||!mpPos(x.mpg,150)){return{ok:false,error:"Enter miles and MPG above zero."};}
+    return{ok:true,type:"price",value:x.budget*x.mpg/x.miles,gallons:x.miles/x.mpg};
+  }
+  if(x.type==="mpg"){
+    if(!mpPos(x.miles,100000)||!mpPos(x.price,30)){return{ok:false,error:"Enter miles and gas price above zero."};}
+    return{ok:true,type:"mpg",value:x.miles*x.price/x.budget,gallons:x.budget/x.price};
+  }
+  if(x.type==="miles"){
+    if(!mpPos(x.mpg,150)||!mpPos(x.price,30)){return{ok:false,error:"Enter MPG and gas price above zero."};}
+    return{ok:true,type:"miles",value:x.budget/x.price*x.mpg,gallons:x.budget/x.price};
+  }
+  return{ok:false,error:"Choose what to solve for."};
+}
+//PURE END
+(function(){
+  function $(id){return document.getElementById(id);}
+  function v(id){return parseFloat($(id).value);}
+  function money(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function num(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function warn(msg){return '<div class="mp-warn">'+msg+'</div>';}
+  function update1(){
+    var mode=$("mpMode").value;
+    $("mpMilesWrap").style.display=mode==="odo"?"none":"block";
+    $("mpOdoWrap").style.display=mode==="odo"?"block":"none";
+    var r=mpCalcMpg({mode:mode,miles:v("mpMiles"),odoStart:v("mpOdoStart"),odoEnd:v("mpOdoEnd"),gallons:v("mpGallons"),price:v("mpPrice")});
+    if(!r.ok){$("mpOut1").innerHTML=warn(r.error);return;}
+    $("mpOut1").innerHTML='<div class="mp-result"><div class="mp-big">'+num(r.mpg,1)+' MPG</div>'+
+    '<p>'+num(r.miles,0)+' miles / '+num(v("mpGallons"),2)+' gallons = <b>'+num(r.mpg,2)+' MPG</b>. That is <b>'+num(r.l100,2)+' L/100km</b>, '+num(r.kml,2)+' km/L, about '+num(r.mpgUK,1)+' MPG (UK), and '+num(r.gal100,2)+' gallons per 100 miles.</p>'+
+    '<p>At '+money(v("mpPrice"))+' a gallon, fuel costs <b>'+money(r.costPerMile)+' per mile</b> ('+money(r.costPer100)+' per 100 miles). The refill itself cost '+money(r.tankCost)+'.</p></div>';
+  }
+  function update2(){
+    var x={mpg:v("mpTripMpg"),price:v("mpTripPrice"),tripDist:v("mpTripDist"),tripType:parseFloat($("mpTripType").value),comDist:v("mpComDist"),comDays:v("mpComDays"),comWeeks:v("mpComWeeks")};
+    var r=mpCalcTripCommute(x);
+    if(!r.ok){$("mpOut2").innerHTML=warn(r.error);return;}
+    $("mpOut2").innerHTML='<div class="mp-result"><div class="mp-big">Trip fuel '+money(r.tripCost)+' - commute '+money(r.monthlyCost)+' a month</div>'+
+    '<p>Trip: '+num(r.tripMiles,0)+' miles at '+num(x.mpg,1)+' MPG burns '+num(r.tripGallons,1)+' gallons, costing <b>'+money(r.tripCost)+'</b> at '+money(x.price)+' a gallon ('+money(r.costPerMile)+' per mile).</p>'+
+    '<p>Commute: '+num(r.weeklyMiles,0)+' miles and '+num(r.weeklyGallons,1)+' gallons a week cost <b>'+money(r.weeklyCost)+' a week, '+money(r.monthlyCost)+' a month, and '+money(r.yearlyCost)+' a year</b> over '+num(x.comWeeks,0)+' commuting weeks ('+num(r.yearlyMiles,0)+' miles and '+num(r.yearlyGallons,0)+' gallons a year).</p></div>';
+  }
+  function update3(){
+    var x={carA:v("mpCarA"),carB:v("mpCarB"),annualMiles:v("mpAnnualMiles"),price:v("mpComparePrice"),years:v("mpYears")};
+    var r=mpCompareCars(x);
+    if(!r.ok){$("mpOut3").innerHTML=warn(r.error);return;}
+    var verdict;
+    if(Math.abs(r.costSaved)<0.005){verdict="Both cars cost the same to fuel at these figures.";}
+    else if(r.costSaved>0){verdict="Car B saves <b>"+money(r.costSaved)+" a year</b> ("+money(r.monthlySaved)+" a month, "+money(r.totalSaved)+" over "+num(x.years,0)+" years) and "+num(r.galSaved,1)+" gallons a year.";}
+    else{verdict="Car A saves <b>"+money(-r.costSaved)+" a year</b> ("+money(-r.monthlySaved)+" a month, "+money(-r.totalSaved)+" over "+num(x.years,0)+" years) and "+num(-r.galSaved,1)+" gallons a year.";}
+    $("mpOut3").innerHTML='<div class="mp-result"><p>'+verdict+'</p>'+
+    '<div class="mp-tablewrap"><table class="mp-table"><tr><th>Per year</th><th>Car A ('+num(x.carA,1)+' MPG)</th><th>Car B ('+num(x.carB,1)+' MPG)</th></tr>'+
+    '<tr><td>Gallons used</td><td>'+num(r.galA,1)+'</td><td>'+num(r.galB,1)+'</td></tr>'+
+    '<tr><td>Fuel cost</td><td>'+money(r.costA)+'</td><td>'+money(r.costB)+'</td></tr>'+
+    '<tr><td>Gallons per 100 miles</td><td>'+num(r.gal100A,2)+'</td><td>'+num(r.gal100B,2)+'</td></tr>'+
+    '<tr><td>Cost per mile</td><td>'+money(x.price/x.carA)+'</td><td>'+money(x.price/x.carB)+'</td></tr></table></div></div>';
+  }
+  function update4(){
+    var r=mpConvert({value:v("mpConvValue"),from:$("mpConvFrom").value});
+    if(!r.ok){$("mpOut4").innerHTML=warn(r.error);return;}
+    $("mpOut4").innerHTML='<div class="mp-result"><div class="mp-big">'+num(r.mpgUS,2)+' MPG (US) = '+num(r.l100,2)+' L/100km</div>'+
+    '<p>Same fuel economy in every unit: <b>'+num(r.mpgUS,2)+' MPG (US)</b>, <b>'+num(r.l100,2)+' L/100km</b>, '+num(r.kml,2)+' km/L, '+num(r.mpgUK,2)+' MPG (UK), and '+num(r.gal100,2)+' gallons per 100 miles. Higher MPG is better; lower L/100km is better.</p></div>';
+  }
+  function update5(){
+    var x={type:$("mpSolveType").value,budget:v("mpBudget"),miles:v("mpSolveMiles"),mpg:v("mpSolveMpg"),price:v("mpSolvePrice")};
+    var r=mpSolveBudget(x);
+    if(!r.ok){$("mpOut5").innerHTML=warn(r.error);return;}
+    var html;
+    if(r.type==="price"){html='<div class="mp-big">Highest price: '+money(r.value)+' per gallon</div><p>'+num(x.miles,0)+' miles at '+num(x.mpg,1)+' MPG needs '+num(r.gallons,1)+' gallons. A '+money(x.budget)+' budget covers that only if gas costs no more than <b>'+money(r.value)+' a gallon</b> ('+money(x.budget)+' x '+num(x.mpg,1)+' MPG / '+num(x.miles,0)+' miles).</p>';}
+    else if(r.type==="mpg"){html='<div class="mp-big">MPG needed: '+num(r.value,1)+' MPG</div><p>'+money(x.budget)+' at '+money(x.price)+' a gallon buys '+num(r.gallons,1)+' gallons. To cover '+num(x.miles,0)+' miles on that, your car must average at least <b>'+num(r.value,2)+' MPG</b> ('+num(x.miles,0)+' miles x '+money(x.price)+' / '+money(x.budget)+').</p>';}
+    else{html='<div class="mp-big">Miles on budget: '+num(r.value,0)+' miles</div><p>'+money(x.budget)+' at '+money(x.price)+' a gallon buys '+num(r.gallons,1)+' gallons. At '+num(x.mpg,1)+' MPG that carries you <b>'+num(r.value,0)+' miles</b> ('+money(x.budget)+' / '+money(x.price)+' x '+num(x.mpg,1)+' MPG).</p>';}
+    $("mpOut5").innerHTML='<div class="mp-result">'+html+'</div>';
+  }
+  function updateAll(){update1();update2();update3();update4();update5();}
+  var ids=["mpMode","mpMiles","mpOdoStart","mpOdoEnd","mpGallons","mpPrice","mpTripMpg","mpTripPrice","mpTripDist","mpTripType","mpComDist","mpComDays","mpComWeeks","mpCarA","mpCarB","mpAnnualMiles","mpComparePrice","mpYears","mpConvValue","mpConvFrom","mpSolveType","mpBudget","mpSolveMiles","mpSolveMpg","mpSolvePrice"];
+  for(var i=0;i<ids.length;i++){$(ids[i]).addEventListener("input",updateAll);$(ids[i]).addEventListener("change",updateAll);}
+  updateAll();
+})();
+</script>

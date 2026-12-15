@@ -1,0 +1,406 @@
+<!-- Suggested title: Free Quote Generator With Deposit and Expiry | FreeToolsPedia -->
+<!-- Search description: Free quote generator: itemized business quote with discount, tax, deposit and expiry date. Print, PDF, copy or download. No sign-up. -->
+<!-- Slug: quote-generator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls .wide{grid-column:1/-1}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.err{background:#fdecec;border:1px solid #f2b8b8;border-radius:12px;padding:12px 16px;margin:14px 0;color:#8a1f1f;line-height:1.6;display:none}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.btn{display:inline-block;padding:10px 18px;font-size:15px;font-weight:700;border:1.5px solid #14532d;border-radius:10px;background:#14532d;color:#fff;cursor:pointer;margin:8px 8px 0 0;font-family:inherit}.btn:hover{background:#1b6b3a}.btn.ghost{background:#fff;color:#14532d}.btn.small{padding:7px 12px;font-size:14px;margin-top:0}.status{min-height:22px;font-weight:600;color:#14532d;margin:10px 0 0}a{color:#14532d}.items-head,.item-row{display:grid;grid-template-columns:1fr 76px 110px 120px 84px;gap:10px;align-items:center}.items-head{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#14532d;padding:6px 2px}.items-head .num,.item-row .num{text-align:right}.item-row{margin-bottom:10px}.item-row input{width:100%;padding:10px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:inherit}.item-row input:focus{outline:2px solid #22a35a;border-color:#22a35a}.it-amount{font-weight:700;color:#14532d}.q-sheet{background:#fff;border:1px solid #dce5dc;border-radius:10px;padding:28px;position:relative;overflow:hidden}.q-top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #14532d;padding-bottom:16px;flex-wrap:wrap}.q-bizname{font-size:22px;font-weight:800;color:#14532d}.q-meta{text-align:right}.q-title{font-size:30px;font-weight:800;color:#14532d;letter-spacing:2px}.q-small{font-size:13px;color:#4b5b4b;white-space:pre-line}.q-billto{margin:22px 0}.q-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#14532d}.q-client{font-size:17px;font-weight:700}.q-table{width:100%;border-collapse:collapse;font-size:15px}.q-table th{background:#14532d;color:#fff;text-align:left;padding:9px 10px}.q-table td{padding:9px 10px;border-bottom:1px solid #e6eee6}.q-table th.num,.q-table td.num,.q-totals td.num{text-align:right}.q-totals{margin:16px 0 0 auto;width:320px;max-width:100%;border-collapse:collapse;font-size:15px}.q-totals td{padding:6px 10px}.q-totals .grand td{font-weight:800;border-top:2px solid #14532d}.q-totals .due td{color:#14532d;font-size:17px;font-weight:800}.q-foot{margin-top:24px;white-space:pre-line}.q-stamp{position:absolute;top:96px;right:22px;transform:rotate(-12deg);border:3px solid #b45309;color:#b45309;font-weight:800;font-size:22px;letter-spacing:3px;padding:4px 14px;border-radius:8px;opacity:.75;pointer-events:none}.tblwrap{overflow-x:auto}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}.items-head{display:none}.item-row{grid-template-columns:1fr 64px 92px}.item-row .it-desc{grid-column:1/-1}.q-sheet{padding:18px}.q-meta{text-align:left}.q-stamp{top:150px;font-size:17px}}
+@media print{body{background:#fff}body *{visibility:hidden}#quotePreview,#quotePreview *{visibility:visible}#quotePreview{position:absolute;left:0;top:0;width:100%}.q-sheet{border:none;border-radius:0;overflow:visible}}
+</style>
+<p class="sub"><strong>Price the job before you start it, and put an expiry date on the price.</strong> This free quote generator builds a clean, itemized business quote or estimate in about a minute: your business and client details, an auto quote number, line items with quantity and rate, a percentage or fixed discount, tax, and the deposit due to accept the job. It works out the valid-until date from the issue date, counts down the days left to accept, and stamps the document Draft so nobody mistakes it for a final invoice. Then print it, save it as a PDF, copy it as plain text for an email, or download it as a text or HTML file. It pairs with our Invoice Generator: quote first, get the yes and the deposit, then invoice for the work.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs entirely in your browser - your business name, client details, prices and terms are never uploaded anywhere. Your draft is saved only in this browser on this device (localStorage) so you can close the tab and come back to it, and you can clear it at any time with the button below.</div>
+<div class="warn"><strong>Quote, estimate or invoice?</strong> A quote is normally a fixed price for a defined scope of work, valid until a stated date. An estimate is an informed approximation that can move when the real scope is known. An invoice is a request for payment for work already agreed or done. The exact legal effect of each depends on your contract, your wording and your state or country rules - this tool only does the arithmetic and lays out the document. It is not legal or tax advice. If a job is large, regulated (for example home improvement work in some US states) or likely to change, have your terms checked locally before you rely on them.</div>
+<div class="card"><h2>Quote Generator</h2>
+<h3>From (your business)</h3>
+<div class="controls">
+<div><label for="bizName">Business name</label><input id="bizName" type="text" value="Bright Studio" maxlength="80" autocomplete="organization"></div>
+<div><label for="bizEmail">Business email</label><input id="bizEmail" type="email" value="hello@brightstudio.example" maxlength="80" autocomplete="email"></div>
+<div class="wide"><label for="bizAddress">Business address</label><textarea id="bizAddress" rows="2" maxlength="300">12 Market Street, Austin, TX</textarea></div>
+</div>
+<h3>Prepared for (client)</h3>
+<div class="controls">
+<div><label for="clientName">Client name</label><input id="clientName" type="text" value="Alex Morgan" maxlength="80"></div>
+<div><label for="clientEmail">Client email (optional)</label><input id="clientEmail" type="email" value="alex@example.com" maxlength="80"></div>
+<div class="wide"><label for="clientAddress">Client address</label><textarea id="clientAddress" rows="2" maxlength="300">48 Oak Avenue, Austin, TX</textarea></div>
+</div>
+<h3>Quote details</h3>
+<div class="controls">
+<div><label for="quoteNumber">Quote number (auto, editable)</label><input id="quoteNumber" type="text" value="Q-20261215-01" maxlength="40"><button class="btn small ghost" type="button" id="newNumber" style="margin-top:8px">Generate new number</button></div>
+<div><label for="currency">Currency</label><select id="currency">
+<option value="USD" selected>USD - US Dollar</option><option value="GBP">GBP - British Pound</option><option value="EUR">EUR - Euro</option><option value="PKR">PKR - Pakistani Rupee</option><option value="INR">INR - Indian Rupee</option><option value="AED">AED - UAE Dirham</option><option value="CAD">CAD - Canadian Dollar</option><option value="AUD">AUD - Australian Dollar</option><option value="SAR">SAR - Saudi Riyal</option><option value="QAR">QAR - Qatari Riyal</option><option value="BDT">BDT - Bangladeshi Taka</option><option value="NPR">NPR - Nepalese Rupee</option><option value="LKR">LKR - Sri Lankan Rupee</option><option value="ZAR">ZAR - South African Rand</option><option value="CHF">CHF - Swiss Franc</option><option value="SGD">SGD - Singapore Dollar</option><option value="NZD">NZD - New Zealand Dollar</option>
+</select></div>
+<div><label for="issueDate">Issue date</label><input id="issueDate" type="date" value="2026-12-15"></div>
+<div><label for="validDays">Valid for (days)</label><input id="validDays" type="number" min="0" max="3650" step="1" value="30"></div>
+<div><label for="statusSel">Status stamp</label><select id="statusSel"><option value="DRAFT" selected>Draft</option><option value="SENT">Sent</option><option value="ACCEPTED">Accepted</option><option value="EXPIRED">Expired</option></select></div>
+<div><label>Valid until (computed)</label><div class="result" style="margin:0" id="expiryBox">-</div></div>
+</div>
+<h3>Line items</h3>
+<div class="items-head"><span>Description</span><span>Qty</span><span>Rate</span><span class="num">Amount</span><span></span></div>
+<div id="items"></div>
+<button class="btn ghost" type="button" id="addItem">+ Add item</button>
+<h3>Discount, tax and deposit</h3>
+<div class="controls">
+<div><label for="discountType">Discount type</label><select id="discountType"><option value="pct" selected>Percent (%)</option><option value="fixed">Fixed amount</option></select></div>
+<div><label for="discountVal">Discount value</label><input id="discountVal" type="number" min="0" step="any" value="5"><p class="note">Taken off the subtotal first. A fixed discount larger than the subtotal is capped at the subtotal.</p></div>
+<div><label for="taxPct">Tax (%)</label><input id="taxPct" type="number" min="0" max="100" step="any" value="8.25"><p class="note">Charged on the discounted amount. The 8.25% pre-filled here is only an example - enter the rate that applies to your work and location, or 0 if you do not charge tax.</p></div>
+<div><label for="depositPct">Deposit due to accept (%)</label><input id="depositPct" type="number" min="0" max="100" step="any" value="50"><p class="note">Share of the total the client pays to book the job. The rest is the balance on completion.</p></div>
+</div>
+<div class="controls" style="margin-top:14px">
+<div class="wide"><label for="termsPreset">Terms preset</label><select id="termsPreset">
+<option value="standard" selected>Standard - valid until expiry, deposit to book</option>
+<option value="deposit">50% deposit, balance on completion</option>
+<option value="net14">Balance due 14 days after invoice</option>
+<option value="estimate">Estimate only - final price confirmed before work</option>
+<option value="custom">Custom - write my own below</option>
+</select></div>
+<div class="wide"><label for="terms">Terms</label><textarea id="terms" rows="4" maxlength="1500"></textarea></div>
+<div class="wide"><label for="notes">Notes for the client (optional)</label><textarea id="notes" rows="3" maxlength="1000">Includes two revision rounds. Extra revisions are billed at the rate above.</textarea></div>
+</div>
+<div class="err" id="err" role="alert"></div>
+<div class="result" id="out" aria-live="polite"></div>
+<div>
+<button class="btn" type="button" id="printBtn">Print / Save as PDF</button>
+<button class="btn ghost" type="button" id="copyBtn">Copy as text</button>
+<button class="btn ghost" type="button" id="txtBtn">Download .txt</button>
+<button class="btn ghost" type="button" id="htmlBtn">Download HTML</button>
+<button class="btn ghost" type="button" id="exampleBtn">Reset to example</button>
+<button class="btn ghost" type="button" id="clearBtn">Clear draft</button>
+</div>
+<p class="status" id="status" aria-live="polite"></p>
+<p class="note"><strong>Accepted?</strong> Convert this quote into an invoice with the same line items, discount and tax using our <a href="/p/invoice-generator.html">Invoice Generator</a>, and invoice the deposit first if that is what your terms say. Keep the quote number on the invoice or in your records so the two documents match up later.</p>
+<noscript><p class="warn">JavaScript is off, so the quote builder cannot run. You can still work a quote out by hand with the formula and worked example below: add up quantity times rate for every line, take the discount off, add tax on what is left, then split the total into deposit and balance. Add the valid-for days to the issue date to get the expiry date.</p></noscript>
+</div>
+<h2 class="sec">Live preview - exactly what prints</h2>
+<p>The sheet below updates as you type. Print / Save as PDF prints only this sheet - none of the form, buttons or explanation text - so the client sees a clean one-page quote with the status stamp, the expiry date and the deposit due to accept.</p>
+<div id="quotePreview"></div>
+<h2 class="sec">How it works</h2>
+<p>Fill in who the quote is from and who it is for, then list the work as separate line items rather than one lump sum. Itemizing does two jobs at once: the client can see what they are paying for, which makes a yes more likely, and you have a written scope to point to if extra work is requested later. Give each line a quantity and a rate - hours, days, pages, rooms, units, whatever you actually sell - and the amount for the line is quantity times rate. Add or remove lines freely; an empty description with a zero rate is ignored in the totals.</p>
+<p>The discount comes off the subtotal first, whether you enter it as a percentage or a fixed amount, and tax is then charged on the discounted figure. That order matters: taxing the full subtotal and discounting afterwards would charge the client tax on money they never paid. The deposit is a percentage of the final total, and the balance is simply the total minus the deposit, so the two always add back to the total exactly, to the cent. Every step is rounded to cents as it is calculated, the same way it would appear on an invoice, so the printed numbers never disagree with each other by a stray cent.</p>
+<p>The valid-until date is the issue date plus the number of valid days, and the countdown tells you how many days are left to accept from today. Thirty days is a common default, but shorten it if your material or subcontractor prices move quickly, and lengthen it for slow committee decisions. A quote with no expiry date quietly becomes a promise to hold an old price forever, which is one of the most common ways small businesses lose money on work they priced months earlier. When the date passes, the tool says so plainly instead of pretending the quote is still live - reissue it with a fresh number and current prices rather than extending the old one by email.</p>
+<div class="formula">Line amount   = qty x rate
+Subtotal      = sum of line amounts
+Discount      = % of subtotal, or fixed amount (capped at subtotal)
+Tax           = tax % x (subtotal - discount)
+Total         = subtotal - discount + tax
+Deposit due   = deposit % x total
+Balance       = total - deposit
+Valid until   = issue date + valid days</div>
+<h2 class="sec">Worked example (the pre-filled defaults)</h2>
+<p>The form opens with a small design job so you can check the math before trusting it with your own prices. Line one is website design, quantity 1 at 800, which is 800. Line two is revision rounds, quantity 2 at 75, which is 150. The subtotal is therefore 950. A 5% discount takes off 47.50, leaving 902.50. Tax at the example rate of 8.25% on 902.50 is 74.46 when rounded to cents, so the total is 976.96. A 50% deposit due to accept is 488.48, and the balance on completion is the other 488.48. The quote is issued on December 15, 2026 and valid for 30 days, so it expires on January 14, 2027 - and on the issue date itself the countdown reads 30 days left to accept.</p>
+<p>Change any number and watch the preview: switch the discount to a fixed amount, set tax to 0, or drop the deposit to 25%, and the totals, the stamp sheet and the copied text all follow. If a discount ever exceeds the subtotal, the tool caps it and warns you instead of producing a negative quote, and negative quantities, rates or percentages are flagged rather than silently calculated.</p>
+<h2 class="sec">Quote vs estimate vs invoice - which one to send</h2>
+<p>Send a <strong>quote</strong> when you know the scope well enough to stand behind a fixed price: a defined design package, a set number of hours, a product plus installation. Send an <strong>estimate</strong> when the scope can only be known once work starts - repairs behind a wall, a codebase you have not seen - and say in the terms that the final price will be confirmed before or as the work proceeds; the estimate preset in this tool writes exactly that. Send an <strong>invoice</strong> when payment is actually due: the deposit on acceptance, a progress payment, or the balance on completion. Using the right document protects both sides, because a client who accepted a fixed quote should not receive a surprise higher bill, and a business that only gave an estimate should not be held to a guess.</p>
+<p>For general background, the U.S. Small Business Administration (sba.gov) publishes plain-language guidance for small businesses on pricing, contracts and getting paid, and many state attorney general and consumer protection offices publish rules for written estimates in trades such as home improvement, where a signed written estimate may be required before work begins. Those sources are named here for orientation only; the rules that apply to you depend on your trade, your state or country and what you and the client actually agreed. This page is general information, not legal or tax advice, and it does not create a contract for you - your signed terms with the client do that.</p>
+<h2 class="sec">Common mistakes this tool helps you avoid</h2>
+<p><strong>No expiry date.</strong> Prices, materials and your own availability change. A valid-until date and a visible countdown turn an open-ended promise into a decision with a deadline, which also nudges slow clients to reply.</p>
+<p><strong>One lump sum with no scope.</strong> A single unexplained number invites haggling and scope creep. Itemized lines with quantities make the price defensible and make extra work easy to price as an added line instead of an argument.</p>
+<p><strong>Tax and discount in the wrong order, or hidden.</strong> Show both as their own lines, discount first and tax on the discounted amount, so the client can follow the arithmetic and your invoice later matches the quote to the cent.</p>
+<p><strong>No deposit, or a deposit buried in small print.</strong> The deposit due to accept is printed as its own total here, next to the balance, so the client knows exactly what books the job and what remains. For new clients especially, a deposit filters out time-wasters and covers your upfront costs.</p>
+<p><strong>Sending a draft that looks final, or a quote that looks like a bill.</strong> The status stamp starts on Draft and only changes when you change it, and the sheet is headed QUOTE with an expiry date - not an amount due today. Once accepted, switch the stamp, then raise the deposit invoice separately.</p>
+<p><strong>Losing the thread between quote and invoice.</strong> Keep the quote number, reuse the same line items in the <a href="/p/invoice-generator.html">Invoice Generator</a>, and if payment later runs late, the <a href="/p/late-fee-calculator.html">Late Fee Calculator</a> works out the fee and drafts the reminder letters from the terms you agreed.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is this quote generator really free and unlimited?</strong><br>Yes. Create as many quotes for as many clients as you like, with discount, tax, deposit and expiry included. There is no sign-up, no email required and no watermark on the printed sheet.</p>
+<p><strong>How do I save the quote as a PDF?</strong><br>Press Print / Save as PDF. A print window opens showing only the quote sheet - choose Save as PDF as the destination and save the file. You can also copy the quote as plain text for an email, or download it as a .txt or HTML file.</p>
+<p><strong>Is my business and client data uploaded anywhere?</strong><br>No. Everything runs in your browser. Your draft is saved only in this browser on this device (localStorage on this site) so you can return to it, and Clear draft removes it. Nothing is sent to a server.</p>
+<p><strong>How are discount, tax and deposit calculated?</strong><br>Discount comes off the subtotal first, tax is charged on the discounted amount, and the deposit is a percentage of the total. Example: subtotal 950, 5% discount leaves 902.50, 8.25% tax adds 74.46, total 976.96, and a 50% deposit is 488.48 with a 488.48 balance.</p>
+<p><strong>What does the valid-until date mean?</strong><br>It is the issue date plus the valid days you set - December 15, 2026 plus 30 days is January 14, 2027. After that date the price is no longer offered and the quote should be reissued. The countdown shows the days left to accept from today.</p>
+<p><strong>Can I quote in GBP, EUR, PKR or other currencies?</strong><br>Yes - pick from USD, GBP, EUR, PKR, INR, AED and more. The currency is a label and number format only; the tool does not convert exchange rates, so enter rates already in the chosen currency.</p>
+<p><strong>Does accepting the quote take payment or create a contract?</strong><br>No. This tool creates the document only - no online payments, e-signatures, reminders or bookkeeping. Put your payment details in the terms, collect the deposit your usual way, then invoice with the Invoice Generator.</p>
+</div>
+<h2 class="sec">Limits of this tool</h2>
+<p>This generator formats and calculates; it does not check whether your price is profitable, whether tax applies to your service, or whether your terms are enforceable where you work. Before sending a quote that matters, sanity-check the margin with the <a href="/p/break-even-calculator.html">Break-Even Calculator</a>, and if you will be paid by card, see what the fees take with the <a href="/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> so the deposit you receive is the deposit you quoted. Rates, tax percentages and deposit shares pre-filled here are editable examples only, not recommendations. Keep a copy of every quote you send - the downloaded file or PDF - with its number and expiry date, so what was offered, and until when, is never a matter of memory.</p>
+<p>Related tools: <a href="/p/invoice-generator.html">Invoice Generator</a> to bill the deposit and balance once the quote is accepted, <a href="/p/late-fee-calculator.html">Late Fee Calculator</a> if an invoice from an accepted quote is paid late, <a href="/p/break-even-calculator.html">Break-Even Calculator</a> to check the quoted price covers your costs, and <a href="/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> to price in card fees.</p>
+<p class="note">Last updated: December 15, 2026. Sources named for general guidance: U.S. Small Business Administration (sba.gov) small-business guidance on pricing and getting paid; state attorney general and consumer protection offices for written-estimate rules in regulated trades, which vary by state. General information only, not legal or tax advice. Enter the tax rate, deposit and terms that apply to your own work.</p>
+<script>
+function r2(n){return Math.round(n*100)/100;}
+function calcQuote(items,discountType,discountVal,taxPct,depositPct){
+  var subtotal=0,i,amt;
+  for(i=0;i<items.length;i++){amt=r2((+items[i].qty||0)*(+items[i].rate||0));subtotal=r2(subtotal+amt);}
+  var discount=discountType==="fixed"?r2(+discountVal||0):r2(subtotal*(+discountVal||0)/100);
+  var capped=false;
+  if(discount>subtotal){discount=subtotal;capped=true;}
+  if(discount<0){discount=0;}
+  var taxable=r2(subtotal-discount);
+  var tax=r2(taxable*(+taxPct||0)/100);
+  var total=r2(taxable+tax);
+  var deposit=r2(total*(+depositPct||0)/100);
+  var balance=r2(total-deposit);
+  return {subtotal:subtotal,discount:discount,capped:capped,taxable:taxable,tax:tax,total:total,deposit:deposit,balance:balance};
+}
+function addDaysStr(iso,n){
+  var p=iso.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]+n);
+  var m=("0"+(d.getMonth()+1)).slice(-2),day=("0"+d.getDate()).slice(-2);
+  return d.getFullYear()+"-"+m+"-"+day;
+}
+function daysBetween(fromIso,toIso){
+  var a=fromIso.split("-"),b=toIso.split("-");
+  var da=Date.UTC(+a[0],+a[1]-1,+a[2]),db=Date.UTC(+b[0],+b[1]-1,+b[2]);
+  return Math.round((db-da)/86400000);
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={calcQuote:calcQuote,addDaysStr:addDaysStr,daysBetween:daysBetween};}
+(function(){
+  if(typeof document==="undefined"){return;}
+  var DRAFT_KEY="ftp-quote-generator-draft-v1";
+  var FIELD_IDS=["bizName","bizEmail","bizAddress","clientName","clientEmail","clientAddress","quoteNumber","currency","issueDate","validDays","statusSel","discountType","discountVal","taxPct","depositPct","termsPreset","terms","notes"];
+  var PRESETS={
+    standard:"This quote is valid until the expiry date shown above. A deposit is due to accept and book the work; the balance is due on completion. Prices cover only the items listed - extra work will be quoted separately before it starts.",
+    deposit:"A 50% deposit is due to accept this quote and book the work. The remaining balance is due on completion, before final files or handover. This quote is valid until the expiry date shown above.",
+    net14:"A deposit is due to accept this quote. The balance will be invoiced on completion and is due within 14 days of the invoice date. This quote is valid until the expiry date shown above.",
+    estimate:"This is an estimate based on the scope described above, not a fixed price. The final price will be confirmed with you before work begins, and any change will be agreed in writing first. This estimate is valid until the expiry date shown above.",
+    custom:""
+  };
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function fmt(n,cur){
+    try{return new Intl.NumberFormat("en-US",{style:"currency",currency:cur}).format(n);}
+    catch(e){return cur+" "+n.toFixed(2);}
+  }
+  function fmtDate(iso){
+    if(!iso){return "-";}
+    var p=iso.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);
+    return d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  }
+  function todayIso(){
+    var d=new Date();var m=("0"+(d.getMonth()+1)).slice(-2),day=("0"+d.getDate()).slice(-2);
+    return d.getFullYear()+"-"+m+"-"+day;
+  }
+  function addItemRow(desc,qty,rate){
+    var row=document.createElement("div");row.className="item-row";
+    row.innerHTML='<input class="it-desc" type="text" maxlength="200" placeholder="Description" aria-label="Item description">'
+      +'<input class="it-qty" type="number" min="0" step="any" aria-label="Quantity">'
+      +'<input class="it-rate" type="number" min="0" step="any" aria-label="Rate">'
+      +'<span class="it-amount num">-</span>'
+      +'<button type="button" class="btn small ghost it-remove">Remove</button>';
+    row.querySelector(".it-desc").value=desc||"";
+    row.querySelector(".it-qty").value=(qty===undefined?1:qty);
+    row.querySelector(".it-rate").value=(rate===undefined?0:rate);
+    row.querySelector(".it-remove").addEventListener("click",function(){
+      if(document.querySelectorAll(".item-row").length>1){row.parentNode.removeChild(row);}
+      else{row.querySelector(".it-desc").value="";row.querySelector(".it-qty").value=1;row.querySelector(".it-rate").value=0;}
+      render();
+    });
+    var inputs=row.querySelectorAll("input");
+    for(var i=0;i<inputs.length;i++){inputs[i].addEventListener("input",render);}
+    $("items").appendChild(row);
+  }
+  function readItems(){
+    var rows=document.querySelectorAll(".item-row"),items=[],i;
+    for(i=0;i<rows.length;i++){
+      items.push({desc:rows[i].querySelector(".it-desc").value,qty:parseFloat(rows[i].querySelector(".it-qty").value)||0,rate:parseFloat(rows[i].querySelector(".it-rate").value)||0,row:rows[i]});
+    }
+    return items;
+  }
+  function current(){
+    var items=readItems();
+    var calc=calcQuote(items,$("discountType").value,parseFloat($("discountVal").value)||0,parseFloat($("taxPct").value)||0,parseFloat($("depositPct").value)||0);
+    var issue=$("issueDate").value||todayIso();
+    var valid=Math.max(0,Math.floor(parseFloat($("validDays").value)||0));
+    var expiry=addDaysStr(issue,valid);
+    var left=daysBetween(todayIso(),expiry);
+    return {items:items,calc:calc,issue:issue,valid:valid,expiry:expiry,left:left,cur:$("currency").value};
+  }
+  function validate(c){
+    var problems=[],i;
+    for(i=0;i<c.items.length;i++){
+      if(c.items[i].qty<0||c.items[i].rate<0){problems.push("Line "+(i+1)+" has a negative quantity or rate.");}
+    }
+    if((parseFloat($("discountVal").value)||0)<0){problems.push("Discount cannot be negative.");}
+    if((parseFloat($("taxPct").value)||0)<0||(parseFloat($("taxPct").value)||0)>100){problems.push("Tax percent should be between 0 and 100.");}
+    if((parseFloat($("depositPct").value)||0)<0||(parseFloat($("depositPct").value)||0)>100){problems.push("Deposit percent should be between 0 and 100.");}
+    if(c.calc.capped){problems.push("The fixed discount was larger than the subtotal, so it was capped at the subtotal.");}
+    return problems;
+  }
+  function saveDraft(){
+    try{
+      var state={items:readItems().map(function(it){return {desc:it.desc,qty:it.qty,rate:it.rate};})};
+      FIELD_IDS.forEach(function(id){state[id]=$(id).value;});
+      localStorage.setItem(DRAFT_KEY,JSON.stringify(state));
+    }catch(e){}
+  }
+  function quoteText(c){
+    var lines=[],i,it;
+    lines.push("QUOTE "+$("quoteNumber").value+" ("+$("statusSel").value+")");
+    lines.push("From: "+$("bizName").value+($("bizEmail").value?" <"+$("bizEmail").value+">":""));
+    if($("bizAddress").value){lines.push($("bizAddress").value);}
+    lines.push("Prepared for: "+$("clientName").value+($("clientEmail").value?" <"+$("clientEmail").value+">":""));
+    if($("clientAddress").value){lines.push($("clientAddress").value);}
+    lines.push("Issued: "+fmtDate(c.issue)+" | Valid until: "+fmtDate(c.expiry));
+    lines.push("");
+    for(i=0;i<c.items.length;i++){it=c.items[i];
+      if(it.desc||it.rate){lines.push("- "+(it.desc||"Item")+" x "+it.qty+" @ "+fmt(it.rate,c.cur)+" = "+fmt(r2(it.qty*it.rate),c.cur));}
+    }
+    lines.push("");
+    lines.push("Subtotal: "+fmt(c.calc.subtotal,c.cur));
+    if(c.calc.discount>0){lines.push("Discount: -"+fmt(c.calc.discount,c.cur));}
+    if(c.calc.tax>0){lines.push("Tax ("+($("taxPct").value||0)+"%): "+fmt(c.calc.tax,c.cur));}
+    lines.push("Total: "+fmt(c.calc.total,c.cur));
+    lines.push("Deposit due to accept ("+($("depositPct").value||0)+"%): "+fmt(c.calc.deposit,c.cur));
+    lines.push("Balance on completion: "+fmt(c.calc.balance,c.cur));
+    if($("notes").value){lines.push("");lines.push("Notes: "+$("notes").value);}
+    if($("terms").value){lines.push("");lines.push("Terms: "+$("terms").value);}
+    return lines.join("\n");
+  }
+  function render(){
+    var c=current(),i,it;
+    for(i=0;i<c.items.length;i++){it=c.items[i];
+      it.row.querySelector(".it-amount").textContent=fmt(r2(it.qty*it.rate),c.cur);
+    }
+    var problems=validate(c);
+    var err=$("err");
+    if(problems.length){err.style.display="block";err.textContent=problems.join(" ");}
+    else{err.style.display="none";err.textContent="";}
+    var countdown=c.left>1?c.left+" days left to accept":(c.left===1?"1 day left to accept":(c.left===0?"Expires today - last day to accept":"Expired "+Math.abs(c.left)+(Math.abs(c.left)===1?" day":" days")+" ago - reissue with current prices"));
+    $("expiryBox").innerHTML="<strong>"+esc(fmtDate(c.expiry))+"</strong><br>"+esc(countdown);
+    $("out").innerHTML="Total <span class=\"big\">"+esc(fmt(c.calc.total,c.cur))+"</span><br>"
+      +"Subtotal "+esc(fmt(c.calc.subtotal,c.cur))
+      +(c.calc.discount>0?" - discount "+esc(fmt(c.calc.discount,c.cur)):"")
+      +(c.calc.tax>0?" + tax "+esc(fmt(c.calc.tax,c.cur)):"")
+      +"<br>Deposit due to accept: <strong>"+esc(fmt(c.calc.deposit,c.cur))+"</strong> | Balance: <strong>"+esc(fmt(c.calc.balance,c.cur))+"</strong>"
+      +"<br>Valid until "+esc(fmtDate(c.expiry))+" - "+esc(countdown)+".";
+    var rows="";
+    for(i=0;i<c.items.length;i++){it=c.items[i];
+      if(it.desc||it.rate){
+        rows+="<tr><td>"+esc(it.desc||"Item")+"</td><td class=\"num\">"+esc(it.qty)+"</td><td class=\"num\">"+esc(fmt(it.rate,c.cur))+"</td><td class=\"num\">"+esc(fmt(r2(it.qty*it.rate),c.cur))+"</td></tr>";
+      }
+    }
+    if(!rows){rows="<tr><td colspan=\"4\">No items yet - add a line item above.</td></tr>";}
+    var totals="<tr><td>Subtotal</td><td class=\"num\">"+esc(fmt(c.calc.subtotal,c.cur))+"</td></tr>";
+    if(c.calc.discount>0){totals+="<tr><td>Discount</td><td class=\"num\">-"+esc(fmt(c.calc.discount,c.cur))+"</td></tr>";}
+    if(c.calc.tax>0){totals+="<tr><td>Tax ("+esc($("taxPct").value||0)+"%)</td><td class=\"num\">"+esc(fmt(c.calc.tax,c.cur))+"</td></tr>";}
+    totals+="<tr class=\"grand\"><td>Total</td><td class=\"num\">"+esc(fmt(c.calc.total,c.cur))+"</td></tr>";
+    totals+="<tr class=\"due\"><td>Deposit due to accept ("+esc($("depositPct").value||0)+"%)</td><td class=\"num\">"+esc(fmt(c.calc.deposit,c.cur))+"</td></tr>";
+    totals+="<tr><td>Balance on completion</td><td class=\"num\">"+esc(fmt(c.calc.balance,c.cur))+"</td></tr>";
+    $("quotePreview").innerHTML="<div class=\"q-sheet\">"
+      +"<div class=\"q-stamp\">"+esc($("statusSel").value)+"</div>"
+      +"<div class=\"q-top\"><div><div class=\"q-bizname\">"+esc($("bizName").value||"Your Business")+"</div>"
+      +"<div class=\"q-small\">"+esc($("bizEmail").value)+($("bizAddress").value?"\n"+esc($("bizAddress").value):"")+"</div></div>"
+      +"<div class=\"q-meta\"><div class=\"q-title\">QUOTE</div><div class=\"q-small\">Quote #: "+esc($("quoteNumber").value)
+      +"\nIssued: "+esc(fmtDate(c.issue))+"\nValid until: "+esc(fmtDate(c.expiry))+"</div></div></div>"
+      +"<div class=\"q-billto\"><div class=\"q-label\">Prepared for</div><div class=\"q-client\">"+esc($("clientName").value||"Client")+"</div>"
+      +"<div class=\"q-small\">"+esc($("clientEmail").value)+($("clientAddress").value?"\n"+esc($("clientAddress").value):"")+"</div></div>"
+      +"<div class=\"tblwrap\"><table class=\"q-table\"><thead><tr><th>Description</th><th class=\"num\">Qty</th><th class=\"num\">Rate</th><th class=\"num\">Amount</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
+      +"<table class=\"q-totals\">"+totals+"</table>"
+      +($("notes").value?"<div class=\"q-foot\"><div class=\"q-label\">Notes</div>"+esc($("notes").value)+"</div>":"")
+      +($("terms").value?"<div class=\"q-foot\"><div class=\"q-label\">Terms</div>"+esc($("terms").value)+"</div>":"")
+      +"</div>";
+    saveDraft();
+  }
+  function download(name,content,type){
+    var blob=new Blob([content],{type:type});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  }
+  function fileBase(){return ($("quoteNumber").value||"quote").replace(/[^A-Za-z0-9_-]+/g,"-");}
+  $("addItem").addEventListener("click",function(){addItemRow("",1,0);render();});
+  $("newNumber").addEventListener("click",function(){
+    var base="Q-"+todayIso().replace(/-/g,"")+"-";
+    var cur=$("quoteNumber").value,n=1;
+    if(cur.indexOf(base)===0){n=(parseInt(cur.slice(base.length),10)||0)+1;}
+    $("quoteNumber").value=base+("0"+n).slice(-2);
+    render();
+    $("status").textContent="New quote number: "+$("quoteNumber").value;
+  });
+  $("termsPreset").addEventListener("change",function(){
+    var v=$("termsPreset").value;
+    if(v!=="custom"){$("terms").value=PRESETS[v];}
+    render();
+  });
+  $("terms").addEventListener("input",function(){
+    if($("termsPreset").value!=="custom"&&$("terms").value!==PRESETS[$("termsPreset").value]){$("termsPreset").value="custom";}
+  });
+  $("printBtn").addEventListener("click",function(){window.print();});
+  $("copyBtn").addEventListener("click",function(){
+    var text=quoteText(current());
+    function done(){$("status").textContent="Quote copied as text - paste it into an email or message.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done();}catch(e){$("status").textContent="Copy was blocked by the browser - use Download .txt instead.";}
+      document.body.removeChild(ta);
+    }
+  });
+  $("txtBtn").addEventListener("click",function(){
+    download(fileBase()+".txt",quoteText(current()),"text/plain;charset=utf-8");
+    $("status").textContent="Downloaded "+fileBase()+".txt";
+  });
+  $("htmlBtn").addEventListener("click",function(){
+    var style="body{font-family:Arial,sans-serif;color:#1c2b1c;max-width:820px;margin:24px auto;padding:0 16px}.q-sheet{border:1px solid #dce5dc;border-radius:10px;padding:28px;position:relative}.q-top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #14532d;padding-bottom:16px;flex-wrap:wrap}.q-bizname{font-size:22px;font-weight:800;color:#14532d}.q-meta{text-align:right}.q-title{font-size:30px;font-weight:800;color:#14532d;letter-spacing:2px}.q-small{font-size:13px;color:#4b5b4b;white-space:pre-line}.q-billto{margin:22px 0}.q-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#14532d}.q-client{font-size:17px;font-weight:700}.q-table{width:100%;border-collapse:collapse;font-size:15px}.q-table th{background:#14532d;color:#fff;text-align:left;padding:9px 10px}.q-table td{padding:9px 10px;border-bottom:1px solid #e6eee6}.num{text-align:right}.q-totals{margin:16px 0 0 auto;width:320px;max-width:100%;border-collapse:collapse}.q-totals td{padding:6px 10px}.q-totals .grand td{font-weight:800;border-top:2px solid #14532d}.q-totals .due td{color:#14532d;font-weight:800}.q-foot{margin-top:24px;white-space:pre-line}.q-stamp{position:absolute;top:96px;right:22px;transform:rotate(-12deg);border:3px solid #b45309;color:#b45309;font-weight:800;font-size:22px;letter-spacing:3px;padding:4px 14px;border-radius:8px;opacity:.75}";
+    var doc="<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Quote "+esc($("quoteNumber").value)+"</title><style>"+style+"</style></head><body>"+$("quotePreview").innerHTML+"</body></html>";
+    download(fileBase()+".html",doc,"text/html;charset=utf-8");
+    $("status").textContent="Downloaded "+fileBase()+".html - open it in any browser to view or print the quote.";
+  });
+  function loadExample(){
+    $("bizName").value="Bright Studio";$("bizEmail").value="hello@brightstudio.example";$("bizAddress").value="12 Market Street, Austin, TX";
+    $("clientName").value="Alex Morgan";$("clientEmail").value="alex@example.com";$("clientAddress").value="48 Oak Avenue, Austin, TX";
+    $("quoteNumber").value="Q-20261215-01";$("currency").value="USD";
+    $("issueDate").value="2026-12-15";$("validDays").value=30;$("statusSel").value="DRAFT";
+    $("discountType").value="pct";$("discountVal").value=5;$("taxPct").value=8.25;$("depositPct").value=50;
+    $("termsPreset").value="standard";$("terms").value=PRESETS.standard;
+    $("notes").value="Includes two revision rounds. Extra revisions are billed at the rate above.";
+    $("items").innerHTML="";
+    addItemRow("Website design",1,800);
+    addItemRow("Revision rounds",2,75);
+    render();
+  }
+  $("exampleBtn").addEventListener("click",function(){loadExample();$("status").textContent="Example restored: subtotal 950, total 976.96, deposit 488.48, valid until January 14, 2027.";});
+  $("clearBtn").addEventListener("click",function(){
+    try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+    FIELD_IDS.forEach(function(id){var el=$(id);if(el.tagName==="SELECT"){el.selectedIndex=0;}else{el.value="";}});
+    $("currency").value="USD";$("statusSel").value="DRAFT";$("discountType").value="pct";
+    $("discountVal").value=0;$("taxPct").value=0;$("depositPct").value=50;
+    $("issueDate").value=todayIso();$("validDays").value=30;
+    $("quoteNumber").value="Q-"+todayIso().replace(/-/g,"")+"-01";
+    $("termsPreset").value="standard";$("terms").value=PRESETS.standard;
+    $("items").innerHTML="";addItemRow("",1,0);
+    render();
+    try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+    $("status").textContent="Cleared. Your saved draft was removed from this browser and a fresh blank quote is ready.";
+  });
+  FIELD_IDS.forEach(function(id){
+    $(id).addEventListener("input",render);
+    $(id).addEventListener("change",render);
+  });
+  var restored=false;
+  try{
+    var raw=localStorage.getItem(DRAFT_KEY);
+    if(raw){
+      var state=JSON.parse(raw);
+      FIELD_IDS.forEach(function(id){if(state[id]!==undefined){$(id).value=state[id];}});
+      var items=(state.items&&state.items.length)?state.items:[{desc:"",qty:1,rate:0}];
+      items.forEach(function(it){addItemRow(it.desc,it.qty,it.rate);});
+      restored=true;
+    }
+  }catch(e){restored=false;}
+  if(!restored){loadExample();}else{render();}
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is this quote generator really free and unlimited?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Create as many quotes for as many clients as you like, with discount, tax, deposit and expiry included. There is no sign-up, no email required and no watermark on the printed sheet."}},
+    {"@type": "Question", "name": "How do I save the quote as a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Press Print / Save as PDF. A print window opens showing only the quote sheet - choose Save as PDF as the destination and save the file. You can also copy the quote as plain text for an email, or download it as a .txt or HTML file."}},
+    {"@type": "Question", "name": "Is my business and client data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser. Your draft is saved only in this browser on this device (localStorage on this site) so you can return to it, and Clear draft removes it. Nothing is sent to a server."}},
+    {"@type": "Question", "name": "How are discount, tax and deposit calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Discount comes off the subtotal first, tax is charged on the discounted amount, and the deposit is a percentage of the total. Example: subtotal 950, 5% discount leaves 902.50, 8.25% tax adds 74.46, total 976.96, and a 50% deposit is 488.48 with a 488.48 balance."}},
+    {"@type": "Question", "name": "What does the valid-until date mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is the issue date plus the valid days you set - December 15, 2026 plus 30 days is January 14, 2027. After that date the price is no longer offered and the quote should be reissued. The countdown shows the days left to accept from today."}},
+    {"@type": "Question", "name": "Can I quote in GBP, EUR, PKR or other currencies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes - pick from USD, GBP, EUR, PKR, INR, AED and more. The currency is a label and number format only; the tool does not convert exchange rates, so enter rates already in the chosen currency."}},
+    {"@type": "Question", "name": "Does accepting the quote take payment or create a contract?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool creates the document only - no online payments, e-signatures, reminders or bookkeeping. Put your payment details in the terms, collect the deposit your usual way, then invoice with the Invoice Generator."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Quote Generator",
+  "url": "https://www.freetoolspedia.com/p/quote-generator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free quote generator with line items, discount, tax, deposit due to accept and valid-until expiry date. Print, PDF, copy or download. No sign-up, data stays in your browser."
+}
+</script>

@@ -1,0 +1,136 @@
+<!-- Suggested title: Federal Income Tax Calculator 2026 - Brackets | FreeToolsPedia -->
+<!-- Search description: Free federal income tax calculator 2026: IRS brackets, standard deduction, credits, marginal and effective rate, bracket breakdown and take-home pay. -->
+<!-- Slug: federal-income-tax-calculator | data-cat: tax -->
+<!-- Verified defaults test: Single, income $85,000, standard deduction $16,100, itemized $0, credits $0 = taxable income $68,900, tax before credits $9,870.00, final tax $9,870.00, marginal rate 22%, effective rate 11.61%, take-home $75,130.00. Node-tested by extracting the PURE logic. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>How much federal income tax will you owe for 2026?</strong> Pick your filing status, enter your income, choose the standard deduction or your itemized deductions, and add any tax credits. This free calculator applies the official 2026 IRS tax brackets to show your taxable income, tax in each bracket, marginal rate, effective rate, and take-home pay after federal income tax. It is built for income earned in 2026, on the return you file in early 2027.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Federal Income Tax Calculator 2026</h2><div class="controls">
+<div><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+<div><label for="income">Annual income before deduction ($)</label><input id="income" type="number" min="0" step="0.01" value="85000"></div>
+<div><label for="dedtype">Deduction type</label><select id="dedtype"><option value="standard" selected>Standard deduction</option><option value="itemized">Itemized deductions</option></select></div>
+<div><label for="itemized">Itemized deductions total ($)</label><input id="itemized" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="credits">Tax credits ($)</label><input id="credits" type="number" min="0" step="0.01" value="0"></div>
+</div><div id="out"></div><p class="note">Enter income after above-the-line adjustments if you know them (for example traditional IRA or student loan interest adjustments), because this simple calculator starts from the income you type. The 2026 standard deduction is $16,100 for single, $32,200 for married filing jointly, and $24,150 for head of household. Credits are treated as nonrefundable here, so they can reduce your tax to $0 but not below it.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example and bracket tables below show the method by hand.</div></noscript>
+<script>
+//PURE START
+var STD_DED={single:16100,mfj:32200,hoh:24150};
+var BRACKETS={
+  single:[[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],
+  mfj:[[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]],
+  hoh:[[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]]
+};
+function federalTax(status,income,dedType,itemized,credits){
+  var deduction=dedType==="itemized"?itemized:STD_DED[status];
+  var taxable=Math.max(0,income-deduction);
+  var brackets=BRACKETS[status];
+  var rows=[],prev=0,taxBefore=0,marginal=0;
+  for(var i=0;i<brackets.length;i++){
+    var top=brackets[i][0],rate=brackets[i][1];
+    var inBracket=Math.max(0,Math.min(taxable,top)-prev);
+    var tax=inBracket*rate;
+    if(inBracket>0){marginal=rate;}
+    rows.push({rate:rate,from:prev,to:top,inBracket:inBracket,tax:tax});
+    taxBefore+=tax;
+    prev=top;
+    if(taxable<=top){break;}
+  }
+  var creditsUsed=Math.min(credits,taxBefore);
+  var finalTax=Math.max(0,taxBefore-credits);
+  var effective=income>0?finalTax/income*100:0;
+  var effectiveTaxable=taxable>0?finalTax/taxable*100:0;
+  return{deduction:deduction,taxable:taxable,rows:rows,taxBefore:taxBefore,
+    creditsUsed:creditsUsed,finalTax:finalTax,marginal:marginal*100,
+    effective:effective,effectiveTaxable:effectiveTaxable,
+    takeHome:income-finalTax,monthlyTakeHome:(income-finalTax)/12};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function calc(){
+  var status=document.getElementById("status").value;
+  var income=+document.getElementById("income").value;
+  var dedType=document.getElementById("dedtype").value;
+  var itemized=+document.getElementById("itemized").value;
+  var credits=+document.getElementById("credits").value;
+  var out=document.getElementById("out");
+  if(!isFinite(income)||income<0||income>10000000||!isFinite(itemized)||itemized<0||itemized>10000000||!isFinite(credits)||credits<0||credits>10000000){
+    out.innerHTML="<div class='warn'>Enter income, itemized deductions and credits of $0 or more (up to $10,000,000 each). Use 0 if an amount does not apply to you.</div>";return;
+  }
+  var r=federalTax(status,income,dedType,itemized,credits);
+  var statusName=status==="mfj"?"Married filing jointly":(status==="hoh"?"Head of household":"Single");
+  var dedName=dedType==="itemized"?"Itemized deductions":"Standard deduction ("+statusName+")";
+  var hint="";
+  if(dedType==="standard"&&itemized>r.deduction){
+    hint="<br><strong>Tip:</strong> your itemized total of "+fmt(itemized)+" is higher than the standard deduction. Switch the deduction type to itemized to use it.";
+  }
+  if(dedType==="itemized"&&itemized<STD_DED[status]){
+    hint="<br><strong>Tip:</strong> the standard deduction for your filing status is "+fmt0(STD_DED[status])+", which is higher than your itemized total. Most people in that case take the standard deduction.";
+  }
+  var tbl="<div class='tblwrap'><table class='sched'><tr><th>Bracket rate</th><th>Taxable income range</th><th>Income in bracket</th><th>Tax</th></tr>";
+  r.rows.forEach(function(row){
+    var range=row.to===Infinity?("Over "+fmt0(row.from)):(fmt0(row.from)+" to "+fmt0(row.to));
+    tbl+="<tr><td>"+(row.rate*100)+"%</td><td>"+range+"</td><td>"+fmt(row.inBracket)+"</td><td>"+fmt(row.tax)+"</td></tr>";
+  });
+  tbl+="</table></div>";
+  out.innerHTML="<div class='result'><div class='big'>Estimated federal tax: "+fmt(r.finalTax)+"</div>"+
+  "Take-home after federal income tax: <strong>"+fmt(r.takeHome)+"</strong> per year, about <strong>"+fmt(r.monthlyTakeHome)+"</strong> per month. This does not subtract state tax, Social Security or Medicare."+
+  "<table>"+
+  "<tr><td>Filing status</td><td>"+statusName+"</td></tr>"+
+  "<tr><td>Annual income entered</td><td>"+fmt(income)+"</td></tr>"+
+  "<tr><td>"+dedName+"</td><td>- "+fmt(r.deduction)+"</td></tr>"+
+  "<tr><td>Taxable income</td><td>"+fmt(r.taxable)+"</td></tr>"+
+  "<tr><td>Tax before credits</td><td>"+fmt(r.taxBefore)+"</td></tr>"+
+  "<tr><td>Credits applied</td><td>- "+fmt(r.creditsUsed)+"</td></tr>"+
+  "<tr><td>Final federal income tax</td><td>"+fmt(r.finalTax)+"</td></tr>"+
+  "<tr><td>Marginal tax rate (top bracket reached)</td><td>"+r.marginal+"%</td></tr>"+
+  "<tr><td>Effective tax rate (tax / income)</td><td>"+r.effective.toFixed(2)+"%</td></tr>"+
+  "<tr><td>Effective rate on taxable income</td><td>"+r.effectiveTaxable.toFixed(2)+"%</td></tr>"+
+  "<tr><td>Take-home after federal tax</td><td>"+fmt(r.takeHome)+"</td></tr>"+
+  "</table>"+hint+
+  "<br><strong>Tax by bracket</strong>"+tbl+
+  "<span class='note'>Each rate applies only to the income inside its bracket, not to your whole income. Credits here cannot take tax below $0.</span></div>";
+}
+["status","income","dedtype","itemized","credits"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">How federal income tax works in 2026</h2>
+<p>The United States federal income tax is progressive, which means your income is taxed in slices. The first slice of taxable income is taxed at 10%, the next slice at 12%, and so on through seven rates: 10%, 12%, 22%, 24%, 32%, 35% and 37%. Moving into a higher bracket never means all of your income is suddenly taxed at the higher rate. Only the dollars inside that higher slice pay the higher rate, so earning a little more money cannot, by itself, leave you with less after-tax income from the bracket system alone.</p>
+<p>Before the brackets apply, you subtract a deduction. Most taxpayers take the standard deduction, a fixed amount that depends on filing status. For tax year 2026 the IRS set it at $16,100 for single filers, $32,200 for married couples filing jointly, and $24,150 for heads of household. If your itemized deductions - things such as mortgage interest, state and local taxes within their limit, and charitable donations - add up to more than your standard deduction, itemizing usually lowers your taxable income further. This calculator lets you switch between the two and warns you when the other choice looks larger, so you can compare both in seconds.</p>
+<p>After the bracket math gives your tax before credits, tax credits reduce that tax dollar for dollar. A $500 credit is therefore worth more than a $500 deduction, because a deduction only saves you your marginal rate on $500 while a credit removes the full $500 from the bill. This tool treats credits as nonrefundable, meaning they can bring your federal income tax down to zero but do not create a refund by themselves. Some real credits are partly refundable, so your actual return can differ if you claim those.</p>
+<h2 class="sec">How to use this calculator</h2>
+<p>First choose your filing status: single, married filing jointly, or head of household. Your status decides both your standard deduction and where each bracket starts and ends, which is why a married couple filing jointly generally reaches the 22% bracket at a much higher taxable income than a single filer. Next enter your annual income. If you already know your adjusted gross income, enter that figure, because adjustments such as deductible traditional IRA contributions happen before the standard or itemized deduction. If you only know your salary, entering salary gives a useful first estimate.</p>
+<p>Then pick standard or itemized. If you itemize, type your total itemized deductions; if you are not sure, leave the standard deduction selected and compare by entering a guessed itemized total - the result box will tell you if that guess beats the standard amount. Finally enter any credits you expect, such as education or child-related credits you qualify for, as one combined dollar amount. The result updates as you type, showing taxable income, tax before and after credits, your marginal rate, your effective rate, yearly and monthly take-home after federal tax, and a bracket-by-bracket table so you can see exactly where every dollar of tax comes from.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Deduction = standard deduction for your filing status, or your itemized total
+Taxable income = max(0, income - deduction)
+Tax in each bracket = income inside that bracket x bracket rate
+Tax before credits = sum of tax in all brackets reached
+Final federal tax = max(0, tax before credits - credits)
+Marginal rate = highest bracket rate your taxable income reaches
+Effective rate = final federal tax / income x 100
+Take-home = income - final federal tax</div>
+<p>The bracket thresholds and standard deduction amounts come from the Internal Revenue Service, Revenue Procedure 2025-32, announced in IRS news release IR-2025-103 on October 9, 2025, for tax year 2026. The seven rates stay at 10% through 37%, while the income ranges and standard deduction are inflation-adjusted. These figures apply to income earned from January 1 to December 31, 2026, reported on the return filed in early 2027. Always confirm current figures on IRS.gov before filing or making payment decisions.</p>
+<h2 class="sec">2026 tax brackets and standard deduction</h2>
+<p>For single filers, taxable income is taxed at 10% up to $12,400, 12% from $12,400 to $50,400, 22% from $50,400 to $105,700, 24% from $105,700 to $201,775, 32% from $201,775 to $256,225, 35% from $256,225 to $640,600, and 37% above $640,600. The single standard deduction is $16,100, so a single person needs income above that amount before any federal income tax applies in this simple model.</p>
+<p>For married couples filing jointly, the brackets are roughly double the single widths at the lower rates: 10% up to $24,800 of taxable income, 12% to $100,800, 22% to $211,400, 24% to $403,550, 32% to $512,450, 35% to $768,700, and 37% above $768,700. Their standard deduction is $32,200. For head of household, the rates apply at 10% up to $17,700, 12% to $67,450, 22% to $105,700, 24% to $201,750, 32% to $256,200, 35% to $640,600, and 37% above $640,600, with a $24,150 standard deduction. Head of household sits between single and joint at the lower brackets, reflecting the cost of supporting a household on one income.</p>
+<h2 class="sec">Worked example</h2>
+<p>Take the calculator defaults: a single filer with $85,000 of income who takes the standard deduction and has no credits. Subtract the $16,100 standard deduction and taxable income is $68,900. Now apply the single brackets slice by slice. The first $12,400 is taxed at 10%, which is $1,240. The next slice, from $12,400 to $50,400, is $38,000 taxed at 12%, which is $4,560. The remaining taxable income, $68,900 minus $50,400, is $18,500 taxed at 22%, which is $4,070. Add the three slices: $1,240 plus $4,560 plus $4,070 equals <strong>$9,870</strong> of federal income tax.</p>
+<p>That filer's marginal rate is 22%, because the last dollar of taxable income falls in the 22% bracket. But the effective rate is much lower: $9,870 divided by $85,000 of income is about <strong>11.61%</strong>. Take-home pay after federal income tax is $85,000 minus $9,870, which is <strong>$75,130</strong> per year, or about $6,260.83 per month, before state tax and payroll taxes. This gap between the 22% marginal rate and the 11.61% effective rate is exactly why saying "I am in the 22% bracket" does not mean 22% of your whole paycheck goes to federal income tax. Try the same $85,000 as married filing jointly in the calculator and you will see a lower tax, because the $32,200 standard deduction and wider brackets leave less income exposed to the higher rates.</p>
+<h2 class="sec">Marginal rate versus effective rate</h2>
+<p>Your marginal rate is the rate on your next dollar of taxable income, and it is the right number for decisions such as whether a deductible retirement contribution is worth it this year: a $1,000 deductible contribution saves about $220 for someone in the 22% bracket, but only about $120 for someone in the 12% bracket. Your effective rate is your total tax divided by your total income, and it is the right number for budgeting, because it describes the share of your whole income that actually went to federal income tax. Both numbers appear in the result box so you do not have to guess which one a headline or a paycheck stub is quoting.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Thinking a raise can make you poorer</strong> because it pushes you into a higher bracket - only the income above the threshold pays the higher rate. <strong>Applying brackets to salary</strong> instead of taxable income after the deduction, which overstates tax. <strong>Confusing deductions and credits</strong> - credits cut tax dollar for dollar, deductions cut taxable income. <strong>Forgetting payroll and state taxes</strong> when comparing this result with a paycheck, because Social Security, Medicare and state income tax are separate. <strong>Using last year's brackets</strong> for this year's income, since thresholds and the standard deduction are adjusted for inflation. <strong>Assuming itemizing always wins</strong> - for most households the 2026 standard deduction is larger than their itemized total.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This calculator is an educational estimate, not tax advice, and it simplifies a tax code with many special rules. It treats all income as ordinary income taxed at the bracket rates, so it does not apply the lower preferential rates that can apply to long-term capital gains and qualified dividends. It does not model the alternative minimum tax, the net investment income tax, additional Medicare tax, self-employment tax, state or local taxes, refundable credits, phase-outs of deductions and credits at high incomes, extra standard deduction amounts for age 65 or older or blindness, or special 2026 deductions that may apply to some taxpayers. It also uses the bracket formula directly; on an actual return with taxable income under $100,000 the IRS Tax Table, which works in $50 income ranges, can produce a slightly different amount. For a personal filing decision, use IRS.gov resources or a qualified tax professional.</p>
+<p>Sources: Internal Revenue Service, Revenue Procedure 2025-32 and IRS news release IR-2025-103 (October 9, 2025), tax year 2026 inflation adjustments - standard deduction $16,100 single, $32,200 married filing jointly, $24,150 head of household, and the 10% to 37% bracket thresholds used above (irs.gov). Confirm current figures on IRS.gov before filing.</p>
+<p>Related tools: <a href="/p/tax-refund-estimator.html">Tax Refund Estimator</a>, <a href="/p/1099-quarterly-tax-calculator.html">1099 Quarterly Tax Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/paycheck-calculator.html">Paycheck Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq"><p><strong>What is the standard deduction for 2026?</strong><br>For tax year 2026 it is $16,100 for single filers, $32,200 for married couples filing jointly, and $24,150 for heads of household, per IRS Revenue Procedure 2025-32.</p><p><strong>How much tax does a single person earning $85,000 pay in 2026?</strong><br>With the standard deduction and no credits, taxable income is $68,900 and federal income tax is $9,870. That is a 22% marginal rate but an effective rate of about 11.61% of income, leaving $75,130 after federal tax.</p><p><strong>What is the difference between marginal and effective tax rate?</strong><br>The marginal rate is the rate on your last dollar of taxable income, such as 22%. The effective rate is total tax divided by total income, which is lower because the first slices of income are taxed at 10% and 12% and the standard deduction is taxed at 0%.</p><p><strong>Should I itemize or take the standard deduction?</strong><br>Take whichever is larger. Enter your itemized total in this calculator and it will warn you if the other choice is bigger for your filing status. Most households find the 2026 standard deduction is larger.</p><p><strong>Does this calculator include state tax or Social Security?</strong><br>No. It estimates federal income tax only. State income tax, Social Security and Medicare payroll taxes, and self-employment tax are separate and would reduce take-home pay further.</p><p><strong>Is this tax advice?</strong><br>No. It is an educational estimate using the 2026 IRS brackets and standard deduction. It does not cover capital gains rates, refundable credits, phase-outs or other special rules. Confirm figures on IRS.gov or ask a qualified tax professional.</p></div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not tax advice. Confirm brackets and deductions on IRS.gov.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Federal Income Tax Calculator 2026", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the standard deduction for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "For tax year 2026 it is $16,100 for single filers, $32,200 for married couples filing jointly, and $24,150 for heads of household, per IRS Revenue Procedure 2025-32."}}, {"@type": "Question", "name": "How much tax does a single person earning $85,000 pay in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "With the standard deduction and no credits, taxable income is $68,900 and federal income tax is $9,870. That is a 22% marginal rate but an effective rate of about 11.61% of income, leaving $75,130 after federal tax."}}, {"@type": "Question", "name": "What is the difference between marginal and effective tax rate?", "acceptedAnswer": {"@type": "Answer", "text": "The marginal rate is the rate on your last dollar of taxable income, such as 22%. The effective rate is total tax divided by total income, which is lower because the first slices of income are taxed at 10% and 12% and the standard deduction is taxed at 0%."}}, {"@type": "Question", "name": "Should I itemize or take the standard deduction?", "acceptedAnswer": {"@type": "Answer", "text": "Take whichever is larger. Enter your itemized total in this calculator and it will warn you if the other choice is bigger for your filing status. Most households find the 2026 standard deduction is larger."}}, {"@type": "Question", "name": "Does this calculator include state tax or Social Security?", "acceptedAnswer": {"@type": "Answer", "text": "No. It estimates federal income tax only. State income tax, Social Security and Medicare payroll taxes, and self-employment tax are separate and would reduce take-home pay further."}}, {"@type": "Question", "name": "Is this tax advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate using the 2026 IRS brackets and standard deduction. It does not cover capital gains rates, refundable credits, phase-outs or other special rules. Confirm figures on IRS.gov or ask a qualified tax professional."}}]}</script>

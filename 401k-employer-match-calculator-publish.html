@@ -1,0 +1,154 @@
+<!-- Suggested title: 401(k) Employer Match Calculator - Vesting | FreeToolsPedia -->
+<!-- Search description: 401(k) employer match calculator: your contribution, employer match, money left on the table, vesting, IRS 2026-2027 limits and match growth. -->
+<!-- Slug: 401k-employer-match-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): salary $80,000, you 6% = $4,800/yr, employer 50% of first 6% = $2,400/yr, total $7,200/yr, effective raise 3.00%, per biweekly paycheck you $184.62 / employer $92.31, match growth at assumed 7%: 10yr $33,159.48, 20yr $98,389.18, 30yr $226,705.89. Use exact input values in this file. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input[type=range]{padding:0;accent-color:#14532d}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Your employer match is part of your pay - but only if you contribute enough to claim it.</strong> This 401(k) employer match calculator shows what you put in each year, what your employer adds, the combined total, and - the number most people never see - how much match you are leaving on the table if your contribution percentage is below the full-match threshold. It also applies your vesting percentage, checks your contribution against the IRS limits for 2026 and 2027, and estimates what the employer match alone could grow to over 10, 20 and 30 years.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your salary numbers are not uploaded.</div>
+<div class="card"><h2>401(k) Employer Match Calculator</h2>
+<h3>Your pay and contribution</h3>
+<div class="controls">
+<div><label for="salary">Annual salary ($)</label><input id="salary" type="number" min="0" step="500" value="80000"></div>
+<div><label for="yourPct">Your 401(k) contribution (% of salary)</label><input id="yourPct" type="number" min="0" step="0.5" value="6"></div>
+<div><label for="periods">Pay periods per year</label><select id="periods"><option value="52">Weekly - 52</option><option value="26" selected>Every two weeks - 26</option><option value="24">Twice a month - 24</option><option value="12">Monthly - 12</option></select></div>
+<div><label for="year">IRS limit year</label><select id="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+<div><label for="age">Your age group (for the IRS limit check)</label><select id="age"><option value="under50" selected>Under 50</option><option value="50plus">Age 50 or older</option><option value="60to63">Age 60, 61, 62 or 63</option></select></div>
+<div><label for="ret">Assumed yearly investment return (%)</label><input id="ret" type="number" step="0.5" value="7"></div>
+</div>
+<h3>Your employer match formula</h3>
+<div class="controls">
+<div><label for="preset">Match formula</label><select id="preset"><option value="100-3">100% of the first 3% of pay</option><option value="50-6" selected>50% of the first 6% of pay</option><option value="100-6">100% of the first 6% of pay</option><option value="custom">Custom formula (use the two boxes below)</option></select></div>
+<div><label for="vesting">Vesting: <span id="vestingOut">100</span>% of the employer match is yours</label><input id="vesting" type="range" min="0" max="100" step="5" value="100"></div>
+<div><label for="customMatch">Custom: employer matches this % of your contribution</label><input id="customMatch" type="number" min="0" step="5" value="50"></div>
+<div><label for="customUpTo">Custom: on the first this % of pay</label><input id="customUpTo" type="number" min="0" step="0.5" value="6"></div>
+</div>
+<div id="out"></div>
+<p class="note">Read your exact formula in your plan summary: employers phrase it as, for example, "50% of the first 6% of eligible pay". Vesting is the share of the employer money you would keep if you left today - your own contributions are always 100% yours. Many plans vest the match gradually over several years of service (graded vesting) or all at once after a set period (cliff vesting); the slider lets you test where you stand. The growth estimate assumes the same match is added every year and earns the return you enter - an assumption for illustration, not a guarantee.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: on an $80,000 salary contributing 6% with a 50%-of-first-6% match, you add $4,800 a year, your employer adds $2,400, and $7,200 a year goes into the account.</div></noscript>
+<script>
+//PURE START
+function matchCalc(o){
+  var limits={2026:{deferral:24500,catch50:8000,catch6063:11250,compCap:360000,additions:72000},
+              2027:{deferral:25500,catch50:8500,catch6063:11750,compCap:375000,additions:75000}};
+  var L=limits[o.year];
+  var eligiblePay=Math.min(o.salary,L.compCap);
+  var your=o.salary*o.yourPct/100;
+  var matchedPct=Math.min(o.yourPct,o.upToPct);
+  var employer=o.matchPct/100*matchedPct/100*eligiblePay;
+  var fullMatch=o.matchPct/100*o.upToPct/100*eligiblePay;
+  var leftOnTable=Math.max(0,fullMatch-employer);
+  var neededYour=o.upToPct/100*eligiblePay;
+  var extraYear=Math.max(0,neededYour-your);
+  var vested=employer*o.vesting/100;
+  var catchUp=(o.age==="50plus"?L.catch50:(o.age==="60to63"?L.catch6063:0));
+  var yourLimit=L.deferral+catchUp;
+  function grow(years){
+    var r=o.ret/100;
+    if(r===0)return employer*years;
+    return employer*((Math.pow(1+r,years)-1)/r);
+  }
+  return{limits:L,eligiblePay:eligiblePay,your:your,employer:employer,
+    total:your+employer,fullMatch:fullMatch,leftOnTable:leftOnTable,
+    neededYour:neededYour,extraYear:extraYear,extraPerPaycheck:extraYear/o.periods,
+    vested:vested,unvested:employer-vested,vestedTotal:your+vested,
+    effectiveRaise:employer/o.salary*100,vestedRaise:vested/o.salary*100,
+    yourPerPaycheck:your/o.periods,employerPerPaycheck:employer/o.periods,
+    yourLimit:yourLimit,overLimit:Math.max(0,your-yourLimit),
+    overAdditions:Math.max(0,(your-catchUp)+employer-L.additions),
+    capped:o.salary>L.compCap,
+    growth10:grow(10),growth20:grow(20),growth30:grow(30)};
+}
+function validMatch(o){
+  return o.salary>0&&o.salary<=10000000&&o.yourPct>=0&&o.yourPct<=100&&
+    (o.year===2026||o.year===2027)&&(o.periods===52||o.periods===26||o.periods===24||o.periods===12)&&
+    o.matchPct>=0&&o.matchPct<=200&&o.upToPct>=0&&o.upToPct<=100&&
+    o.vesting>=0&&o.vesting<=100&&o.ret>=-20&&o.ret<=30&&
+    (o.age==="under50"||o.age==="50plus"||o.age==="60to63");
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function calc(){
+  function v(id){return +document.getElementById(id).value;}
+  var preset=document.getElementById("preset").value;
+  var matchPct,upToPct;
+  if(preset==="custom"){matchPct=v("customMatch");upToPct=v("customUpTo");}
+  else{var parts=preset.split("-");matchPct=+parts[0];upToPct=+parts[1];}
+  var o={salary:v("salary"),yourPct:v("yourPct"),periods:v("periods"),year:v("year"),
+    age:document.getElementById("age").value,ret:v("ret"),
+    matchPct:matchPct,upToPct:upToPct,vesting:v("vesting")};
+  document.getElementById("vestingOut").textContent=o.vesting;
+  var out=document.getElementById("out");
+  if(!validMatch(o)){
+    out.innerHTML="<div class='warn'>Check the inputs: salary above $0, your contribution between 0% and 100% of salary, a custom match between 0% and 200% on the first 0% to 100% of pay, and an assumed return between -20% and 30%.</div>";return;
+  }
+  var r=matchCalc(o);
+  var leftHtml;
+  if(r.leftOnTable>0.005){
+    leftHtml="<p><strong>Match left on the table: "+fmt(r.leftOnTable)+" a year.</strong> Contribute <strong>"+upToPct+"% of pay</strong> ("+fmt(r.neededYour)+" a year) to get the full match of "+fmt(r.fullMatch)+". That is "+fmt(r.extraYear)+" more a year from you, about <strong>"+fmt(r.extraPerPaycheck)+" extra per paycheck</strong>, to unlock the remaining "+fmt(r.leftOnTable)+" of employer money.</p>";
+  }else{
+    leftHtml="<p><strong>You are getting the full match</strong> of "+fmt(r.fullMatch)+" a year - nothing is left on the table at your current "+o.yourPct+"% contribution.</p>";
+  }
+  var vestHtml=o.vesting<100?"<p>At "+o.vesting+"% vesting, "+fmt(r.vested)+" of this year's match is yours to keep and "+fmt(r.unvested)+" would be forfeited if you left now. Your own "+fmt(r.your)+" is always fully yours, so your vested total for the year is "+fmt(r.vestedTotal)+".</p>":"<p>At 100% vesting the whole match is yours to keep, even if you change jobs.</p>";
+  var warnHtml="";
+  if(r.overLimit>0.005){
+    warnHtml+="<div class='warn'><strong>Over the IRS limit:</strong> your "+fmt(r.your)+" contribution is "+fmt(r.overLimit)+" above the "+o.year+" employee limit of "+fmt0(r.yourLimit)+" for your age group. Most plans stop contributions at the limit, but check your election - excess deferrals have to be corrected.</div>";
+  }
+  if(r.overAdditions>0.005){
+    warnHtml+="<div class='warn'><strong>Over the total additions limit:</strong> your contribution (before any catch-up) plus the employer match exceeds the "+o.year+" IRS annual additions limit of "+fmt0(r.limits.additions)+" by about "+fmt(r.overAdditions)+".</div>";
+  }
+  if(r.capped){
+    warnHtml+="<div class='warn'>Your salary is above the "+o.year+" IRS compensation cap of "+fmt0(r.limits.compCap)+", so the match is calculated on "+fmt0(r.eligiblePay)+" of pay, not your full salary.</div>";
+  }
+  out.innerHTML=warnHtml+"<div class='result'><div class='big'>Employer match: "+fmt(r.employer)+" a year - an effective "+r.effectiveRaise.toFixed(2)+"% raise</div>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Each year</th><th>Amount</th><th>Per paycheck ("+o.periods+"/yr)</th></tr>"+
+  "<tr><td>You contribute ("+o.yourPct+"% of salary)</td><td>"+fmt(r.your)+"</td><td>"+fmt(r.yourPerPaycheck)+"</td></tr>"+
+  "<tr><td>Employer match ("+matchPct+"% of the first "+upToPct+"% of pay)</td><td>"+fmt(r.employer)+"</td><td>"+fmt(r.employerPerPaycheck)+"</td></tr>"+
+  "<tr><td><strong>Total into your 401(k)</strong></td><td class='best'>"+fmt(r.total)+"</td><td class='best'>"+fmt(r.total/o.periods)+"</td></tr>"+
+  "<tr><td>Full match available</td><td>"+fmt(r.fullMatch)+"</td><td>"+fmt(r.fullMatch/o.periods)+"</td></tr>"+
+  "<tr><td>Match left on the table</td><td>"+fmt(r.leftOnTable)+"</td><td>"+fmt(r.leftOnTable/o.periods)+"</td></tr>"+
+  "</table></div>"+leftHtml+vestHtml+
+  "<p><strong>What the match alone could grow to</strong> if the same "+fmt(r.employer)+" is added every year and earns an assumed "+o.ret+"% a year (an assumption, not a guarantee - investments can lose value): <strong>"+fmt(r.growth10)+" after 10 years</strong> ("+fmt0(r.employer*10)+" contributed), <strong>"+fmt(r.growth20)+" after 20 years</strong> ("+fmt0(r.employer*20)+" contributed) and <strong>"+fmt(r.growth30)+" after 30 years</strong> ("+fmt0(r.employer*30)+" contributed). This counts only the employer money, before any vesting forfeiture, fees or taxes, and assumes your salary and formula stay the same.</p></div>";
+}
+["salary","yourPct","periods","year","age","ret","preset","vesting","customMatch","customUpTo"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">Why the match matters more than the percentage suggests</h2>
+<p>An employer match is an immediate return on the part of your contribution it applies to. With a 50%-of-first-6% formula, every dollar you contribute up to 6% of pay instantly becomes $1.50 in your account before any investment growth; with a 100% formula it becomes $2. No savings account or market return reliably does that, which is why contributing at least enough to claim the full match is usually the first retirement step people are advised to check. The catch is that the match is conditional: contribute less than the threshold percentage and the unmatched part is simply not paid. It does not roll over to next year, and your employer does not owe it to you later. On an $80,000 salary with a 50%-of-first-6% match, contributing 3% instead of 6% leaves $1,200 of employer money unclaimed every single year - over a career, plus growth, that is a large sum given up for a contribution difference of about $92 per biweekly paycheck.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter your annual salary and the percentage you currently contribute. Choose the match formula from your plan summary, or pick Custom and enter the two numbers exactly as your plan states them: the match percentage and the first percentage of pay it applies to. Set the vesting slider to the share of employer money you would keep if you left today, choose your pay frequency, and pick the limit year and age group so the IRS check uses the right ceiling. Then read three numbers: the employer match per year, the match left on the table, and the extra amount per paycheck that would unlock the full match.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Eligible pay = salary, capped at the IRS compensation
+  limit ($360,000 in 2026; $375,000 in 2027)
+Your contribution = salary x your %
+Employer match = match % x smaller of (your %, first-%)
+  x eligible pay
+Full match = match % x first-% x eligible pay
+Left on the table = full match - employer match
+Effective raise % = employer match / salary x 100
+Vested match = employer match x vesting %
+Match growth = yearly match x [((1 + r)^years - 1) / r]
+  with r = your assumed return</div>
+<p>For example, "50% of the first 6%" on $80,000 means the employer matches half of the first $4,800 you contribute, adding up to $2,400. Contributing more than 6% still grows your own savings, but earns no additional match under that formula. The growth line treats each year's match as added at year-end and compounds it at the return you enter; change the return to see how sensitive the result is.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The calculator opens with an $80,000 salary, a 6% contribution, a 50%-of-first-6% match, biweekly pay and 100% vesting. You contribute 6% of $80,000, which is <strong>$4,800 a year</strong>, about $184.62 per paycheck. Your employer matches 50% of that first 6%, adding <strong>$2,400 a year</strong>, about $92.31 per paycheck. Together <strong>$7,200 a year</strong> goes into the account, and the match alone is worth an effective 3.00% raise on top of salary. Because 6% reaches the full-match threshold, nothing is left on the table. If that $2,400 match is added every year and earns an assumed 7% annually, the employer money alone would grow to about $33,159.48 after 10 years, $98,389.18 after 20 years and $226,705.89 after 30 years, from $24,000, $48,000 and $72,000 of match contributions respectively. Now drop your contribution to 3%: you add $2,400, the employer adds only $1,200, and $1,200 a year is left on the table. Contributing the extra $2,400 a year - about $92.31 per biweekly paycheck - is what unlocks it.</p>
+<h2 class="sec">IRS limits for 2026 and 2027</h2>
+<p>The calculator checks your contribution against these Internal Revenue Service (IRS) limits. For 2026, per IRS Notice 2025-67: employees can defer up to $24,500; those age 50 or older can add an $8,000 catch-up contribution ($32,500 total); and under the SECURE 2.0 Act, those who turn 60, 61, 62 or 63 during the year can instead add an $11,250 catch-up ($35,750 total), if the plan allows it. The most compensation a plan may count when figuring the match is $360,000, and total annual additions - your deferrals plus employer contributions, not counting catch-ups - are capped at $72,000. For 2027, announced by the IRS on November 12, 2026 in news release IR-2026-136 and Notice 2026-66, the deferral limit rises to $25,500, the age-50 catch-up to $8,500 ($34,000 total), the age 60-63 catch-up to $11,750 ($37,250 total), the compensation cap to $375,000 and the annual additions limit to $75,000. Your own plan may set lower limits than the IRS maximums, and not every plan offers catch-up contributions, so the plan document is the final word.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Contributing below the threshold.</strong> The most expensive mistake: a 3% default contribution under a 50%-of-first-6% formula claims only half the available match. <strong>Reading the formula backwards:</strong> "50% of the first 6%" is worth 3% of pay at most, not 6% - the calculator shows the dollar result so there is no guessing. <strong>Ignoring vesting when changing jobs:</strong> leaving before you are fully vested can forfeit part or all of the employer money, while your own contributions and their earnings are always yours. <strong>Maxing out early in the year:</strong> if your plan matches per paycheck without a year-end true-up, hitting the IRS limit in October can mean no match on later paychecks; spreading contributions across the year protects the match. <strong>Forgetting a second job's plan:</strong> the employee deferral limit applies across all your 401(k) plans combined, not per employer. <strong>Assuming the match is guaranteed forever:</strong> employers can usually change or suspend matching formulas, so recheck the formula when your plan sends updates.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is an educational estimate, not financial, tax or investment advice. It assumes a steady salary, the same contribution percentage and match formula all year, and a match calculated on eligible pay as described above. Real plans differ: some match per paycheck, some annually with a true-up, some define eligible pay excluding bonuses or overtime, and some add profit-sharing or nonelective contributions this tool does not model. Taxes, investment fees and market losses are not included, and the growth figures use your assumed return purely to illustrate compounding - they are not a prediction or guarantee. Limit figures are from the Internal Revenue Service (IRS): Notice 2025-67 for 2026 and news release IR-2026-136 with Notice 2026-66 (November 12, 2026) for 2027.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a>, <a href="https://www.freetoolspedia.com/p/student-loan-payoff-calculator.html">Student Loan Payoff Calculator</a>, <a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much should I contribute to get the full employer match?</strong><br>Contribute at least the threshold percentage in your formula - the "first X% of pay" figure. Under a 50%-of-first-6% match on an $80,000 salary, that means contributing 6%, or $4,800 a year, to receive the full $2,400 match. The calculator shows the exact extra amount per paycheck if you are below the threshold.</p>
+<p><strong>What does "50% of the first 6%" actually mean?</strong><br>Your employer adds 50 cents for every dollar you contribute, but only on contributions up to 6% of your pay. The most you can receive is 3% of pay: on an $80,000 salary, a $2,400 yearly match. Contributing more than 6% is still good saving, but it earns no extra match under that formula.</p>
+<p><strong>What happens to the match if I leave my job?</strong><br>Your own contributions and their earnings are always 100% yours. The employer match is yours only to the extent you are vested: under cliff vesting you might keep none of it before a set date and all of it after, while graded vesting gives you a growing share each year. Move the vesting slider to see the dollar split.</p>
+<p><strong>What are the 401(k) contribution limits for 2026 and 2027?</strong><br>Per the IRS, employees can defer up to $24,500 in 2026 and $25,500 in 2027. Age 50 or older adds an $8,000 catch-up in 2026 ($8,500 in 2027), and turning 60 to 63 in the year allows a higher SECURE 2.0 catch-up of $11,250 in 2026 ($11,750 in 2027), if the plan permits catch-ups.</p>
+<p><strong>Is the employer match really like a raise?</strong><br>In dollar terms, yes: a $2,400 match on an $80,000 salary is worth 3.00% of pay, paid into your retirement account instead of your paycheck. Unlike a raise it is conditional on contributing enough and, in many plans, on staying long enough to vest, which is why the calculator shows both the effective raise and the vested share.</p>
+<p><strong>Does contributing more than the match threshold still help?</strong><br>Yes - extra contributions still grow tax-advantaged for retirement, they just do not earn additional match. Many people first contribute enough for the full match, then decide between extra 401(k) contributions, an IRA, or paying down expensive debt based on their own situation.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial, tax or investment advice. Sources named above: Internal Revenue Service (IRS) Notice 2025-67, and IRS news release IR-2026-136 with Notice 2026-66.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "401(k) Employer Match Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I contribute to get the full employer match?", "acceptedAnswer": {"@type": "Answer", "text": "Contribute at least the threshold percentage in your formula - the first X% of pay figure. Under a 50%-of-first-6% match on an $80,000 salary, that means contributing 6%, or $4,800 a year, to receive the full $2,400 match. The calculator shows the exact extra amount per paycheck if you are below the threshold."}}, {"@type": "Question", "name": "What does 50% of the first 6% actually mean?", "acceptedAnswer": {"@type": "Answer", "text": "Your employer adds 50 cents for every dollar you contribute, but only on contributions up to 6% of your pay. The most you can receive is 3% of pay: on an $80,000 salary, a $2,400 yearly match. Contributing more than 6% is still good saving, but it earns no extra match under that formula."}}, {"@type": "Question", "name": "What happens to the match if I leave my job?", "acceptedAnswer": {"@type": "Answer", "text": "Your own contributions and their earnings are always 100% yours. The employer match is yours only to the extent you are vested: under cliff vesting you might keep none of it before a set date and all of it after, while graded vesting gives you a growing share each year. Move the vesting slider to see the dollar split."}}, {"@type": "Question", "name": "What are the 401(k) contribution limits for 2026 and 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Per the IRS, employees can defer up to $24,500 in 2026 and $25,500 in 2027. Age 50 or older adds an $8,000 catch-up in 2026 ($8,500 in 2027), and turning 60 to 63 in the year allows a higher SECURE 2.0 catch-up of $11,250 in 2026 ($11,750 in 2027), if the plan permits catch-ups."}}, {"@type": "Question", "name": "Is the employer match really like a raise?", "acceptedAnswer": {"@type": "Answer", "text": "In dollar terms, yes: a $2,400 match on an $80,000 salary is worth 3.00% of pay, paid into your retirement account instead of your paycheck. Unlike a raise it is conditional on contributing enough and, in many plans, on staying long enough to vest, which is why the calculator shows both the effective raise and the vested share."}}, {"@type": "Question", "name": "Does contributing more than the match threshold still help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes - extra contributions still grow tax-advantaged for retirement, they just do not earn additional match. Many people first contribute enough for the full match, then decide between extra 401(k) contributions, an IRA, or paying down expensive debt based on their own situation."}}]}</script>
