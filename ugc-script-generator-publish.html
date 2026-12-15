@@ -1,0 +1,470 @@
+<!-- Suggested title: UGC Script Generator - 15, 30 and 60 Second Video Scripts -->
+<!-- Search description: Free UGC script generator: timed 15, 30 or 60 second beats with shot directions, on-screen text, word count and a teleprompter. No sign-up. -->
+<!-- Slug: ugc-script-generator | data-cat: everyday -->
+<!-- Verified defaults test: see build summary; worked example numbers below are quoted from the actual default output and checked in Node (defaults, 15s, 60s, carousel, duration math words/wpm x 60). -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}
+.controls textarea{min-height:64px;line-height:1.5}.full{grid-column:1/-1}
+.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+button.usbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.usbtn:hover{background:#1d6b3c}button.usbtn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.beat{border:1px solid #dce5dc;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}.beat .bname{font-size:12px;font-weight:700;color:#14532d;text-transform:uppercase;letter-spacing:.04em}.beat .line{font-size:18px;font-weight:600;line-height:1.5;margin:6px 0}.beat .meta{font-size:14px;color:#4b5b4b;line-height:1.6}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+table.ust{border-collapse:collapse;width:100%;margin:10px 0}table.ust th,table.ust td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left;vertical-align:top}table.ust th{background:#14532d;color:#fff}
+#us-prompter{display:none;background:#10261a;color:#fff;border-radius:14px;padding:18px;margin:18px 0}
+#us-prompter h2{color:#fff}
+#us-prompter-text{height:320px;overflow-y:auto;font-size:34px;line-height:1.55;font-weight:700;padding:40px 6px;scroll-behavior:auto}
+#us-prompter-text p{margin:0 0 28px}
+#us-print{display:none}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}#us-prompter-text{font-size:27px;height:280px}.beat .line{font-size:17px}}
+@media print{.us-noprint{display:none!important}#us-print{display:block;color:#000}#us-print h2{color:#000}}
+</style>
+<div class="us-noprint">
+<p class="sub"><strong>Turn a product brief into a shootable UGC script in about a minute.</strong> Pick 15, 30 or 60 seconds, choose a format - talking head, no-face text overlay, voiceover with B-roll, unboxing, before/after, or a 5 to 7 slide carousel - and get timed beats: hook, problem, demo, proof and call to action. Every beat comes with the exact line to say or show, a shot direction, and short on-screen text, plus a word count, a duration estimate at your speaking speed, a teleprompter view, and a printable shot list.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The script is built from original templates in your browser only - nothing you type is uploaded to a server. You bring the facts: only enter a benefit, result or proof point that is true for you, and edit every line so it sounds like you before you film.</div>
+
+<div class="card">
+<h2>UGC Script Generator</h2>
+<div class="controls">
+<div><label for="us-product">Product (what it is, in plain words)</label><input id="us-product" type="text" value="insulated travel mug" maxlength="80"></div>
+<div><label for="us-audience">Audience (who it is for)</label><input id="us-audience" type="text" value="busy commuters" maxlength="80"></div>
+<div class="full"><label for="us-problem">Problem (the everyday annoyance, in your words)</label><input id="us-problem" type="text" value="my coffee goes cold before the train ride ends" maxlength="140"></div>
+<div class="full"><label for="us-proof">Benefit / proof - only what is true for you</label><input id="us-proof" type="text" value="it kept my coffee hot through my whole morning commute" maxlength="160"></div>
+<div><label for="us-hook-style">Hook style (if you have no hook of your own)</label>
+<select id="us-hook-style">
+<option value="problem" selected>Problem - name the annoyance</option>
+<option value="curiosity">Curiosity - I did not expect this</option>
+<option value="mistake">Mistake - stop doing this</option>
+<option value="routine">Routine - one small swap</option>
+<option value="comparison">Comparison - old way, new way</option>
+<option value="direct">Direct - here is what I use</option>
+</select></div>
+<div><label for="us-hook-own">Your own hook (optional, overrides the style)</label><input id="us-hook-own" type="text" value="" maxlength="140" placeholder="Leave blank to use the style above"></div>
+<div><label for="us-duration">Target length</label>
+<select id="us-duration">
+<option value="15">15 seconds</option>
+<option value="30" selected>30 seconds</option>
+<option value="60">60 seconds</option>
+</select></div>
+<div><label for="us-format">Format</label>
+<select id="us-format">
+<option value="talking-head" selected>Talking head (face to camera)</option>
+<option value="text-overlay">Text overlay (no face, no speaking)</option>
+<option value="voiceover">Voiceover + B-roll</option>
+<option value="unboxing">Unboxing</option>
+<option value="before-after">Before / after (true results only)</option>
+<option value="carousel">Carousel (5-7 slides)</option>
+</select></div>
+<div><label for="us-cta">Call to action (what should viewers do?)</label><input id="us-cta" type="text" value="Tap the link below to see it for yourself" maxlength="120"></div>
+<div><label for="us-wpm">Your speaking speed (words per minute)</label><input id="us-wpm" type="number" min="80" max="220" step="5" value="150"></div>
+<div><label for="us-slides">Carousel slides (carousel format only)</label><input id="us-slides" type="number" min="5" max="7" step="1" value="6"></div>
+</div>
+<p class="note">Not sure of your speed? Read any paragraph aloud for 30 seconds, count the words, and double it. Many creators land between 130 and 160 words per minute; 150 is a sensible starting point. For a carousel, the estimate becomes a reading-time guide instead of a speaking time.</p>
+<p>
+<button class="usbtn" type="button" id="us-generate">Generate script</button>
+<button class="usbtn alt" type="button" id="us-copy">Copy script</button>
+<button class="usbtn alt" type="button" id="us-prompter-btn">Teleprompter view</button>
+<button class="usbtn alt" type="button" id="us-print-btn">Print shot list</button>
+</p>
+<div id="us-status" aria-live="polite"></div>
+<div id="us-output" aria-live="polite"></div>
+</div>
+
+<div id="us-prompter">
+<h2>Teleprompter</h2>
+<p>
+<button class="usbtn" type="button" id="us-play">Play scroll</button>
+<button class="usbtn alt" type="button" id="us-restart">Back to top</button>
+<button class="usbtn alt" type="button" id="us-font-down">Smaller text</button>
+<button class="usbtn alt" type="button" id="us-font-up">Bigger text</button>
+</p>
+<div id="us-prompter-text" tabindex="0"></div>
+<p class="note" style="color:#cfe3d2">Scroll speed follows the speaking speed you set above. Prop the phone just under the camera lens, look at the lens between lines, and pause the scroll whenever you need a breath. It is a guide, not a metronome - natural delivery beats perfect timing.</p>
+</div>
+
+<h2 class="sec">How the timing works</h2>
+<p>A script is only useful if it fits the slot the brand asked for, so this tool counts words and converts them with one simple formula:</p>
+<p><strong>Estimated seconds = words / words per minute x 60</strong></p>
+<p>At the default 150 words per minute, that means roughly <strong>38 words for 15 seconds, 75 words for 30 seconds, and 150 words for 60 seconds</strong>. Each beat also gets its own start and end time from the running word count, so you can see whether the hook really lands in the first three seconds or whether the demo is eating the proof. The result tells you how many words to trim or add to hit your target. Treat the estimate as a planning number, not a stopwatch: pauses, product handling, a laugh, or a slower read for emphasis all add real seconds, so film one rehearsal take and time it before the real one.</p>
+<p>The five beats each do one job. The <strong>hook</strong> (aim for 0-3 seconds) gives a scrolling viewer a reason to stop: a named problem, a mistake, or a small surprise. The <strong>problem</strong> beat makes the viewer feel understood in their own words, not the brand's. The <strong>demo</strong> shows the product being used in a normal routine, because showing beats describing. The <strong>proof</strong> beat is where trust is won or lost - it must be your real experience, in your words, with nothing added for effect. The <strong>call to action</strong> tells viewers exactly one next step. One product, one problem, one proof point and one action per video is the whole discipline; a script that tries to say three things usually lands none of them.</p>
+
+<h2 class="sec">Choosing a format</h2>
+<table class="ust">
+<tr><th>Format</th><th>Best for</th><th>Watch out for</th></tr>
+<tr><td>Talking head</td><td>Trust, reviews, anything where your face is the proof</td><td>Flat delivery; vary pace and hold the product up on the demo beat</td></tr>
+<tr><td>Text overlay (no face)</td><td>Camera-shy creators, hands-only demos, quiet filming</td><td>Text must be readable at arm's length and stay up long enough to read twice</td></tr>
+<tr><td>Voiceover + B-roll</td><td>Routines, travel, cooking, anything with good close-up footage</td><td>Record the voice in a quiet, soft room; match each line to the shot it describes</td></tr>
+<tr><td>Unboxing</td><td>First impressions, packaging, what is in the box</td><td>Only film a genuine first opening - re-boxing and pretending is deceptive</td></tr>
+<tr><td>Before / after</td><td>Cleaning, organizing, visible transformations</td><td>Same angle and lighting both sides, no filters or speed tricks that exaggerate</td></tr>
+<tr><td>Carousel (5-7 slides)</td><td>Saves and shares, step-by-step tips, no filming day</td><td>Slide 1 must work alone in the feed; one idea per slide</td></tr>
+</table>
+<p>Whichever format you pick, the words stay the same and only the shot directions change - except the carousel, which turns the beats into slides with a headline, a short body line and a visual note each. That makes it easy to deliver the same brief two ways: film the 30-second talking head for the brand, then post the carousel version on your own page.</p>
+
+<h2 class="sec">Worked example (the defaults above)</h2>
+<p>The page loads with an insulated travel mug for busy commuters, the problem "my coffee goes cold before the train ride ends", the proof "it kept my coffee hot through my whole morning commute", a problem-style hook, 30 seconds, talking head, and 150 words per minute. Pressing Generate gives these five beats:</p>
+<p><strong>Hook:</strong> "Wait, busy commuters, this problem sounds familiar?"<br>
+<strong>Problem:</strong> "For me, my coffee goes cold before the train ride ends. It happened almost every day."<br>
+<strong>Demo:</strong> "So I tried the insulated travel mug. Watch how I use it in my normal routine, step by step. No fancy setup, just this."<br>
+<strong>Proof:</strong> "Honestly, it kept my coffee hot through my whole morning commute. That is why I kept using it."<br>
+<strong>CTA:</strong> "Tap the link below to see it for yourself."</p>
+<p>That script is <strong>74 words</strong>, so the estimate is 74 / 150 x 60 = <strong>29.6 seconds</strong> - right on the 30-second target, with the hook ending at about 2.8 seconds. Switch the length to 15 seconds and the same inputs tighten to a 38-word script (about 15.2 seconds); switch to 60 and they expand to 143 words (about 57.2 seconds), leaving breathing room for pauses and product handling. If your rehearsal take runs long, the fix is almost never to speak faster - cut words from the demo beat first, because the hook and proof are what viewers remember.</p>
+
+<h2 class="sec">Disclosure: the part brands sometimes forget</h2>
+<p>If a brand paid you, sent the product free, or pays you commission on sales, that is a material connection and viewers are entitled to know before they are persuaded, not after. Under the U.S. Federal Trade Commission's Endorsement Guides, disclosures must be clear and conspicuous - hard to miss and easy to understand. In practice for a short video that means saying it out loud near the start, putting it in on-screen text long enough to read, and repeating it at the beginning of the caption, not buried under hashtags. Words like "Ad", "Paid partnership with [brand]" or "Gifted by [brand]" are clear; vague tags like "collab", "thanks to" or "partner" on their own are not. The generator adds a disclosure reminder to every script so it is on your shot list, but the exact wording is your responsibility - check the brand brief and the platform's paid-partnership toggle as well, and use both. This page is general information, not legal advice.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>A hook that introduces you instead of the problem.</strong> "Hey guys, welcome back" spends the only seconds that decide whether anyone stays. Lead with the problem, the mistake or the surprise; your name can wait, or never appear at all.</p>
+<p><strong>Proof you cannot stand behind.</strong> If you have not used the product long enough to know, say what you actually observed and no more. Invented results, borrowed before/after photos and re-boxed "first" unboxings can breach advertising rules and end a brand relationship faster than a weak video.</p>
+<p><strong>Reading the brief out loud.</strong> Brand copy is written for a product page. Translate every claim into something a person would say to a friend, and if a line feels stiff in the teleprompter, rewrite it in your own words - the template is a scaffold, not a script you must obey.</p>
+<p><strong>Three calls to action.</strong> Follow, comment, click, share and save in one breath means viewers do none of them. Pick the one action the brief actually needs and say it once, clearly, at the end.</p>
+<p><strong>Filming before timing.</strong> A 60-second brief delivered as a 95-second video gets sent back. Generate, rehearse once with a timer, trim words, then film - five minutes of rehearsal saves a reshoot.</p>
+
+<div class="warn"><strong>Honest limits.</strong> This generator assembles original sentence templates around the facts you type; it does not research the product, check claims, or know what your audience responds to, and no script can guarantee views, sales or brand approval. Timing is a word-count estimate at the speed you set - your real take will differ. Health, money and safety claims need extra care and, where required, substantiation and the exact wording a regulator or brand provides. Disclosure guidance above follows the U.S. Federal Trade Commission, <em>Endorsement Guides</em> (16 CFR Part 255) and its guidance for social media endorsements. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How many words is a 30-second UGC script?</strong><br>At a typical 150 words per minute, about 75 words. Slower, more deliberate delivery at 130 words per minute needs closer to 65 words, and a fast 170 needs about 85. Set your real speed in the tool and it does the conversion for 15, 30 and 60 seconds.</p>
+<p><strong>Can I use my own hook?</strong><br>Yes. Type it in the own-hook box and it replaces the style template in the hook beat, while the problem, demo, proof and CTA beats are still built around your inputs. The output also lists the other hook styles for the same brief, so you can film two openings and let the brand choose.</p>
+<p><strong>What if I do not want to show my face?</strong><br>Pick text overlay or voiceover plus B-roll. The lines stay the same, but the shot directions switch to hands, product close-ups and on-screen text, and the teleprompter still works for recording the voiceover.</p>
+<p><strong>How does the carousel mode work?</strong><br>Choose carousel and 5, 6 or 7 slides. The beats become slides - hook, problem, demo, an optional detail slide, proof, an optional who-it-suits slide, and the call to action - each with a headline, a short body line and a visual note. The word count then estimates reading time instead of speaking time.</p>
+<p><strong>Do I have to disclose that a video is an ad?</strong><br>If you were paid, gifted the product or earn commission, yes - clearly, near the start, in speech, on-screen text and the caption, following the FTC Endorsement Guides. The script output includes a reminder line for your shot list. When in doubt, disclose; it costs nothing and protects you and the brand.</p>
+<p><strong>Is anything I type uploaded or saved?</strong><br>No. The script is generated in your browser from templates on this page. Nothing is sent to a server, and closing the tab clears your inputs, so copy or print the script before you leave.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> plan about 38 words for 15 seconds, 75 for 30 seconds and 150 for 60 seconds at 150 words per minute (seconds = words / speed x 60). Write five beats - hook, problem, demo, true proof, one call to action - rehearse with a timer, and disclose paid or gifted work clearly at the start. Enable JavaScript for timed beats, shot directions, the teleprompter and the printable shot list.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/ugc-hook-generator.html">UGC Hook Generator</a> - opening lines in different angles for the same brief.</p>
+<p><a href="https://www.freetoolspedia.com/p/ugc-caption-generator.html">UGC Caption Generator</a> - captions, hashtags and disclosure lines for the post.</p>
+<p><a href="https://www.freetoolspedia.com/p/ugc-rate-calculator.html">UGC Rate Calculator</a> - price the video, usage rights and revisions.</p>
+<p><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - count words and reading time for any script.</p>
+<p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - bill the brand once the video is approved.</p>
+</div>
+</div>
+<div id="us-print"></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+function trim(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'');}
+function clean(s){return trim(s).replace(/\s+/g,' ').replace(/[.\s]+$/,'');}
+function cap(s){s=clean(s);return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function countWords(s){var m=trim(s).match(/\S+/g);return m?m.length:0;}
+function estSeconds(words,wpm){return wpm>0?words/wpm*60:0;}
+function round1(n){return Math.round(n*10)/10;}
+var HOOK_STYLES=['problem','curiosity','mistake','routine','comparison','direct'];
+function hookLine(style,audience,product,duration){
+  var a=clean(audience),p=clean(product);
+  if(duration===15){
+    if(style==='curiosity')return 'I did not expect this.';
+    if(style==='mistake')return 'Stop this mistake.';
+    if(style==='routine')return 'One small routine swap.';
+    if(style==='comparison')return 'Old way, new way.';
+    if(style==='direct')return cap(a)+', watch this.';
+    return 'Wait, '+a+'.';
+  }
+  if(style==='curiosity')return 'I did not expect this '+p+' to work.';
+  if(style==='mistake')return 'Stop making this mistake, '+a+'.';
+  if(style==='routine')return 'My morning routine changed with one small swap.';
+  if(style==='comparison')return 'Old way or new way? Watch the difference.';
+  if(style==='direct')return cap(a)+', here is the '+p+' I use.';
+  return 'Wait, '+a+', this problem sounds familiar?';
+}
+function beatLines(o){
+  var product=clean(o.product),problem=clean(o.problem),proof=clean(o.proof),cta=clean(o.cta);
+  var hook=clean(o.hookOwn)?cap(o.hookOwn)+(/[?]$/.test(clean(o.hookOwn))?'':'.'):hookLine(o.hookStyle,o.audience,o.product,o.duration);
+  var lines;
+  if(o.duration===15){
+    lines=[hook,
+      cap(problem)+'.',
+      'So I tried the '+product+'.',
+      cap(proof)+'.',
+      cap(cta)+'.'];
+  }else if(o.duration===60){
+    lines=[hook,
+      'For me, '+problem+'. It happened almost every day, and I kept putting up with it because I did not think a simple change would help.',
+      'So I tried the '+product+'. Watch how I use it in my normal routine, step by step. No fancy setup, just this. I will show the start, the middle, and the result so you can judge for yourself.',
+      'Honestly, '+proof+'. That is why I kept using it. I am only sharing what happened in my own routine, so check the details and decide if it fits yours.',
+      cap(cta)+'. If you have questions, drop them in the comments and I will answer what I can.'];
+  }else{
+    lines=[hook,
+      'For me, '+problem+'. It happened almost every day.',
+      'So I tried the '+product+'. Watch how I use it in my normal routine, step by step. No fancy setup, just this.',
+      'Honestly, '+proof+'. That is why I kept using it.',
+      cap(cta)+'.'];
+  }
+  return lines;
+}
+var SHOTS={
+ 'talking-head':[
+  'Face the camera close, product already in hand. Say the hook to the lens, not down at notes.',
+  'Stay on camera; let your expression show the annoyance. Cut in a quick shot of the problem if you have one.',
+  'Hold the product up, then show yourself using it in the real routine. Keep hands and product in frame.',
+  'Back to camera for the honest result. Show the end state close to the lens as you say it.',
+  'Smile, point down toward the link or button, and hold the product still for the last second.'],
+ 'text-overlay':[
+  'No face needed: hands bring the product into frame over a clean background. Hook text appears in the first second.',
+  'Show the problem happening - hands only. Keep the shot short and let the text carry the meaning.',
+  'Film the demo in clear steps, one action per cut, product filling most of the frame.',
+  'Hold on the finished result for a full two seconds so viewers can read the proof text.',
+  'End card: product centered, call-to-action text large, nothing else moving.'],
+ 'voiceover':[
+  'Open on the most interesting B-roll shot, product in motion. Record the hook line over it.',
+  'B-roll of the problem in your real routine while the problem line plays.',
+  'Step-by-step B-roll that matches each demo phrase; cut on the action, not mid-movement.',
+  'Close-up of the result as the proof line lands. Let the shot breathe.',
+  'Final wide shot of the product in place; call to action over it, then hold one beat.'],
+ 'unboxing':[
+  'Sealed package on a clean surface, hands only or face plus box. Hook line before you open anything.',
+  'While you open, name the problem this was bought to solve. Keep the seal-breaking in shot.',
+  'Take each item out, show it to camera, and use the main product straight away if you can.',
+  'Show your genuine first result or reaction. If it needs longer testing, say so honestly.',
+  'Line everything up neatly, product in front, and give the call to action to camera.'],
+ 'before-after':[
+  'Open on the BEFORE state, same angle you will use later. Hook line over it.',
+  'Stay on the before shot and name the problem plainly. No filters, normal lighting.',
+  'Show the product being used, sped up only if the speed is obvious and honest.',
+  'Cut to the AFTER from the identical angle and lighting. State only the result you can see.',
+  'Hold the after shot, product beside it, and give the call to action.'],
+ 'carousel':[
+  'Bold cover slide: product photo, hook as the headline, nothing else competing.',
+  'Photo of the problem; short headline, one supporting line.',
+  'Photo mid-demo; number the step if it is part of a sequence.',
+  'Close-up detail photo; circle or crop to the part viewers should notice.',
+  'Result photo; proof line as the headline so it reads without the caption.',
+  'Photo of the product in its everyday place; who it suits in one line.',
+  'Clean final slide: product, call to action, and where to tap.']
+};
+function shortText(s,maxWords){
+  var w=clean(s).split(/\s+/).filter(Boolean);
+  if(w.length<=maxWords)return cap(s);
+  return cap(w.slice(0,maxWords).join(' '))+'...';
+}
+function onScreenTexts(o,lines){
+  return [
+    shortText(lines[0].replace(/[?.]$/,''),7),
+    shortText(o.problem,7),
+    'Watch how I use it',
+    shortText(o.proof,7),
+    shortText(o.cta,6)
+  ];
+}
+function claimWarnings(o){
+  var text=(o.proof+' '+o.cta+' '+o.hookOwn).toLowerCase();
+  var risky=['guarantee','guaranteed','cure','cures','miracle','overnight','viral','best in the world','number one','#1','everyone','never fails','100%'];
+  var found=risky.filter(function(w){return text.indexOf(w)>=0;});
+  return found;
+}
+function buildScript(o){
+  var errors=[];
+  if(!clean(o.product))errors.push('Enter the product.');
+  if(!clean(o.audience))errors.push('Enter the audience.');
+  if(!clean(o.problem))errors.push('Enter the problem.');
+  if(!clean(o.proof))errors.push('Enter a benefit or proof point that is true for you.');
+  if(!clean(o.cta))errors.push('Enter a call to action.');
+  var duration=[15,30,60].indexOf(Number(o.duration))>=0?Number(o.duration):30;
+  var wpm=Number(o.wpm);
+  if(isNaN(wpm)||wpm<80||wpm>220)errors.push('Speaking speed must be between 80 and 220 words per minute.');
+  var slides=Math.round(Number(o.slides));
+  if(o.format==='carousel'&&(isNaN(slides)||slides<5||slides>7))errors.push('Carousel slides must be 5, 6 or 7.');
+  if(errors.length)return {errors:errors,beats:[],totalWords:0,estSeconds:0,targetWords:0,warnings:[]};
+  var opts={product:o.product,audience:o.audience,problem:o.problem,proof:o.proof,cta:o.cta,
+    hookOwn:o.hookOwn||'',hookStyle:HOOK_STYLES.indexOf(o.hookStyle)>=0?o.hookStyle:'problem',
+    duration:duration,format:o.format,wpm:wpm,slides:slides};
+  var beats=[],i;
+  if(opts.format==='carousel'){
+    var hook=clean(opts.hookOwn)?cap(opts.hookOwn):hookLine(opts.hookStyle,opts.audience,opts.product,30).replace(/[?.]$/,'');
+    var all=[
+      {name:'Slide 1 - Hook',line:hook,body:'A quick look at the '+clean(opts.product)+' for '+clean(opts.audience)+'.',shot:SHOTS.carousel[0]},
+      {name:'Slide 2 - Problem',line:'The problem',body:cap(opts.problem)+'.',shot:SHOTS.carousel[1]},
+      {name:'Slide 3 - Demo',line:'How I use it',body:'I tried the '+clean(opts.product)+' in my normal routine, step by step.',shot:SHOTS.carousel[2]}
+    ];
+    if(slides>=6)all.push({name:'Detail',line:'What to notice',body:'Look at the start, the middle, and the result before you decide.',shot:SHOTS.carousel[3]});
+    all.push({name:'Proof',line:'My honest result',body:cap(opts.proof)+'.',shot:SHOTS.carousel[4]});
+    if(slides>=7)all.push({name:'Who it suits',line:'Who it may suit',body:'Made for '+clean(opts.audience)+' who want a simpler routine. Check the details first.',shot:SHOTS.carousel[5]});
+    all.push({name:'Call to action',line:'Want the details?',body:cap(opts.cta)+'.',shot:SHOTS.carousel[6]});
+    all.forEach(function(s,idx){
+      s.name='Slide '+(idx+1)+' - '+s.name.replace(/^Slide \d+ - /,'');
+      s.onScreen=s.line;
+      s.words=countWords(s.line)+countWords(s.body);
+      beats.push(s);
+    });
+  }else{
+    var lines=beatLines(opts);
+    var names=['Hook (aim 0-3s)','Problem','Demo','Proof','Call to action'];
+    var shots=SHOTS[opts.format]||SHOTS['talking-head'];
+    var texts=onScreenTexts(opts,lines);
+    var elapsed=0;
+    lines.forEach(function(line,idx){
+      var words=countWords(line);
+      var secs=estSeconds(words,wpm);
+      beats.push({name:names[idx],line:line,body:'',shot:shots[idx],onScreen:texts[idx],
+        words:words,start:round1(elapsed),end:round1(elapsed+secs)});
+      elapsed+=secs;
+    });
+  }
+  var total=beats.reduce(function(sum,b){return sum+b.words;},0);
+  var est=estSeconds(total,wpm);
+  var targetWords=Math.round(duration*wpm/60);
+  var variants=HOOK_STYLES.map(function(style){
+    return {style:style,line:hookLine(style,opts.audience,opts.product,duration)};
+  });
+  return {errors:[],beats:beats,totalWords:total,estSeconds:round1(est),targetWords:targetWords,
+    duration:duration,wpm:wpm,format:opts.format,slides:slides,
+    wordDiff:total-targetWords,hookVariants:variants,warnings:claimWarnings(opts),
+    disclosure:'If this is paid, gifted or commission-based, disclose it clearly at the start: say it, show it on screen, and put it first in the caption (for example: Ad - paid partnership with the brand).'};
+}
+function scriptToText(r){
+  var out=[];
+  r.beats.forEach(function(b){
+    var head=b.name+(b.start!==undefined?' ('+b.start+'-'+b.end+'s)':'');
+    out.push(head+'\nSay/show: '+b.line+(b.body?'\nBody: '+b.body:'')+'\nShot: '+b.shot+'\nOn-screen text: '+b.onScreen);
+  });
+  out.push('Total: '+r.totalWords+' words, about '+r.estSeconds+' seconds at '+r.wpm+' words per minute.');
+  out.push('Disclosure reminder: '+r.disclosure);
+  return out.join('\n\n');
+}
+/*PURE-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var current=null,prompterTimer=null,prompterFont=34;
+function readInputs(){
+  return {product:$('us-product').value,audience:$('us-audience').value,problem:$('us-problem').value,
+    proof:$('us-proof').value,hookStyle:$('us-hook-style').value,hookOwn:$('us-hook-own').value,
+    duration:Number($('us-duration').value),format:$('us-format').value,cta:$('us-cta').value,
+    wpm:Number($('us-wpm').value),slides:Number($('us-slides').value)};
+}
+function generate(){
+  var r=buildScript(readInputs());
+  current=r;
+  if(r.errors.length){
+    $('us-status').innerHTML='<div class="err"><strong>Please fix:</strong><br>'+r.errors.map(esc).join('<br>')+'</div>';
+    $('us-output').innerHTML='';
+    return r;
+  }
+  $('us-status').innerHTML='';
+  var isCarousel=r.format==='carousel';
+  var fit;
+  if(isCarousel){
+    fit='Carousel: '+r.beats.length+' slides, '+r.totalWords+' words of slide text, about '+r.estSeconds+' seconds of reading time at '+r.wpm+' words per minute.';
+  }else if(Math.abs(r.wordDiff)<=Math.max(4,Math.round(r.targetWords*0.15))){
+    fit='Good fit: '+r.totalWords+' words is about '+r.estSeconds+' seconds at '+r.wpm+' words per minute, close to your '+r.duration+'-second target ('+r.targetWords+' words).';
+  }else if(r.wordDiff>0){
+    fit='Running long: '+r.totalWords+' words is about '+r.estSeconds+' seconds at '+r.wpm+' words per minute. Trim about '+r.wordDiff+' words to hit '+r.duration+' seconds ('+r.targetWords+' words) - cut from the demo beat first.';
+  }else{
+    fit='Running short: '+r.totalWords+' words is about '+r.estSeconds+' seconds at '+r.wpm+' words per minute. Add about '+(-r.wordDiff)+' words, or use the spare seconds for pauses and product handling, to fill '+r.duration+' seconds ('+r.targetWords+' words).';
+  }
+  var h='<div class="result"><strong>Your script:</strong> '+esc(fit)+'</div>';
+  if(r.warnings.length){
+    h+='<div class="warn"><strong>Claim check:</strong> your text includes "'+r.warnings.map(esc).join('", "')+'". Only keep wording like this if it is true, provable, and allowed for this product category - otherwise soften it before filming.</div>';
+  }
+  r.beats.forEach(function(b){
+    h+='<div class="beat"><div class="bname">'+esc(b.name)+
+      (b.start!==undefined?' - '+b.start+' to '+b.end+'s':'')+' - '+b.words+' words</div>'+
+      '<div class="line">'+esc(b.line)+'</div>'+
+      (b.body?'<p>'+esc(b.body)+'</p>':'')+
+      '<div class="meta"><strong>Shot:</strong> '+esc(b.shot)+'<br><strong>On-screen text:</strong> '+esc(b.onScreen)+'</div></div>';
+  });
+  h+='<div class="warn"><strong>Disclosure reminder:</strong> '+esc(r.disclosure)+'</div>';
+  if(!isCarousel){
+    h+='<h3 class="sec">Other hooks for this brief</h3><p>Film a second opening if the brand wants a choice:</p><ul>';
+    r.hookVariants.forEach(function(v){h+='<li><strong>'+esc(v.style)+':</strong> '+esc(v.line)+'</li>';});
+    h+='</ul>';
+  }
+  $('us-output').innerHTML=h;
+  $('us-prompter-text').innerHTML=r.beats.map(function(b){
+    return '<p>'+esc(b.line)+(b.body?' '+esc(b.body):'')+'</p>';
+  }).join('');
+  return r;
+}
+function ensureScript(){
+  if(!current||current.errors.length)return generate();
+  return current;
+}
+$('us-generate').addEventListener('click',generate);
+['us-product','us-audience','us-problem','us-proof','us-hook-own','us-cta'].forEach(function(id){
+  $(id).addEventListener('input',function(){current=null;});
+});
+['us-hook-style','us-duration','us-format','us-wpm','us-slides'].forEach(function(id){
+  $(id).addEventListener('change',generate);
+});
+$('us-copy').addEventListener('click',function(){
+  var r=ensureScript();
+  if(r.errors.length)return;
+  var text=scriptToText(r);
+  function done(){$('us-status').innerHTML='<div class="result">Script copied. Paste it into your notes or the brand brief thread.</div>';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});
+  }else{fallbackCopy(text);done();}
+});
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);
+}
+function stopPrompter(){
+  if(prompterTimer){clearInterval(prompterTimer);prompterTimer=null;$('us-play').textContent='Play scroll';}
+}
+$('us-prompter-btn').addEventListener('click',function(){
+  var r=ensureScript();
+  if(r.errors.length)return;
+  var box=$('us-prompter');
+  box.style.display=box.style.display==='block'?'none':'block';
+  if(box.style.display==='block')box.scrollIntoView({behavior:'smooth',block:'start'});
+  else stopPrompter();
+});
+$('us-play').addEventListener('click',function(){
+  if(prompterTimer){stopPrompter();return;}
+  var el=$('us-prompter-text');
+  var wpm=current&&!current.errors.length?current.wpm:150;
+  var pxPerTick=Math.max(0.5,wpm/150*1.6);
+  $('us-play').textContent='Pause scroll';
+  prompterTimer=setInterval(function(){
+    el.scrollTop+=pxPerTick;
+    if(el.scrollTop+el.clientHeight>=el.scrollHeight-2)stopPrompter();
+  },50);
+});
+$('us-restart').addEventListener('click',function(){stopPrompter();$('us-prompter-text').scrollTop=0;});
+$('us-font-up').addEventListener('click',function(){
+  prompterFont=Math.min(56,prompterFont+4);
+  $('us-prompter-text').style.fontSize=prompterFont+'px';
+});
+$('us-font-down').addEventListener('click',function(){
+  prompterFont=Math.max(20,prompterFont-4);
+  $('us-prompter-text').style.fontSize=prompterFont+'px';
+});
+$('us-print-btn').addEventListener('click',function(){
+  var r=ensureScript();
+  if(r.errors.length)return;
+  var h='<h2>UGC Shot List - '+esc(clean($('us-product').value))+'</h2>'+
+    '<p>'+r.totalWords+' words, about '+r.estSeconds+' seconds at '+r.wpm+' words per minute ('+
+    (r.format==='carousel'?r.beats.length+' slides':'target '+r.duration+' seconds')+').</p>';
+  r.beats.forEach(function(b){
+    h+='<p><strong>'+esc(b.name)+(b.start!==undefined?' ('+b.start+'-'+b.end+'s)':'')+'</strong><br>'+
+      'Say/show: '+esc(b.line)+(b.body?'<br>Body: '+esc(b.body):'')+
+      '<br>Shot: '+esc(b.shot)+'<br>On-screen text: '+esc(b.onScreen)+'</p>';
+  });
+  h+='<p><strong>Disclosure reminder:</strong> '+esc(r.disclosure)+'</p>';
+  $('us-print').innerHTML=h;
+  window.print();
+});
+generate();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UGC Script Generator","url":"https://www.freetoolspedia.com/p/ugc-script-generator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free UGC script generator: timed 15, 30 or 60 second beats with shot directions, on-screen text, word count, duration estimate and a teleprompter. No sign-up, runs in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many words is a 30-second UGC script?","acceptedAnswer":{"@type":"Answer","text":"At a typical 150 words per minute, about 75 words. Slower, more deliberate delivery at 130 words per minute needs closer to 65 words, and a fast 170 needs about 85. Set your real speed in the tool and it does the conversion for 15, 30 and 60 seconds."}},
+{"@type":"Question","name":"Can I use my own hook?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type it in the own-hook box and it replaces the style template in the hook beat, while the problem, demo, proof and CTA beats are still built around your inputs. The output also lists the other hook styles for the same brief, so you can film two openings and let the brand choose."}},
+{"@type":"Question","name":"What if I do not want to show my face?","acceptedAnswer":{"@type":"Answer","text":"Pick text overlay or voiceover plus B-roll. The lines stay the same, but the shot directions switch to hands, product close-ups and on-screen text, and the teleprompter still works for recording the voiceover."}},
+{"@type":"Question","name":"How does the carousel mode work?","acceptedAnswer":{"@type":"Answer","text":"Choose carousel and 5, 6 or 7 slides. The beats become slides - hook, problem, demo, an optional detail slide, proof, an optional who-it-suits slide, and the call to action - each with a headline, a short body line and a visual note. The word count then estimates reading time instead of speaking time."}},
+{"@type":"Question","name":"Do I have to disclose that a video is an ad?","acceptedAnswer":{"@type":"Answer","text":"If you were paid, gifted the product or earn commission, yes - clearly, near the start, in speech, on-screen text and the caption, following the FTC Endorsement Guides. The script output includes a reminder line for your shot list. When in doubt, disclose; it costs nothing and protects you and the brand."}},
+{"@type":"Question","name":"Is anything I type uploaded or saved?","acceptedAnswer":{"@type":"Answer","text":"No. The script is generated in your browser from templates on this page. Nothing is sent to a server, and closing the tab clears your inputs, so copy or print the script before you leave."}}
+]}
+</script>

@@ -1,0 +1,291 @@
+<!-- Suggested title: UGC Caption Generator - Captions, Hashtags & FTC Disclosure -->
+<!-- Search description: UGC caption generator: 3 tones, grouped hashtags, pinned comment, TikTok/Reels/Shorts versions and clear FTC disclosure lines. Free, no sign-up. -->
+<!-- Slug: ugc-caption-generator | data-cat: everyday -->
+<!-- Verified defaults test: paid disclosure starts with #ad and names NorthPeak; Friendly caption quoted in the worked example matches generated output exactly; 9 hashtags in 3 groups of 3; gifted, affiliate and own-product disclosures differ; TikTok/Reels/Shorts versions differ and each starts with the disclosure. Node test results reported in build summary. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select,.controls textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls textarea{min-height:74px;resize:vertical}.full{grid-column:1/-1}
+.controls input:focus,.controls select:focus,.controls textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+button.ucbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.ucbtn:hover{background:#1d6b3c}button.ucbtn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}button.ucbtn.small{padding:7px 12px;font-size:14px}
+.outbox{border:1px solid #cfe3d2;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fbfefb}.outbox h3{margin:0 0 8px;color:#14532d;font-size:17px}.outbox pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.6;margin:0 0 10px;background:#fff;border:1px solid #e3ece3;border-radius:9px;padding:12px}
+.badge{display:inline-block;background:#14532d;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:middle;margin-left:6px}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+table.uct{border-collapse:collapse;width:100%;margin:10px 0}table.uct th,table.uct td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left;vertical-align:top}table.uct th{background:#14532d;color:#fff}
+pre.fmt{background:#f2f8f2;border:1px solid #cfe3d2;border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;font-size:14px;line-height:1.55}
+ul{line-height:1.65}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}table.uct{font-size:14px}}
+</style>
+<p class="sub"><strong>Write a complete UGC caption pack for one product video:</strong> three caption tones with a first-line hook, a clear call to action, hashtags grouped by niche, product and problem, a pinned comment, and a plain disclosure line for a paid, gifted, affiliate or own-product post. You also get ready-to-paste TikTok, Instagram Reels and YouTube Shorts versions, each with its own copy button.</p>
+<div class="privacy"><strong>Free, private and browser-only:</strong> no sign-up, no limit and no watermark. This tool uses original templates that run in your browser, so your product details are never uploaded or sent to an AI service. That is different from our <a href="https://www.freetoolspedia.com/p/ai-caption-generator.html">AI Caption Generator</a>, which sends your topic to Pollinations for general caption ideas. Use this UGC tool when a real brand, product and disclosure are involved; use the AI tool for open-ended caption ideas.</div>
+
+<div class="card">
+<h2>UGC Caption + Disclosure Generator</h2>
+<div class="controls">
+<div><label for="uc-product">Product</label><input id="uc-product" type="text" value="insulated travel mug" maxlength="90"></div>
+<div><label for="uc-brand">Brand</label><input id="uc-brand" type="text" value="NorthPeak" maxlength="60"></div>
+<div class="full"><label for="uc-benefit">Main benefit (only what you can honestly support)</label><input id="uc-benefit" type="text" value="keeps coffee hot through a long commute" maxlength="140"></div>
+<div class="full"><label for="uc-proof">Your true proof or experience (leave blank if you have none)</label><textarea id="uc-proof" maxlength="260">I used it on my drive every day for three weeks, and my coffee was still hot when I arrived</textarea></div>
+<div><label for="uc-audience">Audience</label><input id="uc-audience" type="text" value="busy commuters" maxlength="70"></div>
+<div><label for="uc-problem">Problem (short phrase)</label><input id="uc-problem" type="text" value="cold coffee" maxlength="70"></div>
+<div class="full"><label for="uc-cta">Call to action (CTA)</label><input id="uc-cta" type="text" value="Tap the product link to see the colors and current price." maxlength="160"></div>
+<div><label for="uc-platform">Main platform</label><select id="uc-platform"><option value="tiktok" selected>TikTok</option><option value="reels">Instagram Reels</option><option value="shorts">YouTube Shorts</option></select></div>
+<div><label for="uc-relationship">Brand relationship</label><select id="uc-relationship"><option value="paid" selected>Paid partnership</option><option value="gifted">Gifted product</option><option value="affiliate">Affiliate link or code</option><option value="own">My own product</option></select></div>
+<div><label for="uc-tone">Preferred tone (used for platform versions)</label><select id="uc-tone"><option value="friendly" selected>Friendly</option><option value="direct">Direct</option><option value="playful">Playful</option></select></div>
+</div>
+<p><button class="ucbtn" type="button" id="uc-generate">Generate caption pack</button><button class="ucbtn alt" type="button" id="uc-copy-all">Copy whole pack</button></p>
+<div id="uc-status" aria-live="polite"></div>
+<div id="uc-output" aria-live="polite"></div>
+</div>
+
+<h2 class="sec">How this caption pack is built</h2>
+<p>Every caption follows the same honest order. First comes the <strong>disclosure</strong>, at the very start, before anyone has to tap "more". Next is the <strong>hook</strong>, the first content line, written for the audience you named. Then one benefit sentence, your proof sentence if you supplied one, the call to action, and finally the hashtags. Putting the disclosure first is deliberate: a hook that hides the business relationship until the last line is exactly the pattern disclosure guidance warns against.</p>
+<p>The three tones change the hook and framing, not the facts. <strong>Friendly</strong> speaks to the audience like a recommendation to a friend. <strong>Direct</strong> names the problem in the first line and gets to the point. <strong>Playful</strong> uses a light "POV" style opening while keeping the same benefit, proof and CTA. Your preferred tone is marked as recommended and is the version adapted for TikTok, Reels and Shorts, so the three platform texts stay consistent with each other.</p>
+<p>Hashtags are kept to <strong>nine in total, three per group</strong>, because a wall of thirty tags reads as spam and buries the disclosure. The niche group comes from your audience plus creator-review tags, the product group from the brand and product name, and the problem group from the problem phrase. They are starting points built from your own words, not researched trending tags, so swap in tags your niche actually uses and delete any that do not fit the video.</p>
+<p>The pinned comment asks the audience a question to start replies. It repeats a short <strong>#ad</strong> marker because it mentions the product link, but a pinned comment never replaces the disclosure in the caption and in the video itself. Pin it after posting, then answer early comments while the video is fresh.</p>
+
+<h2 class="sec">Disclosure: when and where</h2>
+<p>The wording in this tool follows the U.S. Federal Trade Commission (FTC) <em>Endorsement Guides</em> and its plain-language brochure <em>Disclosures 101 for Social Media Influencers</em>: if you have a material connection with a brand - payment, free or discounted product, commission, employment, or a family or personal relationship - say so clearly, in simple words, where people will see it without clicking, and in the video itself as well as the caption. A platform's paid-partnership or branded-content label is a helpful extra, not a substitute for your own clear words.</p>
+<table class="uct">
+<tr><th>Relationship</th><th>Disclosure line this tool writes</th><th>When it applies</th></tr>
+<tr><td>Paid partnership</td><td>#ad - Paid partnership with the brand, plus a sentence saying the brand paid you.</td><td>Any fee, bonus or payment for the post, even if the brand did not approve the script.</td></tr>
+<tr><td>Gifted product</td><td>#ad - The brand gifted you the product for free.</td><td>Free or discounted product, PR packages and perks, even with no obligation to post.</td></tr>
+<tr><td>Affiliate</td><td>#ad - You may earn a commission if someone buys through your link.</td><td>Affiliate links and discount codes that pay you, placed before the link or code.</td></tr>
+<tr><td>Your own product</td><td>#ad - This is your own product and you earn money if people buy it.</td><td>You sell, co-own or work for the business behind the product.</td></tr>
+</table>
+<p>Placement matters as much as wording. Put the disclosure at the <strong>start of the caption</strong>, say it or show it <strong>on screen near the start of the video</strong>, and repeat it if the video is long or live. Do not hide it among hashtags, in your profile, or only in a pinned comment. If more than one relationship applies - for example a paid post that also uses your affiliate link - combine both lines instead of choosing the softer one.</p>
+<div class="warn"><strong>Not legal advice.</strong> These lines are plain-language templates based on the FTC Endorsement Guides and <em>Disclosures 101 for Social Media Influencers</em> (Federal Trade Commission). Rules differ by country and by product category, and health, finance and children's products carry extra requirements. Check your brand contract, platform rules and local law, and ask a qualified lawyer for advice on your situation. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Worked example (the defaults above)</h2>
+<p>The form is pre-filled with a paid TikTok post: product <strong>insulated travel mug</strong>, brand <strong>NorthPeak</strong>, benefit <strong>keeps coffee hot through a long commute</strong>, audience <strong>busy commuters</strong>, problem <strong>cold coffee</strong>, preferred tone <strong>Friendly</strong>. Pressing Generate produces this exact Friendly caption:</p>
+<pre class="fmt">#ad - Paid partnership with NorthPeak. NorthPeak paid me to create this video.
+Busy commuters, this is the small upgrade I wish I had found sooner.
+I have been using the NorthPeak insulated travel mug, and it keeps coffee hot through a long commute. I used it on my drive every day for three weeks, and my coffee was still hot when I arrived.
+Tap the product link to see the colors and current price.
+#BusyCommuters #UGCCreator #ProductReview #NorthPeak #InsulatedTravelMug #TravelMug #ColdCoffee #ColdCoffeeFix #CoffeeProblems</pre>
+<p>The disclosure line on its own is: <strong>#ad - Paid partnership with NorthPeak. NorthPeak paid me to create this video.</strong> Notice it is the first line, before the hook, and the proof sentence is the creator's own three weeks of use - the tool never invents a result, a rating or a number of days for you. The TikTok version keeps the same opening but trims to six hashtags, the Reels version keeps all nine, and the Shorts version shortens the body and adds #Shorts.</p>
+
+<h2 class="sec">Platform versions, explained</h2>
+<p><strong>TikTok:</strong> disclosure, hook, one benefit line, CTA and six hashtags. TikTok captions are scanned quickly, so the problem and product groups stay and the niche group is trimmed. Turn on TikTok's branded-content setting as well when it applies, and put the disclosure on screen in the first seconds.</p>
+<p><strong>Instagram Reels:</strong> the full caption with all nine hashtags, because Reels captions are read and saved more often. Use Instagram's Paid partnership label in addition to the written disclosure, not instead of it.</p>
+<p><strong>YouTube Shorts:</strong> disclosure first, then the hook as a title-style line, a short proof line, the CTA and a small hashtag set including #Shorts. Also tick YouTube's paid-promotion box when the video contains a paid promotion, and say the disclosure in the video.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Burying #ad at the end.</strong> A disclosure after twenty hashtags, or below the "more" fold, is easy to miss and weak. This tool puts it first; keep it there when you edit.</p>
+<p><strong>Using vague words.</strong> "Partner", "collab", "thanks to the brand" or "#gifted" on its own may not tell a viewer money or free product changed hands. Use plain words: paid, gifted for free, earn a commission, my own product.</p>
+<p><strong>Claiming proof you do not have.</strong> If you have not used the product, leave the proof box empty and say what you are testing instead. The tool warns you when the proof box is blank and flags strong words like "best", "guaranteed" or "miracle" so you can check you can support them.</p>
+<p><strong>Copying a caption across platforms unchanged.</strong> Length, hashtag habits and disclosure labels differ. Use the three platform versions and adjust the CTA to where the link actually is on each app.</p>
+<p><strong>Forgetting the video itself.</strong> Many viewers never open the caption. Say the disclosure or show it as on-screen text near the start of the video, every time, including reposts.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is this an AI caption generator?</strong><br>No. This tool uses original templates in your browser and sends nothing anywhere. Our separate AI Caption Generator sends your topic to Pollinations for general caption ideas. Choose this UGC tool for brand posts that need a disclosure; choose the AI tool for open-ended ideas.</p>
+<p><strong>Where exactly should the disclosure go?</strong><br>At the start of the caption, before the hook and before any link, and also spoken or shown on screen near the start of the video. Do not place it only at the end, among hashtags, in your profile or in a pinned comment.</p>
+<p><strong>Do I need a disclosure for a gifted product with no obligation to post?</strong><br>Yes, if you post about it. Free product is a material connection under the FTC Endorsement Guides even when the brand did not require a post. The gifted option writes that line for you.</p>
+<p><strong>What if I was paid and also earn affiliate commission?</strong><br>Disclose both. Generate the pack once as paid and once as affiliate, then combine the two disclosure lines at the top of the caption so neither relationship is hidden.</p>
+<p><strong>How many hashtags should I use?</strong><br>This tool gives nine, grouped as three niche, three product and three problem tags, and trims platform versions to six or fewer. That is a sensible, non-spammy starting set. Replace any tag that does not match your video or niche.</p>
+<p><strong>Are my product details uploaded?</strong><br>No. Everything runs in your browser with no sign-up, no server and no AI service. Copy the text you want, then post it yourself on TikTok, Reels or Shorts.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> start your caption with a plain disclosure such as "#ad - Paid partnership with [brand]. [Brand] paid me to create this video.", then a one-line hook for your audience, one honest benefit sentence, your true experience, a call to action, and six to nine hashtags. Enable JavaScript to generate the three tones, grouped hashtags, pinned comment and platform versions automatically.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/ugc-hook-generator.html">UGC Hook Generator</a> - opening lines for product videos.</p>
+<p><a href="https://www.freetoolspedia.com/p/ugc-script-generator.html">UGC Script Generator</a> - timed 15, 30 and 60 second scripts.</p>
+<p><a href="https://www.freetoolspedia.com/p/ugc-rate-calculator.html">UGC Rate Calculator</a> - price a brand deal with usage rights.</p>
+<p><a href="https://www.freetoolspedia.com/p/ai-caption-generator.html">AI Caption Generator</a> - general caption ideas from a topic (uses Pollinations).</p>
+<p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Free Invoice Generator</a> - bill the brand after the post.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+function trim(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'').replace(/\s+/g,' ');}
+function cap(s){s=trim(s);return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function sentence(s){s=trim(s);if(!s)return '';return /[.!?]$/.test(s)?s:s+'.';}
+function lowerFirst(s){s=trim(s);return s?s.charAt(0).toLowerCase()+s.slice(1):s;}
+function tagWords(s,max){
+  var words=String(s||'').replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>0;});
+  if(max)words=words.slice(0,max);
+  if(!words.length)return '';
+  return '#'+words.map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join('');
+}
+function dedupeTags(list){
+  var seen={},out=[];
+  list.forEach(function(t){if(t&&t.length>1&&!seen[t.toLowerCase()]){seen[t.toLowerCase()]=1;out.push(t);}});
+  return out;
+}
+function hashtagGroups(d){
+  var productWords=trim(d.product).split(/\s+/);
+  var shortProduct=productWords.slice(-2).join(' ');
+  var problemWords=trim(d.problem).split(/\s+/);
+  var problemFirst=problemWords[problemWords.length-1]||'';
+  return {
+    niche:dedupeTags([tagWords(d.audience,3),'#UGCCreator','#ProductReview']).slice(0,3),
+    product:dedupeTags([tagWords(d.brand,2),tagWords(d.product,4),tagWords(shortProduct,2)]).slice(0,3),
+    problem:dedupeTags([tagWords(d.problem,3),tagWords(d.problem,3)+'Fix',tagWords(problemFirst+' problems',2)]).slice(0,3)
+  };
+}
+function disclosureLine(d){
+  var brand=trim(d.brand),product=trim(d.product);
+  if(d.relationship==='gifted')return '#ad - '+brand+' gifted me this '+product+' for free. I was not paid to post this.';
+  if(d.relationship==='affiliate')return '#ad - I may earn a commission if you buy through my link or code. Thank you for supporting my content.';
+  if(d.relationship==='own')return '#ad - This is my own product from '+brand+', so I earn money if you buy it.';
+  return '#ad - Paid partnership with '+brand+'. '+brand+' paid me to create this video.';
+}
+function disclosureGuidance(d){
+  var platformName={tiktok:'TikTok',reels:'Instagram Reels',shorts:'YouTube Shorts'}[d.platform]||'TikTok';
+  var lines=[
+    'Put the disclosure as the first line of the caption, before the hook, hashtags and any link.',
+    'Also say it out loud or show it as on-screen text near the start of the video, because many viewers never open the caption.',
+    'On '+platformName+', turn on the platform paid-promotion or branded-content label as well when it applies; the label supports your written disclosure, it does not replace it.',
+    'A pinned comment, your profile page or a hashtag at the end is not enough on its own.'
+  ];
+  if(d.relationship==='gifted')lines.push('Gifted still counts even if the brand did not require a post; disclose whenever you post about the free product.');
+  if(d.relationship==='affiliate')lines.push('Keep the affiliate disclosure before the link or code, and repeat it wherever the link appears.');
+  if(d.relationship==='own')lines.push('Say clearly that it is your own product so viewers know you profit from a purchase.');
+  if(d.relationship==='paid')lines.push('If you also earn affiliate commission on this post, add the affiliate line too instead of hiding it.');
+  return lines;
+}
+function hooks(d){
+  return {
+    friendly:cap(trim(d.audience))+', this is the small upgrade I wish I had found sooner.',
+    direct:'Still dealing with '+lowerFirst(trim(d.problem))+'? Here is what changed for me.',
+    playful:'POV: '+lowerFirst(trim(d.problem))+' is no longer part of the routine.'
+  };
+}
+function bodyLines(d,tone){
+  var intro;
+  if(tone==='direct')intro='I switched to the '+trim(d.brand)+' '+trim(d.product)+' because it '+lowerFirst(trim(d.benefit))+'.';
+  else if(tone==='playful')intro='Meet the '+trim(d.brand)+' '+trim(d.product)+' - it '+lowerFirst(trim(d.benefit))+', and yes, I notice the difference.';
+  else intro='I have been using the '+trim(d.brand)+' '+trim(d.product)+', and it '+lowerFirst(trim(d.benefit))+'.';
+  if(trim(d.proof))intro+=' '+sentence(cap(d.proof));
+  return intro;
+}
+function buildPack(d){
+  var groups=hashtagGroups(d);
+  var allTags=groups.niche.concat(groups.product).concat(groups.problem);
+  var disclosure=disclosureLine(d);
+  var h=hooks(d);
+  var captions={};
+  ['friendly','direct','playful'].forEach(function(tone){
+    captions[tone]=[disclosure,h[tone],bodyLines(d,tone),sentence(cap(d.cta)),allTags.join(' ')].join('\n');
+  });
+  var chosen=['friendly','direct','playful'].indexOf(d.tone)>=0?d.tone:'friendly';
+  var sixTags=groups.niche.slice(0,2).concat(groups.product.slice(0,2)).concat(groups.problem.slice(0,2));
+  var shortsTags=dedupeTags(['#Shorts'].concat(groups.product.slice(0,2)).concat(groups.problem.slice(0,2)).concat(groups.niche.slice(0,1)));
+  var platforms={
+    tiktok:[disclosure,h[chosen],cap(trim(d.brand))+' '+trim(d.product)+' '+lowerFirst(trim(d.benefit))+'.',sentence(cap(d.cta)),sixTags.join(' ')].join('\n'),
+    reels:captions[chosen],
+    shorts:[disclosure,h[chosen],trim(d.proof)?sentence(cap(d.proof)):cap(trim(d.brand))+' '+trim(d.product)+' '+lowerFirst(trim(d.benefit))+'.',sentence(cap(d.cta)),shortsTags.join(' ')].join('\n')
+  };
+  var pinned='#ad - Question for '+lowerFirst(trim(d.audience))+': what matters most to you in a '+trim(d.product)+'? Tell me below, and check the link in the caption for details.';
+  return {disclosure:disclosure,guidance:disclosureGuidance(d),groups:groups,allTags:allTags,
+    captions:captions,chosenTone:chosen,platforms:platforms,pinned:pinned};
+}
+function validate(d){
+  var errors=[],warnings=[];
+  if(!trim(d.product))errors.push('Add the product name.');
+  if(!trim(d.brand))errors.push('Add the brand name so the disclosure can name it.');
+  if(!trim(d.benefit))errors.push('Add the main benefit.');
+  if(!trim(d.audience))errors.push('Add the audience for the hook and niche hashtags.');
+  if(!trim(d.problem))errors.push('Add the problem as a short phrase, for example "cold coffee".');
+  if(!trim(d.cta))errors.push('Add a call to action.');
+  if(!trim(d.proof))warnings.push('Proof box is empty, so captions omit a proof sentence. Add only experience you really have, or say in the video that you are testing it.');
+  var strong=['best','guaranteed','miracle','cure','everyone','never fails','#1','number one'];
+  var text=(trim(d.benefit)+' '+trim(d.proof)).toLowerCase();
+  strong.forEach(function(w){if(text.indexOf(w)>=0)warnings.push('Strong claim word found: "'+w+'". Keep it only if you can honestly support it.');});
+  return {errors:errors,warnings:warnings};
+}
+/*PURE-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function readForm(){
+  return {product:$('uc-product').value,brand:$('uc-brand').value,benefit:$('uc-benefit').value,
+    proof:$('uc-proof').value,audience:$('uc-audience').value,problem:$('uc-problem').value,
+    cta:$('uc-cta').value,platform:$('uc-platform').value,relationship:$('uc-relationship').value,tone:$('uc-tone').value};
+}
+var lastPack=null,lastData=null;
+function box(title,text,id,badge){
+  return '<div class="outbox"><h3>'+esc(title)+(badge?'<span class="badge">'+esc(badge)+'</span>':'')+'</h3>'+
+    '<pre id="'+id+'">'+esc(text)+'</pre>'+
+    '<button class="ucbtn small" type="button" data-copy="'+id+'">Copy</button>'+
+    '<span class="note">'+text.length+' characters</span></div>';
+}
+function generate(){
+  var d=readForm(),v=validate(d);
+  if(v.errors.length){
+    $('uc-status').innerHTML='<div class="err"><strong>Please fix:</strong><br>'+v.errors.map(esc).join('<br>')+'</div>';
+    $('uc-output').innerHTML='';lastPack=null;return;
+  }
+  var pack=buildPack(d);lastPack=pack;lastData=d;
+  var toneNames={friendly:'Friendly caption',direct:'Direct caption',playful:'Playful caption'};
+  var platformNames={tiktok:'TikTok version',reels:'Instagram Reels version',shorts:'YouTube Shorts version'};
+  var h='';
+  if(v.warnings.length)h+='<div class="warn"><strong>Check before posting:</strong><br>'+v.warnings.map(esc).join('<br>')+'</div>';
+  h+=box('Disclosure line (first line of every caption)',pack.disclosure,'uc-out-disclosure');
+  h+='<div class="result"><strong>When and where to disclose:</strong><ul>'+
+     pack.guidance.map(function(g){return '<li>'+esc(g)+'</li>';}).join('')+'</ul></div>';
+  ['friendly','direct','playful'].forEach(function(tone){
+    h+=box(toneNames[tone],pack.captions[tone],'uc-out-'+tone,tone===pack.chosenTone?'Your tone':'');
+  });
+  h+='<div class="outbox"><h3>Hashtags by group ('+pack.allTags.length+' total)</h3>'+
+     '<p><strong>Niche:</strong> '+esc(pack.groups.niche.join(' '))+'<br>'+
+     '<strong>Product:</strong> '+esc(pack.groups.product.join(' '))+'<br>'+
+     '<strong>Problem:</strong> '+esc(pack.groups.problem.join(' '))+'</p>'+
+     '<pre id="uc-out-tags">'+esc(pack.allTags.join(' '))+'</pre>'+
+     '<button class="ucbtn small" type="button" data-copy="uc-out-tags">Copy hashtags</button></div>';
+  h+=box('Pinned comment',pack.pinned,'uc-out-pinned');
+  ['tiktok','reels','shorts'].forEach(function(p){
+    h+=box(platformNames[p],pack.platforms[p],'uc-out-'+p,p===d.platform?'Your platform':'');
+  });
+  $('uc-status').innerHTML='<div class="result">Caption pack ready. Disclosure first, then hook, benefit, proof, CTA and hashtags. Edit any line so it sounds like you and stays true.</div>';
+  $('uc-output').innerHTML=h;
+  var buttons=$('uc-output').querySelectorAll('[data-copy]');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click',function(){
+      var el=$(this.getAttribute('data-copy'));
+      copyText(el?el.textContent:'',this);
+    });
+  }
+}
+function copyText(text,btn){
+  function done(){if(btn){var old=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=old;},1600);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+$('uc-generate').addEventListener('click',generate);
+$('uc-copy-all').addEventListener('click',function(){
+  if(!lastPack)generate();
+  if(!lastPack)return;
+  var text=['DISCLOSURE',lastPack.disclosure,'','FRIENDLY CAPTION',lastPack.captions.friendly,'',
+    'DIRECT CAPTION',lastPack.captions.direct,'','PLAYFUL CAPTION',lastPack.captions.playful,'',
+    'HASHTAGS',lastPack.allTags.join(' '),'','PINNED COMMENT',lastPack.pinned,'',
+    'TIKTOK',lastPack.platforms.tiktok,'','INSTAGRAM REELS',lastPack.platforms.reels,'',
+    'YOUTUBE SHORTS',lastPack.platforms.shorts].join('\n');
+  copyText(text,this);
+});
+generate();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UGC Caption + Disclosure Generator","url":"https://www.freetoolspedia.com/p/ugc-caption-generator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free UGC caption generator: three caption tones with first-line hooks, grouped hashtags, a pinned comment, TikTok, Reels and Shorts versions, and clear FTC disclosure lines for paid, gifted, affiliate and own-product posts. Browser-only templates, no sign-up.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this an AI caption generator?","acceptedAnswer":{"@type":"Answer","text":"No. This tool uses original templates in your browser and sends nothing anywhere. Our separate AI Caption Generator sends your topic to Pollinations for general caption ideas. Choose this UGC tool for brand posts that need a disclosure; choose the AI tool for open-ended ideas."}},
+{"@type":"Question","name":"Where exactly should the disclosure go?","acceptedAnswer":{"@type":"Answer","text":"At the start of the caption, before the hook and before any link, and also spoken or shown on screen near the start of the video. Do not place it only at the end, among hashtags, in your profile or in a pinned comment."}},
+{"@type":"Question","name":"Do I need a disclosure for a gifted product with no obligation to post?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you post about it. Free product is a material connection under the FTC Endorsement Guides even when the brand did not require a post. The gifted option writes that line for you."}},
+{"@type":"Question","name":"What if I was paid and also earn affiliate commission?","acceptedAnswer":{"@type":"Answer","text":"Disclose both. Generate the pack once as paid and once as affiliate, then combine the two disclosure lines at the top of the caption so neither relationship is hidden."}},
+{"@type":"Question","name":"How many hashtags should I use?","acceptedAnswer":{"@type":"Answer","text":"This tool gives nine, grouped as three niche, three product and three problem tags, and trims platform versions to six or fewer. That is a sensible, non-spammy starting set. Replace any tag that does not match your video or niche."}},
+{"@type":"Question","name":"Are my product details uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser with no sign-up, no server and no AI service. Copy the text you want, then post it yourself on TikTok, Reels or Shorts."}}
+]}
+</script>

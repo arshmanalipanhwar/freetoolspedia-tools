@@ -1,0 +1,245 @@
+<!-- Suggested title: TikTok Shop Profit Calculator: Fees, Margin & Break-Even -->
+<!-- Search description: Free TikTok Shop profit calculator: referral and creator fees, discount, returns, ads, samples and shipping. See margin and break-even price. -->
+<!-- Slug: tiktok-shop-profit-calculator | data-cat: money -->
+<!-- Verified defaults test: price $30, buyer shipping $5, landed cost $9, referral 6%, creator 15%, discount 10%, returns 5%, samples $150/month, ads $3/order, shipping/FBT $5.50, target margin 20%, 300 orders/month. Discounted price $27, fee base $32, expected kept sales $30.40/order, referral $1.82, creator $4.56, per-order costs $18.00, profit $6.02/order, margin 19.8%, monthly profit $1,804.80 on $9,120 kept sales, break-even list price $21.10 rounded up, 20% margin list price $30.13 rounded up. Creator tiers 5/10/15/20/25/30% profit $9.06/$7.54/$6.02/$4.50/$2.98/$1.46. Node tests reported in build summary. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 6px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b;line-height:1.5}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched tr.sel td{background:#d9f2e0;font-weight:700}
+.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap;line-height:1.6}
+button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}button.act:hover{background:#1d6b3c}button.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6;color:#7a1f1f}
+.neg{color:#a11;font-weight:800}.pos{color:#14532d;font-weight:800}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}
+</style>
+<p class="sub"><strong>A TikTok Shop order can look profitable until the creator commission, discount, returns, ads and free samples are all counted.</strong> This free calculator puts every one of those costs into a single profit per order and margin, then works backwards to your break-even list price and the list price you need for a target margin. Change the creator commission and watch the tier table: on many products, five extra points of commission is the whole profit.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - your prices, costs and margins are never uploaded anywhere.</div>
+
+<div class="card">
+<h2>TikTok Shop Profit Calculator</h2>
+<div class="warn" style="margin:0 0 16px"><strong>Referral fee default:</strong> the referral fee below starts at 6% and is fully editable. The official public TikTok Shop fee table lists 6% for most categories and 5% for jewelry and pre-owned items. Some sellers report 8% from August 2026, but that is unconfirmed here and is not used as the default. Always enter the rate from your own settlement statement, because your category, promotions and account terms decide what you actually pay.</div>
+<div class="controls">
+<div><label for="tt-price">List price before discount ($)</label><input id="tt-price" type="number" min="0" step="0.01" value="30"></div>
+<div><label for="tt-buyership">Shipping charged to buyer ($)</label><input id="tt-buyership" type="number" min="0" step="0.01" value="5"><div class="note">Enter 0 if you offer free shipping.</div></div>
+<div><label for="tt-cost">Product / landed cost per unit ($)</label><input id="tt-cost" type="number" min="0" step="0.01" value="9"><div class="note">Product, packaging, inbound freight and duties, per unit.</div></div>
+<div><label for="tt-referral">Referral fee (%)</label><input id="tt-referral" type="number" min="0" max="99" step="0.1" value="6"><div class="note">Default 6%. Use 5% for jewelry / pre-owned if that is your rate, or your settlement rate.</div></div>
+<div><label for="tt-creator">Creator / affiliate commission (%)</label><input id="tt-creator" type="number" min="0" max="99" step="0.5" value="15"></div>
+<div><label for="tt-discount">Seller-funded discount (%)</label><input id="tt-discount" type="number" min="0" max="99" step="0.5" value="10"><div class="note">Only the part you fund. If TikTok funds a coupon, leave that part out.</div></div>
+<div><label for="tt-returns">Returns (% of shipped orders)</label><input id="tt-returns" type="number" min="0" max="99" step="0.5" value="5"></div>
+<div><label for="tt-samples">Free samples cost per month ($)</label><input id="tt-samples" type="number" min="0" step="1" value="150"><div class="note">Product plus shipping for samples sent to creators. Spread over orders below.</div></div>
+<div><label for="tt-ads">Ad spend per order ($)</label><input id="tt-ads" type="number" min="0" step="0.01" value="3"><div class="note">Total ad spend divided by shipped orders in the same period.</div></div>
+<div><label for="tt-shipcost">Shipping / FBT cost you pay per order ($)</label><input id="tt-shipcost" type="number" min="0" step="0.01" value="5.50"><div class="note">Label, or FBT fulfillment plus your storage allocation per order.</div></div>
+<div><label for="tt-target">Target margin for price solver (%)</label><input id="tt-target" type="number" min="0" max="99" step="0.5" value="20"></div>
+<div><label for="tt-orders">Orders shipped per month</label><input id="tt-orders" type="number" min="1" step="1" value="300"></div>
+</div>
+<p><button class="act" type="button" id="tt-calc">Calculate profit</button><button class="act alt" type="button" id="tt-reset">Reset to example</button></p>
+<div id="tt-result" aria-live="polite"></div>
+</div>
+
+<h2 class="sec">How the profit is calculated</h2>
+<p>The calculator uses an expected-value model per shipped order. That means returns are spread across all orders instead of pretending every order is kept: if 5% of orders come back, only 95% of the sales money is counted. Percentage fees are applied to the discounted item price plus the shipping charged to the buyer, before tax, and are assumed to be reversed on a refunded order. Check that base against your own settlement; if your fees are worked out on a different base, enter the effective rate instead, which is the fee on your settlement divided by the discounted price plus buyer shipping for that order.</p>
+<div class="formula">Discounted price = list price x (1 - discount %)
+Fee base = discounted price + shipping charged to buyer
+Expected kept sales = (1 - returns %) x fee base
+Referral fee = expected kept sales x referral %
+Creator commission = expected kept sales x creator %
+Samples per order = monthly samples cost / orders per month
+Costs per order = landed cost + shipping/FBT + ads + samples per order
+Profit per order = expected kept sales - referral - creator - costs
+Margin % = profit per order / expected kept sales x 100</div>
+<p>Two return assumptions matter, and they pull in opposite directions. The model is cautious about the product: the landed cost, outbound shipping or FBT cost, ad spend and sample allocation are counted for every shipped order, as if a returned unit cannot be resold. It is more generous about fees: referral and creator percentages are counted only on kept sales, as if they are fully reversed on a refund. If your returned stock goes straight back on the shelf, your real profit is a little better than shown. If fees, return labels or damage costs are not refunded, your real profit is worse. Add any return-label or damage cost you regularly pay into the shipping / FBT field so it is not forgotten.</p>
+<p>The price solver runs the same formula backwards. Break-even is the list price at which profit per order is exactly zero, and the target price is the list price at which margin equals the target you entered, with every other input unchanged. Both prices are rounded up to the next cent, because rounding down would leave you a fraction of a cent short of break-even or of your target on every order. A solver price is only possible when referral plus creator plus target margin is below 100%; if those three percentages already take the whole sale, no list price can reach the target and the calculator says so instead of inventing a number.</p>
+
+<h2 class="sec">Worked example (the numbers loaded above)</h2>
+<p>A product lists at <strong>$30.00</strong> with <strong>$5.00</strong> shipping charged to the buyer, a landed cost of <strong>$9.00</strong>, a <strong>6%</strong> referral fee, <strong>15%</strong> creator commission, a <strong>10%</strong> seller-funded discount, <strong>5%</strong> returns, <strong>$150</strong> of free samples a month, <strong>$3.00</strong> of ad spend per order, <strong>$5.50</strong> shipping or FBT cost, a <strong>20%</strong> target margin and <strong>300</strong> orders shipped a month. The discount brings the item price to $30.00 x 0.90 = <strong>$27.00</strong>, so the fee base is $27.00 + $5.00 = <strong>$32.00</strong>. After 5% returns, expected kept sales are 0.95 x $32.00 = <strong>$30.40</strong> per shipped order. Referral takes 6% of that, <strong>$1.82</strong>, and the creator takes 15%, <strong>$4.56</strong>. Samples add $150 / 300 = <strong>$0.50</strong> per order, so total costs are $9.00 + $5.50 + $3.00 + $0.50 = <strong>$18.00</strong>. Profit is $30.40 - $1.82 - $4.56 - $18.00 = <strong>$6.02 per order</strong>, a margin of $6.02 / $30.40 = <strong>19.8%</strong>. Over 300 shipped orders that is <strong>$1,804.80</strong> monthly profit on <strong>$9,120.00</strong> of expected kept sales, with about 15 returns and 285 kept orders.</p>
+<p>Working backwards, the break-even list price is <strong>$21.10</strong> rounded up, and the list price needed for a full 20% margin is <strong>$30.13</strong> rounded up - just above the current $30.00, which matches the 19.8% margin above. The creator commission is the lever to watch. Holding everything else at the example values, profit per order at each commission tier is:</p>
+<div class="tblwrap"><table class="sched">
+<tr><th>Creator commission</th><th>Profit per order</th><th>Margin</th></tr>
+<tr><td>5%</td><td>$9.06</td><td>29.8%</td></tr>
+<tr><td>10%</td><td>$7.54</td><td>24.8%</td></tr>
+<tr><td>15%</td><td>$6.02</td><td>19.8%</td></tr>
+<tr><td>20%</td><td>$4.50</td><td>14.8%</td></tr>
+<tr><td>25%</td><td>$2.98</td><td>9.8%</td></tr>
+<tr><td>30%</td><td>$1.46</td><td>4.8%</td></tr>
+</table></div>
+<p>Every extra five points of commission costs $1.52 per order here, because 5% of the $30.40 expected kept sales is $1.52. At 300 orders a month, moving from 15% to 25% commission to win more creators costs about $912 a month unless order volume rises enough to cover it. That is the trade to test with the monthly model: raise the commission, then raise orders per month until monthly profit, not just orders, is back where it started.</p>
+
+<h2 class="sec">Which referral rate should you enter?</h2>
+<p>Start from your settlement, not from a blog post. The official public TikTok Shop fee table lists a 6% referral fee for most categories and 5% for jewelry and pre-owned items, which is why 6% is the editable default here. Some sellers report an 8% rate from August 2026; that report is unconfirmed, so this page does not present 8% as an official rate and does not use it by default. If your settlement shows 8%, or any other rate, type that number in - the calculator is built to be corrected. The safest check is one real order: take the referral fee line from the settlement, divide it by the discounted price plus buyer shipping, and enter that effective percentage. Do the same for creator commission if a creator was paid on the order. Category, new-seller promotions, campaign terms and your market can all change the rate, and rates can change over time, so recheck when a settlement looks different from your model.</p>
+
+<h2 class="sec">Samples, ads and the monthly model</h2>
+<p>Free samples and ad spend are where TikTok Shop profit quietly leaks, because neither appears on a single order settlement. Samples are entered as a monthly total - product cost plus the shipping to each creator - and spread over the orders shipped that month. In the example, $150 over 300 orders is $0.50 per order; at only 100 orders the same sample program costs $1.50 per order and cuts profit by a full dollar, while at 1,000 orders it falls to $0.15. That is why the monthly model matters before you scale a sample program: samples only get cheap if the orders actually arrive. Ad spend per order works the same way. Divide total Shop Ads or Spark spend for a period by all orders shipped in that period for a blended cost, or by ad-attributed orders only if you want the stricter incremental view - but be consistent, and do not count the same ad dollar in both this field and somewhere else.</p>
+<p>The monthly result multiplies the per-order model by orders shipped and shows expected kept sales, percentage fees, product and shipping costs, ads, samples and monthly profit side by side, so the sample line is counted once, not twice. It is a steady-state model: it assumes price, discount, commission, returns and costs stay the same all month. A viral week with a deeper discount, a higher commission to a top creator, or a returns spike will not match it exactly. Use it to compare decisions - commission up versus volume up, free shipping versus charged shipping, a price rise versus a discount cut - rather than as a promise of next month's payout. Payout timing, reserves and settlement delays are not modeled at all.</p>
+
+<h2 class="sec">Common pricing mistakes</h2>
+<p><strong>Forgetting that commission stacks on the referral fee.</strong> A 6% referral fee plus 20% creator commission is 26% of the sale gone before product cost. Sellers who price from the referral fee alone routinely discover the creator line has taken the margin.</p>
+<p><strong>Discounting from a price that was never profitable.</strong> A 10% seller-funded discount in the example removes $3.00 of item revenue on every order. Set the discount to your real campaign level first, then check whether the list price still works, instead of pricing for full price and discounting later.</p>
+<p><strong>Counting buyer shipping as profit.</strong> The $5.00 charged to the buyer is revenue, but the $5.50 you pay for the label or FBT is a cost. Free shipping does not make shipping free; it moves the whole cost onto you, so set buyer shipping to 0 and keep your real shipping cost in place.</p>
+<p><strong>Ignoring returns until they happen.</strong> At 5% returns the example already loses $1.60 of expected sales per shipped order. In categories with 15% or 20% returns, the same product can go from healthy to break-even, so enter your real return rate by category, not a hopeful one.</p>
+<p><strong>Treating samples as free marketing.</strong> Twenty samples at $9.00 landed cost plus shipping is real money before a single creator posts. Enter the monthly total honestly and let the per-order allocation show what each order must carry.</p>
+
+<div class="warn"><strong>Honest limits.</strong> This is an estimate from the numbers you enter, not a profit guarantee and not financial advice. It does not include income tax, sales tax collected and remitted, your own labor, rent, software, insurance, storage beyond what you add to the FBT field, penalty or late-shipment fees, chargebacks, damaged or lost inventory beyond the return rate, or payout reserves and delays. Fee rates, fee bases and commission terms can change and can differ by category and account, so verify against your own TikTok Shop settlement before repricing a catalog. Sources: TikTok Shop Seller Center public referral-fee table as noted above (6% for most categories, 5% for jewelry and pre-owned items); seller reports of 8% from August 2026 are unconfirmed and are not used as the default. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What referral fee does this calculator use?</strong><br>It starts at 6%, the rate in the official public TikTok Shop fee table for most categories, with 5% listed for jewelry and pre-owned items. The field is editable: enter the rate from your own settlement. Some sellers report 8% from August 2026, but that is unconfirmed here, so it is not the default.</p>
+<p><strong>Is creator commission charged on top of the referral fee?</strong><br>In this model, yes. Referral fee and creator commission are separate percentages of the same base, the discounted price plus shipping charged to the buyer, so 6% referral plus 15% creator commission takes 21% of expected kept sales before product, shipping, ads and samples.</p>
+<p><strong>How are returns handled?</strong><br>Returns use an expected-value model: only the kept share of sales and percentage fees is counted, while landed cost, shipping or FBT, ads and sample allocation are counted for every shipped order, as if a returned unit cannot be resold. If your returns go back on the shelf, real profit is a little better; if fees or return labels are not refunded, it is worse.</p>
+<p><strong>How do free samples fit into profit per order?</strong><br>Enter the total monthly cost of samples, product plus shipping to creators, and the calculator divides it by orders shipped per month. In the example, $150 of samples over 300 orders adds $0.50 to every order. Fewer orders make the same sample program cost more per order.</p>
+<p><strong>What list price do I need for a target margin?</strong><br>Enter your target margin and the solver works the formula backwards, holding discount, fees, returns and costs fixed, then rounds the price up to the next cent. In the example, a 20% margin needs a $30.13 list price and break-even is $21.10. If referral plus creator plus target reaches 100%, no price can reach the target.</p>
+<p><strong>Are my numbers uploaded anywhere?</strong><br>No. There is no sign-up and no upload; every calculation runs in your browser on this page. Your prices, costs and margins stay on your device, and nothing is stored when you close the tab.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> discounted price = list price x (1 - discount). Expected kept sales = (1 - returns) x (discounted price + buyer shipping). Profit per order = expected kept sales x (1 - referral - creator) - landed cost - shipping/FBT - ads - samples per month / orders per month. In the example: $30.40 x 0.79 - $18.00 = $6.02 profit per order, a 19.8% margin. Enable JavaScript for the live calculator, commission tiers and price solver.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/ugc-rate-calculator.html">UGC Rate Calculator</a> - price creator content and usage rights.</p>
+<p><a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a> - compare Etsy, Amazon and eBay profit.</p>
+<p><a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> - charge enough to receive your target after card fees.</p>
+<p><a href="https://www.freetoolspedia.com/p/break-even-calculator.html">Break-Even Calculator</a> - units to sell and a price solver for any product.</p>
+<p><a href="https://www.freetoolspedia.com/p/etsy-tag-generator.html">Etsy Tag Generator</a> - build 13 tags under 20 characters each.</p>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+function ceilCent(x){return Math.ceil((x-1e-9)*100)/100;}
+function calcTikTok(v){
+  var errors=[];
+  var fields=['price','buyerShip','cost','referral','creator','discount','returns','samplesMonthly','adPerOrder','shipCost','targetMargin','orders'];
+  for(var i=0;i<fields.length;i++){
+    if(typeof v[fields[i]]!=='number'||!isFinite(v[fields[i]]))errors.push('Enter a number in every field.');
+  }
+  if(errors.length)return {errors:errors};
+  if(v.price<=0)errors.push('List price must be more than $0.');
+  if(v.price>1000000||v.buyerShip>1000000||v.cost>1000000||v.samplesMonthly>100000000)errors.push('That amount is too large for this calculator.');
+  if(v.buyerShip<0||v.cost<0||v.samplesMonthly<0||v.adPerOrder<0||v.shipCost<0)errors.push('Costs and shipping amounts cannot be negative.');
+  var pcts=[['referral','Referral fee'],['creator','Creator commission'],['discount','Discount'],['returns','Returns'],['targetMargin','Target margin']];
+  for(var j=0;j<pcts.length;j++){
+    if(v[pcts[j][0]]<0||v[pcts[j][0]]>=100)errors.push(pcts[j][1]+' must be 0% or more and under 100%.');
+  }
+  if(v.referral+v.creator>=100)errors.push('Referral fee plus creator commission must be under 100% of the sale.');
+  if(v.orders<1||Math.floor(v.orders)!==v.orders)errors.push('Orders per month must be a whole number of 1 or more.');
+  if(errors.length)return {errors:errors};
+  var r=v.referral/100,k=v.creator/100,d=v.discount/100,ret=v.returns/100,t=v.targetMargin/100;
+  var discPrice=v.price*(1-d);
+  var base=discPrice+v.buyerShip;
+  var keptRevenue=(1-ret)*base;
+  var referralFee=keptRevenue*r;
+  var creatorFee=keptRevenue*k;
+  var samplesPerOrder=v.samplesMonthly/v.orders;
+  var perOrderCosts=v.cost+v.shipCost+v.adPerOrder+samplesPerOrder;
+  var profit=keptRevenue-referralFee-creatorFee-perOrderCosts;
+  var marginPct=keptRevenue>0?profit/keptRevenue*100:0;
+  function solvePrice(margin){
+    var denom=(1-ret)*(1-r-k-margin);
+    if(denom<=0)return null;
+    var exact=(perOrderCosts/denom-v.buyerShip)/(1-d);
+    return {exact:exact,price:ceilCent(Math.max(0,exact))};
+  }
+  var breakEven=solvePrice(0);
+  var target=solvePrice(t);
+  var tiers=[5,10,15,20,25,30].map(function(pct){
+    var fee=keptRevenue*pct/100;
+    var p=keptRevenue-referralFee-fee-perOrderCosts;
+    return {creatorPct:pct,creatorFee:fee,profit:p,marginPct:keptRevenue>0?p/keptRevenue*100:0};
+  });
+  return {
+    errors:[],discPrice:discPrice,base:base,keptRevenue:keptRevenue,
+    referralFee:referralFee,creatorFee:creatorFee,samplesPerOrder:samplesPerOrder,
+    perOrderCosts:perOrderCosts,profit:profit,marginPct:marginPct,
+    breakEven:breakEven,target:target,tiers:tiers,
+    monthly:{
+      orders:v.orders,expectedReturns:v.orders*ret,keptOrders:v.orders*(1-ret),
+      keptSales:keptRevenue*v.orders,referralFees:referralFee*v.orders,
+      creatorFees:creatorFee*v.orders,productCosts:v.cost*v.orders,
+      shipCosts:v.shipCost*v.orders,adSpend:v.adPerOrder*v.orders,
+      samples:v.samplesMonthly,profit:profit*v.orders
+    }
+  };
+}
+/*PURE-END*/
+function money(x){
+  var neg=x<0;var s='$'+Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return neg?'-'+s:s;
+}
+function pct1(x){return (Math.round(x*10)/10).toFixed(1)+'%';}
+function num1(x){return (Math.round(x*10)/10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+var ids={price:'tt-price',buyerShip:'tt-buyership',cost:'tt-cost',referral:'tt-referral',creator:'tt-creator',discount:'tt-discount',returns:'tt-returns',samplesMonthly:'tt-samples',adPerOrder:'tt-ads',shipCost:'tt-shipcost',targetMargin:'tt-target',orders:'tt-orders'};
+var defaults={price:'30',buyerShip:'5',cost:'9',referral:'6',creator:'15',discount:'10',returns:'5',samplesMonthly:'150',adPerOrder:'3',shipCost:'5.50',targetMargin:'20',orders:'300'};
+function readInputs(){
+  var v={};
+  Object.keys(ids).forEach(function(key){v[key]=parseFloat($(ids[key]).value);});
+  return v;
+}
+function render(){
+  var v=readInputs();
+  var out=calcTikTok(v);
+  var box=$('tt-result');
+  if(out.errors.length){
+    box.innerHTML='<div class="err"><strong>Check these inputs:</strong><br>'+out.errors.join('<br>')+'</div>';
+    return;
+  }
+  var m=out.monthly;
+  var h='<div class="result">';
+  h+='<div class="big">Profit per order: <span class="'+(out.profit<0?'neg':'pos')+'">'+money(out.profit)+'</span> ('+pct1(out.marginPct)+' margin)</div>';
+  if(out.profit<0)h+='<p class="neg">This order loses money at the current price and costs. Raise the list price, cut commission or discount, or lower costs before scaling it.</p>';
+  h+='<table>';
+  h+='<tr><td>Discounted item price</td><td>'+money(out.discPrice)+'</td></tr>';
+  h+='<tr><td>Fee base (discounted price + buyer shipping)</td><td>'+money(out.base)+'</td></tr>';
+  h+='<tr><td>Expected kept sales per shipped order (after '+pct1(v.returns)+' returns)</td><td>'+money(out.keptRevenue)+'</td></tr>';
+  h+='<tr><td>Referral fee ('+pct1(v.referral)+')</td><td>-'+money(out.referralFee)+'</td></tr>';
+  h+='<tr><td>Creator commission ('+pct1(v.creator)+')</td><td>-'+money(out.creatorFee)+'</td></tr>';
+  h+='<tr><td>Landed cost + shipping/FBT + ads + samples ('+money(out.samplesPerOrder)+'/order)</td><td>-'+money(out.perOrderCosts)+'</td></tr>';
+  h+='<tr><td>Profit per order</td><td>'+money(out.profit)+'</td></tr>';
+  h+='</table>';
+  h+='<p><strong>Break-even list price:</strong> '+money(out.breakEven.price)+' (rounded up to the next cent).<br>';
+  if(out.target){
+    h+='<strong>List price for '+pct1(v.targetMargin)+' margin:</strong> '+money(out.target.price)+' (rounded up; exact '+money(out.target.exact)+').</p>';
+  }else{
+    h+='<strong>List price for '+pct1(v.targetMargin)+' margin:</strong> not possible - referral plus creator plus target margin reaches 100%, so no price can reach that margin. Lower the commission or the target.</p>';
+  }
+  h+='<h3>Monthly model: '+num1(m.orders)+' shipped orders</h3><table>';
+  h+='<tr><td>Expected returns / kept orders</td><td>'+num1(m.expectedReturns)+' / '+num1(m.keptOrders)+'</td></tr>';
+  h+='<tr><td>Expected kept sales</td><td>'+money(m.keptSales)+'</td></tr>';
+  h+='<tr><td>Referral fees + creator commission</td><td>-'+money(m.referralFees+m.creatorFees)+'</td></tr>';
+  h+='<tr><td>Product cost + shipping/FBT + ads</td><td>-'+money(m.productCosts+m.shipCosts+m.adSpend)+'</td></tr>';
+  h+='<tr><td>Free samples</td><td>-'+money(m.samples)+'</td></tr>';
+  h+='<tr><td>Monthly profit</td><td>'+money(m.profit)+'</td></tr>';
+  h+='</table>';
+  h+='<h3>Creator commission tiers (everything else unchanged)</h3>';
+  h+='<div class="tblwrap"><table class="sched"><tr><th>Creator commission</th><th>Commission / order</th><th>Profit / order</th><th>Margin</th><th>Monthly profit</th></tr>';
+  out.tiers.forEach(function(tier){
+    var sel=Math.abs(tier.creatorPct-v.creator)<0.001?' class="sel"':'';
+    h+='<tr'+sel+'><td>'+tier.creatorPct+'%</td><td>'+money(tier.creatorFee)+'</td><td>'+money(tier.profit)+'</td><td>'+pct1(tier.marginPct)+'</td><td>'+money(tier.profit*v.orders)+'</td></tr>';
+  });
+  h+='</table></div>';
+  h+='<p class="note">Estimate only, from your inputs. Percentage fees are applied to the discounted price plus buyer shipping and assumed reversed on refunds; product, shipping, ad and sample costs are counted on every shipped order. Verify rates against your own settlement.</p>';
+  h+='</div>';
+  box.innerHTML=h;
+}
+$('tt-calc').addEventListener('click',render);
+$('tt-reset').addEventListener('click',function(){
+  Object.keys(ids).forEach(function(key){$(ids[key]).value=defaults[key];});
+  render();
+});
+Object.keys(ids).forEach(function(key){$(ids[key]).addEventListener('input',render);});
+render();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TikTok Shop Profit Calculator","url":"https://www.freetoolspedia.com/p/tiktok-shop-profit-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free TikTok Shop profit calculator: referral fee, creator commission, discount, returns, ads, free samples and shipping or FBT cost. See profit per order, margin, break-even list price, a target-margin price solver, commission tiers and a monthly model. No sign-up, runs in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What referral fee does this calculator use?","acceptedAnswer":{"@type":"Answer","text":"It starts at 6%, the rate in the official public TikTok Shop fee table for most categories, with 5% listed for jewelry and pre-owned items. The field is editable: enter the rate from your own settlement. Some sellers report 8% from August 2026, but that is unconfirmed here, so it is not the default."}},
+{"@type":"Question","name":"Is creator commission charged on top of the referral fee?","acceptedAnswer":{"@type":"Answer","text":"In this model, yes. Referral fee and creator commission are separate percentages of the same base, the discounted price plus shipping charged to the buyer, so 6% referral plus 15% creator commission takes 21% of expected kept sales before product, shipping, ads and samples."}},
+{"@type":"Question","name":"How are returns handled?","acceptedAnswer":{"@type":"Answer","text":"Returns use an expected-value model: only the kept share of sales and percentage fees is counted, while landed cost, shipping or FBT, ads and sample allocation are counted for every shipped order, as if a returned unit cannot be resold. If your returns go back on the shelf, real profit is a little better; if fees or return labels are not refunded, it is worse."}},
+{"@type":"Question","name":"How do free samples fit into profit per order?","acceptedAnswer":{"@type":"Answer","text":"Enter the total monthly cost of samples, product plus shipping to creators, and the calculator divides it by orders shipped per month. In the example, $150 of samples over 300 orders adds $0.50 to every order. Fewer orders make the same sample program cost more per order."}},
+{"@type":"Question","name":"What list price do I need for a target margin?","acceptedAnswer":{"@type":"Answer","text":"Enter your target margin and the solver works the formula backwards, holding discount, fees, returns and costs fixed, then rounds the price up to the next cent. In the example, a 20% margin needs a $30.13 list price and break-even is $21.10. If referral plus creator plus target reaches 100%, no price can reach the target."}},
+{"@type":"Question","name":"Are my numbers uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. There is no sign-up and no upload; every calculation runs in your browser on this page. Your prices, costs and margins stay on your device, and nothing is stored when you close the tab."}}
+]}
+</script>

@@ -1,0 +1,394 @@
+<!-- Suggested title: UGC Rate Calculator - Price Brand Deals | FreeToolsPedia -->
+<!-- Search description: Free UGC rate calculator: price videos, usage rights, whitelisting, exclusivity and rush fees, check a brand offer and copy a counter email. -->
+<!-- Slug: ugc-rate-calculator | data-cat: money -->
+<!-- Verified defaults test: base $250, 2 videos + 3 photos at 20% + 2 hooks at 20% = $750 subtotal; usage 90 days 50% = $375; whitelisting 1 month 30% = $225; exclusivity 30 days 20% = $150; extra revision $25; ask $1,525; floor 80% = $1,220; offer $1,000 is $220 below floor and 65.6% of ask. Node test results reported in build summary. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}
+.controls input:focus,.controls select:focus,textarea.ug:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+button.ugbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.ugbtn:hover{background:#1d6b3c}button.ugbtn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.checks label{display:block;font-weight:600;font-size:15px;margin:8px 0}.checks input{width:auto;margin-right:8px}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.good{color:#14532d;font-weight:700}.bad{color:#a11;font-weight:700}
+table.ugt{border-collapse:collapse;width:100%;margin:10px 0}table.ugt th,table.ugt td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left}table.ugt th{background:#14532d;color:#fff}table.ugt td:last-child,table.ugt th:last-child{text-align:right;white-space:nowrap}
+.big{font-size:24px;font-weight:800;color:#14532d}
+textarea.ug{width:100%;min-height:190px;padding:12px;font-size:14px;line-height:1.55;border:1.5px solid #b9c9b9;border-radius:9px;font-family:inherit;background:#fff}
+#ug-print{display:none}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}table.ugt th,table.ugt td{padding:7px 6px;font-size:14px}}
+@media print{.ug-noprint{display:none!important}#ug-print{display:block;color:#000}#ug-print h2{color:#000}#ug-print table{border-collapse:collapse;width:100%}#ug-print th,#ug-print td{border:1px solid #999;padding:8px;text-align:left}}
+</style>
+<div class="ug-noprint">
+<p class="sub"><strong>Price a UGC brand deal line by line, instead of guessing one flat number.</strong> Enter your videos, photos and extra hooks, then add paid usage rights, whitelisting or Spark Ads, exclusivity, raw footage, rush delivery and extra revisions. You get an itemized quote, a floor-to-ask range, a check on what a brand offered you, three copy-ready counter emails, and a printable rate card with no watermark.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - your rates, brand name and emails are never uploaded to a server. The percentages below are editable negotiating starting points, not an industry standard, so change any of them to match your market and experience.</div>
+
+<div class="card">
+<h2>UGC Rate Calculator</h2>
+<div class="controls">
+<div><label for="ug-creator">Your name (for emails and rate card)</label><input id="ug-creator" type="text" value="Your Name" maxlength="80"></div>
+<div><label for="ug-brand">Brand name (for emails)</label><input id="ug-brand" type="text" value="Brand Team" maxlength="80"></div>
+<div><label for="ug-tier">Experience tier (sets base rate)</label>
+<select id="ug-tier">
+<option value="150">Beginner - $150 per video</option>
+<option value="250" selected>Growing creator - $250 per video</option>
+<option value="400">Experienced - $400 per video</option>
+<option value="650">Expert / proven ads - $650 per video</option>
+<option value="custom">Custom base rate below</option>
+</select></div>
+<div><label for="ug-base">Base rate per video ($)</label><input id="ug-base" type="number" min="1" max="100000" step="1" value="250"></div>
+<div><label for="ug-videos">Videos</label><input id="ug-videos" type="number" min="0" max="100" step="1" value="2"></div>
+<div><label for="ug-photos">Photos</label><input id="ug-photos" type="number" min="0" max="100" step="1" value="3"></div>
+<div><label for="ug-photo-pct">Photo price (% of base rate, each)</label><input id="ug-photo-pct" type="number" min="0" max="1000" step="1" value="20"></div>
+<div><label for="ug-hooks">Extra hook variations</label><input id="ug-hooks" type="number" min="0" max="100" step="1" value="2"></div>
+<div><label for="ug-hook-pct">Hook price (% of base rate, each)</label><input id="ug-hook-pct" type="number" min="0" max="1000" step="1" value="20"></div>
+<div><label for="ug-usage">Paid usage rights</label>
+<select id="ug-usage">
+<option value="none">None - organic use only</option>
+<option value="30">30 days paid usage</option>
+<option value="90" selected>90 days paid usage</option>
+<option value="180">180 days paid usage</option>
+<option value="perp">Perpetual / buyout</option>
+</select></div>
+<div><label for="ug-usage30">Usage 30 days (% of deliverables)</label><input id="ug-usage30" type="number" min="0" max="1000" step="1" value="30"></div>
+<div><label for="ug-usage90">Usage 90 days (% of deliverables)</label><input id="ug-usage90" type="number" min="0" max="1000" step="1" value="50"></div>
+<div><label for="ug-usage180">Usage 180 days (% of deliverables)</label><input id="ug-usage180" type="number" min="0" max="1000" step="1" value="80"></div>
+<div><label for="ug-usageperp">Perpetual usage (% of deliverables)</label><input id="ug-usageperp" type="number" min="0" max="1000" step="1" value="200"></div>
+<div><label for="ug-white-months">Whitelisting / Spark Ads (months)</label><input id="ug-white-months" type="number" min="0" max="36" step="1" value="1"></div>
+<div><label for="ug-white-pct">Whitelisting (% of deliverables, per month)</label><input id="ug-white-pct" type="number" min="0" max="1000" step="1" value="30"></div>
+<div><label for="ug-excl">Category exclusivity</label>
+<select id="ug-excl">
+<option value="none">None</option>
+<option value="30" selected>30 days exclusivity</option>
+<option value="90">90 days exclusivity</option>
+</select></div>
+<div><label for="ug-excl30">Exclusivity 30 days (% of deliverables)</label><input id="ug-excl30" type="number" min="0" max="1000" step="1" value="20"></div>
+<div><label for="ug-excl90">Exclusivity 90 days (% of deliverables)</label><input id="ug-excl90" type="number" min="0" max="1000" step="1" value="40"></div>
+<div><label for="ug-raw-pct">Raw footage (% of deliverables)</label><input id="ug-raw-pct" type="number" min="0" max="1000" step="1" value="50"></div>
+<div><label for="ug-rush">Rush delivery</label>
+<select id="ug-rush">
+<option value="none" selected>Standard delivery</option>
+<option value="72">72-hour rush</option>
+<option value="48">48-hour rush</option>
+<option value="24">24-hour rush</option>
+</select></div>
+<div><label for="ug-rush72">72-hour rush (% of deliverables)</label><input id="ug-rush72" type="number" min="0" max="1000" step="1" value="15"></div>
+<div><label for="ug-rush48">48-hour rush (% of deliverables)</label><input id="ug-rush48" type="number" min="0" max="1000" step="1" value="25"></div>
+<div><label for="ug-rush24">24-hour rush (% of deliverables)</label><input id="ug-rush24" type="number" min="0" max="1000" step="1" value="50"></div>
+<div><label for="ug-included-rev">Revisions included free</label><input id="ug-included-rev" type="number" min="0" max="20" step="1" value="1"></div>
+<div><label for="ug-extra-rev">Extra revisions charged</label><input id="ug-extra-rev" type="number" min="0" max="50" step="1" value="1"></div>
+<div><label for="ug-rev-pct">Extra revision (% of base rate, each)</label><input id="ug-rev-pct" type="number" min="0" max="1000" step="1" value="10"></div>
+<div><label for="ug-floor-pct">Your floor (% of ask price)</label><input id="ug-floor-pct" type="number" min="1" max="100" step="1" value="80"></div>
+<div><label for="ug-offered">Brand offered you ($, for offer checker)</label><input id="ug-offered" type="number" min="0" max="1000000" step="1" value="1000"></div>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="ug-raw"> Include all raw footage</label>
+</div>
+<p class="note">Base rate covers scripting, filming, editing and delivery of each video, plus the brand posting it organically on its own channels. Paid ads, whitelisting, exclusivity, raw files and rush work are priced as separate lines, because each one gives the brand more value or costs you other work.</p>
+<div id="ug-output" aria-live="polite"></div>
+<p>
+<button class="ugbtn" type="button" id="ug-copy-quote">Copy quote summary</button>
+<button class="ugbtn alt" type="button" id="ug-print-card">Print rate card</button>
+</p>
+<p class="note" id="ug-copy-status" aria-live="polite"></p>
+</div>
+
+<div class="card">
+<h2>Counter emails - copy and edit</h2>
+<p>Three options, updated from your numbers above. Read each one and edit the details before sending - these are starting drafts, not legal contracts.</p>
+<h3 class="sec">Option 1 - Meet at your floor</h3>
+<textarea class="ug" id="ug-email1" readonly></textarea>
+<p><button class="ugbtn" type="button" data-copy="ug-email1">Copy option 1</button></p>
+<h3 class="sec">Option 2 - Hold your ask price</h3>
+<textarea class="ug" id="ug-email2" readonly></textarea>
+<p><button class="ugbtn" type="button" data-copy="ug-email2">Copy option 2</button></p>
+<h3 class="sec">Option 3 - Reduced scope at their budget</h3>
+<textarea class="ug" id="ug-email3" readonly></textarea>
+<p><button class="ugbtn" type="button" data-copy="ug-email3">Copy option 3</button></p>
+</div>
+
+<h2 class="sec">How UGC pricing actually works</h2>
+<p>A UGC deal is really two purchases in one. The first is <strong>production</strong>: your time to read the brief, write hooks, film, edit, caption and deliver files. The second is <strong>rights</strong>: what the brand is allowed to do with those files, for how long, and what you give up in return. Most underpriced deals happen when a creator charges only for production and gives the rights away free. A brand that runs your video as a paid ad for six months, boosts it from your own account, and blocks you from working with competitors is buying far more than a brand that posts the same video once on its own page, so the price should say so, line by line.</p>
+<p>That is why this calculator separates the quote. <strong>Deliverables</strong> come first: videos at your base rate, photos and extra hook variations as a percentage of that base. Extra hooks are cheap to film while you are already set up, but they are valuable to a brand testing ads, because the first three seconds decide whether anyone keeps watching. Pricing them separately also stops the common request for "just a few more versions" from becoming unpaid work.</p>
+<p><strong>Paid usage rights</strong> cover the brand running your content as advertising on its own accounts - Meta ads, TikTok ads, YouTube, or wherever your agreement allows. Longer use is worth more, and perpetual use or a full buyout is worth the most, because the brand can run a winning ad for years without paying you again. Always put an end date on usage in writing, and state what happens when it expires: the brand stops running the ad, or pays a renewal fee. If a brand will not agree to an end date, that is a buyout and should be priced like one.</p>
+<p><strong>Whitelisting</strong> (called Spark Ads on TikTok) means the brand runs ads through your account and your handle, so the ad looks like it comes from you. It usually performs well precisely because it borrows your identity and your audience's trust, which is why it is charged per month on top of usage. Agree in writing which posts can be boosted, for how long, and that you can ask for an ad to be paused if it misrepresents you.</p>
+<p><strong>Exclusivity</strong> means you turn down competing brands in a category for a period. That is real lost income, so define the category narrowly - "protein powder brands" is very different from "all food and drink" - and charge for the window. <strong>Raw footage</strong> lets the brand re-edit your work into new ads you never approved, so it is priced as its own line, and many creators refuse it or limit it to selected clips. <strong>Rush delivery</strong> moves their project ahead of your other work and your rest, so a 24 to 72 hour turnaround costs extra. Finally, state how many <strong>revisions</strong> are included - one round of small changes is common - and charge for extra rounds, reshoots and script rewrites after approval.</p>
+
+<h2 class="sec">Formula used by this calculator</h2>
+<p><strong>Deliverables subtotal</strong> = (videos x base rate) + (photos x photo % x base rate) + (extra hooks x hook % x base rate).</p>
+<p><strong>Ask price</strong> = deliverables subtotal + usage % of subtotal + (whitelisting % of subtotal x months) + exclusivity % of subtotal + raw footage % of subtotal + rush % of subtotal + (extra revisions x revision % of base rate).</p>
+<p><strong>Floor price</strong> = ask price x your floor %. The floor is the lowest number you accept for the full scope without removing anything. Below the floor, do not just discount - remove scope instead, as option 3 in the counter emails shows. Every percentage in the form is editable, because there is no official rate card for UGC: rates vary by niche, country, experience, production quality and how well your past content performed in ads. Treat the defaults as a starting point for negotiation, then adjust them with what brands actually accept.</p>
+
+<h2 class="sec">Worked example (the defaults on this page)</h2>
+<p>A growing creator charges a <strong>$250</strong> base rate. The brand wants <strong>2 videos</strong> (2 x $250 = $500), <strong>3 photos</strong> at 20% of base ($50 each = $150) and <strong>2 extra hooks</strong> at 20% of base ($50 each = $100). The deliverables subtotal is $500 + $150 + $100 = <strong>$750</strong>.</p>
+<p>The brand also wants <strong>90 days of paid usage</strong> at 50% of the subtotal ($375), <strong>1 month of whitelisting</strong> at 30% ($225), <strong>30 days of category exclusivity</strong> at 20% ($150), and <strong>1 extra revision</strong> at 10% of the base rate ($25). No raw footage and no rush fee. The ask price is $750 + $375 + $225 + $150 + $25 = <strong>$1,525</strong>. With a floor set at 80% of ask, the floor is <strong>$1,220</strong>, so the negotiating range for this exact scope is $1,220 to $1,525.</p>
+<p>If the brand offered <strong>$1,000</strong>, the offer checker calls it low: it is $220 below the floor and only 65.6% of the ask price. That does not mean the conversation is over. The creator can counter at the $1,220 floor, hold the $1,525 ask with the itemized breakdown, or accept $1,000 for a reduced scope - for example the same deliverables with organic use only, no whitelisting and no exclusivity. Reducing scope protects your rate far better than discounting the same package, because the next brand will hear about the lower price, not about the rights you quietly included.</p>
+
+<h2 class="sec">Negotiating without underselling yourself</h2>
+<p>Send the breakdown, not just a total. A single number invites a single counter-number, but an itemized quote shows the brand exactly what each right costs, and lets them cut cost by cutting scope instead of squeezing you. If their budget is fixed, ask which lines matter most: many brands would rather drop exclusivity than lose usage rights, and some do not need whitelisting at all once they see it priced.</p>
+<p>Protect yourself in writing before you film. A simple agreement or even a clear email thread should cover the deliverables, usage period and platforms, whitelisting months, exclusivity category and dates, revision rounds, delivery date, payment amount and timing, and what happens if the brand cancels after you have filmed. Ask for part payment upfront from new brands, and never hand over raw footage or perpetual rights as a free "extra" to close a deal. When the invoice is due, our <a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> makes a clean invoice, the <a href="https://www.freetoolspedia.com/p/late-fee-calculator.html">Late Fee Calculator</a> helps if payment slips, and the <a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> shows what to charge so card or PayPal fees do not eat your rate. To sanity-check your base rate against your hours, try the <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a>.</p>
+<p>Disclosure is part of the job, not an optional extra. In the USA, the Federal Trade Commission (FTC) requires a clear disclosure when you have a material connection with a brand - payment, free product, or a commission. Use the platform's paid partnership or branded content toggle where one exists, and put plain words like "Paid partnership with [brand]" or "#ad" where viewers will actually see them, at the start of a caption and in the video itself where required. A brand asking you to hide a paid relationship is asking you to break the rules that protect your account and your income; decline that part every time. The FTC's Endorsement Guides and its ".com Disclosures" guidance explain the current expectations in plain language.</p>
+
+<h2 class="sec">Common pricing mistakes</h2>
+<p><strong>Charging one flat fee for everything.</strong> "One video, $200, use it however you want" gives away usage, whitelisting and exclusivity that could be worth more than the video itself. Itemize, even if you later bundle at a small discount.</p>
+<p><strong>Forgetting the usage end date.</strong> If no end date is written down, brands often keep running the ad. Put the period, the platforms and the renewal price in the agreement, and diary the expiry date.</p>
+<p><strong>Unlimited revisions.</strong> "Revisions until you are happy" can mean five reshoots. Include a set number of rounds, define a revision as small edits rather than a new concept, and price extra rounds.</p>
+<p><strong>Discounting instead of reducing scope.</strong> Cutting your price for the same package trains the brand to ask again next time. Keep the rate, shrink the package: fewer hooks, shorter usage, no exclusivity.</p>
+<p><strong>Copying another creator's rate blindly.</strong> Rates shared online rarely say what rights were included, which niche, or whether the deal actually closed. Use them as a rough sense check, then price from your own costs, time and results.</p>
+
+<div class="warn"><strong>Honest limits.</strong> The tier prices and percentages in this tool are negotiating starting points chosen to make the math clear - they are not an industry standard, an official rate card, or a promise that any brand will pay them. Real rates vary widely by niche, country, experience, production quality and past ad performance, and no calculator can guarantee brand deals, views, sales or earnings. This tool is not legal or tax advice: for large, perpetual or exclusive deals, have a qualified professional review your contract, and handle taxes on creator income under your local rules. Disclosure guidance above follows the U.S. Federal Trade Commission (FTC) Endorsement Guides; other countries have their own advertising rules, so check the rules where you and your audience are. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What should a beginner charge for one UGC video?</strong><br>There is no standard rate. This tool starts beginners at $150 per video for production plus organic use, with paid usage priced on top, purely as a negotiating starting point. Your niche, country, video quality and any proof that your content sells will move the real number up or down, so edit the base rate and percentages to fit your market.</p>
+<p><strong>What is the difference between usage rights and whitelisting?</strong><br>Usage rights let the brand run your content as ads from its own accounts for an agreed period. Whitelisting, or Spark Ads on TikTok, lets the brand run ads through your account and handle, so the ad appears to come from you. Whitelisting is usually charged per month on top of usage, because it borrows your identity and audience trust.</p>
+<p><strong>How much extra should perpetual usage cost?</strong><br>Perpetual use means the brand can run your content forever without paying again, so it should cost much more than a 30 or 90 day licence. The default here is 200% of the deliverables subtotal, and many creators charge more or refuse buyouts entirely. Whatever you choose, get the scope in writing.</p>
+<p><strong>A brand offered less than my floor. What do I do?</strong><br>Do not discount the same package. Counter at your floor, hold your ask with the itemized breakdown, or accept their budget for a reduced scope - shorter usage, no whitelisting, no exclusivity, or fewer deliverables. The three counter emails above give you copy-ready wording for each option.</p>
+<p><strong>Do I have to disclose that a UGC video is an ad?</strong><br>Yes, when you are paid, gifted product, or earn commission. In the USA the FTC requires clear disclosure of material connections, using platform paid-partnership tools and plain wording viewers will see. If the brand posts the video as an ad, disclosure rules still apply to that advertising.</p>
+<p><strong>Are my rates uploaded anywhere?</strong><br>No. The quote, offer check, emails and rate card are all generated in your browser. Nothing is uploaded, there is no sign-up, and the printed rate card carries no watermark.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> add up your deliverables (videos x base rate, plus photos and hooks as a percentage of base), then add usage, whitelisting, exclusivity, raw footage and rush as percentages of that subtotal. Example: $750 subtotal + $375 usage + $225 whitelisting + $150 exclusivity + $25 revision = $1,525 ask, with an 80% floor of $1,220. Enable JavaScript for the itemized quote, offer checker, counter emails and printable rate card.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/ugc-hook-generator.html">UGC Hook Generator</a> - opening lines that stop the scroll.</p>
+<p><a href="https://www.freetoolspedia.com/p/ugc-script-generator.html">UGC Script Generator</a> - plan a short brand video script.</p>
+<p><a href="https://www.freetoolspedia.com/p/tiktok-shop-profit-calculator.html">TikTok Shop Profit Calculator</a> - fees, commission and profit per sale.</p>
+<p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - bill the brand cleanly.</p>
+<p><a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a> - check your rate against your hours.</p>
+<p><a href="https://www.freetoolspedia.com/p/late-fee-calculator.html">Late Fee Calculator</a> - charge fairly when payment is late.</p>
+<p><a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> - keep fees from eating your rate.</p>
+</div>
+</div>
+<div id="ug-print"></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+function money(n){
+  var neg=n<0;var v=Math.abs(Math.round(n*100)/100);
+  var parts=v.toFixed(2).split('.');
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (neg?'-$':'$')+parts.join('.');
+}
+function money0(n){return money(Math.round(n)).replace(/\.00$/,'');}
+function round2(n){return Math.round(n*100)/100;}
+function calcQuote(inp){
+  var errors=[];
+  function num(name,v,min,max){
+    if(v===''||v===null||v===undefined||isNaN(Number(v))){errors.push(name+' must be a number.');return 0;}
+    v=Number(v);
+    if(v<min||v>max)errors.push(name+' must be between '+min+' and '+max+'.');
+    return v;
+  }
+  var base=num('Base rate',inp.base,0.01,100000);
+  var videos=num('Videos',inp.videos,0,100);
+  var photos=num('Photos',inp.photos,0,100);
+  var hooks=num('Extra hooks',inp.hooks,0,100);
+  var photoPct=num('Photo percentage',inp.photoPct,0,1000);
+  var hookPct=num('Hook percentage',inp.hookPct,0,1000);
+  var whiteMonths=num('Whitelisting months',inp.whiteMonths,0,36);
+  var whitePct=num('Whitelisting percentage',inp.whitePct,0,1000);
+  var rawPct=num('Raw footage percentage',inp.rawPct,0,1000);
+  var includedRev=num('Included revisions',inp.includedRev,0,20);
+  var extraRev=num('Extra revisions',inp.extraRev,0,50);
+  var revPct=num('Revision percentage',inp.revPct,0,1000);
+  var floorPct=num('Floor percentage',inp.floorPct,1,100);
+  var offered=num('Brand offer',inp.offered,0,1000000);
+  ['usage30','usage90','usage180','usagePerp','excl30','excl90','rush72','rush48','rush24'].forEach(function(k){
+    num('Percentage ('+k+')',inp[k],0,1000);
+  });
+  [videos,photos,hooks,whiteMonths,includedRev,extraRev].forEach(function(v){
+    if(Math.floor(v)!==v)errors.push('Counts of videos, photos, hooks, months and revisions must be whole numbers.');
+  });
+  if(videos+photos+hooks<=0)errors.push('Add at least one video, photo or hook.');
+  if(errors.length)return {errors:errors};
+  var photoEach=round2(base*photoPct/100);
+  var hookEach=round2(base*hookPct/100);
+  var videoTotal=round2(videos*base);
+  var photoTotal=round2(photos*photoEach);
+  var hookTotal=round2(hooks*hookEach);
+  var subtotal=round2(videoTotal+photoTotal+hookTotal);
+  var usagePct=inp.usage==='30'?Number(inp.usage30):inp.usage==='90'?Number(inp.usage90):inp.usage==='180'?Number(inp.usage180):inp.usage==='perp'?Number(inp.usagePerp):0;
+  var usageLabel=inp.usage==='none'?'Paid usage rights (none - organic only)':inp.usage==='perp'?'Paid usage rights (perpetual / buyout)':'Paid usage rights ('+inp.usage+' days)';
+  var usageAmt=round2(subtotal*usagePct/100);
+  var whiteAmt=round2(subtotal*whitePct/100*whiteMonths);
+  var exclPct=inp.excl==='30'?Number(inp.excl30):inp.excl==='90'?Number(inp.excl90):0;
+  var exclLabel=inp.excl==='none'?'Category exclusivity (none)':'Category exclusivity ('+inp.excl+' days)';
+  var exclAmt=round2(subtotal*exclPct/100);
+  var rawAmt=inp.raw?round2(subtotal*rawPct/100):0;
+  var rushPct=inp.rush==='72'?Number(inp.rush72):inp.rush==='48'?Number(inp.rush48):inp.rush==='24'?Number(inp.rush24):0;
+  var rushLabel=inp.rush==='none'?'Rush delivery (standard)':'Rush delivery ('+inp.rush+' hours)';
+  var rushAmt=round2(subtotal*rushPct/100);
+  var revEach=round2(base*revPct/100);
+  var revAmt=round2(extraRev*revEach);
+  var ask=round2(subtotal+usageAmt+whiteAmt+exclAmt+rawAmt+rushAmt+revAmt);
+  var floor=round2(ask*floorPct/100);
+  var lines=[
+    {label:'Videos ('+videos+' x '+money(base)+')',amount:videoTotal},
+    {label:'Photos ('+photos+' x '+money(photoEach)+' at '+photoPct+'% of base)',amount:photoTotal},
+    {label:'Extra hooks ('+hooks+' x '+money(hookEach)+' at '+hookPct+'% of base)',amount:hookTotal},
+    {label:'Deliverables subtotal',amount:subtotal,subtotal:true},
+    {label:usageLabel+(usagePct?' at '+usagePct+'% of subtotal':''),amount:usageAmt},
+    {label:'Whitelisting / Spark Ads ('+whiteMonths+' month'+(whiteMonths===1?'':'s')+' at '+whitePct+'% per month)',amount:whiteAmt},
+    {label:exclLabel+(exclPct?' at '+exclPct+'% of subtotal':''),amount:exclAmt},
+    {label:'Raw footage'+(inp.raw?' at '+rawPct+'% of subtotal':' (not included)'),amount:rawAmt},
+    {label:rushLabel+(rushPct?' at '+rushPct+'% of subtotal':''),amount:rushAmt},
+    {label:'Extra revisions ('+extraRev+' x '+money(revEach)+'; '+includedRev+' included free)',amount:revAmt}
+  ];
+  var verdict='',gapFloor=round2(floor-offered),gapAsk=round2(ask-offered);
+  var pctOfAsk=ask>0?Math.round(offered/ask*1000)/10:0;
+  if(offered<=0)verdict='none';
+  else if(offered<floor)verdict='low';
+  else if(offered<ask)verdict='ok';
+  else verdict='good';
+  return {errors:[],base:base,videos:videos,photos:photos,hooks:hooks,photoEach:photoEach,hookEach:hookEach,
+    subtotal:subtotal,usageAmt:usageAmt,whiteAmt:whiteAmt,exclAmt:exclAmt,rawAmt:rawAmt,rushAmt:rushAmt,revAmt:revAmt,
+    ask:ask,floor:floor,floorPct:floorPct,offered:offered,verdict:verdict,gapFloor:gapFloor,gapAsk:gapAsk,
+    pctOfAsk:pctOfAsk,lines:lines,includedRev:includedRev,whiteMonths:whiteMonths,
+    usage:inp.usage,excl:inp.excl,rush:inp.rush,raw:!!inp.raw};
+}
+function scopeText(q){
+  var parts=[];
+  if(q.videos)parts.push(q.videos+' video'+(q.videos===1?'':'s'));
+  if(q.photos)parts.push(q.photos+' photo'+(q.photos===1?'':'s'));
+  if(q.hooks)parts.push(q.hooks+' extra hook variation'+(q.hooks===1?'':'s'));
+  var rights=[];
+  if(q.usage!=='none')rights.push(q.usage==='perp'?'perpetual paid usage':'paid usage for '+q.usage+' days');
+  else rights.push('organic use on your own channels');
+  if(q.whiteMonths>0)rights.push('whitelisting / Spark Ads for '+q.whiteMonths+' month'+(q.whiteMonths===1?'':'s'));
+  if(q.excl!=='none')rights.push('category exclusivity for '+q.excl+' days');
+  if(q.raw)rights.push('raw footage');
+  if(q.rush!=='none')rights.push(q.rush+'-hour rush delivery');
+  return parts.join(', ')+', including '+rights.join(', ')+', with '+q.includedRev+' revision round'+(q.includedRev===1?'':'s')+' included';
+}
+function buildEmails(q,creator,brand){
+  creator=creator||'Your Name';brand=brand||'Brand Team';
+  var scope=scopeText(q);
+  var e1='Hi '+brand+',\n\nThank you for the offer of '+money0(q.offered)+'. For the full scope - '+scope+' - the lowest I can go is '+money0(q.floor)+'.\n\nThat price covers production plus the usage and rights listed above, so there are no surprise fees later. If '+money0(q.floor)+' works, I can confirm the brief and delivery date today. I usually ask for 50% upfront from new brand partners, with the balance on delivery.\n\nHappy to adjust the scope instead if your budget is fixed - just let me know which parts matter most.\n\nBest,\n'+creator;
+  var e2='Hi '+brand+',\n\nThank you for thinking of me for this. My rate for this package is '+money0(q.ask)+', itemized as follows:\n\n'+q.lines.map(function(l){return '- '+l.label+': '+money(l.amount);}).join('\n')+'\n\nThe total reflects production plus paid usage, whitelisting and exclusivity, which are priced separately because they give you advertising value beyond the files themselves. I am happy to reduce the scope to fit a smaller budget - for example shorter usage or no exclusivity - rather than discount the same package.\n\nIf you would like, I can send a revised quote at your budget with the scope adjusted.\n\nBest,\n'+creator;
+  var reduced;
+  if(q.offered>=q.subtotal)reduced='the same deliverables ('+scopeText({videos:q.videos,photos:q.photos,hooks:q.hooks,usage:'none',whiteMonths:0,excl:'none',raw:false,rush:'none',includedRev:q.includedRev})+'), with paid usage, whitelisting and exclusivity available as add-ons later if the content performs';
+  else if(q.offered>=q.base)reduced='1 video with organic use on your own channels and '+q.includedRev+' revision round'+(q.includedRev===1?'':'s')+' included, with paid usage and whitelisting available as add-ons';
+  else reduced='a smaller test piece we can agree together, since '+money0(q.offered)+' is below my base rate of '+money0(q.base)+' per video';
+  var e3='Hi '+brand+',\n\nThank you for the offer of '+money0(q.offered)+'. I cannot include the full scope at that budget, but I can make '+money0(q.offered)+' work with a reduced scope: '+reduced+'.\n\nThat way you stay on budget, my rate stays consistent, and we can add usage rights or extra deliverables later if you want to scale up. If that sounds good, I will confirm the exact deliverables and delivery date in writing before filming.\n\nBest,\n'+creator;
+  return [e1,e2,e3];
+}
+function quoteSummary(q,creator){
+  return 'UGC quote from '+(creator||'Your Name')+'\n'+
+    q.lines.map(function(l){return '- '+l.label+': '+money(l.amount);}).join('\n')+
+    '\nAsk price: '+money(q.ask)+'\nFloor price ('+q.floorPct+'% of ask): '+money(q.floor)+
+    '\nScope: '+scopeText(q)+'. Paid usage, whitelisting and exclusivity apply only as listed above.';
+}
+/*PURE-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function readInputs(){
+  return {base:$('ug-base').value,videos:$('ug-videos').value,photos:$('ug-photos').value,hooks:$('ug-hooks').value,
+    photoPct:$('ug-photo-pct').value,hookPct:$('ug-hook-pct').value,usage:$('ug-usage').value,
+    usage30:$('ug-usage30').value,usage90:$('ug-usage90').value,usage180:$('ug-usage180').value,usagePerp:$('ug-usageperp').value,
+    whiteMonths:$('ug-white-months').value,whitePct:$('ug-white-pct').value,excl:$('ug-excl').value,
+    excl30:$('ug-excl30').value,excl90:$('ug-excl90').value,raw:$('ug-raw').checked,rawPct:$('ug-raw-pct').value,
+    rush:$('ug-rush').value,rush72:$('ug-rush72').value,rush48:$('ug-rush48').value,rush24:$('ug-rush24').value,
+    includedRev:$('ug-included-rev').value,extraRev:$('ug-extra-rev').value,revPct:$('ug-rev-pct').value,
+    floorPct:$('ug-floor-pct').value,offered:$('ug-offered').value};
+}
+var lastQuote=null;
+function render(){
+  var q=calcQuote(readInputs());
+  lastQuote=q.errors.length?null:q;
+  if(q.errors.length){
+    $('ug-output').innerHTML='<div class="err"><strong>Please fix:</strong><br>'+q.errors.map(esc).join('<br>')+'</div>';
+    $('ug-email1').value='';$('ug-email2').value='';$('ug-email3').value='';
+    return;
+  }
+  var h='<div class="result"><p>Ask price: <span class="big">'+money(q.ask)+'</span></p>'+
+    '<p>Floor-to-ask range: <strong>'+money(q.floor)+' to '+money(q.ask)+'</strong> (floor is '+q.floorPct+'% of ask).</p>';
+  if(q.verdict==='none')h+='<p>Enter what the brand offered to check it against your floor and ask.</p>';
+  else if(q.verdict==='low')h+='<p class="bad">Offer check: '+money(q.offered)+' is LOW - '+money(q.gapFloor)+' below your floor and '+q.pctOfAsk+'% of your ask. Counter at your floor, hold your ask, or reduce the scope.</p>';
+  else if(q.verdict==='ok')h+='<p class="good">Offer check: '+money(q.offered)+' is OK - inside your range, '+q.pctOfAsk+'% of ask and '+money(q.gapAsk)+' below ask. You can accept, or counter partway.</p>';
+  else h+='<p class="good">Offer check: '+money(q.offered)+' MEETS OR BEATS your ask ('+q.pctOfAsk+'% of ask). Confirm scope, usage dates and payment terms in writing.</p>';
+  h+='</div><table class="ugt"><tr><th>Line item</th><th>Amount</th></tr>';
+  q.lines.forEach(function(l){
+    h+='<tr><td>'+(l.subtotal?'<strong>'+esc(l.label)+'</strong>':esc(l.label))+'</td><td>'+(l.subtotal?'<strong>'+money(l.amount)+'</strong>':money(l.amount))+'</td></tr>';
+  });
+  h+='<tr><td><strong>Ask price</strong></td><td><strong>'+money(q.ask)+'</strong></td></tr></table>';
+  $('ug-output').innerHTML=h;
+  var emails=buildEmails(q,$('ug-creator').value.trim(),$('ug-brand').value.trim());
+  $('ug-email1').value=emails[0];$('ug-email2').value=emails[1];$('ug-email3').value=emails[2];
+}
+function copyText(text,label){
+  function done(){$('ug-copy-status').textContent=label+' copied. Paste it wherever you need it, and edit the details before sending.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}
+    catch(e){$('ug-copy-status').textContent='Copy did not work in this browser - select the text and copy it manually.';}
+    document.body.removeChild(ta);
+  }
+}
+$('ug-tier').addEventListener('change',function(){
+  if(this.value!=='custom'){$('ug-base').value=this.value;render();}
+});
+$('ug-base').addEventListener('input',function(){$('ug-tier').value='custom';});
+document.querySelectorAll('.card input,.card select').forEach(function(el){
+  el.addEventListener('input',render);el.addEventListener('change',render);
+});
+$('ug-copy-quote').addEventListener('click',function(){
+  if(!lastQuote){$('ug-copy-status').textContent='Fix the inputs above first, then copy the quote.';return;}
+  copyText(quoteSummary(lastQuote,$('ug-creator').value.trim()),'Quote summary');
+});
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var ta=$(btn.getAttribute('data-copy'));
+    if(!ta.value){$('ug-copy-status').textContent='Fix the inputs above first, then copy an email.';return;}
+    copyText(ta.value,'Email');
+  });
+});
+$('ug-print-card').addEventListener('click',function(){
+  if(!lastQuote){$('ug-copy-status').textContent='Fix the inputs above first, then print the rate card.';return;}
+  var q=lastQuote,inp=readInputs(),creator=$('ug-creator').value.trim()||'Your Name';
+  var rows=[
+    ['UGC video (production + organic use)',money(q.base)+' per video'],
+    ['Photo',money(q.photoEach)+' each ('+inp.photoPct+'% of base)'],
+    ['Extra hook variation',money(q.hookEach)+' each ('+inp.hookPct+'% of base)'],
+    ['Paid usage - 30 days',inp.usage30+'% of deliverables'],
+    ['Paid usage - 90 days',inp.usage90+'% of deliverables'],
+    ['Paid usage - 180 days',inp.usage180+'% of deliverables'],
+    ['Paid usage - perpetual / buyout',inp.usagePerp+'% of deliverables'],
+    ['Whitelisting / Spark Ads',inp.whitePct+'% of deliverables per month'],
+    ['Exclusivity - 30 days',inp.excl30+'% of deliverables'],
+    ['Exclusivity - 90 days',inp.excl90+'% of deliverables'],
+    ['Raw footage',inp.rawPct+'% of deliverables'],
+    ['Rush delivery','72h '+inp.rush72+'% / 48h '+inp.rush48+'% / 24h '+inp.rush24+'% of deliverables'],
+    ['Revisions',q.includedRev+' round(s) included, extra rounds '+inp.revPct+'% of base each']
+  ];
+  var h='<h2>'+esc(creator)+' - UGC Rate Card</h2>'+
+    '<p>Rates are starting points and depend on scope, usage period and exclusivity. Paid usage, whitelisting and exclusivity apply only as agreed in writing. Paid partnerships are disclosed clearly, as required.</p>'+
+    '<table><tr><th>Item</th><th>Rate</th></tr>'+
+    rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+
+    '</table><p><strong>Current package quote:</strong> '+esc(scopeText(q))+' - <strong>'+money(q.ask)+'</strong>.</p>'+
+    '<p>Generated with the free UGC Rate Calculator at FreeToolsPedia. No watermark.</p>';
+  $('ug-print').innerHTML=h;
+  window.print();
+});
+render();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UGC Rate Calculator","url":"https://www.freetoolspedia.com/p/ugc-rate-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free UGC rate calculator: price videos, photos, hooks, paid usage rights, whitelisting, exclusivity, raw footage, rush delivery and revisions, check a brand offer, and copy counter emails. No sign-up, runs in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What should a beginner charge for one UGC video?","acceptedAnswer":{"@type":"Answer","text":"There is no standard rate. This tool starts beginners at $150 per video for production plus organic use, with paid usage priced on top, purely as a negotiating starting point. Your niche, country, video quality and any proof that your content sells will move the real number up or down, so edit the base rate and percentages to fit your market."}},
+{"@type":"Question","name":"What is the difference between usage rights and whitelisting?","acceptedAnswer":{"@type":"Answer","text":"Usage rights let the brand run your content as ads from its own accounts for an agreed period. Whitelisting, or Spark Ads on TikTok, lets the brand run ads through your account and handle, so the ad appears to come from you. Whitelisting is usually charged per month on top of usage, because it borrows your identity and audience trust."}},
+{"@type":"Question","name":"How much extra should perpetual usage cost?","acceptedAnswer":{"@type":"Answer","text":"Perpetual use means the brand can run your content forever without paying again, so it should cost much more than a 30 or 90 day licence. The default here is 200% of the deliverables subtotal, and many creators charge more or refuse buyouts entirely. Whatever you choose, get the scope in writing."}},
+{"@type":"Question","name":"A brand offered less than my floor. What do I do?","acceptedAnswer":{"@type":"Answer","text":"Do not discount the same package. Counter at your floor, hold your ask with the itemized breakdown, or accept their budget for a reduced scope - shorter usage, no whitelisting, no exclusivity, or fewer deliverables. The three counter emails above give you copy-ready wording for each option."}},
+{"@type":"Question","name":"Do I have to disclose that a UGC video is an ad?","acceptedAnswer":{"@type":"Answer","text":"Yes, when you are paid, gifted product, or earn commission. In the USA the FTC requires clear disclosure of material connections, using platform paid-partnership tools and plain wording viewers will see. If the brand posts the video as an ad, disclosure rules still apply to that advertising."}},
+{"@type":"Question","name":"Are my rates uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The quote, offer check, emails and rate card are all generated in your browser. Nothing is uploaded, there is no sign-up, and the printed rate card carries no watermark."}}
+]}
+</script>
