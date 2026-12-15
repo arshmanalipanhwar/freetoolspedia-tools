@@ -1,0 +1,255 @@
+<!-- Suggested title: Reading Level Checker With 6 Formulas | FreeToolsPedia -->
+<!-- Search description: Free reading level checker: 6 formulas, median grade, target-grade check and hard sentences highlighted. No sign-up, text stays in your browser. -->
+<!-- Slug: reading-level-checker | data-cat: everyday -->
+<!-- Verified test: prefilled sample = 105 words, 7 sentences, 156 syllables, 7 complex words, 506 letters/digits. Flesch Reading Ease 65.9, Flesch-Kincaid Grade 7.8, Gunning Fog 8.7, SMOG 8.8, Coleman-Liau 10.6, ARI 8.8, median grade 8.8. Target grade 8 verdict: close, 0.8 above target. One hard sentence flagged (sentence 4, 29 words). Reading time about 32 seconds at 200 words per minute. -->
+<style>*{box-sizing:border-box}.rl-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.rl-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.rl-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.rl-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}.rl-card p,p.rl-p{margin:8px 0;line-height:1.6}.rl-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.rl-card textarea,.rl-card input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.rl-card textarea{min-height:190px;line-height:1.55;resize:vertical}.rl-card textarea:focus,.rl-card input:focus{outline:2px solid #22a35a;border-color:#22a35a}.rl-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rl-note{font-size:13px;color:#6b7a6b;line-height:1.55}.rl-faq p{margin:4px 0 14px;line-height:1.6}.rl-faq strong{color:#14532d}.rl-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.rl-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.rl-privacy strong{color:#14532d}.rl-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.rl-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.rl-btn:hover,.rl-btn2:hover{opacity:.88}.rl-big{background:#14532d;color:#fff;border-radius:12px;padding:16px;margin:14px 0;text-align:center}.rl-big .rl-num{font-size:34px;font-weight:800;line-height:1.2}.rl-big .rl-lab{font-size:14px;opacity:.9}.rl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.rl-cell{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px;text-align:center}.rl-cell .rl-v{font-size:22px;font-weight:800;color:#14532d}.rl-cell .rl-k{font-size:13px;color:#4b5b4b;line-height:1.4}.rl-stats{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;line-height:1.7}.rl-verdict{border-radius:10px;padding:12px 14px;margin:12px 0;font-weight:600;line-height:1.6}.rl-ok{background:#eaf7ee;border:1px solid #bfe6c8;color:#14532d}.rl-close{background:#fff8e6;border:1px solid #f0d48a;color:#7a5b00}.rl-high{background:#fdecea;border:1px solid #f2b8b2;color:#8a1c14}.rl-hard{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:10px 14px;margin:8px 0;line-height:1.6}.rl-hard mark,.rl-preview mark{background:#ffe08a;padding:1px 2px;border-radius:3px}.rl-preview{border:1px solid #dce5dc;border-radius:10px;padding:12px 14px;line-height:1.7;background:#fff}.rl-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:13.5px;overflow-x:auto;white-space:pre-wrap;line-height:1.7}.rl-card a,p.rl-p a,.rl-more a{color:#14532d}@media(max-width:640px){.rl-card{padding:16px}.rl-grid{grid-template-columns:1fr 1fr}.rl-row{grid-template-columns:1fr}}</style>
+<p class="rl-sub"><strong>Check how hard your writing is to read, and fix the sentences that make it hard.</strong> Paste an essay, article or email and this checker scores it with six readability formulas at once, not just one. You get a median grade level, a check against your target grade, your hardest sentences highlighted, and counts for words, sentences, syllables and reading time.</p>
+<div class="rl-privacy"><strong>Private and free:</strong> no sign-up, no word limit, no watermark. The check runs in your browser; your text is not uploaded or saved. Closing the tab removes it.</div>
+<div class="rl-card"><h2>Reading Level Checker</h2>
+<label for="rlText">Your text</label>
+<textarea id="rlText">Good writing is easy to read. Short sentences help the reader follow your ideas without getting lost. When you write for school, aim for clear words and one main idea in each sentence. However, complicated vocabulary and exceptionally long sentences can make even a simple topic feel confusing, because the reader must hold too many details in mind at the same time. This checker estimates the reading level of your text with six well known formulas. Paste your essay, check the median grade, and then fix the hardest sentences first. Small changes, like splitting a long sentence in two, can make your writing much clearer.</textarea>
+<div class="rl-row">
+<div><label for="rlTarget">Target grade (1 to 16)</label>
+<input id="rlTarget" type="number" min="1" max="16" step="1" value="8"></div>
+<div><label>Buttons</label>
+<button type="button" class="rl-btn2" id="rlSample">Load sample text</button>
+<button type="button" class="rl-btn2" id="rlClear">Clear</button>
+<button type="button" class="rl-btn" id="rlCopy">Copy results</button></div>
+</div>
+<p class="rl-note">Results update as you type. Check at least 100 words for a steadier score. Grade 13 to 16 means college level.</p>
+<div id="rlOut" aria-live="polite"></div>
+<p class="rl-note" id="rlMsg" aria-live="polite"></p>
+</div>
+<h2 class="rl-sec">Worked example: the sample text above</h2>
+<p class="rl-p">The box starts with a 105-word sample: 7 sentences, 156 syllables, 7 complex words (three or more syllables), 15.0 words per sentence and 1.49 syllables per word. Its scores are Flesch Reading Ease 65.9 (standard plain English), Flesch-Kincaid Grade 7.8, Gunning Fog 8.7, SMOG 8.8, Coleman-Liau 10.6 and Automated Readability Index 8.8. The median grade is 8.8, so against the default grade 8 target the verdict is "close", 0.8 above target. One sentence is flagged hard, the 29-word sentence beginning "However, complicated vocabulary..." Splitting that sentence in two is the fastest fix: find the hardest sentence, shorten it, check again. Reading time is about 32 seconds at 200 words per minute.</p>
+<h2 class="rl-sec">The six formulas, and why we show all of them</h2>
+<p class="rl-p">Most free checkers show one Flesch score, but each formula weighs sentence length, word length and syllables differently. This page runs all six and reports the median grade, the middle value no single formula can drag up or down alone.</p>
+<div class="rl-formula">Flesch Reading Ease = 206.835 - 1.015 x (words / sentences) - 84.6 x (syllables / words)
+Flesch-Kincaid Grade = 0.39 x (words / sentences) + 11.8 x (syllables / words) - 15.59
+Gunning Fog = 0.4 x [ (words / sentences) + 100 x (complex words / words) ]
+SMOG = 1.0430 x sqrt( polysyllables x (30 / sentences) ) + 3.1291
+Coleman-Liau = 0.0588 x L - 0.296 x S - 15.8   (L = letters per 100 words, S = sentences per 100 words)
+Automated Readability Index = 4.71 x (characters / words) + 0.5 x (words / sentences) - 21.43</div>
+<p class="rl-p">Flesch Reading Ease runs about 0 to 100, higher meaning easier: 90+ is very easy, 60 to 70 standard plain English, below 30 very difficult. The other five estimate a US school grade. Coleman-Liau and ARI count letters instead of syllables, so they sometimes disagree with the rest, as Coleman-Liau does above. A sentence is flagged hard at 20+ words, or 1.7+ syllables per word. Complex words are counted as three or more syllables; the original Fog method also excludes some proper nouns, so treat that count as a close estimate.</p>
+<h2 class="rl-sec">How to lower your reading level</h2>
+<p class="rl-p">Start with the highlighted sentences, not the whole page. Split sentences over about 20 words, cut filler like "in order to", and swap long words for short ones where meaning stays the same ("use" for "utilize"). Keep one main idea per sentence. Then check again and watch the median move. Aim for the grade your reader needs: grade 8 suits most school writing, while a college essay can sit at grade 11 to 13. Chasing the lowest score makes writing choppy, so treat the target as a guide, not a contest.</p>
+<div class="rl-warn"><strong>Honest limits:</strong> these formulas measure sentence and word length only. They cannot judge whether ideas are clear or correct, and a low score does not guarantee good writing. Syllables are estimated from spelling, so unusual names can be counted slightly wrong. SMOG was designed for about 30 sentences, so it is least steady on short text. Use the median, read the flagged sentences, and let your judgment have the last word.</div>
+<h2 class="rl-sec">Frequently asked questions</h2>
+<div class="rl-faq">
+<p><strong>What grade level should I aim for?</strong><br>Grade 7 to 9 suits most school essays and general readers. Instructions often aim at grade 6 to 8, college work at grade 11 to 13. Set your target above and the checker says if you are at, near or above it.</p>
+<p><strong>Why do the six formulas give different grades?</strong><br>Some count syllables, two count letters, and SMOG and Fog focus on long words. A spread of one or two grades is normal, which is why the headline result is the median of the five grade scores.</p>
+<p><strong>How much text do I need for a reliable score?</strong><br>At least 100 words; a few hundred is better. With one or two sentences, a single long word can swing the grade by several points.</p>
+<p><strong>Is my text uploaded or saved?</strong><br>No. All six formulas run in this browser tab and nothing is sent to a server. Closing the tab removes your text.</p>
+<p><strong>Can this checker fix my writing for me?</strong><br>No, deliberately. It shows which sentences are hard and why, so you rewrite them in your own words, the skill teachers actually grade.</p>
+</div>
+<noscript><p class="rl-p"><strong>Without JavaScript:</strong> this checker needs JavaScript because it runs inside your browser, which is what keeps your text private. Enable JavaScript and try again. The formulas above still work by hand: count words, sentences and syllables, then apply them.</p></noscript>
+<p class="rl-note">Sources: Flesch, Journal of Applied Psychology (1948); Kincaid and others, US Navy report (1975); Gunning, The Technique of Clear Writing (1952); McLaughlin, Journal of Reading (1969); Coleman and Liau, Journal of Applied Psychology (1975); Senter and Smith, US Air Force report (1967). Last updated: December 15, 2026.</p>
+<div class="rl-more"><h2 class="rl-sec">More free tools</h2>
+<p class="rl-p"><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - words, characters and reading time.</p>
+<p class="rl-p"><a href="https://www.freetoolspedia.com/p/citation-generator.html">Citation Generator</a> - APA, MLA and Chicago citations for your sources.</p>
+<p class="rl-p"><a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> - flip cards, quiz mode and Anki export.</p>
+<p class="rl-p"><a href="https://www.freetoolspedia.com/p/study-planner.html">Study Planner</a> - exam countdown, subject plan and Pomodoro timer.</p>
+<p class="rl-p"><a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a> - score needed on the final.</p>
+</div>
+<script>
+//PURE-START
+function rlSyllables(word) {
+  var w = String(word).toLowerCase().replace(/[^a-z]/g, "");
+  if (!w) { return 1; }
+  if (w.length <= 3) { return 1; }
+  w = w.replace(/(?:[^laeiouy]e|ed|es)$/, "");
+  var m = w.match(/[aeiouy]{1,2}/g);
+  return Math.max(1, m ? m.length : 1);
+}
+function rlWords(text) {
+  return String(text).match(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g) || [];
+}
+function rlSentences(text) {
+  var parts = String(text).split(/[.!?]+/);
+  var out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var s = parts[i].trim();
+    if (/[A-Za-z0-9]/.test(s)) { out.push(s); }
+  }
+  return out;
+}
+function rlAnalyze(text) {
+  var words = rlWords(text);
+  var sents = rlSentences(text);
+  var W = words.length;
+  var S = Math.max(1, sents.length);
+  if (!W) { return null; }
+  var syl = 0, complex = 0, chars = 0, i, s;
+  for (i = 0; i < W; i++) {
+    s = rlSyllables(words[i]);
+    syl += s;
+    if (s >= 3) { complex++; }
+    chars += words[i].replace(/[^A-Za-z0-9]/g, "").length;
+  }
+  var wps = W / S, spw = syl / W;
+  var fre = 206.835 - 1.015 * wps - 84.6 * spw;
+  var fk = 0.39 * wps + 11.8 * spw - 15.59;
+  var fog = 0.4 * (wps + 100 * (complex / W));
+  var smog = 1.0430 * Math.sqrt(complex * (30 / S)) + 3.1291;
+  var cl = 0.0588 * (chars / W * 100) - 0.296 * (S / W * 100) - 15.8;
+  var ari = 4.71 * (chars / W) + 0.5 * wps - 21.43;
+  var grades = [fk, fog, smog, cl, ari].slice().sort(function (a, b) { return a - b; });
+  var hard = [];
+  for (i = 0; i < sents.length; i++) {
+    var sw = rlWords(sents[i]);
+    var ss = 0;
+    for (var j = 0; j < sw.length; j++) { ss += rlSyllables(sw[j]); }
+    var avg = sw.length ? ss / sw.length : 0;
+    if (sw.length >= 20 || (sw.length >= 8 && avg >= 1.7)) {
+      hard.push({ index: i + 1, text: sents[i], words: sw.length, avgSyl: avg });
+    }
+  }
+  return {
+    words: W, sentences: sents.length, syllables: syl, complex: complex, chars: chars,
+    wordsPerSentence: wps, syllablesPerWord: spw,
+    fre: fre, fk: fk, fog: fog, smog: smog, cl: cl, ari: ari,
+    median: grades[2], hard: hard, sentenceList: sents,
+    readingMinutes: W / 200, speakingMinutes: W / 130
+  };
+}
+//PURE-END
+(function () {
+  var SAMPLE = "Good writing is easy to read. Short sentences help the reader follow your ideas without getting lost. When you write for school, aim for clear words and one main idea in each sentence. However, complicated vocabulary and exceptionally long sentences can make even a simple topic feel confusing, because the reader must hold too many details in mind at the same time. This checker estimates the reading level of your text with six well known formulas. Paste your essay, check the median grade, and then fix the hardest sentences first. Small changes, like splitting a long sentence in two, can make your writing much clearer.";
+  var textEl = document.getElementById("rlText");
+  var targetEl = document.getElementById("rlTarget");
+  var out = document.getElementById("rlOut");
+  var msg = document.getElementById("rlMsg");
+  var lastSummary = "";
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function f1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+  function gradeLabel(g) {
+    if (g < 1) { return "below grade 1"; }
+    if (g <= 12) { return "about grade " + f1(g); }
+    if (g <= 16) { return "college level (grade " + f1(g) + ")"; }
+    return "graduate level (grade " + f1(g) + ")";
+  }
+  function freLabel(v) {
+    if (v >= 90) { return "very easy"; }
+    if (v >= 80) { return "easy"; }
+    if (v >= 70) { return "fairly easy"; }
+    if (v >= 60) { return "standard plain English"; }
+    if (v >= 50) { return "fairly difficult"; }
+    if (v >= 30) { return "difficult"; }
+    return "very difficult";
+  }
+  function timeLabel(min) {
+    if (min < 1) { return "about " + Math.max(1, Math.round(min * 60)) + " seconds"; }
+    return "about " + f1(min) + " minutes";
+  }
+  function cell(value, label) {
+    return '<div class="rl-cell"><div class="rl-v">' + value + '</div><div class="rl-k">' + label + "</div></div>";
+  }
+  function render() {
+    var r = rlAnalyze(textEl.value);
+    if (!r) {
+      out.innerHTML = '<p class="rl-note">Paste or type some text above and your reading level will appear here.</p>';
+      lastSummary = "";
+      return;
+    }
+    var target = parseFloat(targetEl.value);
+    if (isNaN(target)) { target = 8; }
+    target = Math.min(16, Math.max(1, target));
+    var diff = r.median - target;
+    var verdict, vClass;
+    if (diff <= 0) {
+      verdict = "On target: median grade " + f1(r.median) + " is at or below your grade " + f1(target) + " target. This text should suit that reader.";
+      vClass = "rl-ok";
+    } else if (diff <= 1) {
+      verdict = "Close: median grade " + f1(r.median) + " is " + f1(diff) + " above your grade " + f1(target) + " target. Shortening the hardest sentences below will usually close the gap.";
+      vClass = "rl-close";
+    } else {
+      verdict = "Above target: median grade " + f1(r.median) + " is " + f1(diff) + " above your grade " + f1(target) + " target. Split long sentences and swap long words for shorter ones, then check again.";
+      vClass = "rl-high";
+    }
+    var html = "";
+    html += '<div class="rl-big"><div class="rl-lab">Median grade level (middle of 5 grade formulas)</div><div class="rl-num">' + f1(r.median) + '</div><div class="rl-lab">' + esc(gradeLabel(r.median)) + " - Flesch Reading Ease " + f1(r.fre) + " (" + freLabel(r.fre) + ")</div></div>";
+    html += '<div class="rl-verdict ' + vClass + '">' + esc(verdict) + "</div>";
+    html += '<div class="rl-grid">';
+    html += cell(f1(r.fre), "Flesch Reading Ease (higher = easier)");
+    html += cell(f1(r.fk), "Flesch-Kincaid Grade");
+    html += cell(f1(r.fog), "Gunning Fog Index");
+    html += cell(f1(r.smog), "SMOG Index");
+    html += cell(f1(r.cl), "Coleman-Liau Index");
+    html += cell(f1(r.ari), "Automated Readability Index");
+    html += "</div>";
+    html += '<div class="rl-stats">Words: <strong>' + r.words + "</strong> | Sentences: <strong>" + r.sentences + "</strong> | Syllables: <strong>" + r.syllables + "</strong> | Letters/digits: <strong>" + r.chars + "</strong><br>";
+    html += "Words per sentence: <strong>" + f1(r.wordsPerSentence) + "</strong> | Syllables per word: <strong>" + (Math.round(r.syllablesPerWord * 100) / 100).toFixed(2) + "</strong> | Complex words (3+ syllables): <strong>" + r.complex + " (" + f1(r.complex / r.words * 100) + "%)</strong><br>";
+    html += "Reading time: <strong>" + timeLabel(r.readingMinutes) + "</strong> at 200 words per minute | Speaking time: <strong>" + timeLabel(r.speakingMinutes) + "</strong> at 130 words per minute</div>";
+    if (r.words < 100) {
+      html += '<p class="rl-note">Note: under 100 words, scores swing a lot. Paste a full paragraph for a steadier result.</p>';
+    }
+    html += "<h3>Hard sentences (" + r.hard.length + ")</h3>";
+    if (!r.hard.length) {
+      html += '<p class="rl-note">No hard sentences found. Every sentence is under 20 words and averages under 1.7 syllables per word.</p>';
+    } else {
+      html += '<p class="rl-note">Flagged at 20+ words or 1.7+ syllables per word. Fix these first.</p>';
+      for (var i = 0; i < r.hard.length; i++) {
+        var h = r.hard[i];
+        html += '<div class="rl-hard"><strong>Sentence ' + h.index + "</strong> (" + h.words + " words, " + (Math.round(h.avgSyl * 100) / 100).toFixed(2) + ' syllables per word)<br><mark>' + esc(h.text) + ".</mark></div>";
+      }
+    }
+    var hardIdx = {};
+    for (var k = 0; k < r.hard.length; k++) { hardIdx[r.hard[k].index] = true; }
+    html += "<h3>Your text with hard sentences highlighted</h3>";
+    html += '<div class="rl-preview">';
+    for (var n = 0; n < r.sentenceList.length; n++) {
+      var s = esc(r.sentenceList[n]) + ".";
+      html += hardIdx[n + 1] ? "<mark>" + s + "</mark> " : s + " ";
+    }
+    html += "</div>";
+    out.innerHTML = html;
+    lastSummary = "Reading level check (FreeToolsPedia)\n" +
+      "Median grade: " + f1(r.median) + " (" + gradeLabel(r.median) + "), target grade " + f1(target) + "\n" +
+      "Flesch Reading Ease: " + f1(r.fre) + " (" + freLabel(r.fre) + ")\n" +
+      "Flesch-Kincaid Grade: " + f1(r.fk) + " | Gunning Fog: " + f1(r.fog) + " | SMOG: " + f1(r.smog) + "\n" +
+      "Coleman-Liau: " + f1(r.cl) + " | Automated Readability Index: " + f1(r.ari) + "\n" +
+      "Words: " + r.words + " | Sentences: " + r.sentences + " | Syllables: " + r.syllables + " | Complex words: " + r.complex + "\n" +
+      "Reading time: " + timeLabel(r.readingMinutes) + " | Hard sentences: " + r.hard.length;
+  }
+  textEl.addEventListener("input", render);
+  targetEl.addEventListener("input", render);
+  document.getElementById("rlSample").addEventListener("click", function () {
+    textEl.value = SAMPLE;
+    render();
+    msg.textContent = "Sample text loaded.";
+  });
+  document.getElementById("rlClear").addEventListener("click", function () {
+    textEl.value = "";
+    render();
+    msg.textContent = "Cleared. Paste your own text to check it.";
+    textEl.focus();
+  });
+  document.getElementById("rlCopy").addEventListener("click", function () {
+    if (!lastSummary) { msg.textContent = "Nothing to copy yet. Add some text first."; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSummary).then(function () {
+        msg.textContent = "Results copied.";
+      }, function () {
+        msg.textContent = "Copy was blocked by the browser. Select the results and copy manually.";
+      });
+    } else {
+      msg.textContent = "Copy is not available in this browser. Select the results and copy manually.";
+    }
+  });
+  render();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Reading Level Checker With 6 Formulas","url":"https://www.freetoolspedia.com/p/reading-level-checker.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free reading level checker: 6 formulas, median grade, target-grade check and hard sentences highlighted. No sign-up, text stays in your browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What grade level should I aim for?","acceptedAnswer":{"@type":"Answer","text":"Grade 7 to 9 suits most school essays and general readers. Instructions often aim at grade 6 to 8, college work at grade 11 to 13. Set your target and the checker says if you are at, near or above it."}},
+{"@type":"Question","name":"Why do the six formulas give different grades?","acceptedAnswer":{"@type":"Answer","text":"Some count syllables, two count letters, and SMOG and Fog focus on long words. A spread of one or two grades is normal, which is why the headline result is the median of the five grade scores."}},
+{"@type":"Question","name":"How much text do I need for a reliable score?","acceptedAnswer":{"@type":"Answer","text":"At least 100 words; a few hundred is better. With one or two sentences, a single long word can swing the grade by several points."}},
+{"@type":"Question","name":"Is my text uploaded or saved?","acceptedAnswer":{"@type":"Answer","text":"No. All six formulas run in this browser tab and nothing is sent to a server. Closing the tab removes your text."}},
+{"@type":"Question","name":"Can this checker fix my writing for me?","acceptedAnswer":{"@type":"Answer","text":"No, deliberately. It shows which sentences are hard and why, so you rewrite them in your own words, the skill teachers actually grade."}}
+]}
+</script>

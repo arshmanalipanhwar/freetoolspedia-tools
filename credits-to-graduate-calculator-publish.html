@@ -1,0 +1,213 @@
+<!-- Suggested title: Credits to Graduate Calculator - Semesters and Graduation Term -->
+<!-- Search description: Free credits to graduate calculator: credits left, semesters left, graduation term, summer and transfer credits, and 12 vs 15 vs 18 loads. -->
+<!-- Slug: credits-to-graduate-calculator | data-cat: everyday -->
+<!-- Verified defaults test: total 120, completed 45, transfer/AP 15, remaining 60, load 15, summer 6, start Fall 2026 = 4 fall/spring semesters + 1 summer, graduate Spring 2028 (9 credits needed in final term); compare 12 = Summer 2028, 18 = Fall 2027. Node test results reported in build summary. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:disabled{background:#eef3ee;color:#7a8a7a}
+.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.checks label{display:block;font-weight:600;font-size:15px;margin:8px 0}.checks input{width:auto;margin-right:8px}
+.big{font-size:22px;font-weight:800;color:#14532d}
+table.cgt{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}table.cgt th,table.cgt td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left}table.cgt th{background:#14532d;color:#fff}table.cgt tr.hl td{background:#eaf7ee;font-weight:700}
+.twrap{overflow-x:auto}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}table.cgt{font-size:14px}table.cgt th,table.cgt td{padding:7px 8px}}
+</style>
+<p class="sub"><strong>How many credits do you still need, and which term will you graduate?</strong> Enter your degree total, credits finished, accepted transfer or AP credits, and your planned load. You get credits left, semesters left, graduation term and year, a term-by-term plan, and a 12 vs 15 vs 18 comparison.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark, and everything runs in your browser - nothing is uploaded. This is a planning estimate, not an official degree audit; your catalog and advisor decide which credits count.</div>
+
+<div class="card">
+<h2>Credits to Graduate Calculator</h2>
+<div class="controls">
+<div><label for="cg-total">Total credits required for your degree</label><input id="cg-total" type="number" min="1" max="300" step="1" value="120"></div>
+<div><label for="cg-completed">Credits already completed at this college</label><input id="cg-completed" type="number" min="0" max="300" step="1" value="45"></div>
+<div><label for="cg-transfer">Transfer / AP / dual-enrollment credits accepted</label><input id="cg-transfer" type="number" min="0" max="300" step="1" value="15"></div>
+<div><label for="cg-load">Credits per fall/spring semester</label><input id="cg-load" type="number" min="1" max="30" step="1" value="15"></div>
+<div><label for="cg-start-term">Next term you will enroll</label><select id="cg-start-term"><option value="Fall" selected>Fall</option><option value="Spring">Spring</option><option value="Summer">Summer</option></select></div>
+<div><label for="cg-start-year">Year of that term</label><input id="cg-start-year" type="number" min="2020" max="2045" step="1" value="2026"></div>
+<div><label for="cg-summer">Summer credits each summer</label><input id="cg-summer" type="number" min="0" max="18" step="1" value="6"></div>
+<div><label for="cg-cost">Cost of one extra semester, $ (optional)</label><input id="cg-cost" type="number" min="0" step="100" value="6000" placeholder="Leave blank to skip"></div>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="cg-use-summer" checked> I plan to take summer classes</label>
+</div>
+<p class="note">Only count transfer/AP credits your college has accepted toward your degree - check your degree audit.</p>
+<div id="cg-out" aria-live="polite"></div>
+</div>
+
+<h2 class="sec">How the calculation works</h2>
+<p>First, the credits you still need:</p>
+<p><strong>Credits left = total credits required - credits completed - transfer/AP credits accepted</strong></p>
+<p>Then it walks term by term from your next term - Fall, Spring, Summer if you use it, then Fall again - adding your load each term until credits left reach zero. That last term is your estimated graduation term, and the plan shows exactly how many credits it needs, so you do not pay for classes you do not need.</p>
+<p>The four-year check uses the standard pace: a bachelor's degree typically requires <strong>120 credits</strong>, and 120 over 8 semesters is <strong>15 credits per semester</strong> - about five 3-credit classes. So 15 a semester, or 12 plus 6 each summer (30 a year either way), is a four-year pace. For a different total, your credits per year are compared with your total divided by four.</p>
+
+<h2 class="sec">Worked example (the numbers loaded above)</h2>
+<p>Your degree needs <strong>120 credits</strong>; you have completed <strong>45</strong> and brought in <strong>15 accepted transfer/AP credits</strong>, so <strong>60 credits are left</strong> - exactly half. You plan <strong>15 credits</strong> each fall and spring plus <strong>6 each summer</strong>, starting <strong>Fall 2026</strong>.</p>
+<p>The plan runs Fall 2026 (15), Spring 2027 (15), Summer 2027 (6), Fall 2027 (15) - 51 credits - then Spring 2028, where you need only <strong>9 more</strong>. You graduate in <strong>Spring 2028</strong> after <strong>4 fall/spring semesters and 1 summer</strong>. At 36 credits a year you are ahead of the 30-a-year pace, hence the light final term. The same 60 credits at 12 a semester finish in Summer 2028; at 18, in Fall 2027.</p>
+
+<h2 class="sec">12 credits is full-time, but it is not on-time</h2>
+<p><strong>12 credits</strong> a semester is the usual full-time minimum, so it feels like a full load - but 12 x 8 semesters is only 96 credits, 24 short of 120. Without summer classes that means <strong>10 semesters, five years</strong>, with extra tuition and housing. The optional cost box prices the extra semesters a slower load adds versus the 15-credit pace.</p>
+<p>Below <strong>12 credits</strong> the calculator warns you: full-time status can affect aid, scholarships, housing, athletics and visa status, and rules vary by college and program. Check with your financial aid office before dropping below 12.</p>
+
+<h2 class="sec">Transfer, AP and summer credits</h2>
+<p>Only credits that apply to your degree requirements move your graduation date. A transfer course accepted as a free elective counts toward the total, yet a missing required course offered once a year can still add a semester. Likewise, 6 summer credits a year makes a 12-credit load a four-year pace, but summer tuition and aid rules often differ - price the summer term first.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Counting credits you hope will transfer.</strong> Until they post to your degree audit they are a guess - run the calculator with and without them.</p>
+<p><strong>Forgetting prerequisite chains.</strong> A required four-semester sequence cannot be finished faster at any load. Check fall-only and spring-only courses.</p>
+<p><strong>Assuming every semester is equal.</strong> A failed, dropped or repeated class adds credits back; a retake does not move you forward twice.</p>
+<p><strong>Planning 18 credits on paper only.</strong> Six classes can work, but one bad semester at 18 can cost more time than a steady 15.</p>
+
+<div class="warn"><strong>Honest limits and sources.</strong> This calculator assumes you pass every class, take the same load each term, and that every credit you enter applies to your degree. It does not check prerequisites, course availability, minimum GPA, residency credits or major requirements. The 120-credit bachelor's total is the typical figure: the College Board's BigFuture guide says most schools require at least 120 credits to graduate with a bachelor's degree, designed for eight semesters, and advises checking your school's exact requirements. Full-time enrollment for federal student aid is generally defined as at least 12 credit hours per term (U.S. Department of Education, Federal Student Aid), but aid rules vary - confirm yours with your college. Associate degrees are often around 60 credits; enter your own total if yours differs. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How many credits do I need to graduate?</strong><br>Most bachelor's degrees require at least 120 credits, according to the College Board's BigFuture guide, but the exact total varies by college and major - some programs need more. Enter the total from your degree audit or catalog; 120 is only the default.</p>
+<p><strong>How many credits per semester to graduate in 4 years?</strong><br>For a 120-credit degree, 15 credits per fall and spring semester for 8 semesters. Twelve credits plus 6 summer credits a year also reaches 30 credits a year. Transfer or AP credits reduce what you need each term.</p>
+<p><strong>Is 12 credits full-time?</strong><br>Generally yes: full-time enrollment for federal student aid is usually at least 12 credit hours per term. But 12 a semester without summer classes takes five years for 120 credits, and aid, scholarship and housing rules vary by college, so check yours before dropping below 12.</p>
+<p><strong>Do transfer and AP credits count?</strong><br>Only the credits your college accepts and applies to your degree. Enter accepted credits in the transfer/AP box. If you are still waiting on a transfer evaluation, run the calculator with and without them to see both graduation terms.</p>
+<p><strong>How does the graduation term work?</strong><br>The calculator starts at your next term and adds your load each fall and spring, plus summer credits if enabled, in Fall, Spring, Summer order until your credits left reach zero. That final term, with the exact credits needed in it, is your estimated graduation term.</p>
+<p><strong>What does an extra semester cost me?</strong><br>Enter your cost for one semester - tuition, fees and housing if you want the full picture - and the calculator multiplies it by the extra fall/spring semesters your load adds compared with the 15-credit pace. Leave the box blank to skip the estimate.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> credits left = total required - completed - transfer/AP accepted. Divide credits left by your credits per semester and round up for semesters left. Example: 120 - 45 - 15 = 60 credits left; at 15 a semester that is 4 semesters. Enable JavaScript for the graduation term, summer plan and 12 vs 15 vs 18 comparison.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/college-cost-calculator.html">College Cost Calculator</a> - compare the 4-year net price of colleges.</p>
+<p><a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> - weighted and unweighted GPA.</p>
+<p><a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a> - score you need on the final exam.</p>
+<p><a href="https://www.freetoolspedia.com/p/study-planner.html">Study Planner</a> - plan revision days before an exam.</p>
+<p><a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a> - estimate your Student Aid Index.</p>
+<p><a href="https://www.freetoolspedia.com/p/student-loan-payoff-calculator.html">Student Loan Payoff Calculator</a> - payoff date and total interest.</p>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+function nextTerm(term,year,useSummer){
+  if(term==='Fall')return {term:'Spring',year:year+1};
+  if(term==='Spring')return useSummer?{term:'Summer',year:year}:{term:'Fall',year:year};
+  return {term:'Fall',year:year};
+}
+function planCredits(remaining,load,summer,startTerm,startYear){
+  var useSummer=summer>0,terms=[],done=0,term=startTerm,year=startYear,guard=0;
+  while(done<remaining-1e-9&&guard<200){
+    var cap=(term==='Summer')?summer:load;
+    if(cap<=0)break;
+    var need=Math.min(cap,remaining-done);
+    done+=need;
+    terms.push({term:term,year:year,credits:cap,needed:need,cumulative:done});
+    var nx=nextTerm(term,year,useSummer);term=nx.term;year=nx.year;guard++;
+  }
+  var fs=0,sums=0;
+  terms.forEach(function(t){if(t.term==='Summer')sums++;else fs++;});
+  var last=terms.length?terms[terms.length-1]:null;
+  return {terms:terms,fsSemesters:fs,summers:sums,totalTerms:terms.length,
+    gradTerm:last?last.term:null,gradYear:last?last.year:null,
+    finalNeeded:last?last.needed:0};
+}
+function calcCredits(inp){
+  var errors=[];
+  var total=inp.total,completed=inp.completed,transfer=inp.transfer,load=inp.load;
+  var summer=inp.useSummer?inp.summer:0;
+  if(!(total>0)||total>400)errors.push('Total credits required must be between 1 and 400.');
+  if(!(completed>=0)||completed>400)errors.push('Credits completed cannot be negative.');
+  if(!(transfer>=0)||transfer>400)errors.push('Transfer/AP credits cannot be negative.');
+  if(!(load>0)||load>30)errors.push('Credits per semester must be between 1 and 30.');
+  if(inp.useSummer&&(!(inp.summer>0)||inp.summer>24))errors.push('Summer credits must be between 1 and 24, or untick summer classes.');
+  if(!(inp.startYear>=2020&&inp.startYear<=2045))errors.push('Start year must be between 2020 and 2045.');
+  if(inp.startTerm==='Summer'&&summer<=0)errors.push('Your next term is Summer, so tick summer classes and enter summer credits, or choose Fall or Spring.');
+  if(inp.cost!==null&&inp.cost!==undefined&&!(inp.cost>=0))errors.push('Extra semester cost cannot be negative.');
+  if(errors.length)return {errors:errors};
+  var doneCredits=completed+transfer;
+  var remaining=Math.max(0,total-doneCredits);
+  var plan=planCredits(remaining,load,summer,inp.startTerm,inp.startYear);
+  var pace15=planCredits(remaining,15,summer,inp.startTerm,inp.startYear);
+  var compare=[12,15,18].map(function(l){
+    var p=planCredits(remaining,l,summer,inp.startTerm,inp.startYear);
+    p.load=l;return p;
+  });
+  var annual=load*2+summer;
+  var neededPerYear=total/4;
+  var extraFs=Math.max(0,plan.fsSemesters-pace15.fsSemesters);
+  return {errors:[],total:total,doneCredits:doneCredits,remaining:remaining,
+    over:doneCredits>total,percent:total?Math.min(100,doneCredits/total*100):0,
+    plan:plan,compare:compare,annual:annual,neededPerYear:neededPerYear,
+    onTrack:annual>=neededPerYear-1e-9,fullTime:load>=12,
+    extraFs:extraFs,extraCost:(inp.cost==null?null:extraFs*inp.cost),
+    remainingFsCost:(inp.cost==null?null:plan.fsSemesters*inp.cost)};
+}
+/*PURE-END*/
+function num(id){var v=$(id).value.trim();return v===''?NaN:Number(v);}
+function fmt(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,'');}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function gradLabel(p){return p.gradTerm?p.gradTerm+' '+p.gradYear:'already done';}
+function render(){
+  var costRaw=$('cg-cost').value.trim();
+  var inp={total:num('cg-total'),completed:num('cg-completed'),transfer:num('cg-transfer'),
+    load:num('cg-load'),summer:num('cg-summer'),useSummer:$('cg-use-summer').checked,
+    startTerm:$('cg-start-term').value,startYear:num('cg-start-year'),
+    cost:costRaw===''?null:Number(costRaw)};
+  $('cg-summer').disabled=!inp.useSummer;
+  var r=calcCredits(inp),out=$('cg-out');
+  if(r.errors.length){
+    out.innerHTML='<div class="err"><strong>Check your numbers:</strong><br>'+r.errors.map(esc).join('<br>')+'</div>';
+    return;
+  }
+  var h='';
+  if(r.remaining<=0){
+    h+='<div class="result"><span class="big">0 credits left</span><br>You have '+fmt(r.doneCredits)+' credits toward a '+fmt(r.total)+'-credit degree'+(r.over?' - more than the total, so double-check the numbers':'')+'. If every credit applies to your requirements, you have met the credit total. Confirm with your degree audit and advisor before assuming you can graduate.</div>';
+  }else{
+    h+='<div class="result"><span class="big">'+fmt(r.remaining)+' credits left - graduate '+gradLabel(r.plan)+'</span><br>'+
+      fmt(r.doneCredits)+' of '+fmt(r.total)+' credits done ('+fmt(r.percent)+'%). At '+fmt(inp.load)+' credits per fall/spring semester'+(inp.useSummer?' plus '+fmt(inp.summer)+' each summer':' with no summer classes')+
+      ', starting '+inp.startTerm+' '+inp.startYear+', you need <strong>'+r.plan.fsSemesters+' fall/spring semester'+(r.plan.fsSemesters===1?'':'s')+'</strong>'+
+      (r.plan.summers?' and <strong>'+r.plan.summers+' summer'+(r.plan.summers===1?'':'s')+'</strong>':'')+
+      ' ('+r.plan.totalTerms+' terms total). In your final term, '+gradLabel(r.plan)+', you need only <strong>'+fmt(r.plan.finalNeeded)+' credits</strong>.</div>';
+  }
+  if(!r.fullTime){
+    h+='<div class="warn"><strong>Below full-time:</strong> '+fmt(inp.load)+' credits a semester is under the usual 12-credit full-time minimum. That can affect financial aid, scholarships, housing, athletics and visa status, and the rules vary by college and aid program - check with your college financial aid office before enrolling below 12.</div>';
+  }
+  h+='<p><strong>Four-year pace check:</strong> you are taking '+fmt(r.annual)+' credits a year. Finishing '+fmt(r.total)+' credits in four years takes '+fmt(r.neededPerYear)+' credits a year'+
+    (r.total===120?' (120 credits = 15 per semester for 8 semesters)':'')+'. '+
+    (r.onTrack?'You are <strong>on track</strong> for a four-year pace at this load.':'You are <strong>below</strong> the four-year pace at this load - add summer credits, a heavier semester, or accepted transfer/AP credits to catch up, or plan on extra semesters.')+'</p>';
+  if(inp.cost!==null&&r.remaining>0){
+    h+='<p><strong>Extra-semester cost:</strong> compared with the 15-credit pace (same summer and start term), your load adds <strong>'+r.extraFs+' extra fall/spring semester'+(r.extraFs===1?'':'s')+'</strong>, about <strong>'+money(r.extraCost)+'</strong> at '+money(inp.cost)+' a semester. Your remaining '+r.plan.fsSemesters+' fall/spring semesters together come to about '+money(r.remainingFsCost)+' at that rate, not counting summer tuition.</p>';
+  }
+  if(r.remaining>0){
+    h+='<h3 class="sec">Compare loads: 12 vs 15 vs 18 credits</h3><div class="twrap"><table class="cgt"><tr><th>Credits / semester</th><th>Fall/spring semesters</th><th>Summers</th><th>Graduation</th><th>Final term needs</th></tr>';
+    r.compare.forEach(function(p){
+      h+='<tr'+(p.load===inp.load?' class="hl"':'')+'><td>'+p.load+(p.load===12?' (full-time minimum)':p.load===15?' (four-year pace)':' (heavy load)')+'</td><td>'+p.fsSemesters+'</td><td>'+p.summers+'</td><td>'+gradLabel(p)+'</td><td>'+fmt(p.finalNeeded)+' credits</td></tr>';
+    });
+    h+='</table></div><p class="note">Same credits left, summer plan and start term in every row. Your current load is highlighted.</p>';
+    h+='<h3 class="sec">Your term-by-term plan</h3><div class="twrap"><table class="cgt"><tr><th>Term</th><th>Credits taken</th><th>Credits still left after</th></tr>';
+    r.plan.terms.forEach(function(t){
+      h+='<tr><td>'+t.term+' '+t.year+'</td><td>'+fmt(t.needed)+(t.needed<t.credits?' (of '+fmt(t.credits)+' planned)':'')+'</td><td>'+fmt(r.remaining-t.cumulative)+'</td></tr>';
+    });
+    h+='</table></div>';
+  }
+  out.innerHTML=h;
+}
+['cg-total','cg-completed','cg-transfer','cg-load','cg-summer','cg-use-summer','cg-start-term','cg-start-year','cg-cost'].forEach(function(id){
+  $(id).addEventListener('input',render);$(id).addEventListener('change',render);
+});
+render();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Credits to Graduate Calculator","url":"https://www.freetoolspedia.com/p/credits-to-graduate-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free credits to graduate calculator: credits left, semesters left, graduation term, summer and transfer credits, and 12 vs 15 vs 18 loads.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many credits do I need to graduate?","acceptedAnswer":{"@type":"Answer","text":"Most bachelor's degrees require at least 120 credits, according to the College Board's BigFuture guide, but the exact total varies by college and major - some programs need more. Enter the total from your degree audit or catalog; 120 is only the default."}},
+{"@type":"Question","name":"How many credits per semester to graduate in 4 years?","acceptedAnswer":{"@type":"Answer","text":"For a 120-credit degree, 15 credits per fall and spring semester for 8 semesters. Twelve credits plus 6 summer credits a year also reaches 30 credits a year. Transfer or AP credits reduce what you need each term."}},
+{"@type":"Question","name":"Is 12 credits full-time?","acceptedAnswer":{"@type":"Answer","text":"Generally yes: full-time enrollment for federal student aid is usually at least 12 credit hours per term. But 12 a semester without summer classes takes five years for 120 credits, and aid, scholarship and housing rules vary by college, so check yours before dropping below 12."}},
+{"@type":"Question","name":"Do transfer and AP credits count?","acceptedAnswer":{"@type":"Answer","text":"Only the credits your college accepts and applies to your degree. Enter accepted credits in the transfer/AP box. If you are still waiting on a transfer evaluation, run the calculator with and without them to see both graduation terms."}},
+{"@type":"Question","name":"How does the graduation term work?","acceptedAnswer":{"@type":"Answer","text":"The calculator starts at your next term and adds your load each fall and spring, plus summer credits if enabled, in Fall, Spring, Summer order until your credits left reach zero. That final term, with the exact credits needed in it, is your estimated graduation term."}},
+{"@type":"Question","name":"What does an extra semester cost me?","acceptedAnswer":{"@type":"Answer","text":"Enter your cost for one semester - tuition, fees and housing if you want the full picture - and the calculator multiplies it by the extra fall/spring semesters your load adds compared with the 15-credit pace. Leave the box blank to skip the estimate."}}
+]}
+</script>

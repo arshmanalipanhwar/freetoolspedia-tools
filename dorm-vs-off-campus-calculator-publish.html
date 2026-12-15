@@ -1,0 +1,130 @@
+<!-- Suggested title: Dorm vs Off-Campus Cost Calculator | FreeToolsPedia -->
+<!-- Search description: Compare dorm and meal plan with off-campus rent, utilities, 9 vs 12 month lease, deposit, food, transport and 4-year totals. Free. -->
+<!-- Slug: dorm-vs-off-campus-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:16px;margin:18px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:23px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}}</style>
+<p class="sub"><strong>Is the dorm really more expensive than an apartment?</strong> Compare the full school-year cost: 9-month dorm bill versus 12-month lease, utilities, deposit, furniture, food, transport, sublet income and roommates.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Runs in your browser; numbers are not uploaded. Starting numbers are a worked example only - replace them with your college bill and a real lease quote.</div>
+<div class="card"><h2>Dorm vs Off-Campus Cost Calculator</h2>
+<h3>School year and dorm</h3>
+<div class="controls">
+<div><label for="schoolMonths">School months you live there</label><input id="schoolMonths" type="number" min="1" max="12" step="1" value="9"></div>
+<div><label for="dormRoom">Dorm room, whole school year ($)</label><input id="dormRoom" type="number" min="0" step="1" value="8000"></div>
+<div><label for="mealPlan">Meal plan, whole school year ($)</label><input id="mealPlan" type="number" min="0" step="1" value="5000"></div>
+<div><label for="dormExtra">Dorm fees, laundry and extras per year ($)</label><input id="dormExtra" type="number" min="0" step="1" value="300"></div>
+<div><label for="dormTransport">Transport from dorm, per school month ($)</label><input id="dormTransport" type="number" min="0" step="1" value="30"></div>
+</div>
+<h3>Off-campus apartment</h3>
+<div class="controls">
+<div><label for="rentTotal">Rent for whole unit, per month ($)</label><input id="rentTotal" type="number" min="0" step="1" value="1800"></div>
+<div><label for="people">People splitting rent/utilities (incl. you)</label><input id="people" type="number" min="1" max="10" step="1" value="3"></div>
+<div><label for="utilitiesTotal">Utilities/internet, whole unit monthly ($)</label><input id="utilitiesTotal" type="number" min="0" step="1" value="180"></div>
+<div><label for="leaseMonths">Lease length (months)</label><select id="leaseMonths"><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12" selected>12 months</option></select></div>
+<div><label for="otherMonthly">Parking, insurance, other monthly ($)</label><input id="otherMonthly" type="number" min="0" step="1" value="25"></div>
+<div><label for="foodMonthly">Groceries and eating out, per school month ($)</label><input id="foodMonthly" type="number" min="0" step="1" value="300"></div>
+<div><label for="offTransport">Transport from apartment, per school month ($)</label><input id="offTransport" type="number" min="0" step="1" value="80"></div>
+<div><label for="sublet">Summer sublet income, your share total ($)</label><input id="sublet" type="number" min="0" step="1" value="900"></div>
+<div><label for="deposit">Security deposit, your share ($)</label><input id="deposit" type="number" min="0" step="1" value="600"></div>
+<div><label for="depositBack">Deposit you expect back (%)</label><input id="depositBack" type="number" min="0" max="100" step="1" value="80"></div>
+<div><label for="furniture">Furniture and move-in items, your cost ($)</label><input id="furniture" type="number" min="0" step="1" value="400"></div>
+</div>
+<div class="result" id="out"></div>
+<p class="note">Rent and utilities split equally. Food and transport count for school months only; lease costs run the full lease. Enter sublet income only if your lease allows it.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method with the same starting numbers.</div></noscript>
+<script>
+//PURE START
+function dormVsOff(o){
+  function n(x){x=+x;return isFinite(x)&&x>0?x:0;}
+  var school=Math.min(12,Math.max(1,Math.round(n(o.schoolMonths)||9)));
+  var lease=Math.min(12,Math.max(1,Math.round(n(o.leaseMonths)||12)));
+  var people=Math.max(1,Math.round(n(o.people)||1));
+  var back=Math.min(100,n(o.depositBack));
+  var dormYear=n(o.dormRoom)+n(o.mealPlan)+n(o.dormExtra)+n(o.dormTransport)*school;
+  var rentShare=n(o.rentTotal)/people;
+  var utilShare=n(o.utilitiesTotal)/people;
+  var monthlyLease=rentShare+utilShare+n(o.otherMonthly);
+  var offRecurring=monthlyLease*lease+(n(o.foodMonthly)+n(o.offTransport))*school-n(o.sublet);
+  var depositNet=n(o.deposit)*(1-back/100);
+  var oneTime=depositNet+n(o.furniture);
+  var offYear1=offRecurring+oneTime;
+  var summerMonths=Math.max(0,lease-school);
+  var summerCost=monthlyLease*summerMonths;
+  var nonRentYear1=offYear1-rentShare*lease;
+  var breakEvenShare=(dormYear-nonRentYear1)/lease;
+  return{school:school,lease:lease,people:people,dormYear:dormYear,dorm4:dormYear*4,
+    rentShare:rentShare,utilShare:utilShare,monthlyLease:monthlyLease,
+    offRecurring:offRecurring,depositNet:depositNet,oneTime:oneTime,offYear1:offYear1,
+    off4:offRecurring*4+oneTime,diff1:dormYear-offYear1,diff4:dormYear*4-(offRecurring*4+oneTime),
+    dormPerSchoolMonth:dormYear/school,offPerSchoolMonth:offYear1/school,
+    summerMonths:summerMonths,summerCost:summerCost,summerNet:summerCost-n(o.sublet),
+    breakEvenShare:breakEvenShare,breakEvenWhole:breakEvenShare*people,
+    upfront:n(o.deposit)+monthlyLease+n(o.furniture)};
+}
+//PURE END
+function fmt(x){var s=x<0?"-$":"$";return s+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function val(id){return +document.getElementById(id).value||0;}
+function calc(){
+  var r=dormVsOff({schoolMonths:val("schoolMonths"),dormRoom:val("dormRoom"),mealPlan:val("mealPlan"),
+    dormExtra:val("dormExtra"),dormTransport:val("dormTransport"),rentTotal:val("rentTotal"),
+    people:val("people"),utilitiesTotal:val("utilitiesTotal"),leaseMonths:val("leaseMonths"),
+    otherMonthly:val("otherMonthly"),foodMonthly:val("foodMonthly"),offTransport:val("offTransport"),
+    sublet:val("sublet"),deposit:val("deposit"),depositBack:val("depositBack"),furniture:val("furniture")});
+  var winner=r.diff1>0?"Off-campus is cheaper in year 1 by "+fmt(r.diff1):(r.diff1<0?"The dorm is cheaper in year 1 by "+fmt(-r.diff1):"Both cost the same in year 1");
+  var html="<div class='big'>"+winner+"</div><table>"+
+  "<tr><td>Dorm total, 1 school year</td><td>"+fmt(r.dormYear)+"</td></tr>"+
+  "<tr><td>Off-campus total, year 1 (incl. net deposit and furniture)</td><td>"+fmt(r.offYear1)+"</td></tr>"+
+  "<tr><td>Off-campus recurring cost per year after year 1</td><td>"+fmt(r.offRecurring)+"</td></tr>"+
+  "<tr><td>Dorm total, 4 years at same prices</td><td>"+fmt(r.dorm4)+"</td></tr>"+
+  "<tr><td>Off-campus total, 4 years at same prices</td><td>"+fmt(r.off4)+"</td></tr>"+
+  "<tr><td>4-year difference (positive means off-campus saves)</td><td>"+fmt(r.diff4)+"</td></tr>"+
+  "<tr><td>Dorm cost per school month</td><td>"+fmt(r.dormPerSchoolMonth)+"</td></tr>"+
+  "<tr><td>Off-campus year 1 per school month</td><td>"+fmt(r.offPerSchoolMonth)+"</td></tr>"+
+  "<tr><td>Your rent share / utilities share per month</td><td>"+fmt(r.rentShare)+" / "+fmt(r.utilShare)+"</td></tr>"+
+  "<tr><td>Lease months beyond the school year</td><td>"+r.summerMonths+" month(s), "+fmt(r.summerCost)+"</td></tr>"+
+  "<tr><td>That summer cost after sublet income</td><td>"+fmt(r.summerNet)+"</td></tr>"+
+  "<tr><td>Net deposit cost (part not expected back)</td><td>"+fmt(r.depositNet)+"</td></tr>"+
+  "<tr><td>Cash needed up front (deposit + first month + furniture)</td><td>"+fmt(r.upfront)+"</td></tr></table>";
+  if(r.breakEvenShare>0){
+    html+="<p><strong>Break-even rent:</strong> off-campus ties the dorm in year 1 if your rent share is "+fmt(r.breakEvenShare)+" per month, which is "+fmt(r.breakEvenWhole)+" for the whole unit split by "+r.people+". Below that, off-campus wins on these inputs; above it, the dorm wins.</p>";
+  }else{
+    html+="<p><strong>Break-even rent:</strong> even at $0 rent, the other off-campus costs you entered already match or beat the dorm total. Check food, transport and one-time costs.</p>";
+  }
+  if(r.lease>r.school)html+="<p><strong>Lease trap check:</strong> a "+r.lease+"-month lease against a "+r.school+"-month school year means paying "+fmt(r.summerCost)+" for months you may be away, before any sublet income. Try 9 months above to see the difference.</p>";
+  document.getElementById("out").innerHTML=html;
+}
+document.querySelectorAll("input,select").forEach(function(el){el.addEventListener("input",calc);});calc();
+</script>
+<h2 class="sec">Why monthly rent misleads</h2>
+<p>A dorm bill usually covers about nine months and bundles room, utilities, furniture and a meal plan. An apartment quote is monthly, but the lease may run twelve months, with utilities, parking, furniture and a deposit on top. Comparing a $600 rent share with a dorm at $1,400 a month is not a fair test. Put both on the same clock: one school year, then four years. Food is the second trap - groceries, takeout and waste add up - and off-campus transport may mean a bus pass, parking or fuel while a dorm lets you walk.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter your real dorm and meal plan charges for the whole school year, then a real apartment: whole-unit rent, people splitting rent and utilities, utilities, and true lease length. Add food, transport, parking or insurance, deposit share and expected refund, furniture, and allowed sublet income. Read the year 1 difference, 4-year difference, and break-even rent first - break-even is your highest whole-unit rent that still ties the dorm.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Dorm year = room + meal plan + extras + transport x school months
+Rent share = whole-unit rent / people splitting
+Recurring year = (rent + utilities shares + other) x lease months
+  + (food + transport) x school months - sublet
+Year 1 = recurring + deposit x (1 - refund %) + furniture
+4 years = 4 x recurring + one-time costs once
+Break-even share = (dorm year - non-rent year 1 costs) / lease months</div>
+<p>Only the deposit part you do not expect back counts as cost, but the full deposit counts in up-front cash. Furniture counts once over four years.</p>
+<h2 class="sec">Worked example</h2>
+<p>Starting numbers are an example to replace, not a College Board preset. Dorm: $8,000 room + $5,000 meal plan + $300 extras + $30 transport x 9 months = <strong>$13,570</strong> a year, about $1,507.78 per school month. Apartment: $1,800 rent split by 3 is $600, utilities $180 split by 3 is $60, plus $25 other = $685 a month x 12 lease months = $8,220. Food $300 and transport $80 for 9 months add $3,420; minus $900 sublet income, recurring cost is $10,740.</p>
+<p>Year 1 adds a $120 net deposit cost ($600 with 80% back) and $400 furniture: <strong>$11,260</strong>, or $2,310 less than the dorm and $1,251.11 per school month. Four years at same prices: dorm $54,280, off-campus $43,480, difference $10,800. The lease charges $2,055 for 3 summer months; after sublet, $1,155 remains. Break-even rent: $792.50 your share, $2,377.50 whole unit.</p>
+<h2 class="sec">National sanity check</h2>
+<p>For context only, the College Board (<em>Trends in College Pricing and Student Aid 2025</em>) reported average 2025-26 on-campus housing and food of $13,900 at public four-year colleges and $15,920 at private nonprofit colleges. These sector averages are not used here and are not your price. If your dorm plus meal plan is far from that range, check you did not enter a semester price.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Comparing 9 with 12 months.</strong> Check the lease end date. <strong>Forgetting utilities.</strong> Ask tenants for winter and summer bills. <strong>Counting a banned sublet.</strong> Many leases require written approval, and summer renters pay less. <strong>Assuming full deposit back.</strong> Photograph the unit at move-in. <strong>Ignoring aid rules.</strong> Moving off campus can change cost of attendance - ask the aid office first. <strong>Roommate risk.</strong> A joint lease can leave you paying a leaver's share.</p>
+<h2 class="sec">Limits</h2>
+<p>An estimate from your numbers, not financial advice or a lease review. Four-year totals hold prices flat, count furniture and net deposit once, and assume the same split and sublet each year. Price rises, yearly moves, summer food, application fees and travel home are excluded unless added to other costs. Read the full lease and confirm sublet and early-exit rules in writing.</p>
+<p>Sources: College Board, <em>Trends in College Pricing and Student Aid 2025</em>; your housing bill and lease for all inputs.</p>
+<p>Related tools: <a href="/p/student-loan-payoff-calculator.html">Student Loan Payoff Calculator</a>, <a href="/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a>, <a href="/p/rent-affordability-calculator.html">Rent Affordability Calculator</a>, <a href="/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/subscription-audit-calculator.html">Subscription Audit Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is off-campus housing always cheaper than a dorm?</strong><br>No. It often wins with roommates and a 9-month lease, but a 12-month lease, high utilities, parking, food and transport can erase the saving. Use your real quotes.</p>
+<p><strong>What is the 9 vs 12 month lease trap?</strong><br>The dorm usually charges for the school year, while many apartments charge all 12 months. In the example, 3 extra months cost $2,055 before sublet income.</p>
+<p><strong>How does break-even rent work?</strong><br>It solves for the rent share that makes off-campus year 1 exactly equal the dorm year, holding your other costs fixed. In the example that is $792.50 per person, or $2,377.50 for the whole unit.</p>
+<p><strong>Should the security deposit count as a cost?</strong><br>Only the part you do not expect back is a true cost. The full deposit still counts as cash you need up front, so the calculator shows both.</p>
+<p><strong>Does moving off campus affect financial aid?</strong><br>It can. Colleges set a cost of attendance that may differ for on-campus and off-campus students, which can change aid. Ask your financial aid office before signing a lease.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial advice.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dorm vs Off-Campus Cost Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is off-campus housing always cheaper than a dorm?", "acceptedAnswer": {"@type": "Answer", "text": "No. It often wins with roommates and a 9-month lease, but a 12-month lease, high utilities, parking, food and transport can erase the saving. Use your real quotes."}}, {"@type": "Question", "name": "What is the 9 vs 12 month lease trap?", "acceptedAnswer": {"@type": "Answer", "text": "The dorm usually charges for the school year, while many apartments charge all 12 months. In the example, 3 extra months cost $2,055 before sublet income."}}, {"@type": "Question", "name": "How does break-even rent work?", "acceptedAnswer": {"@type": "Answer", "text": "It solves for the rent share that makes off-campus year 1 exactly equal the dorm year, holding your other costs fixed. In the example that is $792.50 per person, or $2,377.50 for the whole unit."}}, {"@type": "Question", "name": "Should the security deposit count as a cost?", "acceptedAnswer": {"@type": "Answer", "text": "Only the part you do not expect back is a true cost. The full deposit still counts as cash you need up front, so the calculator shows both."}}, {"@type": "Question", "name": "Does moving off campus affect financial aid?", "acceptedAnswer": {"@type": "Answer", "text": "It can. Colleges set a cost of attendance that may differ for on-campus and off-campus students, which can change aid. Ask your financial aid office before signing a lease."}}]}</script>

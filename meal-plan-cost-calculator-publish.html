@@ -1,0 +1,142 @@
+<!-- Suggested title: Meal Plan Cost Calculator: Cost Per Swipe | FreeToolsPedia -->
+<!-- Search description: Is your college meal plan worth it? Find cost per swipe, unused-swipe waste, break-even meals per week and pacing from your own college numbers. -->
+<!-- Slug: meal-plan-cost-calculator | data-cat: money -->
+<!-- No national average is used anywhere: every number comes from the student's own college plan, door price and grocery spend. Defaults are a worked example only, not a typical plan. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.controls label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.controls input,.controls select{width:100%;padding:9px 11px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.grouphead{font-weight:800;color:#14532d;margin:16px 0 6px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px;text-align:center}.stat .num{font-size:25px;font-weight:800;color:#14532d}.stat .lbl{font-size:13px;color:#4b5b4b}.note{font-size:13px;color:#6b7a6b}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.tblwrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}th,td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right}th{background:#14532d;color:#fff}th:first-child,td:first-child{text-align:left}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr}.card{padding:16px}}</style>
+<p class="sub"><strong>Is your college meal plan actually worth it?</strong> A plan can look cheap per swipe and still lose money if swipes expire unused. Enter your own college's price, swipes and door price: this finds your real cost per swipe, unused-swipe waste, break-even meals a week, and mid-semester pacing. No national average - plans differ too much for one to mean anything.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Meal Plan Cost Per Swipe Calculator</h2>
+<div class="grouphead">Your plan</div>
+<div class="controls">
+<div><label for="cost">Plan cost per semester ($)</label><input id="cost" type="number" min="0" step="any" value="2400"></div>
+<div><label for="planType">Plan type</label><select id="planType"><option value="block" selected>Block (semester total)</option><option value="weekly">Weekly reset (expires weekly)</option></select></div>
+<div><label for="weeks">Weeks in the semester</label><input id="weeks" type="number" min="1" step="any" value="15"></div>
+<div><label for="swipeAmt">Swipes</label><input id="swipeAmt" type="number" min="0" step="any" value="210"></div>
+<div><label for="swipeUnit">Swipes are given as</label><select id="swipeUnit"><option value="total" selected>Total for the semester</option><option value="perweek">Per week</option></select></div>
+<div><label for="mealsWeek">Meals you will really eat there / week</label><input id="mealsWeek" type="number" min="0" step="any" value="12"></div>
+<div><label for="weeksAway">Weeks away (break, travel, sick)</label><input id="weeksAway" type="number" min="0" step="any" value="1"></div>
+<div><label for="door">Pay-per-meal (door) price at your college ($)</label><input id="door" type="number" min="0" step="any" value="13"></div>
+<div><label for="grocery">Groceries if you cooked instead ($ / week)</label><input id="grocery" type="number" min="0" step="any" value="75"></div>
+</div>
+<div class="grouphead">Extras included in the plan</div>
+<div class="controls">
+<div><label for="diningIn">Dining dollars included ($)</label><input id="diningIn" type="number" min="0" step="any" value="200"></div>
+<div><label for="diningSpend">Dining dollars you will actually spend ($)</label><input id="diningSpend" type="number" min="0" step="any" value="160"></div>
+<div><label for="guestTotal">Guest passes included</label><input id="guestTotal" type="number" min="0" step="1" value="5"></div>
+<div><label for="guestUsed">Guest passes you will use</label><input id="guestUsed" type="number" min="0" step="1" value="3"></div>
+</div>
+<div class="grouphead">Mid-semester pacing check</div>
+<div class="controls">
+<div><label for="elapsed">Weeks already finished</label><input id="elapsed" type="number" min="0" step="any" value="7"></div>
+<div><label for="usedSoFar">Swipes used so far</label><input id="usedSoFar" type="number" min="0" step="any" value="84"></div>
+</div>
+<div class="results">
+<div class="stat"><div class="num" id="costUsed">$13.10</div><div class="lbl">Real cost per meal you eat</div><div class="note" id="costUsedNote">After dining dollars, counting guest meals</div></div>
+<div class="stat"><div class="num" id="wasteNum">$480</div><div class="lbl">Value of unused swipes</div><div class="note" id="wasteNote">42 of 210 swipes unused</div></div>
+<div class="stat"><div class="num" id="breakEven">12.1</div><div class="lbl">Meals / week to break even</div><div class="note" id="breakNote">Versus paying the door price each time</div></div>
+</div>
+<p id="verdict" style="font-weight:600;color:#14532d"></p>
+<div class="tblwrap"><table><thead><tr><th>Your plan, in full</th><th>Amount</th></tr></thead><tbody id="detailRows"></tbody></table></div>
+<p class="note">Dining dollars spent are credited dollar for dollar - fair only for food you would buy anyway. Guest meals count as meals received; waste is priced at sticker cost per swipe.</p>
+</div>
+<h2 class="sec">Block plan vs weekly-reset plan</h2>
+<p>On a <strong>block plan</strong> you get one semester total: a light week or trip home can be made up later if you can eat more in the remaining weeks. On a <strong>weekly-reset plan</strong> unused swipes expire each week - no catching up, so every light week is permanent waste. Two plans with identical prices can therefore cost the same student very differently. With labs, a job or weekend trips, price the weekly plan on your lightest realistic week, not your best.</p>
+<div class="warn"><strong>Check your college's rules first.</strong> Rollover, expiry, guest-pass limits, dining-dollar carryover and required-plan rules vary by school; your dining office's terms decide what is allowed.</div>
+<h2 class="sec">The formula</h2>
+<div class="formula">Total swipes = swipes entered, or swipes per week x weeks
+Net plan cost = plan cost - dining dollars you will spend
+Meals received = swipes you will use + guest passes you will use
+Real cost per meal = net plan cost / meals received
+Sticker cost per swipe = plan cost / total swipes
+Unused waste $ = unused swipes x sticker cost per swipe
+Break-even meals/week = (net plan cost / door price - guest meals) / weeks on campus</div>
+<p>Worked example (the defaults above): a $2,400 block plan with 210 swipes over 15 weeks is 14 swipes a week, a sticker price of $11.43 per swipe. Eat 12 meals a week, miss one week, spend $160 of the $200 dining dollars and use 3 of 5 guest passes, and you receive 168 + 3 = 171 meals for a net $2,240 - a real cost of <strong>$13.10 per meal</strong>, slightly more than the $13 door price. The 42 unused swipes are worth $480 at sticker price, plus $40 of dining dollars left unspent. To break even against the door price you would need about 12.1 meals a week in the weeks you are on campus. Cooking on $75/week of groceries costs $1,125 a semester, about $6.25 per meal at 12 meals a week - before your time and kitchen access.</p>
+<h2 class="sec">Mid-semester pacing: are you on track?</h2>
+<p>Divide swipes by weeks for the pace you paid for, then compare it with your real pace. In the example, 7 weeks in you should have used about 98 of 210 swipes; at 84 used (12 a week) you have 126 left for 8 weeks - 15.8 a week to finish, which most students will not do. At this pace you end near 180 used, 30 wasted. Fix it early: one extra dining-hall meal a week, guest passes used for friends, dining dollars spent before they vanish. Recheck every couple of weeks.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Stopping at price divided by total swipes</strong> - that is the sticker price; unused swipes raise the cost of every meal you did eat. <strong>Counting dining dollars at face value</strong> when they force spending you never wanted. <strong>Forgetting weeks away</strong>, which still cost full price on a weekly plan. <strong>Comparing with restaurant prices</strong> instead of your door price and grocery bill. <strong>Ignoring a required plan:</strong> if housing forces a minimum, compare only the upgrade cost against the extra swipes.</p>
+<div class="faq"><h2 class="sec">Frequently asked questions</h2>
+<p><strong>How do I calculate cost per swipe?</strong><br>Price divided by total swipes is the sticker price. Divide the net cost by meals you will really receive - swipes used plus guest meals, after dining dollars spent - and compare that with the door price.</p>
+<p><strong>Is a block plan or a weekly plan better?</strong><br>Block plans forgive light weeks because swipes can be used later; weekly-reset plans expire them. Students who travel or eat off campus often usually waste less on a block.</p>
+<p><strong>How many meals a week make a meal plan worth it?</strong><br>Enough that your real cost per meal beats the door price - the break-even box solves it from your numbers. In the example, about 12.1 meals a week on campus.</p>
+<p><strong>What happens to unused swipes and dining dollars?</strong><br>At most colleges they expire with no refund - exactly the waste priced above. Some schools allow limited rollover; check your dining office and count only what you can use.</p>
+<p><strong>Is cooking cheaper than a meal plan?</strong><br>Usually on groceries alone, but it needs a kitchen, time and storage. Compare your weekly grocery spend over the semester, then judge if the convenience is worth the difference.</p>
+<p><strong>Is this financial advice?</strong><br>No. It is an educational estimate based only on the numbers you enter from your own college.</p></div>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - <a href="https://www.freetoolspedia.com/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a> - <a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - <a href="https://www.freetoolspedia.com/p/student-loan-payoff-calculator.html">Student Loan Payoff Calculator</a></p>
+<p class="note">Last updated: December 15, 2026. Every figure comes from the numbers you enter - no national average.</p></div>
+<noscript><p>Enable JavaScript for your own numbers. Example: $2,400 plan, 210 swipes, 15 weeks, 12 meals a week, one week away, $160 dining dollars spent, 3 guest meals = 171 meals for net $2,240, $13.10 per meal, 42 unused swipes worth $480, break-even 12.1 meals a week vs a $13 door price.</p></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meal Plan Cost Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate cost per swipe?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the plan price by total swipes for the sticker price, then divide the net cost by the meals you will really receive - swipes used plus guest meals, after crediting dining dollars you will spend. The second number is the one to compare with the door price."}}, {"@type": "Question", "name": "Is a block plan or a weekly plan better?", "acceptedAnswer": {"@type": "Answer", "text": "Block plans forgive light weeks and trips because swipes can be used later; weekly-reset plans punish them because unused swipes expire each week. Students who travel or eat off campus often usually waste less on a block plan."}}, {"@type": "Question", "name": "How many meals a week make a meal plan worth it?", "acceptedAnswer": {"@type": "Answer", "text": "Enough that your real cost per meal falls below your college door price. In the worked example on this page that is about 12.1 meals a week on campus; your own college prices will give a different answer."}}, {"@type": "Question", "name": "What happens to unused swipes and dining dollars?", "acceptedAnswer": {"@type": "Answer", "text": "At most colleges they expire at the end of the term or week with no refund. Some schools allow limited rollover, so check your dining office terms and count only what you can truly use."}}, {"@type": "Question", "name": "Is cooking cheaper than a meal plan?", "acceptedAnswer": {"@type": "Answer", "text": "Usually on groceries alone, but it needs a kitchen, time and storage. Compare your real weekly grocery spend over the semester with the net plan cost, then judge whether the convenience is worth the difference."}}]}</script>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v;}
+function money(v){return "$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(v){return "$"+Math.round(v).toLocaleString("en-US");}
+function calc(){
+var cost=num("cost"),weeks=Math.max(1,num("weeks")),away=Math.min(num("weeksAway"),weeks);
+var onCampus=Math.max(0,weeks-away);
+var total=$("swipeUnit").value==="perweek"?num("swipeAmt")*weeks:num("swipeAmt");
+var allowance=weeks>0?total/weeks:0;
+var mealsWeek=num("mealsWeek"),door=num("door"),grocery=num("grocery");
+var diningIn=num("diningIn"),diningSpend=Math.min(num("diningSpend"),diningIn);
+var guestTotal=num("guestTotal"),guestUsed=Math.min(num("guestUsed"),guestTotal);
+var isWeekly=$("planType").value==="weekly";
+var used=isWeekly?Math.min(allowance,mealsWeek)*onCampus:Math.min(total,mealsWeek*onCampus);
+var unused=Math.max(0,total-used);
+var net=Math.max(0,cost-diningSpend);
+var mealsReceived=used+guestUsed;
+var sticker=total>0?cost/total:0;
+var costUsed=mealsReceived>0?net/mealsReceived:0;
+var costAll=(total+guestUsed)>0?net/(total+guestUsed):0;
+var waste=unused*sticker;
+var breakEven=(door>0&&onCampus>0)?Math.max(0,(net/door-guestUsed)/onCampus):0;
+var doorTotal=door*mealsReceived;
+var grocerySem=grocery*weeks;
+var groceryMeal=mealsWeek>0?grocery/mealsWeek:0;
+var elapsed=Math.min(num("elapsed"),weeks),usedSoFar=num("usedSoFar");
+var should=allowance*elapsed;
+var pace=elapsed>0?usedSoFar/elapsed:0;
+var weeksLeft=Math.max(0,weeks-elapsed);
+var remaining=Math.max(0,total-usedSoFar);
+var needPerWeek=weeksLeft>0?remaining/weeksLeft:0;
+var projected=Math.min(total,usedSoFar+pace*weeksLeft);
+$("costUsed").textContent=money(costUsed);
+$("wasteNum").textContent=money0(waste);
+$("wasteNote").textContent=Math.round(unused)+" of "+Math.round(total)+" swipes unused";
+$("breakEven").textContent=breakEven.toFixed(1);
+var v;
+if(door>0&&costUsed<=door){v="Verdict: at "+mealsWeek+" meals a week this plan beats paying the "+money(door)+" door price - "+money(costUsed)+" per meal, saving about "+money0(doorTotal-net)+" over the semester for the same meals.";}
+else if(door>0){v="Verdict: at "+mealsWeek+" meals a week this plan costs "+money(costUsed)+" per meal, more than the "+money(door)+" door price. Paying per meal for the same "+Math.round(mealsReceived)+" meals would cost about "+money0(doorTotal)+", roughly "+money0(net-doorTotal)+" less - unless you eat at least "+breakEven.toFixed(1)+" meals a week on campus.";}
+else{v="Enter your college door price to see the worth-it verdict.";}
+$("verdict").textContent=v;
+var rows=[
+["Total swipes ("+allowance.toFixed(1)+" per week over "+weeks+" weeks)",Math.round(total)+" swipes"],
+["Sticker cost per swipe (plan cost / all swipes)",money(sticker)],
+["Cost per meal if you used every swipe",money(costAll)],
+["Swipes you will use ("+mealsWeek+" meals/week, "+away+" week(s) away)",Math.round(used)+" swipes"],
+["Unused swipes and their value",Math.round(unused)+" swipes = "+money0(waste)],
+["Dining dollars left unspent",money0(diningIn-diningSpend)+" of "+money0(diningIn)],
+["Guest passes left unused",Math.round(guestTotal-guestUsed)+" of "+Math.round(guestTotal)],
+["Net plan cost after dining dollars spent",money0(net)],
+["Paying door price for the same meals",money0(doorTotal)],
+["Groceries instead ("+money0(grocery)+"/week x "+weeks+" weeks)",money0(grocerySem)+" ("+money(groceryMeal)+"/meal)"],
+["Pacing: should have used by week "+elapsed,Math.round(should)+" swipes"],
+["Pacing: you have used (pace "+pace.toFixed(1)+"/week)",Math.round(usedSoFar)+" swipes"],
+["Pacing: needed per week to finish all swipes",weeksLeft>0?needPerWeek.toFixed(1)+" / week for "+weeksLeft+" weeks":"semester over"],
+["Pacing: projected total used at current pace",Math.round(projected)+" of "+Math.round(total)+" swipes"]
+];
+if(away>0){
+rows.push([isWeekly?"Weekly reset: swipes expiring during weeks away":"Block: meals/week needed after weeks away to use all swipes",
+isWeekly?Math.round(allowance*away)+" swipes gone for good":(onCampus>0?(total/onCampus).toFixed(1)+" / week":"-")]);
+}
+var html="";
+for(var i=0;i<rows.length;i++){html+="<tr><td>"+rows[i][0]+"</td><td>"+rows[i][1]+"</td></tr>";}
+$("detailRows").innerHTML=html;
+}
+var ids=["cost","planType","weeks","swipeAmt","swipeUnit","mealsWeek","weeksAway","door","grocery","diningIn","diningSpend","guestTotal","guestUsed","elapsed","usedSoFar"];
+for(var i=0;i<ids.length;i++){$(ids[i]).addEventListener("input",calc);$(ids[i]).addEventListener("change",calc);}
+calc();
+})();
+</script>

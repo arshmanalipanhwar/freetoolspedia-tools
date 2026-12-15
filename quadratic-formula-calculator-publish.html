@@ -1,0 +1,419 @@
+<!-- Suggested title: Quadratic Formula Calculator with Steps and Graph -->
+<!-- Search description: Free quadratic formula calculator with steps, discriminant, real or complex roots, vertex, factored form, graph and hint mode for practice. -->
+<!-- Slug: quadratic-formula-calculator | data-cat: everyday -->
+<!-- Verified defaults test: a=1, b=-5, c=6 gives discriminant 1, roots 2 and 3, vertex (2.5, -0.25), axis x=2.5, factored form (x - 2)(x - 3), y-intercept 6. Node tests also cover complex roots, double root, a=0 error, fractions and hint checking. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.controls2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.controls label,.controls2 label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls2 input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}
+.controls input:focus,.controls2 input:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+.hintbox{background:#f2f8f2;border:1px dashed #14532d;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}
+button.qfbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.qfbtn:hover{background:#1d6b3c}button.qfbtn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.checks label{display:block;font-weight:600;font-size:15px;margin:8px 0}.checks input{width:auto;margin-right:8px}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.good{color:#14532d;font-weight:700}.bad{color:#a11;font-weight:700}
+table.qft{border-collapse:collapse;width:100%;margin:10px 0}table.qft th,table.qft td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left;vertical-align:top}table.qft th{background:#14532d;color:#fff;width:38%}
+pre.fmt{background:#f2f8f2;border:1px solid #cfe3d2;border-radius:10px;padding:12px;overflow-x:auto;font-size:15px;line-height:1.55}
+.eq{font-size:20px;font-weight:800;color:#14532d;text-align:center;margin:12px 0;word-break:break-word}
+.graphwrap{max-width:560px;margin:10px auto}.graphwrap svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #dce5dc;border-radius:12px}
+ol.steps li{margin:7px 0;line-height:1.6}
+@media(max-width:640px){.controls,.controls2{grid-template-columns:1fr}.card{padding:16px}.eq{font-size:17px}table.qft th{width:42%}}
+</style>
+<p class="sub"><strong>Solve a quadratic equation step by step - or check your own work first.</strong> Enter a, b and c for ax^2 + bx + c = 0 and see the discriminant, real or complex roots, vertex, axis of symmetry, factored form when the roots are rational, y-intercept, full working and a parabola graph. Turn on hint mode and the answer stays hidden while you enter your discriminant and roots for checking, which makes this a practice tool, not just an answer machine.</p>
+<div class="privacy"><strong>Private, free, practice and checking:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - your numbers are never uploaded to a server. Use it to practise, check homework you have already attempted, and generate a similar problem. Do not use it during a test where calculators or outside help are not allowed; follow your teacher's rules.</div>
+
+<div class="card">
+<h2>Quadratic Formula Calculator</h2>
+<p class="eq" id="qf-eq">x^2 - 5x + 6 = 0</p>
+<div class="controls">
+<div><label for="qf-a">a (coefficient of x^2)</label><input id="qf-a" type="text" inputmode="decimal" value="1"></div>
+<div><label for="qf-b">b (coefficient of x)</label><input id="qf-b" type="text" inputmode="decimal" value="-5"></div>
+<div><label for="qf-c">c (constant term)</label><input id="qf-c" type="text" inputmode="decimal" value="6"></div>
+</div>
+<p class="note">Decimals and fractions both work, for example 0.5, -2.25, 3/4 or -5/2. Include the sign: for x^2 - 5x + 6, b is -5, not 5. The equation must be in the form ax^2 + bx + c = 0 first, with everything moved to one side.</p>
+<div class="checks">
+<label><input type="checkbox" id="qf-hint"> Hint mode - hide the answer and check my discriminant and roots first</label>
+</div>
+<p>
+<button class="qfbtn" type="button" id="qf-solve">Solve with steps</button>
+<button class="qfbtn alt" type="button" id="qf-similar">Give me a similar problem</button>
+<button class="qfbtn alt" type="button" id="qf-reset">Reset example</button>
+</p>
+<div class="hintbox" id="qf-hintbox" style="display:none">
+<h3 class="sec" style="margin-top:0">Your turn first</h3>
+<p>Work out the discriminant D = b^2 - 4ac, then the roots. Enter them below and check. Roots can be typed in either order. For complex roots type them like <strong>1+2i</strong> and <strong>1-2i</strong>. For a double root, enter the same root twice.</p>
+<div class="controls2">
+<div><label for="qf-my-d">My discriminant D</label><input id="qf-my-d" type="text" inputmode="decimal" placeholder="for example 1"></div>
+<div><label for="qf-my-r1">My root 1</label><input id="qf-my-r1" type="text" placeholder="for example 2"></div>
+<div><label for="qf-my-r2">My root 2</label><input id="qf-my-r2" type="text" placeholder="for example 3"></div>
+</div>
+<p>
+<button class="qfbtn" type="button" id="qf-check">Check my work</button>
+<button class="qfbtn alt" type="button" id="qf-reveal">Reveal answer and steps</button>
+</p>
+<div id="qf-hint-result" aria-live="polite"></div>
+</div>
+<div id="qf-output" aria-live="polite"></div>
+</div>
+
+<h2 class="sec">The quadratic formula</h2>
+<p>For any equation in standard form <strong>ax^2 + bx + c = 0</strong> with <strong>a not equal to 0</strong>, the solutions are:</p>
+<pre class="fmt">x = (-b +/- sqrt(b^2 - 4ac)) / (2a)</pre>
+<p>The expression under the square root, <strong>D = b^2 - 4ac</strong>, is the <strong>discriminant</strong>. Compute it first: its sign tells you what kind of answer to expect, which is why hint mode asks for your discriminant before your roots. If D is wrong, everything after it will be wrong too.</p>
+<table class="qft">
+<tr><th>Discriminant</th><th>Roots</th><th>What the graph does</th></tr>
+<tr><td>D &gt; 0</td><td>Two different real roots</td><td>The parabola crosses the x-axis twice</td></tr>
+<tr><td>D = 0</td><td>One repeated (double) root, x = -b / (2a)</td><td>The vertex touches the x-axis</td></tr>
+<tr><td>D &lt; 0</td><td>No real roots; two complex roots with i</td><td>The parabola never reaches the x-axis</td></tr>
+</table>
+<p>If a is 0, the equation is linear (bx + c = 0), not quadratic, so the calculator stops instead of dividing by zero. If D is a perfect square with whole-number coefficients, the roots are rational and the tool shows the factored form; otherwise it says there is no rational factored form rather than inventing one.</p>
+
+<h2 class="sec">Worked example (the defaults above)</h2>
+<p>The calculator opens with <strong>x^2 - 5x + 6 = 0</strong>, so a = 1, b = -5 and c = 6. The discriminant is D = (-5)^2 - 4(1)(6) = 25 - 24 = <strong>1</strong>. Because D is positive, expect two real roots. Then x = (5 +/- sqrt(1)) / 2 = (5 +/- 1) / 2, giving x = 6/2 = <strong>3</strong> and x = 4/2 = <strong>2</strong>. Check by substitution: 2^2 - 5(2) + 6 = 4 - 10 + 6 = 0, and 3^2 - 5(3) + 6 = 9 - 15 + 6 = 0. Both work.</p>
+<p>In factored form this is <strong>(x - 2)(x - 3) = 0</strong>. The vertex is halfway between the roots, at x = 2.5; substituting gives y = 6.25 - 12.5 + 6 = <strong>-0.25</strong>, so the vertex is <strong>(2.5, -0.25)</strong>, the axis of symmetry is <strong>x = 2.5</strong>, and the y-intercept is c = <strong>6</strong>. The graph should cross the x-axis at 2 and 3, dip just below it at the vertex, and cross the y-axis at 6.</p>
+
+<h2 class="sec">Vertex, axis and vertex form</h2>
+<p>The vertex x-coordinate is <strong>x = -b / (2a)</strong>; substitute it back to get the y-coordinate. Positive a opens upward (vertex is the lowest point); negative a opens downward (highest point, as in maximum-height problems). The tool also gives vertex form <strong>y = a(x - h)^2 + k</strong> - here y = (x - 2.5)^2 - 0.25. Each form answers a different question: vertex form shows the turning point, factored form the roots, standard form the y-intercept.</p>
+
+<h2 class="sec">How hint mode and similar problems work</h2>
+<p>Tick <strong>hint mode</strong> and the solution, steps and graph are hidden. Enter your discriminant and both roots, in either order; the checker marks them separately. A correct discriminant with wrong roots usually means a slip in the last step, while a wrong discriminant points at the signs of b or c. Small rounding differences are accepted, and complex roots can be typed with i, such as 1+2i.</p>
+<p><strong>Give me a similar problem</strong> builds a new equation with whole-number roots and switches hint mode on, for fresh practice without seeing the answer. Repeat until the method feels boring, then try your own decimals, fractions and negative a values.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Forgetting the sign of b or c.</strong> In x^2 - 5x + 6, b is -5. Using b = 5 flips the roots to -2 and -3. Write a, b and c down with their signs before you start.</p>
+<p><strong>Not moving everything to one side.</strong> For x^2 = 5x - 6, first rewrite it as x^2 - 5x + 6 = 0. Reading a, b and c off the original form gives the wrong equation.</p>
+<p><strong>Dividing only part of the top line by 2a.</strong> The whole of -b +/- sqrt(D) is divided by 2a, not just the square root part.</p>
+<p><strong>Stopping at a negative discriminant.</strong> D &lt; 0 is not a mistake: it means no real roots. Continue with i = sqrt(-1) for the two complex roots.</p>
+<p><strong>Rounding too early.</strong> Keep sqrt(D) exact until the final step, then round once.</p>
+
+<div class="warn"><strong>Honest limits and source.</strong> This tool solves one quadratic equation in standard form; it does not rearrange word problems, systems of equations or higher-degree polynomials for you, and it cannot check working you do on paper beyond the discriminant and roots you type in hint mode. Decimal answers are rounded to at most 6 decimal places for display, and a fraction is shown alongside when the value is exactly a simple fraction. The formula, discriminant cases and vertex method follow the standard algebra reference <em>Algebra and Trigonometry 2e</em> by Jay Abramson (OpenStax, Rice University), section 2.5, "Quadratic Equations". Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is the quadratic formula?</strong><br>For ax^2 + bx + c = 0 with a not equal to 0, x = (-b +/- sqrt(b^2 - 4ac)) / (2a). The +/- gives the two roots. Enter a, b and c above and the tool shows every substitution step.</p>
+<p><strong>What does the discriminant tell me?</strong><br>D = b^2 - 4ac. If D is positive there are two different real roots, if D is zero there is one repeated root, and if D is negative there are no real roots, only two complex roots. Compute D first so you know what to expect.</p>
+<p><strong>What happens if a is 0?</strong><br>The equation is no longer quadratic, it is linear: bx + c = 0. The calculator stops with an explanation instead of dividing by 2a, and if b is not zero the linear solution is x = -c / b.</p>
+<p><strong>Can I enter fractions and decimals?</strong><br>Yes. Type values such as 0.5, -2.25, 3/4 or -5/2 in any of the a, b and c boxes. Answers are shown as decimals, with an exact simple fraction alongside when one exists.</p>
+<p><strong>How does hint mode check my work?</strong><br>Hint mode hides the answer, steps and graph. You enter your discriminant and both roots, in either order, and the checker marks the discriminant and the roots separately. Complex roots can be typed like 1+2i. Reveal the answer whenever you are ready.</p>
+<p><strong>Why is there no factored form for some equations?</strong><br>A factored form with rational numbers exists only when the roots are rational, which for whole-number coefficients means the discriminant is a perfect square. Otherwise the roots are irrational or complex, and the tool shows vertex form instead.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> use x = (-b +/- sqrt(b^2 - 4ac)) / (2a). For x^2 - 5x + 6 = 0, D = 25 - 24 = 1, so x = (5 +/- 1) / 2, giving roots 2 and 3, vertex (2.5, -0.25) and factored form (x - 2)(x - 3). Enable JavaScript for steps, graph, hint mode and similar problems.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/quiz-maker.html">Quiz Maker</a> - turn your notes into a practice test.</p>
+<p><a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> - make and study flashcards.</p>
+<p><a href="https://www.freetoolspedia.com/p/study-planner.html">Study Planner</a> - plan revision sessions.</p>
+<p><a href="https://www.freetoolspedia.com/p/test-grade-calculator.html">Test Grade Calculator</a> - work out a test percentage.</p>
+<p><a href="https://www.freetoolspedia.com/p/lcm-hcf-calculator.html">LCM and HCF Calculator</a> - lowest common multiple and highest common factor.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+function parseNumber(s){
+  if(typeof s==='number')return s;
+  var t=String(s==null?'':s).replace(/\s+/g,'');
+  if(!t)return NaN;
+  var m=t.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\/([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
+  if(m){var den=Number(m[2]);return den===0?NaN:Number(m[1])/den;}
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(t))return NaN;
+  return Number(t);
+}
+function snap(n){if(Math.abs(n-Math.round(n))<1e-10){var r=Math.round(n);return r===0?0:r;}return n;}
+function fmt(n){
+  if(n===null||n===undefined||!isFinite(n))return 'undefined';
+  n=snap(n);
+  if(n===0)return '0';
+  if(Math.abs(n)>=1e12||Math.abs(n)<1e-6&&n!==0){
+    var s=n.toExponential(6).replace(/\.?0+e/,'e');
+    return s;
+  }
+  var out=n.toFixed(6);
+  if(out.indexOf('.')>=0)out=out.replace(/0+$/,'').replace(/\.$/,'');
+  return out==='-0'?'0':out;
+}
+function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var t=x%y;x=y;y=t;}return x||1;}
+function fractionApprox(n,maxDen){
+  maxDen=maxDen||1000;
+  if(!isFinite(n))return null;
+  for(var den=1;den<=maxDen;den++){
+    var num=Math.round(n*den);
+    if(Math.abs(num/den-n)<1e-9){
+      var g=gcd(num,den);
+      return {num:num/g,den:den/g};
+    }
+  }
+  return null;
+}
+function fmtBoth(n){
+  var f=fractionApprox(n,1000);
+  if(f&&f.den>1&&f.den<=100)return fmt(n)+' ('+f.num+'/'+f.den+')';
+  return fmt(n);
+}
+function signedTerm(coef,unit,first){
+  if(coef===0)return '';
+  var mag=Math.abs(coef);
+  var body=(unit&&mag===1)?unit:fmt(mag)+unit;
+  if(first)return (coef<0?'-':'')+body;
+  return (coef<0?' - ':' + ')+body;
+}
+function equationString(a,b,c){
+  var s=signedTerm(a,'x^2',true)+signedTerm(b,'x',a===0);
+  if(c!==0||s==='')s+=(s===''?'':(c<0?' - ':' + '))+fmt(Math.abs(c));
+  if(s==='')s='0';
+  return s+' = 0';
+}
+function factorTerm(r){
+  r=snap(r);
+  if(r===0)return '(x)';
+  return r>0?'(x - '+fmt(r)+')':'(x + '+fmt(Math.abs(r))+')';
+}
+function complexString(re,im){
+  re=snap(re);im=snap(im);
+  if(im===0)return fmt(re);
+  var imPart=Math.abs(im)===1?'i':fmt(Math.abs(im))+'i';
+  if(re===0)return (im<0?'-':'')+imPart;
+  return fmt(re)+(im<0?' - ':' + ')+imPart;
+}
+function solveQuadratic(a,b,c){
+  if(!isFinite(a)||!isFinite(b)||!isFinite(c)){
+    return {ok:false,error:'Enter a, b and c as numbers. Decimals and fractions such as 0.5 or 3/4 are fine.'};
+  }
+  if(a===0){
+    var msg='a cannot be 0 in a quadratic equation. With a = 0 this is the linear equation '+equationString(0,b,c)+'.';
+    if(b!==0)msg+=' Its solution is x = '+fmtBoth(-c/b)+'.';
+    else msg+=' With b also 0 there is no x term left to solve for.';
+    return {ok:false,error:msg,linearRoot:(b!==0?-c/b:null)};
+  }
+  var D=b*b-4*a*c;
+  if(Math.abs(D)<1e-12)D=0;
+  var h=-b/(2*a);
+  var k=a*h*h+b*h+c;
+  var sol={ok:true,a:a,b:b,c:c,discriminant:D,vertexX:snap(h),vertexY:snap(k),
+    axisX:snap(h),yIntercept:c,opens:a>0?'upward':'downward',
+    equation:equationString(a,b,c),kind:'',roots:[],complexRoots:null,
+    factoredForm:null,vertexForm:'',steps:[]};
+  var coef=(a===1?'':(a===-1?'-':fmt(a)));
+  var inside=(h===0?'x':(h>0?'x - '+fmt(h):'x + '+fmt(Math.abs(h))));
+  sol.vertexForm='y = '+coef+'('+inside+')^2'+(k===0?'':(k>0?' + '+fmt(k):' - '+fmt(Math.abs(k))));
+  sol.steps.push('Write the equation in standard form: '+sol.equation+', so a = '+fmt(a)+', b = '+fmt(b)+' and c = '+fmt(c)+'.');
+  sol.steps.push('Discriminant: D = b^2 - 4ac = ('+fmt(b)+')^2 - 4('+fmt(a)+')('+fmt(c)+') = '+fmt(b*b)+' - ('+fmt(4*a*c)+') = '+fmt(D)+'.');
+  if(D>0){
+    var sq=Math.sqrt(D);
+    var r1=(-b+sq)/(2*a),r2=(-b-sq)/(2*a);
+    sol.kind='two-real';
+    sol.roots=[Math.min(r1,r2),Math.max(r1,r2)].map(snap);
+    sol.steps.push('D is positive, so there are two different real roots. sqrt(D) = sqrt('+fmt(D)+') = '+fmt(sq)+'.');
+    sol.steps.push('x = (-b +/- sqrt(D)) / (2a) = ('+fmt(-b)+' +/- '+fmt(sq)+') / '+fmt(2*a)+'.');
+    sol.steps.push('x = ('+fmt(-b)+' + '+fmt(sq)+') / '+fmt(2*a)+' = '+fmtBoth(r1)+', or x = ('+fmt(-b)+' - '+fmt(sq)+') / '+fmt(2*a)+' = '+fmtBoth(r2)+'.');
+    var f1=fractionApprox(sol.roots[0],1000),f2=fractionApprox(sol.roots[1],1000);
+    if(f1&&f2)sol.factoredForm=coef+factorTerm(sol.roots[0])+factorTerm(sol.roots[1])+' = 0';
+  }else if(D===0){
+    sol.kind='double';
+    sol.roots=[snap(h),snap(h)];
+    sol.steps.push('D is zero, so the +/- term disappears and there is one repeated (double) root.');
+    sol.steps.push('x = -b / (2a) = '+fmt(-b)+' / '+fmt(2*a)+' = '+fmtBoth(h)+'.');
+    var fd=fractionApprox(h,1000);
+    if(fd)sol.factoredForm=coef+factorTerm(h)+'^2 = 0';
+  }else{
+    var im=Math.sqrt(-D)/(2*Math.abs(a));
+    sol.kind='complex';
+    sol.complexRoots=[{re:snap(h),im:snap(im)},{re:snap(h),im:snap(-im)}];
+    sol.steps.push('D is negative, so there are no real roots. Using i = sqrt(-1), sqrt(D) = '+fmt(Math.sqrt(-D))+'i.');
+    sol.steps.push('x = ('+fmt(-b)+' +/- '+fmt(Math.sqrt(-D))+'i) / '+fmt(2*a)+'.');
+    sol.steps.push('So x = '+complexString(h,im)+' or x = '+complexString(h,-im)+'.');
+  }
+  sol.steps.push('Vertex: x = -b / (2a) = '+fmtBoth(h)+', and substituting gives y = '+fmtBoth(k)+', so the vertex is ('+fmtBoth(h)+', '+fmtBoth(k)+') and the axis of symmetry is x = '+fmtBoth(h)+'.');
+  sol.steps.push('Y-intercept: when x = 0, y = c = '+fmtBoth(c)+'. The parabola opens '+sol.opens+' because a is '+(a>0?'positive':'negative')+'.');
+  return sol;
+}
+function parseComplex(s){
+  var t=String(s==null?'':s).replace(/\s+/g,'').replace(/j$/,'i');
+  if(!t)return null;
+  if(t.indexOf('i')<0){
+    var n=parseNumber(t);
+    return isFinite(n)?{re:n,im:0}:null;
+  }
+  if(!/i$/.test(t))return null;
+  var body=t.slice(0,-1);
+  if(body===''||body==='+')return {re:0,im:1};
+  if(body==='-')return {re:0,im:-1};
+  var m=body.match(/^(.+?)([+-])(.*)$/);
+  if(m&&/[\d.]$/.test(m[1])){
+    var re=parseNumber(m[1]);
+    var imAbs=m[3]===''?1:parseNumber(m[3]);
+    if(!isFinite(re)||!isFinite(imAbs))return null;
+    return {re:re,im:(m[2]==='-'?-1:1)*imAbs};
+  }
+  var im=parseNumber(body);
+  return isFinite(im)?{re:0,im:im}:null;
+}
+function closeEnough(given,expected){
+  return Math.abs(given-expected)<=Math.max(0.01,Math.abs(expected)*0.001);
+}
+function checkAnswers(sol,dText,r1Text,r2Text){
+  var out={discriminantOk:false,rootsOk:false,discriminantGiven:null,messages:[]};
+  if(!sol||!sol.ok){out.messages.push('Fix a, b and c first.');return out;}
+  var d=parseNumber(dText);
+  out.discriminantGiven=isFinite(d)?d:null;
+  if(!isFinite(d))out.messages.push('Enter your discriminant D as a number.');
+  else if(closeEnough(d,sol.discriminant)){out.discriminantOk=true;out.messages.push('Discriminant: correct. D = '+fmt(sol.discriminant)+'.');}
+  else out.messages.push('Discriminant: not yet. Recheck D = b^2 - 4ac with the signs of b and c included.');
+  var g1=parseComplex(r1Text),g2=parseComplex(r2Text);
+  if(!g1||!g2){out.messages.push('Enter both roots. For a double root enter it twice; for complex roots use i, for example 1+2i.');return out;}
+  var expected=sol.kind==='complex'?sol.complexRoots:sol.roots.map(function(r){return {re:r,im:0};});
+  function match(g,e){return closeEnough(g.re,e.re)&&closeEnough(g.im,e.im);}
+  out.rootsOk=(match(g1,expected[0])&&match(g2,expected[1]))||(match(g1,expected[1])&&match(g2,expected[0]));
+  out.messages.push(out.rootsOk?'Roots: correct. Well done - reveal the steps to compare your working.':'Roots: not yet. Check the last step: the whole of -b +/- sqrt(D) is divided by 2a.');
+  return out;
+}
+function generateSimilar(rand){
+  var r=rand||Math.random;
+  function pick(arr){return arr[Math.floor(r()*arr.length)];}
+  var a=pick([1,1,1,2,3,-1]);
+  var r1=Math.floor(r()*13)-6;
+  var r2=Math.floor(r()*13)-6;
+  if(r()<0.15)r2=r1;
+  else if(r2===r1)r2=r1===6?5:r1+1;
+  return {a:a,b:-a*(r1+r2),c:a*r1*r2,roots:[Math.min(r1,r2),Math.max(r1,r2)]};
+}
+function graphWindow(sol){
+  var half=4.5;
+  if(sol.kind==='two-real')half=Math.max(half,Math.abs(sol.roots[1]-sol.roots[0])/2+2.5);
+  half=Math.max(half,Math.min(Math.abs(sol.vertexX)+2,30));
+  half=Math.min(half,50);
+  var yVals=[0,sol.vertexY,sol.yIntercept];
+  var yMin=Math.min.apply(null,yVals),yMax=Math.max.apply(null,yVals);
+  var pad=Math.max(1,(yMax-yMin)*0.18);
+  return {xMin:sol.vertexX-half,xMax:sol.vertexX+half,yMin:yMin-pad,yMax:yMax+pad};
+}
+/*PURE-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function readInputs(){
+  return {a:parseNumber($('qf-a').value),b:parseNumber($('qf-b').value),c:parseNumber($('qf-c').value)};
+}
+function updateEquation(){
+  var v=readInputs();
+  if(isFinite(v.a)&&isFinite(v.b)&&isFinite(v.c))$('qf-eq').textContent=equationString(v.a,v.b,v.c);
+  else $('qf-eq').textContent='ax^2 + bx + c = 0';
+}
+function graphSvg(sol){
+  var w=graphWindow(sol),W=560,H=380,L=44,R=16,T=16,B=36;
+  function X(x){return L+(x-w.xMin)/(w.xMax-w.xMin)*(W-L-R);}
+  function Y(y){return T+(w.yMax-y)/(w.yMax-w.yMin)*(H-T-B);}
+  var pts=[],i,x,y;
+  for(i=0;i<=80;i++){x=w.xMin+(w.xMax-w.xMin)*i/80;y=sol.a*x*x+sol.b*x+sol.c;pts.push(X(x).toFixed(1)+','+Y(y).toFixed(1));}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Graph of the parabola '+esc(sol.equation)+'">';
+  if(w.yMin<0&&w.yMax>0)s+='<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(W-R)+'" y2="'+Y(0)+'" stroke="#9db89d" stroke-width="1.5"/>';
+  if(w.xMin<0&&w.xMax>0)s+='<line x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(H-B)+'" stroke="#9db89d" stroke-width="1.5"/>';
+  s+='<line x1="'+X(sol.axisX)+'" y1="'+T+'" x2="'+X(sol.axisX)+'" y2="'+(H-B)+'" stroke="#14532d" stroke-width="1" stroke-dasharray="5 5" opacity="0.55"/>';
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>';
+  function dot(px,py,label,anchor){
+    return '<circle cx="'+X(px)+'" cy="'+Y(py)+'" r="5" fill="#14532d"/><text x="'+(X(px)+(anchor==='end'?-8:8))+'" y="'+(Y(py)-8)+'" font-size="13" fill="#14532d" text-anchor="'+(anchor||'start')+'">'+esc(label)+'</text>';
+  }
+  if(sol.kind!=='complex'){
+    var seen={};
+    sol.roots.forEach(function(r){if(!seen[r]){seen[r]=1;s+=dot(r,0,'('+fmt(r)+', 0)',r>sol.vertexX?'end':'start');}});
+  }
+  s+=dot(sol.vertexX,sol.vertexY,'vertex ('+fmt(sol.vertexX)+', '+fmt(sol.vertexY)+')','start');
+  if(sol.yIntercept>=w.yMin&&sol.yIntercept<=w.yMax&&sol.xMin!==0)s+=dot(0,sol.yIntercept,'(0, '+fmt(sol.yIntercept)+')','start');
+  s+='<text x="'+(W-R)+'" y="'+(H-10)+'" font-size="13" fill="#4b5b4b" text-anchor="end">x</text>';
+  s+='<text x="10" y="'+(T+4)+'" font-size="13" fill="#4b5b4b">y</text>';
+  s+='</svg>';
+  return '<div class="graphwrap">'+s+'</div><p class="note" style="text-align:center">Dashed line: axis of symmetry x = '+esc(fmt(sol.axisX))+'. '+(sol.kind==='complex'?'No x-intercepts: the roots are complex.':'Dots mark the roots, vertex and y-intercept.')+'</p>';
+}
+function renderSolution(){
+  updateEquation();
+  var v=readInputs();
+  var sol=solveQuadratic(v.a,v.b,v.c);
+  if(!sol.ok){$('qf-output').innerHTML='<div class="err"><strong>Cannot solve yet.</strong> '+esc(sol.error)+'</div>';return sol;}
+  var rootsText=sol.kind==='complex'
+    ?'x = '+complexString(sol.complexRoots[0].re,sol.complexRoots[0].im)+' or x = '+complexString(sol.complexRoots[1].re,sol.complexRoots[1].im)+' (no real roots)'
+    :(sol.kind==='double'?'x = '+fmtBoth(sol.roots[0])+' (double root)':'x = '+fmtBoth(sol.roots[0])+' or x = '+fmtBoth(sol.roots[1]));
+  var kindText=sol.kind==='two-real'?'Two different real roots':(sol.kind==='double'?'One repeated (double) root':'No real roots - two complex roots');
+  var h='<div class="result"><h3 style="color:#14532d;margin:0 0 6px">Answer: '+esc(rootsText)+'</h3>';
+  h+='<table class="qft">';
+  h+='<tr><th>Equation</th><td>'+esc(sol.equation)+' (a = '+esc(fmt(sol.a))+', b = '+esc(fmt(sol.b))+', c = '+esc(fmt(sol.c))+')</td></tr>';
+  h+='<tr><th>Discriminant D = b^2 - 4ac</th><td>'+esc(fmt(sol.discriminant))+' - '+esc(kindText)+'</td></tr>';
+  h+='<tr><th>Roots</th><td>'+esc(rootsText)+'</td></tr>';
+  h+='<tr><th>Vertex</th><td>(' +esc(fmtBoth(sol.vertexX))+', '+esc(fmtBoth(sol.vertexY))+') - parabola opens '+esc(sol.opens)+'</td></tr>';
+  h+='<tr><th>Axis of symmetry</th><td>x = '+esc(fmtBoth(sol.axisX))+'</td></tr>';
+  h+='<tr><th>Factored form</th><td>'+(sol.factoredForm?esc(sol.factoredForm):'No factored form with rational numbers for these roots')+'</td></tr>';
+  h+='<tr><th>Vertex form</th><td>'+esc(sol.vertexForm)+'</td></tr>';
+  h+='<tr><th>Y-intercept</th><td>(0, '+esc(fmtBoth(sol.yIntercept))+')</td></tr>';
+  h+='</table></div>';
+  h+='<h3 class="sec">Step by step</h3><ol class="steps">';
+  sol.steps.forEach(function(st){h+='<li>'+esc(st)+'</li>';});
+  h+='</ol><h3 class="sec">Graph</h3>'+graphSvg(sol);
+  $('qf-output').innerHTML=h;
+  return sol;
+}
+function setHint(on){
+  $('qf-hint').checked=on;
+  $('qf-hintbox').style.display=on?'block':'none';
+  if(on){
+    updateEquation();
+    $('qf-output').innerHTML='<div class="result">Hint mode is on: the answer, steps and graph are hidden. Enter your discriminant and roots above, check your work, then reveal when ready.</div>';
+  }
+}
+$('qf-solve').addEventListener('click',function(){
+  if($('qf-hint').checked){setHint(true);$('qf-hintbox').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  renderSolution();
+});
+$('qf-hint').addEventListener('change',function(){
+  if(this.checked)setHint(true);
+  else{$('qf-hintbox').style.display='none';renderSolution();}
+});
+$('qf-check').addEventListener('click',function(){
+  var v=readInputs();
+  var sol=solveQuadratic(v.a,v.b,v.c);
+  if(!sol.ok){$('qf-hint-result').innerHTML='<div class="err">'+esc(sol.error)+'</div>';return;}
+  var r=checkAnswers(sol,$('qf-my-d').value,$('qf-my-r1').value,$('qf-my-r2').value);
+  var h='<div class="'+(r.discriminantOk&&r.rootsOk?'result':'err')+'">';
+  r.messages.forEach(function(m){
+    var cls=/correct/.test(m)&&!/not yet/.test(m)?'good':(/not yet/.test(m)?'bad':'');
+    h+='<p class="'+cls+'">'+esc(m)+'</p>';
+  });
+  if(r.discriminantOk&&r.rootsOk)h+='<p><button class="qfbtn" type="button" id="qf-reveal2">Show full steps and graph</button></p>';
+  h+='</div>';
+  $('qf-hint-result').innerHTML=h;
+  var b=$('qf-reveal2');
+  if(b)b.addEventListener('click',function(){$('qf-hint').checked=false;$('qf-hintbox').style.display='none';renderSolution();});
+});
+$('qf-reveal').addEventListener('click',function(){
+  $('qf-hint').checked=false;$('qf-hintbox').style.display='none';renderSolution();
+});
+$('qf-similar').addEventListener('click',function(){
+  var cur=readInputs(),next=generateSimilar(),guard=0;
+  while(next.a===cur.a&&next.b===cur.b&&next.c===cur.c&&guard<20){next=generateSimilar();guard++;}
+  $('qf-a').value=next.a;$('qf-b').value=next.b;$('qf-c').value=next.c;
+  $('qf-my-d').value='';$('qf-my-r1').value='';$('qf-my-r2').value='';$('qf-hint-result').innerHTML='';
+  setHint(true);
+  $('qf-eq').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('qf-reset').addEventListener('click',function(){
+  $('qf-a').value='1';$('qf-b').value='-5';$('qf-c').value='6';
+  $('qf-my-d').value='';$('qf-my-r1').value='';$('qf-my-r2').value='';$('qf-hint-result').innerHTML='';
+  $('qf-hint').checked=false;$('qf-hintbox').style.display='none';
+  renderSolution();
+});
+['qf-a','qf-b','qf-c'].forEach(function(id){$(id).addEventListener('input',updateEquation);});
+renderSolution();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Quadratic Formula Calculator","url":"https://www.freetoolspedia.com/p/quadratic-formula-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free quadratic formula calculator with steps, discriminant, real or complex roots, vertex, factored form, graph and hint mode for practice.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the quadratic formula?","acceptedAnswer":{"@type":"Answer","text":"For ax^2 + bx + c = 0 with a not equal to 0, x = (-b +/- sqrt(b^2 - 4ac)) / (2a). The +/- gives the two roots. Enter a, b and c above and the tool shows every substitution step."}},
+{"@type":"Question","name":"What does the discriminant tell me?","acceptedAnswer":{"@type":"Answer","text":"D = b^2 - 4ac. If D is positive there are two different real roots, if D is zero there is one repeated root, and if D is negative there are no real roots, only two complex roots. Compute D first so you know what to expect."}},
+{"@type":"Question","name":"What happens if a is 0?","acceptedAnswer":{"@type":"Answer","text":"The equation is no longer quadratic, it is linear: bx + c = 0. The calculator stops with an explanation instead of dividing by 2a, and if b is not zero the linear solution is x = -c / b."}},
+{"@type":"Question","name":"Can I enter fractions and decimals?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type values such as 0.5, -2.25, 3/4 or -5/2 in any of the a, b and c boxes. Answers are shown as decimals, with an exact simple fraction alongside when one exists."}},
+{"@type":"Question","name":"How does hint mode check my work?","acceptedAnswer":{"@type":"Answer","text":"Hint mode hides the answer, steps and graph. You enter your discriminant and both roots, in either order, and the checker marks the discriminant and the roots separately. Complex roots can be typed like 1+2i. Reveal the answer whenever you are ready."}},
+{"@type":"Question","name":"Why is there no factored form for some equations?","acceptedAnswer":{"@type":"Answer","text":"A factored form with rational numbers exists only when the roots are rational, which for whole-number coefficients means the discriminant is a perfect square. Otherwise the roots are irrational or complex, and the tool shows vertex form instead."}}
+]}
+</script>

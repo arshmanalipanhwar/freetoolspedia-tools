@@ -1,0 +1,346 @@
+<!-- Suggested title: Molar Mass Calculator - Grams to Moles & % Composition -->
+<!-- Search description: Free molar mass calculator: brackets, hydrates, % composition, grams to moles and a click-to-build periodic table. IUPAC weights, no sign-up. -->
+<!-- Slug: molar-mass-calculator | data-cat: everyday -->
+<!-- Verified defaults test: H2O = 18.015 g/mol (H 2.016 = 11.19%, O 15.999 = 88.81%); 36.03 g = 2.000 mol = 1.2044e24 particles. Ca(OH)2 = 74.092, CuSO4.5H2O and CuSO4 middle-dot 5H2O = 249.677, nested K4[Fe(CN)6] parses, invalid formulas (Xx2, h2o, Ca(OH, H0, CuSO4.) error. Node test results reported in build summary. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}
+.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#mm-formula{font-size:20px;font-weight:700;letter-spacing:.02em}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+.big{font-size:26px;font-weight:800;color:#14532d}
+button.mmbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.mmbtn:hover{background:#1d6b3c}button.mmbtn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+button.chip{background:#f2f8f2;color:#14532d;border:1.5px solid #b9c9b9;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;margin:3px 4px 3px 0}button.chip:hover{background:#eaf7ee;border-color:#14532d}
+.ptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin:10px 0}
+button.el{background:#fff;border:1.5px solid #b9c9b9;border-radius:9px;padding:6px 2px;cursor:pointer;color:#1c2b1c;line-height:1.25}button.el:hover{background:#eaf7ee;border-color:#14532d}button.el b{display:block;font-size:16px;color:#14532d}button.el span{font-size:11px;color:#6b7a6b}
+.keys button{min-width:42px}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.tblwrap{overflow-x:auto}table.mmt{border-collapse:collapse;width:100%;min-width:520px;margin:10px 0}table.mmt th,table.mmt td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left}table.mmt th{background:#14532d;color:#fff}table.mmt td.num,table.mmt th.num{text-align:right}
+pre.fmt{background:#f2f8f2;border:1px solid #cfe3d2;border-radius:10px;padding:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}.big{font-size:22px}}
+</style>
+<p class="sub"><strong>Type a chemical formula and get its molar mass, element-by-element breakdown and percent composition.</strong> Brackets, nested brackets and hydrate dots are all understood, so Ca(OH)2 and CuSO4.5H2O work as written in your textbook. Convert grams to moles (and back), build a formula by clicking elements, and copy a tidy result for your lab notebook.</p>
+<div class="privacy"><strong>Private, free, practice and checking:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - your formula is never uploaded to a server. Use it to check your own working and prepare for lab work, not to replace understanding the method in an exam.</div>
+
+<div class="card">
+<h2>Molar Mass Calculator</h2>
+<div class="controls">
+<div><label for="mm-formula">Chemical formula</label><input id="mm-formula" type="text" value="H2O" spellcheck="false" autocomplete="off" maxlength="200"></div>
+<div><label for="mm-grams">Mass (grams)</label><input id="mm-grams" type="number" min="0" step="any" value="36.03"></div>
+<div><label for="mm-moles">Amount (moles)</label><input id="mm-moles" type="number" min="0" step="any" value="2"></div>
+</div>
+<p class="note">Capital letters matter: Co is cobalt, CO is carbon plus oxygen. Hydrates can use a dot or a middle dot, for example CuSO4.5H2O or CuSO4&middot;5H2O. Editing grams updates moles, and editing moles updates grams.</p>
+<p>
+<button class="mmbtn" type="button" id="mm-calc">Calculate</button>
+<button class="mmbtn alt" type="button" id="mm-copy">Copy lab result</button>
+</p>
+<div id="mm-out" aria-live="polite"></div>
+
+<h3 class="sec">Common compounds</h3>
+<p id="mm-presets"></p>
+
+<h3 class="sec">Click-to-build periodic table (common elements)</h3>
+<p class="note">Click an element to add it to the formula. The number under each symbol is its atomic weight in g/mol. Then use the number and bracket keys, or just type.</p>
+<div class="ptgrid" id="mm-pt"></div>
+<p class="keys" id="mm-keys"></p>
+</div>
+
+<h2 class="sec">How the formula parser reads your formula</h2>
+<p>An element symbol is one capital letter, sometimes followed by one small letter: H, O, Na, Cl, Fe. A number after a symbol multiplies only that element, so H2O means two hydrogen atoms and one oxygen atom, and a missing number means one. A number after a closing bracket multiplies everything inside the bracket, which is why Ca(OH)2 contains one calcium, two oxygens and two hydrogens - the 2 outside the bracket doubles both the O and the H inside it. Square brackets work the same way and can nest inside round brackets, as in K4[Fe(CN)6], where the 6 multiplies the CN group and the whole iron complex sits inside the square brackets.</p>
+<p>Hydrates use a dot: CuSO4.5H2O means one copper sulfate unit plus five water molecules in the crystal, and the 5 multiplies the whole water part, adding ten hydrogens and five oxygens. A normal dot, middle dot or bullet all work, and pasted subscript numbers are converted for you. Mistakes give a plain error instead of a wrong answer: unknown elements (Xx), a small first letter (h2o), unclosed brackets, zero counts and trailing dots are all reported.</p>
+
+<h2 class="sec">The formulas used</h2>
+<pre class="fmt">Molar mass M = sum over elements of (atoms x atomic weight)   [g/mol]
+Percent by mass of an element = (its contribution / M) x 100
+Moles n = mass in grams / M
+Mass in grams = n x M
+Particles = n x 6.02214076 x 10^23   (Avogadro constant, exact in SI)</pre>
+<p>Molar mass is simply the mass of one mole of the substance. The atomic weights are the IUPAC 2021 conventional (abridged standard) values - for example H = 1.008, C = 12.011, N = 14.007, O = 15.999, Na = 22.990, S = 32.06, Cl = 35.45, Ca = 40.078 and Cu = 63.546 g/mol. All 118 elements are built in; the few with no standard atomic weight (technetium, synthetic elements) use their most stable isotope's mass number, so those results are approximate. Textbooks often round weights, so a last-digit difference from the book is normal.</p>
+
+<h2 class="sec">Worked example (the default above)</h2>
+<p>For water, H2O: hydrogen contributes 2 x 1.008 = 2.016 g/mol and oxygen contributes 1 x 15.999 = 15.999 g/mol, giving a molar mass of <strong>18.015 g/mol</strong>. Percent composition follows from the same numbers: hydrogen is 2.016 / 18.015 x 100 = <strong>11.19%</strong> by mass and oxygen is 15.999 / 18.015 x 100 = <strong>88.81%</strong>. The default mass of 36.03 g is exactly two moles (36.03 / 18.015 = 2.000 mol), which is 2 x 6.02214076 x 10^23 = about <strong>1.2044 x 10^24 molecules</strong>. Try the presets to see the same method on harder formulas: Ca(OH)2 gives 40.078 + 2 x 15.999 + 2 x 1.008 = <strong>74.092 g/mol</strong>, and the hydrate CuSO4.5H2O gives 159.602 for the CuSO4 part plus 5 x 18.015 = 90.075 for the waters, a total of <strong>249.677 g/mol</strong> - about 36.08% of that mass is the water of crystallisation, a classic lab question.</p>
+
+<h2 class="sec">Grams, moles and particles</h2>
+<p>Balances measure grams, but reactions happen particle by particle, so chemists convert through moles: divide grams by molar mass for moles, multiply moles by molar mass for grams. One mole always holds Avogadro's number of particles - molecules for water, formula units for NaCl, atoms for an element. The converter keeps grams and moles in step and shows particles in scientific notation. Report your answer to the significant figures you measured, even though the calculator shows more digits.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Wrong capitals.</strong> CO and Co are different substances, and CL or cl will be rejected - chlorine is Cl. If the calculator reports an unknown element, check capitals first.</p>
+<p><strong>Forgetting the bracket multiplier.</strong> In Al2(SO4)3 the 3 multiplies sulfur and oxygen, giving Al2, S3 and O12. Students who count only one sulfate lose most of the mass.</p>
+<p><strong>Ignoring the hydrate water.</strong> Weighing blue copper sulfate crystals means weighing CuSO4.5H2O at 249.677 g/mol, not anhydrous CuSO4 at 159.602 g/mol. Using the wrong one throws every later mole calculation off by more than a third.</p>
+<p><strong>Mixing up grams and moles.</strong> A bigger molar mass means fewer moles in the same mass; if 10 g of a heavy compound gives many moles, you multiplied instead of dividing.</p>
+
+<div class="warn"><strong>Honest limits.</strong> This tool calculates the molar mass of the formula exactly as typed; it does not check that the compound exists, that charges balance, or that a hydrate number is the one in your bottle. It does not handle isotope labels, charges such as SO4 with a 2- charge (just leave the charge off - it does not change the mass at this precision), or mixtures. Atomic weights: IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW), standard atomic weights of the elements 2021, conventional abridged values; Avogadro constant 6.02214076 x 10^23 mol-1, exact under the SI. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How do I enter a hydrate like copper sulfate pentahydrate?</strong><br>Type CuSO4.5H2O with a normal dot, or use a middle dot: CuSO4&middot;5H2O. The number after the dot multiplies the whole following part, so five waters are added. The preset button above loads this example for you.</p>
+<p><strong>Why is my answer slightly different from my textbook?</strong><br>Textbooks often round atomic weights, for example H = 1.01, O = 16.00 or even H = 1, O = 16. This calculator uses IUPAC 2021 conventional weights such as H = 1.008 and O = 15.999, so water is 18.015 g/mol here versus 18.02 or 18 in a rounded table. The method is identical.</p>
+<p><strong>Can it handle brackets inside brackets?</strong><br>Yes. Round, square and curly brackets can nest, for example K4[Fe(CN)6]. A number after any closing bracket multiplies everything inside that bracket. Unmatched or empty brackets produce an error message instead of a result.</p>
+<p><strong>How do I convert grams to moles?</strong><br>Enter the formula, then type the mass in the grams box; moles and particle count update automatically using moles = grams / molar mass. Typing in the moles box converts back to grams. For water, 36.03 g is 2.000 mol.</p>
+<p><strong>What does percent composition mean?</strong><br>It is each element's share of the total mass. In H2O, hydrogen is 11.19% and oxygen 88.81% by mass, even though there are twice as many hydrogen atoms, because each oxygen atom is much heavier. The breakdown table shows count, atomic weight, contribution and percent for every element.</p>
+<p><strong>Is anything uploaded, and can I copy the result for my lab report?</strong><br>Nothing is uploaded; all calculation happens in your browser with no sign-up. The Copy lab result button copies the formula, molar mass, element breakdown and your grams/moles conversion as plain text ready to paste into a lab notebook or report.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> molar mass = sum of (atoms x atomic weight). For H2O: 2 x 1.008 + 15.999 = 18.015 g/mol, so 36.03 g is 2.000 mol. Moles = grams / molar mass. Enable JavaScript for the parser, presets, periodic-table builder and converter.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/quiz-maker.html">Quiz Maker</a> - turn your notes into a practice test.</p>
+<p><a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> - study element symbols and formulas.</p>
+<p><a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a> - convert mass, volume and other units.</p>
+<p><a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> - check percent composition steps.</p>
+<p><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - count words in your lab report.</p>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+/* IUPAC 2021 conventional abridged standard atomic weights.
+   Bracketed mass numbers (Tc, Pm, Po and beyond) have no standard
+   atomic weight; the value stored is the most stable isotope mass
+   number, so results using them are approximate. */
+var ELEMENT_DATA="H:1.008:Hydrogen,He:4.0026:Helium,Li:6.94:Lithium,Be:9.0122:Beryllium,B:10.81:Boron,C:12.011:Carbon,N:14.007:Nitrogen,O:15.999:Oxygen,F:18.998:Fluorine,Ne:20.180:Neon,Na:22.990:Sodium,Mg:24.305:Magnesium,Al:26.982:Aluminium,Si:28.085:Silicon,P:30.974:Phosphorus,S:32.06:Sulfur,Cl:35.45:Chlorine,Ar:39.95:Argon,K:39.098:Potassium,Ca:40.078:Calcium,Sc:44.956:Scandium,Ti:47.867:Titanium,V:50.942:Vanadium,Cr:51.996:Chromium,Mn:54.938:Manganese,Fe:55.845:Iron,Co:58.933:Cobalt,Ni:58.693:Nickel,Cu:63.546:Copper,Zn:65.38:Zinc,Ga:69.723:Gallium,Ge:72.630:Germanium,As:74.922:Arsenic,Se:78.971:Selenium,Br:79.904:Bromine,Kr:83.798:Krypton,Rb:85.468:Rubidium,Sr:87.62:Strontium,Y:88.906:Yttrium,Zr:91.224:Zirconium,Nb:92.906:Niobium,Mo:95.95:Molybdenum,Tc:98:Technetium,Ru:101.07:Ruthenium,Rh:102.91:Rhodium,Pd:106.42:Palladium,Ag:107.87:Silver,Cd:112.41:Cadmium,In:114.82:Indium,Sn:118.71:Tin,Sb:121.76:Antimony,Te:127.60:Tellurium,I:126.90:Iodine,Xe:131.29:Xenon,Cs:132.91:Caesium,Ba:137.33:Barium,La:138.91:Lanthanum,Ce:140.12:Cerium,Pr:140.91:Praseodymium,Nd:144.24:Neodymium,Pm:145:Promethium,Sm:150.36:Samarium,Eu:151.96:Europium,Gd:157.25:Gadolinium,Tb:158.93:Terbium,Dy:162.50:Dysprosium,Ho:164.93:Holmium,Er:167.26:Erbium,Tm:168.93:Thulium,Yb:173.05:Ytterbium,Lu:174.97:Lutetium,Hf:178.49:Hafnium,Ta:180.95:Tantalum,W:183.84:Tungsten,Re:186.21:Rhenium,Os:190.23:Osmium,Ir:192.22:Iridium,Pt:195.08:Platinum,Au:196.97:Gold,Hg:200.59:Mercury,Tl:204.38:Thallium,Pb:207.2:Lead,Bi:208.98:Bismuth,Po:209:Polonium,At:210:Astatine,Rn:222:Radon,Fr:223:Francium,Ra:226:Radium,Ac:227:Actinium,Th:232.04:Thorium,Pa:231.04:Protactinium,U:238.03:Uranium,Np:237:Neptunium,Pu:244:Plutonium,Am:243:Americium,Cm:247:Curium,Bk:247:Berkelium,Cf:251:Californium,Es:252:Einsteinium,Fm:257:Fermium,Md:258:Mendelevium,No:259:Nobelium,Lr:266:Lawrencium,Rf:267:Rutherfordium,Db:268:Dubnium,Sg:269:Seaborgium,Bh:270:Bohrium,Hs:277:Hassium,Mt:278:Meitnerium,Ds:281:Darmstadtium,Rg:282:Roentgenium,Cn:285:Copernicium,Nh:286:Nihonium,Fl:289:Flerovium,Mc:290:Moscovium,Lv:293:Livermorium,Ts:294:Tennessine,Og:294:Oganesson";
+var ELEMENTS={};
+ELEMENT_DATA.split(",").forEach(function(part,i){
+  var f=part.split(":");
+  ELEMENTS[f[0]]={symbol:f[0],weight:parseFloat(f[1]),name:f[2],number:i+1};
+});
+var AVOGADRO=6.02214076e23;
+function normalizeFormula(s){
+  s=String(s==null?"":s);
+  s=s.replace(/[\u2080-\u2089]/g,function(ch){return String(ch.charCodeAt(0)-0x2080);});
+  s=s.replace(/[\u00B7\u2022\u22C5]/g,".");
+  s=s.replace(/\s+/g,"");
+  return s;
+}
+function parseFormula(input){
+  var s=normalizeFormula(input);
+  if(!s)throw new Error("Enter a formula, for example H2O.");
+  if(s.charAt(0)===".")throw new Error("A formula cannot start with a dot. Hydrate dots go between parts, like CuSO4.5H2O.");
+  if(s.charAt(s.length-1)===".")throw new Error("The formula ends with a dot. Add the hydrate part after it, like CuSO4.5H2O.");
+  if(s.indexOf("..")>=0)throw new Error("Two dots in a row. Use one dot between hydrate parts.");
+  var counts={},order=[];
+  function add(sym,n){
+    if(!counts[sym]){counts[sym]=0;order.push(sym);}
+    counts[sym]+=n;
+    if(counts[sym]>1000000)throw new Error("That formula is too large to calculate sensibly.");
+  }
+  var segments=s.split(".");
+  segments.forEach(function(seg,si){
+    if(!seg)throw new Error("Empty part in the formula. Check the hydrate dot.");
+    var pos=0,coef=1,m=seg.match(/^[0-9]+/);
+    if(m){
+      if(si===0&&segments.length===1&&seg.length===m[0].length)throw new Error("Enter a formula, for example H2O, not just a number.");
+      coef=parseInt(m[0],10);pos=m[0].length;
+      if(coef<1)throw new Error("A coefficient before a formula part cannot be zero.");
+      if(pos>=seg.length)throw new Error("A number on its own is not a formula part. Check the hydrate dot.");
+    }
+    var segCounts={},segOrder=[];
+    function addSeg(sym,n){
+      if(!segCounts[sym]){segCounts[sym]=0;segOrder.push(sym);}
+      segCounts[sym]+=n;
+    }
+    function readNumber(){
+      var start=pos;
+      while(pos<seg.length&&seg.charAt(pos)>="0"&&seg.charAt(pos)<="9")pos++;
+      if(pos===start)return 1;
+      var n=parseInt(seg.slice(start,pos),10);
+      if(n<1)throw new Error("Atom counts cannot be zero. Remove the 0 or fix the number.");
+      if(n>100000)throw new Error("That atom count is too large.");
+      return n;
+    }
+    function parseGroup(close){
+      var items=0;
+      while(pos<seg.length){
+        var ch=seg.charAt(pos);
+        if(close&&ch===close){pos++;return items;}
+        if(ch===")"||ch==="]"||ch==="}"){
+          throw new Error("Unmatched closing bracket \""+ch+"\". Check your brackets.");
+        }
+        if(ch==="("||ch==="["||ch==="{"){
+          var want=ch==="("?")":(ch==="["?"]":"}");
+          pos++;
+          var before={};
+          segOrder.forEach(function(k){before[k]=segCounts[k];});
+          var inner=parseGroup(want);
+          if(inner===0)throw new Error("Empty brackets. Put a formula inside the brackets or remove them.");
+          var mult=readNumber();
+          if(mult!==1){
+            segOrder.forEach(function(k){
+              var added=segCounts[k]-(before[k]||0);
+              if(added)segCounts[k]+=(mult-1)*added;
+            });
+          }
+          items++;
+        }else if(ch>="A"&&ch<="Z"){
+          var sym=ch;pos++;
+          if(pos<seg.length&&seg.charAt(pos)>="a"&&seg.charAt(pos)<="z"){sym+=seg.charAt(pos);pos++;}
+          if(!ELEMENTS[sym])throw new Error("Unknown element \""+sym+"\". Check capital letters - for example Cl for chlorine, Co for cobalt.");
+          addSeg(sym,readNumber());
+          items++;
+        }else if(ch>="a"&&ch<="z"){
+          throw new Error("Element symbols start with a capital letter. \""+ch+"\" should be capitalized, for example H2O not h2o.");
+        }else if(ch>="0"&&ch<="9"){
+          throw new Error("Unexpected number at \""+seg.slice(pos)+"\". Numbers go after an element or a closing bracket.");
+        }else{
+          throw new Error("Unexpected character \""+ch+"\". Use element symbols, numbers, brackets and hydrate dots only.");
+        }
+      }
+      if(close)throw new Error("Missing closing bracket \""+close+"\". Check your brackets.");
+      return items;
+    }
+    if(parseGroup(null)===0)throw new Error("Enter a formula, for example H2O.");
+    segOrder.forEach(function(sym){add(sym,segCounts[sym]*coef);});
+  });
+  return {counts:counts,order:order,formula:s};
+}
+function molarMass(parsed){
+  var total=0,rows=parsed.order.map(function(sym){
+    var el=ELEMENTS[sym],count=parsed.counts[sym],contrib=count*el.weight;
+    total+=contrib;
+    return {symbol:sym,name:el.name,count:count,weight:el.weight,contribution:contrib,percent:0};
+  });
+  rows.forEach(function(r){r.percent=total?r.contribution/total*100:0;});
+  return {total:total,rows:rows};
+}
+function gramsToMoles(grams,mass){return mass>0?grams/mass:NaN;}
+function molesToGrams(moles,mass){return moles*mass;}
+function particles(moles){return moles*AVOGADRO;}
+/*PURE-END*/
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fmt(n,dp){return Number(n).toFixed(dp);}
+function fmtSci(n){
+  if(!isFinite(n))return "-";
+  if(n===0)return "0";
+  var parts=n.toExponential(4).split("e");
+  return parts[0]+" x 10^"+parseInt(parts[1],10);
+}
+var PRESETS=[
+  ["Water","H2O"],["Carbon dioxide","CO2"],["Table salt","NaCl"],
+  ["Glucose","C6H12O6"],["Sulfuric acid","H2SO4"],["Baking soda","NaHCO3"],
+  ["Calcium hydroxide","Ca(OH)2"],["Copper sulfate hydrate","CuSO4.5H2O"],
+  ["Ammonium nitrate","NH4NO3"],["Ethanol","C2H6O"],["Caffeine","C8H10N4O2"],
+  ["Aluminium sulfate","Al2(SO4)3"]
+];
+var COMMON=["H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ag","Sn","Br","I","Ba","Au","Hg","Pb"];
+var lastResult=null,lastText="",syncing=false;
+
+function calculate(source){
+  var out=$("mm-out");
+  var parsed;
+  try{parsed=parseFormula($("mm-formula").value);}
+  catch(e){
+    lastResult=null;lastText="";
+    out.innerHTML="<div class=\"err\"><strong>Could not read that formula.</strong> "+esc(e.message)+"</div>";
+    return;
+  }
+  var mm=molarMass(parsed);
+  var grams=parseFloat($("mm-grams").value),moles=parseFloat($("mm-moles").value);
+  if(source==="moles"&&isFinite(moles)&&moles>=0){
+    grams=molesToGrams(moles,mm.total);
+    syncing=true;$("mm-grams").value=String(Math.round(grams*10000)/10000);syncing=false;
+  }else if(isFinite(grams)&&grams>=0){
+    moles=gramsToMoles(grams,mm.total);
+    if(source!=="moles"){syncing=true;$("mm-moles").value=String(Math.round(moles*1000000)/1000000);syncing=false;}
+  }
+  var haveConv=isFinite(grams)&&grams>=0&&isFinite(moles)&&moles>=0;
+  lastResult={parsed:parsed,mm:mm,grams:grams,moles:moles};
+  var h="<div class=\"result\">Molar mass of <strong>"+esc(parsed.formula)+"</strong><br>"+
+    "<span class=\"big\">"+fmt(mm.total,3)+" g/mol</span>";
+  if(haveConv){
+    h+="<br>"+fmt(grams,4).replace(/\.?0+$/,"")+" g = <strong>"+fmt(moles,4)+" mol</strong>"+
+      " = "+fmtSci(particles(moles))+" particles"+
+      "<br><span class=\"note\">1 mol = "+fmt(mm.total,3)+" g = 6.02214076 x 10^23 particles.</span>";
+  }else{
+    h+="<br><span class=\"note\">Enter a mass in grams or an amount in moles (0 or more) to convert.</span>";
+  }
+  h+="</div>";
+  h+="<div class=\"tblwrap\"><table class=\"mmt\"><tr><th>Element</th><th class=\"num\">Atoms</th>"+
+    "<th class=\"num\">Atomic weight (g/mol)</th><th class=\"num\">Contribution (g/mol)</th>"+
+    "<th class=\"num\">% by mass</th></tr>";
+  mm.rows.forEach(function(r){
+    h+="<tr><td><strong>"+esc(r.symbol)+"</strong> "+esc(r.name)+"</td><td class=\"num\">"+r.count+
+      "</td><td class=\"num\">"+fmt(r.weight,3)+"</td><td class=\"num\">"+fmt(r.contribution,3)+
+      "</td><td class=\"num\">"+fmt(r.percent,2)+"%</td></tr>";
+  });
+  h+="<tr><td><strong>Total</strong></td><td class=\"num\"></td><td class=\"num\"></td>"+
+    "<td class=\"num\"><strong>"+fmt(mm.total,3)+"</strong></td><td class=\"num\"><strong>100.00%</strong></td></tr></table></div>";
+  out.innerHTML=h;
+  var lines=["Formula: "+parsed.formula,"Molar mass: "+fmt(mm.total,3)+" g/mol","Element breakdown:"];
+  mm.rows.forEach(function(r){
+    lines.push(r.symbol+" ("+r.name+"): "+r.count+" x "+fmt(r.weight,3)+" = "+fmt(r.contribution,3)+" g/mol ("+fmt(r.percent,2)+"% by mass)");
+  });
+  if(haveConv){
+    lines.push("Conversion: "+grams+" g = "+fmt(moles,4)+" mol = "+fmtSci(particles(moles))+" particles");
+  }
+  lines.push("Atomic weights: IUPAC 2021 conventional values. Calculated with FreeToolsPedia Molar Mass Calculator.");
+  lastText=lines.join("\n");
+}
+
+PRESETS.forEach(function(p){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip";b.textContent=p[0]+" "+p[1];
+  b.addEventListener("click",function(){$("mm-formula").value=p[1];calculate("formula");});
+  $("mm-presets").appendChild(b);
+});
+COMMON.forEach(function(sym){
+  var el=ELEMENTS[sym],b=document.createElement("button");
+  b.type="button";b.className="el";b.title=el.name+" - "+el.weight+" g/mol";
+  b.innerHTML="<b>"+esc(sym)+"</b><span>"+el.weight+"</span>";
+  b.addEventListener("click",function(){
+    $("mm-formula").value+=sym;
+    $("mm-formula").focus();calculate("formula");
+  });
+  $("mm-pt").appendChild(b);
+});
+["2","3","4","5","6","7","8","9","(",")","[","]",".","Backspace","Clear"].forEach(function(k){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip";b.textContent=k;
+  b.addEventListener("click",function(){
+    var v=$("mm-formula").value;
+    if(k==="Backspace")v=v.slice(0,-1);
+    else if(k==="Clear")v="";
+    else v+=k;
+    $("mm-formula").value=v;$("mm-formula").focus();calculate("formula");
+  });
+  $("mm-keys").appendChild(b);
+});
+$("mm-calc").addEventListener("click",function(){calculate("formula");});
+$("mm-formula").addEventListener("input",function(){calculate("formula");});
+$("mm-grams").addEventListener("input",function(){if(!syncing)calculate("grams");});
+$("mm-moles").addEventListener("input",function(){if(!syncing)calculate("moles");});
+$("mm-copy").addEventListener("click",function(){
+  if(!lastText){calculate("formula");}
+  if(!lastText)return;
+  function done(){
+    var b=$("mm-copy"),old=b.textContent;
+    b.textContent="Copied";setTimeout(function(){b.textContent=old;},1600);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastText).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=lastText;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){}
+    document.body.removeChild(ta);
+  }
+});
+calculate("formula");
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Molar Mass Calculator","url":"https://www.freetoolspedia.com/p/molar-mass-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free molar mass calculator: brackets, hydrates, percent composition, grams to moles and a click-to-build periodic table. IUPAC 2021 atomic weights, no sign-up, runs in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I enter a hydrate like copper sulfate pentahydrate?","acceptedAnswer":{"@type":"Answer","text":"Type CuSO4.5H2O with a normal dot, or use a middle dot. The number after the dot multiplies the whole following part, so five waters are added. The preset button on the page loads this example for you."}},
+{"@type":"Question","name":"Why is my answer slightly different from my textbook?","acceptedAnswer":{"@type":"Answer","text":"Textbooks often round atomic weights, for example H = 1.01, O = 16.00 or even H = 1, O = 16. This calculator uses IUPAC 2021 conventional weights such as H = 1.008 and O = 15.999, so water is 18.015 g/mol here versus 18.02 or 18 in a rounded table. The method is identical."}},
+{"@type":"Question","name":"Can it handle brackets inside brackets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Round, square and curly brackets can nest, for example K4[Fe(CN)6]. A number after any closing bracket multiplies everything inside that bracket. Unmatched or empty brackets produce an error message instead of a result."}},
+{"@type":"Question","name":"How do I convert grams to moles?","acceptedAnswer":{"@type":"Answer","text":"Enter the formula, then type the mass in the grams box; moles and particle count update automatically using moles = grams / molar mass. Typing in the moles box converts back to grams. For water, 36.03 g is 2.000 mol."}},
+{"@type":"Question","name":"What does percent composition mean?","acceptedAnswer":{"@type":"Answer","text":"It is each element's share of the total mass. In H2O, hydrogen is 11.19% and oxygen 88.81% by mass, even though there are twice as many hydrogen atoms, because each oxygen atom is much heavier. The breakdown table shows count, atomic weight, contribution and percent for every element."}},
+{"@type":"Question","name":"Is anything uploaded, and can I copy the result for my lab report?","acceptedAnswer":{"@type":"Answer","text":"Nothing is uploaded; all calculation happens in your browser with no sign-up. The Copy lab result button copies the formula, molar mass, element breakdown and your grams/moles conversion as plain text ready to paste into a lab notebook or report."}}
+]}
+</script>

@@ -1,0 +1,233 @@
+<!-- Suggested title: Percent Error Calculator + Significant Figures | FreeToolsPedia -->
+<!-- Search description: Percent error and significant figures lab helper: multiple trials, sig fig rounding, copy-ready lab sentence and practice mode. Free, no sign-up. -->
+<!-- Slug: percent-error-calculator | data-cat: everyday -->
+<!-- Verified test: defaults experimental 9.65 vs accepted 9.81 = 1.63% error, signed -1.63%, percent difference 1.64%; trials 9.65/9.72/9.58 average 9.65, average percent error 1.63%; sig figs 0.00450=3, 100.=3, 100=1, 4.50e-3=3; round 12.3456 to 3 sig figs = 12.3, to 2 decimals = 12.35. Node-tested Dec 15 2026. -->
+<style>*{box-sizing:border-box}.pe-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.pe-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.pe-card h2{font-size:21px;margin:0 0 8px;color:#14532d}.pe-card h3{font-size:17px;margin:22px 0 8px;color:#14532d}h2.pe-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p.pe-p{margin:8px 0;line-height:1.6}.pe-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pe-controls label,.pe-card label.pe-lab{display:block;font-weight:600;font-size:14px;margin:0 0 5px}.pe-controls input,.pe-controls select,.pe-card textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.pe-card textarea{min-height:64px;resize:vertical}.pe-controls input:focus,.pe-controls select:focus,.pe-card textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.pe-check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px}.pe-check input{width:20px;height:20px;margin-top:2px;accent-color:#14532d}.pe-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.pe-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.pe-btn:hover,.pe-btn2:hover{opacity:.88}.pe-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.pe-result .pe-big{font-size:26px;font-weight:800}.pe-note{font-size:13px;color:#6b7a6b;line-height:1.55}.pe-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.pe-privacy strong{color:#14532d}.pe-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.pe-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap;line-height:1.7}.pe-faq p{margin:4px 0 14px;line-height:1.6}.pe-faq strong{color:#14532d}.pe-tblwrap{overflow-x:auto;margin:10px 0}table.pe-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}table.pe-tbl th,table.pe-tbl td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}table.pe-tbl th{background:#14532d;color:#fff}.pe-card a,p.pe-p a,.pe-more a{color:#14532d}@media(max-width:640px){.pe-controls{grid-template-columns:1fr}.pe-card{padding:16px}.pe-result .pe-big{font-size:21px}}</style>
+<p class="pe-sub"><strong>Finished a lab and need the percent error, the average of your trials, and the right significant figures?</strong> This free lab helper does all three on one page, shows every step, and writes a copy-ready sentence for your report - made for school and college science practice and checking your own work.</p>
+<div class="pe-privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. It runs in your browser - nothing is uploaded.</div>
+<div class="pe-card"><h2>Percent Error + Significant Figures Lab Helper</h2>
+<div class="pe-controls">
+<div><label for="peExp">Experimental value (what you measured)</label><input type="number" id="peExp" value="9.65" step="any"></div>
+<div><label for="peAcc">Accepted value (the known / textbook value)</label><input type="number" id="peAcc" value="9.81" step="any"></div>
+<div><label for="peUnit">Unit (for the lab sentence)</label><input type="text" id="peUnit" value="m/s^2" maxlength="30"></div>
+<div><label for="peQty">What you measured (optional)</label><input type="text" id="peQty" value="acceleration due to gravity" maxlength="80"></div>
+</div>
+<label class="pe-check"><input type="checkbox" id="peSigned" checked><span>Show the <strong>signed</strong> percent error too, so I can see whether my result was high (+) or low (-)</span></label>
+<button type="button" class="pe-btn" id="peGo">Calculate percent error</button>
+<div class="pe-result" id="peOut" aria-live="polite"></div>
+<h3>Multiple trials</h3>
+<label class="pe-lab" for="peTrials">Your trial values, separated by commas, spaces or new lines</label>
+<textarea id="peTrials">9.65, 9.72, 9.58</textarea>
+<button type="button" class="pe-btn" id="peTrialsGo">Average my trials</button>
+<div class="pe-result" id="peTrialsOut" aria-live="polite"></div>
+<h3>Copy-ready lab report sentence</h3>
+<textarea id="peSentence" readonly></textarea>
+<button type="button" class="pe-btn" id="peCopy">Copy sentence</button>
+<p class="pe-note" id="peCopyMsg">Read it before pasting and match the wording to your own lab format.</p>
+</div>
+<div class="pe-card"><h2>Significant figures counter and rounding</h2>
+<div class="pe-controls">
+<div><label for="peSfIn">Count the significant figures in</label><input type="text" id="peSfIn" value="0.00450"></div>
+<div><label for="peRoundIn">Round this number</label><input type="number" id="peRoundIn" value="12.3456" step="any"></div>
+<div><label for="peSfN">To this many significant figures</label><input type="number" id="peSfN" value="3" min="1" max="15" step="1"></div>
+<div><label for="peDecN">And to this many decimal places</label><input type="number" id="peDecN" value="2" min="0" max="10" step="1"></div>
+</div>
+<button type="button" class="pe-btn" id="peSfGo">Count and round</button>
+<div class="pe-result" id="peSfOut" aria-live="polite"></div>
+<p class="pe-note">Try 100, then 100. with a decimal point, then 4.50e-3 - trailing zeros are where most sig fig marks are lost.</p>
+</div>
+<div class="pe-card"><h2>Practice mode: check my answer</h2>
+<p class="pe-p">Work it out yourself first, type your percent error, then check it - that is how you learn it for the exam.</p>
+<p class="pe-p" id="pePracticeQ"></p>
+<div class="pe-controls">
+<div><label for="peGuess">Your percent error (%)</label><input type="number" id="peGuess" step="any" placeholder="e.g. 2.96"></div>
+</div>
+<button type="button" class="pe-btn" id="peCheck">Check my answer</button>
+<button type="button" class="pe-btn2" id="peHint">Give me a hint</button>
+<button type="button" class="pe-btn2" id="peNext">Next problem</button>
+<div class="pe-result" id="pePracticeOut" aria-live="polite">Feedback appears here after you check.</div>
+</div>
+<h2 class="pe-sec">The percent error formula, with a worked example</h2>
+<div class="pe-formula">Percent error = |experimental - accepted| / |accepted| x 100
+Signed percent error = (experimental - accepted) / accepted x 100</div>
+<p class="pe-p">The defaults are the worked example: gravity measured as <strong>9.65 m/s^2</strong>, accepted value <strong>9.81 m/s^2</strong>. Difference: |9.65 - 9.81| = 0.16. Divide by the accepted value, 0.16 / 9.81 = 0.01631, multiply by 100, and the percent error is <strong>1.63%</strong> - signed <strong>-1.63%</strong>, because the measurement came out low. The absolute value bars are why plain percent error is never negative: it reports the size of the miss, while the signed version also reports direction. Direction matters in a lab discussion - a result that is always low points to a cause like friction or a late stopwatch start, unlike results scattered on both sides.</p>
+<p class="pe-p">Percent error needs an accepted value. Comparing two of your own measurements, where neither is known to be right? Use <strong>percent difference</strong>: divide the difference by the average of the two values. For 9.65 and 9.81 that is 0.16 / 9.73 x 100 = <strong>1.64%</strong> - close, but not the same calculation. The tool shows both. If the accepted value is zero, percent error is undefined; report the absolute error instead.</p>
+<h2 class="pe-sec">Averaging trials the right way</h2>
+<p class="pe-p">With several trials, report the average and the average percent error. The defaults 9.65, 9.72 and 9.58 add to 28.95, so the average is 28.95 / 3 = <strong>9.65</strong>. Each trial has its own percent error against 9.81 - 1.63%, 0.92% and 2.34% - averaging to <strong>1.63%</strong>. Work it out trial by trial, not just from the average: when trials fall on both sides of the accepted value, the average can look perfect while every trial was off. Averaging reduces random scatter but cannot fix a systematic error pushing every trial the same way - which the signed result helps you spot.</p>
+<h2 class="pe-sec">Significant figures rules that cover almost everything</h2>
+<p class="pe-p">Significant figures show how precisely a number was measured. Non-zero digits always count, and so do zeros between them (4.05 has three). Leading zeros never count: 0.00450 has <strong>three</strong> (4, 5 and the final 0). Trailing zeros after a decimal point count because they were measured: 4.50 and 100. both have three. Trailing zeros with no decimal point are ambiguous and normally not significant, so 100 counts as one and 4500 as two - write 1.00 x 10^2 when you mean three. Exact counts and defined conversions, like 100 cm in a metre, never limit your answer.</p>
+<p class="pe-p">Keep the zeros that carry meaning. Rounding 12.3456 to three significant figures gives <strong>12.3</strong>; to two decimal places it gives <strong>12.35</strong> - different questions, different answers, so the tool does both. Rounding 9.6 to three significant figures gives 9.60, because that zero says the value is known to the hundredths place. Multiplication and division keep the fewest significant figures of any input; addition and subtraction keep the fewest decimal places. Round only at the final step, or small errors pile up.</p>
+<div class="pe-warn"><strong>Common mistakes:</strong> dividing by your experimental value instead of the accepted value; forgetting the x 100; reporting a negative percent error when no signed result was asked for; dropping significant trailing zeros; and copying eight calculator decimals when your measurements justify three significant figures. Check your teacher's rounding convention too - some classes round a final 5 up, others use round-half-to-even.</div>
+<p class="pe-p"><strong>Sources and last updated:</strong> standard textbook definitions above; significant-digit guidance follows NIST Special Publication 811, <em>Guide for the Use of the International System of Units (SI)</em>. Last updated December 15, 2026. A study and checking aid - follow your own lab instructions for format and rounding.</p>
+<h2 class="pe-sec">Frequently asked questions</h2>
+<div class="pe-faq">
+<p><strong>How do I calculate percent error?</strong><br>Take |experimental - accepted|, divide by the accepted value, multiply by 100. For 9.65 against 9.81: 0.16 / 9.81 x 100 = 1.63%.</p>
+<p><strong>Can percent error be negative?</strong><br>Plain percent error cannot, because of the absolute value. The signed version can: negative means below the accepted value, positive means above.</p>
+<p><strong>What is the difference between percent error and percent difference?</strong><br>Percent error compares a measurement with a known accepted value. Percent difference compares two measurements, dividing by their average, when neither is known to be correct.</p>
+<p><strong>How many significant figures does 0.00450 have?</strong><br>Three: 4, 5 and the trailing zero. The leading zeros only position the decimal point.</p>
+<p><strong>What percent error is acceptable in a school lab?</strong><br>There is no universal cutoff; it depends on the equipment and experiment. A few percent is typical for careful school work, but judge against your lab instructions.</p>
+</div>
+<noscript><p class="pe-p"><strong>Without JavaScript:</strong> this tool needs JavaScript because it runs inside your browser, which keeps your numbers private. The formulas above still work on paper: percent error = |experimental - accepted| / |accepted| x 100.</p></noscript>
+<div class="pe-card pe-more"><h2>More free tools</h2>
+<p class="pe-p"><a href="/p/percentage-calculator.html">Percentage Calculator</a> - percent of and percent change, with steps.</p>
+<p class="pe-p"><a href="/p/unit-converter.html">Unit Converter</a> - length, weight and temperature.</p>
+<p class="pe-p"><a href="/p/flashcard-maker.html">Flashcard Maker</a> - science notes into practice cards.</p>
+<p class="pe-p"><a href="/p/citation-generator.html">Citation Generator</a> - APA and MLA references.</p>
+<p class="pe-p"><a href="/p/study-planner.html">Study Planner</a> - plan revision before the exam.</p>
+<p class="pe-p"><a href="/p/lcm-hcf-calculator.html">LCM and HCF Calculator</a> - with steps shown.</p>
+</div>
+<script>
+function pePercentError(exp, acc) { return Math.abs(exp - acc) / Math.abs(acc) * 100; }
+function peSignedError(exp, acc) { return (exp - acc) / acc * 100; }
+function pePercentDifference(a, b) { return Math.abs(a - b) / ((a + b) / 2) * 100; }
+function peSigFigs(str) {
+  var s = String(str).trim().replace(/,/g, '');
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)) return null;
+  var mantissa = s.split(/[eE]/)[0].replace(/^[+-]/, '');
+  var hasDecimal = mantissa.indexOf('.') !== -1;
+  var digits = mantissa.replace('.', '');
+  var first = -1, i;
+  for (i = 0; i < digits.length; i++) { if (digits[i] !== '0') { first = i; break; } }
+  if (first === -1) {
+    if (!hasDecimal) return 1;
+    return Math.max(1, mantissa.split('.')[1].length);
+  }
+  var sig = digits.slice(first);
+  if (!hasDecimal) sig = sig.replace(/0+$/, '');
+  return sig.length;
+}
+function peRoundSig(x, n) {
+  if (x === 0) return n > 1 ? '0.' + Array(n).join('0') : '0';
+  var sign = x < 0 ? '-' : '';
+  var ax = Math.abs(x);
+  var exp = Math.floor(Math.log10(ax));
+  var d = Math.round(ax * Math.pow(10, n - 1 - exp) + 1e-9);
+  if (d >= Math.pow(10, n)) { d = Math.round(d / 10); exp++; }
+  var ds = String(d);
+  while (ds.length < n) ds = '0' + ds;
+  if (exp >= n - 1) return sign + ds + Array(exp - (n - 1) + 1).join('0');
+  if (exp >= 0) return sign + ds.slice(0, exp + 1) + '.' + ds.slice(exp + 1);
+  return sign + '0.' + Array(-exp).join('0') + ds;
+}
+function peRoundDec(x, places) {
+  var f = Math.pow(10, places);
+  var r = (x < 0 ? -1 : 1) * Math.round(Math.abs(x) * f + 1e-9) / f;
+  return r.toFixed(places);
+}
+function peTrials(list, acc) {
+  var sum = 0, errSum = 0, i;
+  for (i = 0; i < list.length; i++) { sum += list[i]; errSum += pePercentError(list[i], acc); }
+  return { count: list.length, average: sum / list.length, avgError: errSum / list.length };
+}
+// DOM code below
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function fmt(x, places) { return peRoundDec(x, places === undefined ? 2 : places); }
+  function num(id) { return parseFloat($(id).value); }
+  var lastTrials = null;
+  function calc() {
+    var exp = num('peExp'), acc = num('peAcc'), out = $('peOut');
+    if (isNaN(exp) || isNaN(acc)) { out.textContent = 'Enter both the experimental and accepted values.'; return null; }
+    if (acc === 0) { out.innerHTML = '<span class="pe-big">Percent error is undefined</span><br>The accepted value is zero, so you cannot divide by it. Report the absolute error instead: ' + fmt(Math.abs(exp - acc), 4) + '.'; return null; }
+    var pe = pePercentError(exp, acc), signed = peSignedError(exp, acc);
+    var html = '<span class="pe-big">Percent error: ' + fmt(pe) + '%</span><br>';
+    html += 'Step: |' + exp + ' - ' + acc + '| = ' + fmt(Math.abs(exp - acc), 4) + ', then ' + fmt(Math.abs(exp - acc), 4) + ' / ' + Math.abs(acc) + ' x 100 = ' + fmt(pe) + '%.<br>';
+    if ($('peSigned').checked) {
+      html += 'Signed percent error: <strong>' + (signed > 0 ? '+' : '') + fmt(signed) + '%</strong> - your result was ' + (signed < 0 ? 'below' : signed > 0 ? 'above' : 'exactly on') + ' the accepted value.<br>';
+    }
+    if (exp + acc !== 0) html += 'Percent difference between the two values (for comparing two measurements, no accepted value): ' + fmt(Math.abs(pePercentDifference(exp, acc))) + '%.';
+    out.innerHTML = html;
+    updateSentence(exp, acc, pe);
+    return { exp: exp, acc: acc, pe: pe };
+  }
+  function updateSentence(exp, acc, pe) {
+    var unit = $('peUnit').value.trim(), qty = $('peQty').value.trim();
+    var u = unit ? ' ' + unit : '';
+    var s = 'Our experimental value' + (qty ? ' for ' + qty : '') + ' was ' + exp + u + ', compared with the accepted value of ' + acc + u + ', giving a percent error of ' + fmt(pe) + '%.';
+    if (lastTrials && lastTrials.count > 1) {
+      s += ' The average of ' + lastTrials.count + ' trials was ' + fmt(lastTrials.average, 4).replace(/0+$/, '').replace(/\.$/, '') + u + ', with an average percent error of ' + fmt(lastTrials.avgError) + '%.';
+    }
+    $('peSentence').value = s;
+  }
+  function trials() {
+    var acc = num('peAcc'), out = $('peTrialsOut');
+    var parts = $('peTrials').value.split(/[\s,;]+/).filter(function (p) { return p !== ''; });
+    var list = [], bad = [];
+    parts.forEach(function (p) { var v = parseFloat(p); if (isNaN(v)) bad.push(p); else list.push(v); });
+    if (!list.length) { out.textContent = 'Enter at least one trial value.'; lastTrials = null; return; }
+    if (isNaN(acc) || acc === 0) { out.textContent = 'Enter a non-zero accepted value above first, so each trial can be compared with it.'; return; }
+    var r = peTrials(list.slice(0, 50), acc);
+    lastTrials = r;
+    var rows = list.slice(0, 50).map(function (v, i) {
+      return '<tr><td>' + (i + 1) + '</td><td>' + v + '</td><td>' + fmt(pePercentError(v, acc)) + '%</td></tr>';
+    }).join('');
+    out.innerHTML = '<span class="pe-big">Average: ' + fmt(r.average, 4).replace(/0+$/, '').replace(/\.$/, '') + '</span><br>' +
+      r.count + ' trial(s). Average percent error: <strong>' + fmt(r.avgError) + '%</strong>.' +
+      (bad.length ? '<br>Ignored entries that are not numbers: ' + bad.join(', ') + '.' : '') +
+      '<div class="pe-tblwrap"><table class="pe-tbl"><tr><th>Trial</th><th>Value</th><th>Percent error</th></tr>' + rows + '</table></div>';
+    calc();
+  }
+  function sigfigs() {
+    var out = $('peSfOut');
+    var raw = $('peSfIn').value.trim();
+    var count = peSigFigs(raw);
+    var x = num('peRoundIn'), n = parseInt($('peSfN').value, 10), dec = parseInt($('peDecN').value, 10);
+    if (count === null) { out.textContent = 'Type a plain number or scientific notation, for example 0.00450 or 4.50e-3.'; return; }
+    if (isNaN(x) || isNaN(n) || n < 1 || n > 15 || isNaN(dec) || dec < 0 || dec > 10) { out.textContent = 'Enter a number to round, 1 to 15 significant figures, and 0 to 10 decimal places.'; return; }
+    var note = '';
+    if (/^[+-]?\d+$/.test(raw) && /0$/.test(raw) && raw.replace(/^[+-]/, '').length > 1) {
+      note = '<br>Note: trailing zeros with no decimal point are treated as not significant. If they were measured, write a decimal point (' + raw + '.) or use scientific notation.';
+    }
+    out.innerHTML = '<span class="pe-big">' + raw + ' has ' + count + ' significant figure' + (count === 1 ? '' : 's') + '</span><br>' +
+      x + ' rounded to ' + n + ' significant figure' + (n === 1 ? '' : 's') + ' = <strong>' + peRoundSig(x, n) + '</strong>.<br>' +
+      x + ' rounded to ' + dec + ' decimal place' + (dec === 1 ? '' : 's') + ' = <strong>' + peRoundDec(x, dec) + '</strong>.' + note;
+  }
+  var problems = [
+    { q: 'A student measures the density of aluminium as 2.62 g/cm^3. The accepted value is 2.70 g/cm^3. What is the percent error?', exp: 2.62, acc: 2.70 },
+    { q: 'In a pendulum lab a student gets g = 10.05 m/s^2. The accepted value is 9.81 m/s^2. What is the percent error?', exp: 10.05, acc: 9.81 },
+    { q: 'Water boils at 98.6 degrees C in a student experiment. The accepted value is 100.0 degrees C. What is the percent error?', exp: 98.6, acc: 100.0 },
+    { q: 'A class measures the speed of sound as 331 m/s. The accepted value at that temperature is 343 m/s. What is the percent error?', exp: 331, acc: 343 },
+    { q: 'Measuring a circle, a student calculates pi as 3.10. The accepted value is 3.1416. What is the percent error?', exp: 3.10, acc: 3.1416 }
+  ];
+  var pi = 0;
+  function showProblem() {
+    $('pePracticeQ').innerHTML = '<strong>Problem ' + (pi + 1) + ' of ' + problems.length + ':</strong> ' + problems[pi].q;
+    $('peGuess').value = '';
+    $('pePracticeOut').textContent = 'Work it out, type your answer, then press Check my answer.';
+  }
+  $('peCheck').onclick = function () {
+    var p = problems[pi], guess = parseFloat($('peGuess').value), out = $('pePracticeOut');
+    if (isNaN(guess)) { out.textContent = 'Type your percent error first - guessing is the practice.'; return; }
+    var answer = pePercentError(p.exp, p.acc);
+    var diff = Math.abs(Math.abs(guess) - answer);
+    var steps = 'Working: |' + p.exp + ' - ' + p.acc + '| = ' + fmt(Math.abs(p.exp - p.acc), 4) + '; ' + fmt(Math.abs(p.exp - p.acc), 4) + ' / ' + p.acc + ' x 100 = ' + fmt(answer) + '%.';
+    if (diff <= 0.05) out.innerHTML = '<strong>Correct.</strong> The percent error is ' + fmt(answer) + '%. ' + steps;
+    else if (diff <= 0.3) out.innerHTML = '<strong>Very close</strong> - check your rounding. The percent error is ' + fmt(answer) + '%. ' + steps;
+    else out.innerHTML = '<strong>Not yet.</strong> The percent error is ' + fmt(answer) + '%. ' + steps + ' A common slip is dividing by the experimental value instead of the accepted value.';
+  };
+  $('peHint').onclick = function () {
+    var p = problems[pi];
+    $('pePracticeOut').innerHTML = 'Hint: first find |' + p.exp + ' - ' + p.acc + '|. Then divide that difference by the accepted value (' + p.acc + '), not by your measurement, and multiply by 100.';
+  };
+  $('peNext').onclick = function () { pi = (pi + 1) % problems.length; showProblem(); };
+  $('peGo').onclick = calc;
+  $('peTrialsGo').onclick = trials;
+  $('peSfGo').onclick = sigfigs;
+  ['peExp', 'peAcc', 'peUnit', 'peQty'].forEach(function (id) { $(id).addEventListener('input', calc); });
+  $('peSigned').addEventListener('change', calc);
+  ['peSfIn', 'peRoundIn', 'peSfN', 'peDecN'].forEach(function (id) { $(id).addEventListener('input', sigfigs); });
+  $('peCopy').onclick = function () {
+    var t = $('peSentence');
+    t.select();
+    function done() { $('peCopyMsg').textContent = 'Copied. Read it once before pasting, and adjust the wording to your own lab.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t.value).then(done, function () { document.execCommand('copy'); done(); });
+    } else { document.execCommand('copy'); done(); }
+  };
+  trials();
+  sigfigs();
+  showProblem();
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Percent Error Calculator + Significant Figures Lab Helper", "url": "https://www.freetoolspedia.com/p/percent-error-calculator.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Percent error and significant figures lab helper: multiple trials, sig fig rounding, copy-ready lab sentence and practice mode. Free, no sign-up."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate percent error?", "acceptedAnswer": {"@type": "Answer", "text": "Take |experimental - accepted|, divide by the accepted value, multiply by 100. For 9.65 against 9.81: 0.16 / 9.81 x 100 = 1.63%."}}, {"@type": "Question", "name": "Can percent error be negative?", "acceptedAnswer": {"@type": "Answer", "text": "Plain percent error cannot, because of the absolute value. The signed version can: negative means below the accepted value, positive means above."}}, {"@type": "Question", "name": "What is the difference between percent error and percent difference?", "acceptedAnswer": {"@type": "Answer", "text": "Percent error compares a measurement with a known accepted value. Percent difference compares two measurements, dividing by their average, when neither is known to be correct."}}, {"@type": "Question", "name": "How many significant figures does 0.00450 have?", "acceptedAnswer": {"@type": "Answer", "text": "Three: 4, 5 and the trailing zero. The leading zeros only position the decimal point."}}, {"@type": "Question", "name": "What percent error is acceptable in a school lab?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal cutoff; it depends on the equipment and experiment. A few percent is typical for careful school work, but judge against your lab instructions."}}]}</script>

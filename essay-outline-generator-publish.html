@@ -1,0 +1,308 @@
+<!-- Suggested title: Essay Outline Generator - Paragraph Word Budget Free -->
+<!-- Search description: Free essay outline generator: pick type, word count and paragraphs, add your thesis and points, get a paragraph word budget and checklist. -->
+<!-- Slug: essay-outline-generator | data-cat: everyday -->
+<!-- Verified defaults test: argumentative, 800 words, 5 paragraphs = intro 100 + body 200 x 3 + conclusion 100 = 800 exact; 2 main points + 1 counterargument paragraph. Node tests: allocation sums exact for many totals/paragraph counts and all 6 essay types; counterargument slot only for argumentative. Results reported in build summary. -->
+<style>
+*{box-sizing:border-box}.eo-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.eo-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.eo-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.eo-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.eo-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.eo-card p,p.eo-p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.eo-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.eo-controls label,.eo-field label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.eo-controls input,.eo-controls select,.eo-field input,.eo-field textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.eo-field{margin:12px 0}.eo-field textarea{min-height:64px;line-height:1.5}
+.eo-controls input:focus,.eo-controls select:focus,.eo-field input:focus,.eo-field textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.eo-note{font-size:13px;color:#6b7a6b}.eo-faq p{margin:4px 0 14px;line-height:1.6}.eo-faq strong{color:#14532d}
+.eo-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.eo-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.eo-privacy strong{color:#14532d}
+.eo-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+button.eo-btn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.eo-btn:hover{background:#1d6b3c}button.eo-btn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.eo-checks label{display:block;font-size:15px;margin:8px 0;cursor:pointer}.eo-checks input{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+.eo-err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.eo-tblwrap{overflow-x:auto}table.eo-tbl{border-collapse:collapse;width:100%;margin:10px 0;min-width:420px}table.eo-tbl th,table.eo-tbl td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left}table.eo-tbl th{background:#14532d;color:#fff}
+pre.eo-out{background:#f2f8f2;border:1px solid #cfe3d2;border-radius:10px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#eo-print{display:none}
+@media(max-width:640px){.eo-controls{grid-template-columns:1fr}.eo-card{padding:16px}}
+@media print{.eo-noprint{display:none!important}#eo-print{display:block;color:#000}#eo-print pre{white-space:pre-wrap;font-size:13px;line-height:1.6}}
+</style>
+<div class="eo-noprint">
+<p class="eo-sub"><strong>Plan your essay before you write it - paragraph by paragraph, with a word budget for each one.</strong> Choose the essay type, your target word count and how many paragraphs you need, then type in <em>your own</em> topic, thesis and main points. The tool turns them into a guided outline with a hook slot, topic-sentence prompts, evidence and "source needed" placeholders, a counterargument paragraph for argumentative essays, and a checklist. It never writes essay sentences for you.</p>
+<div class="eo-privacy"><strong>Private, free, and honest:</strong> no sign-up, no limit, no watermark, and everything runs in your browser - your topic and thesis are never uploaded. <strong>Academic integrity:</strong> this is a planning tool. The ideas, thesis, evidence and every sentence of the essay must be your own work; check your school or college policy on planning help, and cite every source you use.</div>
+
+<div class="eo-card">
+<h2>Essay Outline Generator</h2>
+<div class="eo-controls">
+<div><label for="eo-type">Essay type</label>
+<select id="eo-type">
+<option value="argumentative" selected>Argumentative</option>
+<option value="expository">Expository (explain)</option>
+<option value="compare-contrast">Compare and contrast</option>
+<option value="cause-effect">Cause and effect</option>
+<option value="narrative">Narrative (story)</option>
+<option value="research">Research</option>
+</select></div>
+<div><label for="eo-words">Target word count</label><input id="eo-words" type="number" min="100" max="10000" step="10" value="800"></div>
+<div><label for="eo-paras">Paragraphs (incl. intro + conclusion)</label><input id="eo-paras" type="number" min="3" max="12" step="1" value="5"></div>
+</div>
+<div class="eo-field"><label for="eo-topic">Your topic</label><input id="eo-topic" type="text" maxlength="160" value="Should high schools start later in the morning?"></div>
+<div class="eo-field"><label for="eo-thesis" id="eo-thesis-label">Your thesis statement (one sentence, your own words)</label><textarea id="eo-thesis" maxlength="400">High schools should start later because teenagers sleep better, learn more, and arrive at school more safely.</textarea></div>
+<div id="eo-points"></div>
+<div class="eo-field" id="eo-counter-wrap"><label for="eo-counter">Counterargument you will answer (the other side, in your words)</label><textarea id="eo-counter" maxlength="400">Later starts make bus routes, sports practice and after-school jobs harder to schedule.</textarea>
+<p class="eo-note">In an argumentative outline this becomes its own body paragraph: state the other side fairly, then rebut it with your evidence. It uses one of your body paragraphs, so it needs at least 4 paragraphs in total.</p></div>
+<div class="eo-checks"><label><input type="checkbox" id="eo-counter-on" checked> Include a counterargument paragraph (argumentative only)</label></div>
+<div id="eo-status" aria-live="polite"></div>
+<h3 class="eo-sec">Your outline</h3>
+<div id="eo-budget"></div>
+<pre class="eo-out" id="eo-output" aria-live="polite"></pre>
+<p>
+<button class="eo-btn" type="button" id="eo-copy">Copy outline</button>
+<button class="eo-btn alt" type="button" id="eo-print-btn">Print outline</button>
+</p>
+<h3 class="eo-sec">Outline checklist</h3>
+<div class="eo-checks" id="eo-checklist"></div>
+</div>
+
+<h2 class="eo-sec">How to use it</h2>
+<p class="eo-p">Start from your assignment, not from a blank page. Pick the essay type your teacher asked for, enter the word count from the rubric (or your best target), and choose a paragraph count - five is the classic school shape: introduction, three body paragraphs, conclusion. Then write your topic as a question or short phrase, and your thesis as one sentence that answers it. A thesis is a claim you will support, not just a topic: "school start times" is a topic, while the sample thesis above takes a position and previews its reasons. The Purdue OWL (Purdue University's Online Writing Lab) makes the same point in its writing guidance: an introduction states your thesis or claim, each body paragraph develops one part of it, and the conclusion restates the thesis and its importance rather than repeating it word for word. You can read their overview at <a href="https://owl.purdue.edu/owl/general_writing/common_writing_assignments/essays_for_exams.html">owl.purdue.edu</a>.</p>
+<p class="eo-p">Next, give each body paragraph one main point, in your own words. Changing the paragraph count adds or removes point boxes automatically, and your text is kept. For an argumentative essay, also fill in the strongest counterargument you can think of - the outline reserves the last body paragraph for stating it fairly and answering it, which usually makes an argument stronger, not weaker. Press nothing: the outline, budget and checklist update as you type. Copy or print the outline, then write each paragraph to its budget, replacing every bracketed placeholder with your own sentences and evidence.</p>
+
+<h2 class="eo-sec">How the paragraph word budget works</h2>
+<p class="eo-p">Body paragraphs carry your evidence, so they get double weight. The introduction and conclusion each get weight 1, and every body paragraph gets weight 2:</p>
+<p class="eo-p"><strong>Paragraph budget = target words x paragraph weight / total weight</strong>, where total weight = 2 + 2 x (paragraphs - 2).</p>
+<p class="eo-p">Budgets are rounded to whole words using the largest-remainder method, so they always add up to your target exactly - never 799 or 801. Treat them as a planning guide, not a rule: if one point needs more evidence, steal words from a thinner paragraph and keep the total. Most rubrics allow about 10 percent over or under the target; check yours.</p>
+
+<h2 class="eo-sec">Worked example (the defaults above)</h2>
+<p class="eo-p">The sample is an <strong>argumentative</strong> essay of <strong>800 words</strong> in <strong>5 paragraphs</strong>. Total weight is 2 + 2 x 3 = 8, so the introduction gets 800 x 1/8 = <strong>100 words</strong>, each of the three body paragraphs gets 800 x 2/8 = <strong>200 words</strong>, and the conclusion gets <strong>100 words</strong>: 100 + 200 + 200 + 200 + 100 = <strong>800 exactly</strong>. Because it is argumentative, the third body paragraph is the counterargument slot, leaving two main-point boxes: better sleep and better learning, then the scheduling objection and your rebuttal. The outline asks for a hook and thesis in the introduction, a topic sentence plus evidence and a named source in each body paragraph, and a restated thesis with a final thought in the conclusion. Try 500 words in 5 paragraphs and you get 63 + 125 + 125 + 125 + 62 = 500; the introduction's exact share is 62.5 words, so the largest-remainder rounding gives it the extra word.</p>
+
+<h2 class="eo-sec">What changes with each essay type</h2>
+<div class="eo-tblwrap"><table class="eo-tbl">
+<tr><th>Type</th><th>Thesis does this</th><th>Each body paragraph</th></tr>
+<tr><td>Argumentative</td><td>Takes a position</td><td>One reason, plus a counterargument and rebuttal paragraph</td></tr>
+<tr><td>Expository</td><td>States what you will explain</td><td>One main idea with facts, steps or examples</td></tr>
+<tr><td>Compare and contrast</td><td>Names both subjects and your angle</td><td>One point of comparison, covering both subjects</td></tr>
+<tr><td>Cause and effect</td><td>Names the causes or effects you will trace</td><td>One cause or one effect, linked to the next</td></tr>
+<tr><td>Narrative</td><td>States the theme or lesson of the story</td><td>One scene or event, in time order</td></tr>
+<tr><td>Research</td><td>Answers your research question</td><td>One finding, with a source you must cite</td></tr>
+</table></div>
+<p class="eo-p">The word budget formula is the same for every type; what changes is the guidance in each slot. Narrative outlines ask for scene, dialogue and reflection instead of evidence and citations, while research outlines flag every paragraph as needing a source. If your assignment mixes types - a research essay that also argues a position, for example - pick the type your rubric grades most heavily and borrow slots from the other.</p>
+
+<h2 class="eo-sec">Common outline mistakes</h2>
+<p class="eo-p"><strong>A thesis with no position.</strong> "This essay is about social media" gives your paragraphs nothing to prove. Add your answer: what should the reader believe or understand by the end?</p>
+<p class="eo-p"><strong>Main points that repeat each other.</strong> If two points could swap paragraphs without anyone noticing, merge them and use the freed paragraph for a new point or the counterargument.</p>
+<p class="eo-p"><strong>Evidence with no source.</strong> Every statistic, quote or study in your outline gets a "source needed" placeholder on purpose. Find the real source while outlining, note its author and title, and format it later with our <a href="https://www.freetoolspedia.com/p/citation-generator.html">Citation Generator</a> - invented citations are a serious academic-integrity problem.</p>
+<p class="eo-p"><strong>Writing the essay inside the outline.</strong> Keep points short. If a point box holds a full paragraph, you are drafting, not planning, and the structure can no longer be rearranged easily. Draft afterwards, then check length with the <a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a>.</p>
+
+<div class="eo-warn"><strong>Honest limits.</strong> This tool structures <em>your</em> ideas; it does not generate a thesis, points, evidence or essay text, and it cannot judge whether your argument is convincing or your sources are reliable. The budget split (body paragraphs double) is a common planning convention, not a rule from any exam board - your teacher's rubric always wins. Writing guidance follows the Purdue OWL, Purdue University's Online Writing Lab (owl.purdue.edu). Last updated: December 15, 2026.</div>
+
+<h2 class="eo-sec">Frequently asked questions</h2>
+<div class="eo-faq">
+<p><strong>Does this tool write my essay for me?</strong><br>No. You write the topic, thesis, main points and counterargument; the tool only arranges them into an outline with word budgets and placeholders like "[Source needed]". Every sentence of the essay stays your own work, which keeps it honest for school and college.</p>
+<p><strong>How many paragraphs should my essay have?</strong><br>Follow your assignment first. Five paragraphs (introduction, three body, conclusion) suits most 500-1,000 word school essays. Longer research essays often need 7-12 paragraphs, one per finding or subtopic. This tool supports 3 to 12 paragraphs.</p>
+<p><strong>Why is the counterargument a whole paragraph?</strong><br>Stating the other side fairly and then answering it is one of the strongest moves in argumentative writing. Giving it its own body paragraph, with its own word budget, stops it shrinking into one rushed sentence. Untick the box if your rubric does not want one.</p>
+<p><strong>Do the paragraph budgets have to add up exactly?</strong><br>They do in the tool - rounding uses the largest-remainder method so the parts always sum to your target. In your draft, treat them as guides: a paragraph 20 words over is fine if another is 20 under.</p>
+<p><strong>What is a topic sentence?</strong><br>The first sentence of a body paragraph, stating that paragraph's one main point and linking it back to your thesis. The outline leaves a slot for it under each point; write it before the evidence, not after.</p>
+<p><strong>Is my outline saved or uploaded?</strong><br>Neither. Everything runs in your browser and nothing is uploaded or stored. Copy or print the outline before closing the tab if you want to keep it.</p>
+</div>
+<noscript><p class="eo-p"><strong>Without JavaScript:</strong> write your thesis in one sentence, list one main point per body paragraph, and budget words with introduction and conclusion at weight 1 and each body paragraph at weight 2. For 800 words in 5 paragraphs that is 100 + 200 + 200 + 200 + 100 = 800. Enable JavaScript for the guided outline, counterargument slot and checklist.</p></noscript>
+
+<div class="eo-card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/citation-generator.html">Citation Generator</a> - APA 7 and MLA 9 references for your sources.</p>
+<p><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - count words, sentences and reading time in your draft.</p>
+<p><a href="https://www.freetoolspedia.com/p/quiz-maker.html">Quiz Maker</a> - turn your notes into a practice test.</p>
+<p><a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> - memorize key terms and definitions.</p>
+<p><a href="https://www.freetoolspedia.com/p/study-planner.html">Study Planner</a> - plan revision before the deadline.</p>
+</div>
+</div>
+<div id="eo-print"></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+var TYPES={
+ 'argumentative':{label:'Argumentative',thesisLabel:'Your thesis statement (one sentence, your own words)',pointLabel:'Main point / reason',evidence:'[Evidence or example you found: ___]',source:'[Source needed: author, title, page or link - cite it]',hook:'[Hook: a question, surprising fact or short example that leads to your topic]'},
+ 'expository':{label:'Expository',thesisLabel:'Your thesis statement (what you will explain)',pointLabel:'Main idea to explain',evidence:'[Fact, step or example that explains this idea: ___]',source:'[Source needed if this fact came from somewhere: author, title - cite it]',hook:'[Hook: a question or example that shows why this topic matters]'},
+ 'compare-contrast':{label:'Compare and contrast',thesisLabel:'Your thesis statement (both subjects + your angle)',pointLabel:'Point of comparison',evidence:'[How subject A handles this: ___] / [How subject B handles this: ___]',source:'[Source needed for facts about either subject: author, title - cite it]',hook:'[Hook: introduce both subjects and why comparing them matters]'},
+ 'cause-effect':{label:'Cause and effect',thesisLabel:'Your thesis statement (causes or effects you will trace)',pointLabel:'Cause or effect',evidence:'[Evidence this link is real, not just timing: ___]',source:'[Source needed: author, title, page or link - cite it]',hook:'[Hook: the event or problem whose causes/effects you will trace]'},
+ 'narrative':{label:'Narrative',thesisLabel:'Your theme or lesson (what the story shows)',pointLabel:'Scene or event (in time order)',evidence:'[Sensory detail, action or dialogue you will include: ___]',source:'[Reflection: what this moment changed or revealed: ___]',hook:'[Opening scene: where, when, and who - start in the moment]'},
+ 'research':{label:'Research',thesisLabel:'Your thesis statement (your answer to the research question)',pointLabel:'Finding or subtopic',evidence:'[Finding, data or quote from your research: ___]',source:'[Source needed: author, title, page or link - cite it]',hook:'[Hook: the research question and why it matters]'}
+};
+function trim(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'');}
+function allocateBudget(total,paras){
+ total=Math.round(Number(total));paras=Math.round(Number(paras));
+ if(!(total>0)||!(paras>=3))return [];
+ var weights=[],i;
+ for(i=0;i<paras;i++)weights.push((i===0||i===paras-1)?1:2);
+ var wsum=weights.reduce(function(a,b){return a+b;},0);
+ var raw=weights.map(function(w){return total*w/wsum;});
+ var budget=raw.map(function(r){return Math.floor(r);});
+ var left=total-budget.reduce(function(a,b){return a+b;},0);
+ var order=raw.map(function(r,i){return {i:i,frac:r-Math.floor(r),pri:(i===0?1:(i===paras-1?2:0))};});
+ order.sort(function(a,b){return (b.frac-a.frac)||(a.pri-b.pri)||(a.i-b.i);});
+ for(i=0;i<left;i++)budget[order[i%order.length].i]++;
+ return budget;
+}
+function bodyCount(paras){return Math.max(0,Math.round(Number(paras))-2);}
+function usesCounter(type,paras,includeCounter){
+ return type==='argumentative'&&!!includeCounter&&bodyCount(paras)>=2;
+}
+function mainPointCount(type,paras,includeCounter){
+ return bodyCount(paras)-(usesCounter(type,paras,includeCounter)?1:0);
+}
+function buildOutline(opts){
+ var type=TYPES[opts.type]?opts.type:'argumentative';
+ var info=TYPES[type];
+ var total=Math.round(Number(opts.words)),paras=Math.round(Number(opts.paras));
+ var budget=allocateBudget(total,paras);
+ var counter=usesCounter(type,paras,opts.includeCounter);
+ var points=opts.points||[];
+ var sections=[],lines=[];
+ lines.push(info.label+' essay outline - target '+total+' words, '+paras+' paragraphs');
+ lines.push('Topic: '+(trim(opts.topic)||'[Write your topic]'));
+ lines.push('');
+ function add(title,words,items){
+  sections.push({title:title,budget:words,lines:items});
+  lines.push(title+' (about '+words+' words)');
+  items.forEach(function(it){lines.push('  - '+it);});
+  lines.push('');
+ }
+ add('I. Introduction',budget[0],[
+  info.hook,
+  '[Background: 1-2 sentences of context your reader needs]',
+  (type==='narrative'?'Theme: ':'Thesis: ')+(trim(opts.thesis)||'[Write your thesis in one sentence, in your own words]')
+ ]);
+ var body=bodyCount(paras),pi=0;
+ for(var b=0;b<body;b++){
+  var isCounter=counter&&b===body-1;
+  var numeral=['II','III','IV','V','VI','VII','VIII','IX','X','XI'][b]||String(b+2);
+  if(isCounter){
+   add(numeral+'. Body paragraph '+(b+1)+' - Counterargument and rebuttal',budget[b+1],[
+    'Counterargument (state it fairly): '+(trim(opts.counter)||'[Write the strongest point from the other side]'),
+    '[Rebuttal: why your position still holds - your reasoning]',
+    info.evidence,
+    info.source,
+    '[Transition back to your thesis]'
+   ]);
+  }else{
+   var point=trim(points[pi]||'');pi++;
+   add(numeral+'. Body paragraph '+(b+1)+' - '+info.pointLabel+' '+pi,budget[b+1],[
+    info.pointLabel+': '+(point||'[Write this main point in your own words]'),
+    '[Topic sentence: one sentence stating this point and linking it to your thesis]',
+    info.evidence,
+    info.source,
+    '[Explanation: how this evidence supports your thesis, in your words]',
+    '[Transition to the next paragraph]'
+   ]);
+  }
+ }
+ add((['III','IV','V','VI','VII','VIII','IX','X','XI','XII'][body-1]||String(paras))+'. Conclusion',budget[paras-1],[
+  '[Restate your thesis in fresh words - do not copy it]',
+  '[Sum up your main points in one or two sentences]',
+  '[Final thought: why this matters, or what should happen next]'
+ ]);
+ var sum=budget.reduce(function(a,b2){return a+b2;},0);
+ lines.push('Word budget check: '+budget.join(' + ')+' = '+sum+' words (target '+total+').');
+ var checklist=[
+  {text:'Thesis written in one sentence, in my own words',done:!!trim(opts.thesis)},
+  {text:'Every main point box filled with a different point',done:points.slice(0,mainPointCount(type,paras,opts.includeCounter)).every(function(p){return !!trim(p);})&&mainPointCount(type,paras,opts.includeCounter)>0}
+ ];
+ if(type==='argumentative')checklist.push({text:'Counterargument stated fairly, with a rebuttal planned',done:counter&&!!trim(opts.counter)});
+ checklist.push({text:'Each body paragraph has evidence or an example planned',done:false});
+ checklist.push({text:'Every [Source needed] placeholder replaced with a real, cited source',done:false});
+ checklist.push({text:'Topic sentence planned for every body paragraph',done:false});
+ checklist.push({text:'Conclusion restates the thesis in fresh words',done:false});
+ checklist.push({text:'Draft checked against the word budget and rubric',done:false});
+ lines.push('');
+ lines.push('Checklist:');
+ checklist.forEach(function(c){lines.push('  ['+(c.done?'x':' ')+'] '+c.text);});
+ return {type:type,budget:budget,sum:sum,sections:sections,checklist:checklist,
+  counterUsed:counter,mainPoints:mainPointCount(type,paras,opts.includeCounter),text:lines.join('\n')};
+}
+/*PURE-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var pointValues=['Teenagers get more sleep, which protects health and mood.','Students learn and remember more when they are not sleep-deprived.','','','','','','','',''];
+var current=null;
+function readState(){
+ var paras=Number($('eo-paras').value),words=Number($('eo-words').value);
+ var type=$('eo-type').value;
+ var n=mainPointCount(type,paras,$('eo-counter-on').checked);
+ var pts=[];
+ for(var i=0;i<n;i++){var el=$('eo-point-'+i);pts.push(el?el.value:(pointValues[i]||''));}
+ return {type:type,words:words,paras:paras,topic:$('eo-topic').value,thesis:$('eo-thesis').value,
+  points:pts,counter:$('eo-counter').value,includeCounter:$('eo-counter-on').checked};
+}
+function renderPoints(state){
+ var info=TYPES[state.type];
+ $('eo-thesis-label').textContent=info.thesisLabel;
+ $('eo-counter-wrap').style.display=state.type==='argumentative'?'block':'none';
+ $('eo-counter-on').disabled=state.type!=='argumentative';
+ var n=mainPointCount(state.type,state.paras,state.includeCounter);
+ var h='';
+ for(var i=0;i<n;i++){
+  h+='<div class="eo-field"><label for="eo-point-'+i+'">'+esc(info.pointLabel)+' '+(i+1)+' (your own words)</label>'+
+     '<input id="eo-point-'+i+'" type="text" maxlength="300" value="'+esc(pointValues[i]||'')+'"></div>';
+ }
+ $('eo-points').innerHTML=h;
+ for(var j=0;j<n;j++){
+  (function(idx){$('eo-point-'+idx).addEventListener('input',function(){pointValues[idx]=this.value;update(false);});})(j);
+ }
+}
+function update(rebuildPoints){
+ var words=Number($('eo-words').value),paras=Number($('eo-paras').value);
+ var errs=[];
+ if(!isFinite(words)||words<100||words>10000||Math.round(words)!==words)errs.push('Target word count must be a whole number between 100 and 10,000.');
+ if(!isFinite(paras)||paras<3||paras>12||Math.round(paras)!==paras)errs.push('Paragraphs must be a whole number between 3 and 12.');
+ var state=readState();
+ if(rebuildPoints)renderPoints(state);
+ if(errs.length){
+  $('eo-status').innerHTML='<div class="eo-err">'+errs.map(esc).join('<br>')+'</div>';
+  $('eo-budget').innerHTML='';$('eo-output').textContent='';$('eo-checklist').innerHTML='';current=null;return;
+ }
+ var warn='';
+ if(state.type==='argumentative'&&state.includeCounter&&bodyCount(paras)<2)
+  warn='A counterargument paragraph needs at least 4 paragraphs in total, so it is not included below. Add a paragraph to use it.';
+ $('eo-status').innerHTML=warn?'<div class="eo-err">'+esc(warn)+'</div>':'';
+ state=readState();
+ current=buildOutline(state);
+ var rows=current.sections.map(function(s){
+  return '<tr><td>'+esc(s.title)+'</td><td>'+s.budget+' words</td></tr>';
+ }).join('');
+ $('eo-budget').innerHTML='<div class="eo-tblwrap"><table class="eo-tbl"><tr><th>Paragraph</th><th>Word budget</th></tr>'+rows+
+  '<tr><th>Total</th><th>'+current.sum+' words</th></tr></table></div>';
+ $('eo-output').textContent=current.text;
+ $('eo-checklist').innerHTML=current.checklist.map(function(c,i){
+  return '<label><input type="checkbox" id="eo-check-'+i+'"'+(c.done?' checked':'')+'><span>'+esc(c.text)+'</span></label>';
+ }).join('');
+}
+$('eo-type').addEventListener('change',function(){update(true);});
+$('eo-paras').addEventListener('input',function(){update(true);});
+$('eo-counter-on').addEventListener('change',function(){update(true);});
+['eo-words','eo-topic','eo-thesis','eo-counter'].forEach(function(id){
+ $(id).addEventListener('input',function(){update(false);});
+});
+$('eo-copy').addEventListener('click',function(){
+ if(!current)return;
+ function done(){$('eo-status').innerHTML='<div class="eo-result">Outline copied. Paste it into your document and replace every bracketed placeholder with your own writing.</div>';}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(current.text).then(done,function(){fallback();});
+ }else fallback();
+ function fallback(){
+  var ta=document.createElement('textarea');ta.value=current.text;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');done();}catch(e){$('eo-status').innerHTML='<div class="eo-err">Copy failed - select the outline text and copy it manually.</div>';}
+  document.body.removeChild(ta);
+ }
+});
+$('eo-print-btn').addEventListener('click',function(){
+ if(!current)return;
+ $('eo-print').innerHTML='<h2>Essay Outline</h2><pre>'+esc(current.text)+'</pre>';
+ window.print();
+});
+update(true);
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Essay Outline Generator","url":"https://www.freetoolspedia.com/p/essay-outline-generator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free guided essay outline generator: choose argumentative, expository, compare-contrast, cause-effect, narrative or research, add your own thesis and main points, and get a paragraph word budget, counterargument slot and checklist. It plans your essay without writing it.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does this tool write my essay for me?","acceptedAnswer":{"@type":"Answer","text":"No. You write the topic, thesis, main points and counterargument; the tool only arranges them into an outline with word budgets and placeholders like [Source needed]. Every sentence of the essay stays your own work, which keeps it honest for school and college."}},
+{"@type":"Question","name":"How many paragraphs should my essay have?","acceptedAnswer":{"@type":"Answer","text":"Follow your assignment first. Five paragraphs (introduction, three body, conclusion) suits most 500-1,000 word school essays. Longer research essays often need 7-12 paragraphs, one per finding or subtopic. This tool supports 3 to 12 paragraphs."}},
+{"@type":"Question","name":"Why is the counterargument a whole paragraph?","acceptedAnswer":{"@type":"Answer","text":"Stating the other side fairly and then answering it is one of the strongest moves in argumentative writing. Giving it its own body paragraph, with its own word budget, stops it shrinking into one rushed sentence. Untick the box if your rubric does not want one."}},
+{"@type":"Question","name":"Do the paragraph budgets have to add up exactly?","acceptedAnswer":{"@type":"Answer","text":"They do in the tool - rounding uses the largest-remainder method so the parts always sum to your target. In your draft, treat them as guides: a paragraph 20 words over is fine if another is 20 under."}},
+{"@type":"Question","name":"What is a topic sentence?","acceptedAnswer":{"@type":"Answer","text":"The first sentence of a body paragraph, stating that paragraph's one main point and linking it back to your thesis. The outline leaves a slot for it under each point; write it before the evidence, not after."}},
+{"@type":"Question","name":"Is my outline saved or uploaded?","acceptedAnswer":{"@type":"Answer","text":"Neither. Everything runs in your browser and nothing is uploaded or stored. Copy or print the outline before closing the tab if you want to keep it."}}
+]}
+</script>

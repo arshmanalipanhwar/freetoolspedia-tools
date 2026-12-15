@@ -1,0 +1,267 @@
+<!-- Suggested title: Geometry Calculator - Area & Volume | FreeToolsPedia -->
+<!-- Search description: Free geometry calculator for 15 shapes: area, perimeter, circumference, volume and surface area with diagrams, steps, US and metric units. -->
+<!-- Slug: geometry-calculator | data-cat: everyday -->
+<!-- Verified test (Node, pure functions): all 15 shapes at defaults pass; circle r=5 ft area 78.54 sq ft, circumference 31.42 ft, diameter 10 ft; triangle 6/4/5/5 area 12 perimeter 16 and impossible sides rejected; pentagon s=4 area 27.53, hexagon s=4 area 41.57, ellipse 6x4 area 75.40 perimeter approx 31.73, cone r3 h4 volume 37.70 slant 5, pyramid a6 h4 volume 48 surface 96, cylinder r3 h5 volume 141.37, sphere r3 volume 113.10; reverse area 78.54 -> radius 5, cube volume 64 -> side 4, cylinder volume+radius -> height 5; 1 sq ft = 0.0929 sq m; practice check 1 percent tolerance. -->
+<style>*{box-sizing:border-box}.gc-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.gc-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.gc-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.gc-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.gc-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.gc-card p,p.gc-p{margin:8px 0;line-height:1.6}.gc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gc-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.gc-card input[type=number],.gc-card select{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.gc-card input:focus,.gc-card select:focus{outline:2px solid #22a35a;border-color:#22a35a}.gc-note{font-size:13px;color:#6b7a6b;line-height:1.55}.gc-faq p{margin:4px 0 14px;line-height:1.6}.gc-faq strong{color:#14532d}.gc-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.gc-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.gc-privacy strong{color:#14532d}.gc-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.gc-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.gc-btn:hover,.gc-btn2:hover{opacity:.88}.gc-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.7}.gc-result b{color:#14532d;font-size:17px}.gc-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:13.5px;overflow-x:auto;white-space:pre-wrap;line-height:1.7}.gc-diagram{text-align:center;background:#f4f7f4;border:1px solid #dce5dc;border-radius:12px;padding:10px;margin:14px 0}.gc-diagram svg{max-width:100%;height:auto}.gc-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}.gc-table th,.gc-table td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}.gc-table th{background:#14532d;color:#fff}.gc-card a,p.gc-p a,.gc-more a{color:#14532d}@media(max-width:640px){.gc-card{padding:16px}.gc-grid{grid-template-columns:1fr}.gc-btn,.gc-btn2{padding:10px 12px;font-size:14px}}</style>
+<p class="gc-sub"><strong>Area, perimeter, circumference, volume, and surface area for 15 shapes, with formula steps shown.</strong> Pick a shape, check the labelled diagram, type your measurements in inches, feet, yards, centimeters, or meters, and read every answer that shape has.</p>
+<div class="gc-privacy"><strong>Private and free:</strong> no sign-up or watermark. It runs in your browser and your numbers are not uploaded. Made for homework practice and checking, and everyday jobs like a round rug or storage box.</div>
+<div class="gc-card"><h2>Geometry Calculator</h2>
+<div class="gc-grid">
+<div><label for="gcShape">Shape</label>
+<select id="gcShape">
+<option value="square">Square</option>
+<option value="rectangle">Rectangle</option>
+<option value="triangle">Triangle</option>
+<option value="circle" selected>Circle</option>
+<option value="trapezoid">Trapezoid</option>
+<option value="parallelogram">Parallelogram</option>
+<option value="rhombus">Rhombus</option>
+<option value="pentagon">Regular pentagon</option>
+<option value="hexagon">Regular hexagon</option>
+<option value="ellipse">Ellipse</option>
+<option value="cube">Cube</option>
+<option value="sphere">Sphere</option>
+<option value="cylinder">Cylinder</option>
+<option value="cone">Cone</option>
+<option value="pyramid">Square pyramid</option>
+</select></div>
+<div><label for="gcUnit">Unit for all measurements</label>
+<select id="gcUnit">
+<option value="in">Inches (in)</option>
+<option value="ft" selected>Feet (ft)</option>
+<option value="yd">Yards (yd)</option>
+<option value="cm">Centimeters (cm)</option>
+<option value="m">Meters (m)</option>
+</select></div>
+</div>
+<div id="gcFields" class="gc-grid"></div>
+<div class="gc-diagram" id="gcDiagram" aria-label="Labelled diagram of the selected shape"></div>
+<label><input type="checkbox" id="gcPractice"> Practice check mode: hide the answers and check my own answer first</label>
+<div id="gcPracticeBox" style="display:none">
+<label for="gcGuess" id="gcGuessLabel">Your answer for the first result</label>
+<input type="number" id="gcGuess" step="any" min="0" placeholder="Type your answer, then check">
+<div><button type="button" class="gc-btn" id="gcCheck">Check my answer</button><button type="button" class="gc-btn2" id="gcHint">Show a hint (formula only)</button><button type="button" class="gc-btn2" id="gcReveal">Reveal answers</button></div>
+<div id="gcPracticeMsg" aria-live="polite"></div>
+</div>
+<div id="gcOut" aria-live="polite"></div>
+<p class="gc-note">Keep every measurement in one unit; convert first with our <a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a> if needed.</p>
+</div>
+<div class="gc-card"><h2>Reverse Solve: Work Backwards</h2>
+<p class="gc-p">Know the area or volume but need the side or radius? Choose what you know, in the unit selected above, and the tool undoes the formula.</p>
+<label for="gcRevType">I know this, find the missing measurement</label>
+<select id="gcRevType">
+<option value="circleArea">Circle area, find radius</option>
+<option value="circleCirc">Circle circumference, find radius</option>
+<option value="squareArea">Square area, find side</option>
+<option value="squarePerim">Square perimeter, find side</option>
+<option value="rectArea">Rectangle area and width, find length</option>
+<option value="triArea">Triangle area and base, find height</option>
+<option value="cubeVol">Cube volume, find side</option>
+<option value="sphereVol">Sphere volume, find radius</option>
+<option value="cylVol">Cylinder volume and radius, find height</option>
+</select>
+<div class="gc-grid">
+<div><label for="gcRevX" id="gcRevXLabel">Known value</label><input type="number" id="gcRevX" step="any" min="0" value="78.54"></div>
+<div id="gcRevYWrap" style="display:none"><label for="gcRevY" id="gcRevYLabel">Second known value</label><input type="number" id="gcRevY" step="any" min="0" value="4"></div>
+</div>
+<div id="gcRevOut" aria-live="polite"></div>
+</div>
+<noscript><div class="gc-warn">This calculator needs JavaScript for the diagrams and answers. The formulas and worked example below still work by hand: a circle with radius 5 ft has area pi x 5 x 5 = 78.54 sq ft and circumference 2 x pi x 5 = 31.42 ft.</div></noscript>
+<h2 class="gc-sec">How to Use It</h2>
+<p class="gc-p">Choose the shape and look at the diagram: its letters match the input boxes, so the radius, height, or diagonal you type is the one the formula expects. Results update as you type, each with its formula and your numbers substituted, so you can copy the method into your notebook. Area answers are in square units and volume in cubic units; plain feet where square feet belong means a step is missing.</p>
+<p class="gc-p">For practice, turn on practice check mode first. Answers hide, you work on paper, type your answer, and the tool checks it within one percent, allowing for rounding pi. The hint shows only the formula.</p>
+<h2 class="gc-sec">Formulas Used</h2>
+<div class="gc-formula">Square: area = s x s; perimeter = 4s
+Rectangle: area = length x width; perimeter = 2(length + width)
+Triangle: area = base x height / 2; perimeter = a + b + base
+Circle: area = pi x r^2; circumference = 2 x pi x r
+Trapezoid: area = (a + b) / 2 x height; perimeter = a + b + legs
+Parallelogram: area = base x height; perimeter = 2(base + side)
+Rhombus: area = diagonal1 x diagonal2 / 2; perimeter = 4 x side
+Regular pentagon: area = 5s^2 / (4 x tan 36 degrees); perimeter = 5s
+Regular hexagon: area = (3 x sqrt(3) / 2) x s^2; perimeter = 6s
+Ellipse: area = pi x a x b; perimeter is an approximation (Ramanujan)
+Cube: volume = s^3; surface area = 6s^2
+Sphere: volume = 4/3 x pi x r^3; surface area = 4 x pi x r^2
+Cylinder: volume = pi x r^2 x h; surface area = 2 x pi x r(r + h)
+Cone: volume = pi x r^2 x h / 3; slant = sqrt(r^2 + h^2)
+Square pyramid: volume = base^2 x h / 3</div>
+<p class="gc-p">Pi is used at full precision, not 3.14, so the last decimal may differ from hand work. Ellipse perimeter has no exact simple formula, so that result is a labelled Ramanujan approximation. Triangle height is the perpendicular distance to the base, not a slanted side.</p>
+<h2 class="gc-sec">Worked Example</h2>
+<p class="gc-p">The calculator opens with a circle of radius 5 ft, like a round rug. Area = pi x 5 x 5 = 78.54 sq ft of floor covered. Circumference = 2 x pi x 5 = 31.42 ft of edging, before joins and waste. Diameter = 10 ft, the width to check against the room. The reverse solver opens with the same numbers: area 78.54 sq ft gives radius sqrt(78.54 / pi) = 5.00 ft.</p>
+<h2 class="gc-sec">Units: Feet, Inches, and Metric</h2>
+<p class="gc-p">US homework uses inches or feet; science classes often use centimeters and meters, so all five are built in. Each answer also converts to the other system, with square and cubic units converted correctly: one square foot is 0.3048 squared, about 0.0929 square meters, not 0.3048. For other conversions use the <a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a>, and the <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> for percent change.</p>
+<h2 class="gc-sec">Common Mistakes</h2>
+<p class="gc-p">Using diameter instead of radius makes circle area four times too big, so halve it first. Parallelogram and trapezoid height is the straight-up distance, not the slanted side. A cone or pyramid holds one third of the matching cylinder or box, so forgetting divide-by-three triples the volume. A real triangle needs any two sides together longer than the third; this tool warns when they are not. Practice the formulas with the <a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> or <a href="https://www.freetoolspedia.com/p/quiz-maker.html">Quiz Maker</a>.</p>
+<h2 class="gc-sec">Frequently Asked Questions</h2>
+<div class="gc-faq">
+<p><strong>What is the difference between perimeter and circumference?</strong><br>The same idea: distance around a shape. Perimeter is for straight sides; circumference is for a circle, 2 x pi x radius.</p>
+<p><strong>How do I find the radius from the area of a circle?</strong><br>Radius = sqrt(area / pi). The reverse solver above does this, plus circumference, square area, cube volume, and more.</p>
+<p><strong>Why does the ellipse perimeter say approximation?</strong><br>It has no exact simple formula, so this tool uses the close Ramanujan approximation.</p>
+<p><strong>Which height do I enter for a triangle or parallelogram?</strong><br>The perpendicular height: shortest distance straight down to the base, not a slanted side.</p>
+<p><strong>Can I mix inches and feet in one calculation?</strong><br>No. Convert everything to one unit first; mixing units gives plausible but wrong answers.</p>
+<p><strong>Is this calculator free, and does it upload my numbers?</strong><br>Yes, free with no sign-up. It runs in your browser; measurements are not uploaded.</p>
+</div>
+<p class="gc-note">Last updated: December 15, 2026. Standard school geometry formulas; pi at full precision, ellipse perimeter by Ramanujan approximation. Allow a small difference from hand work using pi = 3.14.</p>
+<h2 class="gc-sec">More Free Tools</h2>
+<p class="gc-p gc-more"><a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/lcm-hcf-calculator.html">LCM and HCF Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> &middot; <a href="https://www.freetoolspedia.com/p/quiz-maker.html">Quiz Maker</a> &middot; <a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Geometry Calculator","url":"https://www.freetoolspedia.com/p/geometry-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free geometry calculator for 15 shapes: area, perimeter, circumference, volume and surface area with diagrams, steps, US and metric units."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between perimeter and circumference?","acceptedAnswer":{"@type":"Answer","text":"The same idea: distance around a shape. Perimeter is for straight sides; circumference is for a circle, 2 x pi x radius."}},{"@type":"Question","name":"How do I find the radius from the area of a circle?","acceptedAnswer":{"@type":"Answer","text":"Radius = sqrt(area / pi). The reverse solver above does this, plus circumference, square area, cube volume, and more."}},{"@type":"Question","name":"Why does the ellipse perimeter say approximation?","acceptedAnswer":{"@type":"Answer","text":"It has no exact simple formula, so this tool uses the close Ramanujan approximation."}},{"@type":"Question","name":"Which height do I enter for a triangle or parallelogram?","acceptedAnswer":{"@type":"Answer","text":"The perpendicular height: shortest distance straight down to the base, not a slanted side."}},{"@type":"Question","name":"Can I mix inches and feet in one calculation?","acceptedAnswer":{"@type":"Answer","text":"No. Convert everything to one unit first; mixing units gives plausible but wrong answers."}},{"@type":"Question","name":"Is this calculator free, and does it upload my numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes, free with no sign-up. It runs in your browser; measurements are not uploaded."}}]}</script>
+<script>
+//PURE START
+var GEO_SHAPES={
+square:{name:"Square",fields:[["s","Side (s)",5]]},
+rectangle:{name:"Rectangle",fields:[["l","Length (l)",8],["w","Width (w)",5]]},
+triangle:{name:"Triangle",fields:[["b","Base (b)",6],["h","Height (h, perpendicular)",4],["a","Side a",5],["c","Side c",5]]},
+circle:{name:"Circle",fields:[["r","Radius (r)",5]]},
+trapezoid:{name:"Trapezoid",fields:[["a","Top side (a)",6],["b","Bottom side (b)",10],["h","Height (h)",4],["l1","Left leg",5],["l2","Right leg",5]]},
+parallelogram:{name:"Parallelogram",fields:[["b","Base (b)",8],["h","Height (h, perpendicular)",5],["s","Slanted side (s)",6]]},
+rhombus:{name:"Rhombus",fields:[["d1","Diagonal 1 (d1)",8],["d2","Diagonal 2 (d2)",6],["s","Side (s)",5]]},
+pentagon:{name:"Regular pentagon",fields:[["s","Side (s)",4]]},
+hexagon:{name:"Regular hexagon",fields:[["s","Side (s)",4]]},
+ellipse:{name:"Ellipse",fields:[["a","Semi-major axis (a)",6],["b","Semi-minor axis (b)",4]]},
+cube:{name:"Cube",fields:[["s","Side (s)",4]]},
+sphere:{name:"Sphere",fields:[["r","Radius (r)",3]]},
+cylinder:{name:"Cylinder",fields:[["r","Radius (r)",3],["h","Height (h)",5]]},
+cone:{name:"Cone",fields:[["r","Radius (r)",3],["h","Height (h)",4]]},
+pyramid:{name:"Square pyramid",fields:[["a","Base side (a)",6],["h","Height (h)",4]]}
+};
+var GEO_TO_M={in:0.0254,ft:0.3048,yd:0.9144,cm:0.01,m:1};
+function geoFmt(n){if(!isFinite(n)){return "-";}var a=Math.abs(n);if(a!==0&&(a>=1000000||a<0.001)){return n.toPrecision(6);}return String(Math.round(n*100)/100);}
+function geoR(label,value,pow,formula,sub){return{label:label,value:value,pow:pow,formula:formula,sub:sub};}
+function geoCalc(shape,v){
+  var def=GEO_SHAPES[shape];if(!def){return{ok:false,error:"Unknown shape."};}
+  var i,k;
+  for(i=0;i<def.fields.length;i++){k=def.fields[i][0];if(!(v[k]>0)||!isFinite(v[k])){return{ok:false,error:"Enter a number above zero for "+def.fields[i][1]+"."};}}
+  var pi=Math.PI,R=[],note="";
+  function f(n){return geoFmt(n);}
+  if(shape==="square"){R.push(geoR("Area",v.s*v.s,2,"s x s",f(v.s)+" x "+f(v.s)));R.push(geoR("Perimeter",4*v.s,1,"4 x s","4 x "+f(v.s)));R.push(geoR("Diagonal",v.s*Math.sqrt(2),1,"s x sqrt(2)",f(v.s)+" x 1.414"));}
+  else if(shape==="rectangle"){R.push(geoR("Area",v.l*v.w,2,"length x width",f(v.l)+" x "+f(v.w)));R.push(geoR("Perimeter",2*(v.l+v.w),1,"2 x (length + width)","2 x ("+f(v.l)+" + "+f(v.w)+")"));R.push(geoR("Diagonal",Math.sqrt(v.l*v.l+v.w*v.w),1,"sqrt(length^2 + width^2)","sqrt("+f(v.l)+"^2 + "+f(v.w)+"^2)"));}
+  else if(shape==="triangle"){
+    if(v.a+v.c<=v.b||v.a+v.b<=v.c||v.c+v.b<=v.a){return{ok:false,error:"Those sides cannot form a triangle: any two sides together must be longer than the third side."};}
+    R.push(geoR("Area",v.b*v.h/2,2,"base x height / 2",f(v.b)+" x "+f(v.h)+" / 2"));R.push(geoR("Perimeter",v.a+v.b+v.c,1,"a + base + c",f(v.a)+" + "+f(v.b)+" + "+f(v.c)));}
+  else if(shape==="circle"){R.push(geoR("Area",pi*v.r*v.r,2,"pi x r^2","pi x "+f(v.r)+" x "+f(v.r)));R.push(geoR("Circumference",2*pi*v.r,1,"2 x pi x r","2 x pi x "+f(v.r)));R.push(geoR("Diameter",2*v.r,1,"2 x r","2 x "+f(v.r)));}
+  else if(shape==="trapezoid"){R.push(geoR("Area",(v.a+v.b)/2*v.h,2,"(a + b) / 2 x height","("+f(v.a)+" + "+f(v.b)+") / 2 x "+f(v.h)));R.push(geoR("Perimeter",v.a+v.b+v.l1+v.l2,1,"a + b + leg1 + leg2",f(v.a)+" + "+f(v.b)+" + "+f(v.l1)+" + "+f(v.l2)));}
+  else if(shape==="parallelogram"){if(v.h>v.s){note="Note: the perpendicular height is usually not longer than the slanted side, so double-check h and s.";}R.push(geoR("Area",v.b*v.h,2,"base x height",f(v.b)+" x "+f(v.h)));R.push(geoR("Perimeter",2*(v.b+v.s),1,"2 x (base + side)","2 x ("+f(v.b)+" + "+f(v.s)+")"));}
+  else if(shape==="rhombus"){var derived=Math.sqrt(Math.pow(v.d1/2,2)+Math.pow(v.d2/2,2));if(Math.abs(derived-v.s)/derived>0.01){note="Note: diagonals "+f(v.d1)+" and "+f(v.d2)+" give a side of about "+f(derived)+", not "+f(v.s)+", so one measurement may be off.";}R.push(geoR("Area",v.d1*v.d2/2,2,"d1 x d2 / 2",f(v.d1)+" x "+f(v.d2)+" / 2"));R.push(geoR("Perimeter",4*v.s,1,"4 x side","4 x "+f(v.s)));}
+  else if(shape==="pentagon"){var tan36=Math.tan(pi/5);R.push(geoR("Area",5*v.s*v.s/(4*tan36),2,"5 x s^2 / (4 x tan 36 degrees)","5 x "+f(v.s)+"^2 / (4 x 0.727)"));R.push(geoR("Perimeter",5*v.s,1,"5 x s","5 x "+f(v.s)));R.push(geoR("Apothem",v.s/(2*tan36),1,"s / (2 x tan 36 degrees)",f(v.s)+" / (2 x 0.727)"));}
+  else if(shape==="hexagon"){R.push(geoR("Area",3*Math.sqrt(3)/2*v.s*v.s,2,"(3 x sqrt(3) / 2) x s^2","2.598 x "+f(v.s)+"^2"));R.push(geoR("Perimeter",6*v.s,1,"6 x s","6 x "+f(v.s)));}
+  else if(shape==="ellipse"){var per=pi*(3*(v.a+v.b)-Math.sqrt((3*v.a+v.b)*(v.a+3*v.b)));R.push(geoR("Area",pi*v.a*v.b,2,"pi x a x b","pi x "+f(v.a)+" x "+f(v.b)));R.push(geoR("Perimeter (approximation)",per,1,"Ramanujan approximation","a = "+f(v.a)+", b = "+f(v.b)));}
+  else if(shape==="cube"){R.push(geoR("Volume",Math.pow(v.s,3),3,"s^3",f(v.s)+" x "+f(v.s)+" x "+f(v.s)));R.push(geoR("Surface area",6*v.s*v.s,2,"6 x s^2","6 x "+f(v.s)+"^2"));R.push(geoR("Space diagonal",v.s*Math.sqrt(3),1,"s x sqrt(3)",f(v.s)+" x 1.732"));}
+  else if(shape==="sphere"){R.push(geoR("Volume",4/3*pi*Math.pow(v.r,3),3,"4/3 x pi x r^3","4/3 x pi x "+f(v.r)+"^3"));R.push(geoR("Surface area",4*pi*v.r*v.r,2,"4 x pi x r^2","4 x pi x "+f(v.r)+"^2"));R.push(geoR("Circumference",2*pi*v.r,1,"2 x pi x r","2 x pi x "+f(v.r)));}
+  else if(shape==="cylinder"){R.push(geoR("Volume",pi*v.r*v.r*v.h,3,"pi x r^2 x h","pi x "+f(v.r)+"^2 x "+f(v.h)));R.push(geoR("Surface area (total)",2*pi*v.r*(v.r+v.h),2,"2 x pi x r x (r + h)","2 x pi x "+f(v.r)+" x ("+f(v.r)+" + "+f(v.h)+")"));R.push(geoR("Lateral surface area",2*pi*v.r*v.h,2,"2 x pi x r x h","2 x pi x "+f(v.r)+" x "+f(v.h)));}
+  else if(shape==="cone"){var slant=Math.sqrt(v.r*v.r+v.h*v.h);R.push(geoR("Volume",pi*v.r*v.r*v.h/3,3,"pi x r^2 x h / 3","pi x "+f(v.r)+"^2 x "+f(v.h)+" / 3"));R.push(geoR("Surface area (total)",pi*v.r*(v.r+slant),2,"pi x r x (r + slant)","pi x "+f(v.r)+" x ("+f(v.r)+" + "+f(slant)+")"));R.push(geoR("Slant height",slant,1,"sqrt(r^2 + h^2)","sqrt("+f(v.r)+"^2 + "+f(v.h)+"^2)"));}
+  else if(shape==="pyramid"){var sl=Math.sqrt(Math.pow(v.a/2,2)+v.h*v.h);R.push(geoR("Volume",v.a*v.a*v.h/3,3,"base^2 x h / 3",f(v.a)+"^2 x "+f(v.h)+" / 3"));R.push(geoR("Surface area (total)",v.a*v.a+2*v.a*sl,2,"base^2 + 2 x base x slant",f(v.a)+"^2 + 2 x "+f(v.a)+" x "+f(sl)));R.push(geoR("Slant height",sl,1,"sqrt((base/2)^2 + h^2)","sqrt(("+f(v.a)+"/2)^2 + "+f(v.h)+"^2)"));}
+  return{ok:true,results:R,note:note};
+}
+function geoConvert(value,pow,from,to){return value*Math.pow(GEO_TO_M[from]/GEO_TO_M[to],pow);}
+function geoReverse(type,x,y){
+  if(!(x>0)||!isFinite(x)){return{ok:false,error:"Enter a known value above zero."};}
+  var pi=Math.PI,f=geoFmt;
+  function needY(){return (y>0&&isFinite(y));}
+  if(type==="circleArea"){return{ok:true,label:"Radius",value:Math.sqrt(x/pi),pow:1,formula:"sqrt(area / pi)",sub:"sqrt("+f(x)+" / pi)"};}
+  if(type==="circleCirc"){return{ok:true,label:"Radius",value:x/(2*pi),pow:1,formula:"circumference / (2 x pi)",sub:f(x)+" / (2 x pi)"};}
+  if(type==="squareArea"){return{ok:true,label:"Side",value:Math.sqrt(x),pow:1,formula:"sqrt(area)",sub:"sqrt("+f(x)+")"};}
+  if(type==="squarePerim"){return{ok:true,label:"Side",value:x/4,pow:1,formula:"perimeter / 4",sub:f(x)+" / 4"};}
+  if(type==="rectArea"){if(!needY()){return{ok:false,error:"Enter the width above zero."};}return{ok:true,label:"Length",value:x/y,pow:1,formula:"area / width",sub:f(x)+" / "+f(y)};}
+  if(type==="triArea"){if(!needY()){return{ok:false,error:"Enter the base above zero."};}return{ok:true,label:"Height",value:2*x/y,pow:1,formula:"2 x area / base",sub:"2 x "+f(x)+" / "+f(y)};}
+  if(type==="cubeVol"){return{ok:true,label:"Side",value:Math.pow(x,1/3),pow:1,formula:"cube root of volume",sub:"cube root of "+f(x)};}
+  if(type==="sphereVol"){return{ok:true,label:"Radius",value:Math.pow(3*x/(4*pi),1/3),pow:1,formula:"cube root of (3 x volume / (4 x pi))",sub:"cube root of (3 x "+f(x)+" / (4 x pi))"};}
+  if(type==="cylVol"){if(!needY()){return{ok:false,error:"Enter the radius above zero."};}return{ok:true,label:"Height",value:x/(pi*y*y),pow:1,formula:"volume / (pi x r^2)",sub:f(x)+" / (pi x "+f(y)+"^2)"};}
+  return{ok:false,error:"Unknown reverse type."};
+}
+function geoCheckGuess(guess,answer){if(!(guess>=0)||!isFinite(guess)||!(answer>0)){return{ok:false};}var diff=Math.abs(guess-answer)/answer;return{ok:true,correct:diff<=0.01,diffPct:diff*100};}
+//PURE END
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var shapeEl=$("gcShape"),unitEl=$("gcUnit"),fieldsEl=$("gcFields"),outEl=$("gcOut"),diaEl=$("gcDiagram");
+  var practiceEl=$("gcPractice"),practiceBox=$("gcPracticeBox"),guessEl=$("gcGuess"),msgEl=$("gcPracticeMsg");
+  var last=null,revealed=false;
+  function unitLabel(pow,unit){if(pow===2){return "sq "+unit;}if(pow===3){return "cu "+unit;}return unit;}
+  function otherUnit(unit){return (unit==="cm"||unit==="m")?"ft":"m";}
+  function buildFields(){
+    var def=GEO_SHAPES[shapeEl.value],html="",i;
+    for(i=0;i<def.fields.length;i++){
+      html+='<div><label for="gcF_'+def.fields[i][0]+'">'+def.fields[i][1]+' ('+unitEl.value+')</label><input type="number" id="gcF_'+def.fields[i][0]+'" step="any" min="0" value="'+def.fields[i][2]+'"></div>';
+    }
+    fieldsEl.innerHTML=html;
+    for(i=0;i<def.fields.length;i++){$("gcF_"+def.fields[i][0]).addEventListener("input",update);}
+  }
+  function readVals(){
+    var def=GEO_SHAPES[shapeEl.value],v={},i;
+    for(i=0;i<def.fields.length;i++){v[def.fields[i][0]]=parseFloat($("gcF_"+def.fields[i][0]).value);}
+    return v;
+  }
+  function diagram(shape,v){
+    var g='fill="#eaf7ee" stroke="#14532d" stroke-width="2.5"',t='font-family="sans-serif" font-size="13" fill="#14532d" font-weight="700"',d='stroke="#b3261e" stroke-width="1.8" stroke-dasharray="5 4"';
+    function L(x,y,s){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" '+t+'>'+s+'</text>';}
+    function val(k){return isFinite(v[k])?geoFmt(v[k]):"?";}
+    var inner="";
+    if(shape==="square"){inner='<rect x="90" y="25" width="120" height="120" '+g+'/>'+L(150,165,"s = "+val("s"));}
+    else if(shape==="rectangle"){inner='<rect x="55" y="45" width="190" height="95" '+g+'/>'+L(150,162,"length = "+val("l"))+L(262,95,"w = "+val("w"));}
+    else if(shape==="triangle"){inner='<polygon points="60,140 240,140 150,30" '+g+'/><line x1="150" y1="30" x2="150" y2="140" '+d+'/>'+L(150,162,"base = "+val("b"))+L(178,92,"h = "+val("h"))+L(82,78,"a = "+val("a"))+L(222,78,"c = "+val("c"));}
+    else if(shape==="circle"){inner='<circle cx="150" cy="85" r="62" '+g+'/><line x1="150" y1="85" x2="212" y2="85" '+d+'/><circle cx="150" cy="85" r="3.5" fill="#14532d"/>'+L(181,74,"r = "+val("r"));}
+    else if(shape==="trapezoid"){inner='<polygon points="95,40 205,40 245,140 55,140" '+g+'/><line x1="95" y1="40" x2="95" y2="140" '+d+'/>'+L(150,30,"a = "+val("a"))+L(150,162,"b = "+val("b"))+L(78,95,"h = "+val("h"));}
+    else if(shape==="parallelogram"){inner='<polygon points="95,40 240,40 205,140 60,140" '+g+'/><line x1="95" y1="40" x2="95" y2="140" '+d+'/>'+L(132,162,"base = "+val("b"))+L(78,95,"h = "+val("h"))+L(240,95,"s = "+val("s"));}
+    else if(shape==="rhombus"){inner='<polygon points="150,20 240,85 150,150 60,85" '+g+'/><line x1="60" y1="85" x2="240" y2="85" '+d+'/><line x1="150" y1="20" x2="150" y2="150" '+d+'/>'+L(150,76,"d1 = "+val("d1"))+L(178,92,"d2 = "+val("d2"))+L(215,45,"s = "+val("s"));}
+    else if(shape==="pentagon"){inner='<polygon points="150,18 228,75 198,152 102,152 72,75" '+g+'/>'+L(150,170,"s = "+val("s"));}
+    else if(shape==="hexagon"){inner='<polygon points="95,28 205,28 258,85 205,142 95,142 42,85" '+g+'/>'+L(150,164,"s = "+val("s"));}
+    else if(shape==="ellipse"){inner='<ellipse cx="150" cy="85" rx="105" ry="58" '+g+'/><line x1="150" y1="85" x2="255" y2="85" '+d+'/><line x1="150" y1="85" x2="150" y2="27" '+d+'/>'+L(205,76,"a = "+val("a"))+L(172,58,"b = "+val("b"));}
+    else if(shape==="cube"){inner='<polygon points="85,55 185,55 185,145 85,145" '+g+'/><polygon points="85,55 120,25 220,25 185,55" '+g+'/><polygon points="185,55 220,25 220,115 185,145" '+g+'/>'+L(135,166,"s = "+val("s"));}
+    else if(shape==="sphere"){inner='<circle cx="150" cy="85" r="62" '+g+'/><ellipse cx="150" cy="85" rx="62" ry="18" fill="none" stroke="#14532d" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="150" y1="85" x2="212" y2="85" '+d+'/>'+L(181,74,"r = "+val("r"));}
+    else if(shape==="cylinder"){inner='<path d="M95 35 L95 135 A55 16 0 0 0 205 135 L205 35" '+g+'/><ellipse cx="150" cy="35" rx="55" ry="16" '+g+'/><line x1="150" y1="35" x2="205" y2="35" '+d+'/>'+L(178,27,"r = "+val("r"))+L(228,90,"h = "+val("h"));}
+    else if(shape==="cone"){inner='<polygon points="150,22 95,138 205,138" '+g+'/><ellipse cx="150" cy="138" rx="55" ry="14" '+g+'/><line x1="150" y1="22" x2="150" y2="138" '+d+'/><line x1="150" y1="138" x2="205" y2="138" '+d+'/>'+L(132,84,"h = "+val("h"))+L(182,132,"r = "+val("r"));}
+    else if(shape==="pyramid"){inner='<polygon points="150,22 70,140 230,140" '+g+'/><polygon points="70,140 115,112 185,112 230,140" fill="none" stroke="#14532d" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="150" y1="22" x2="150" y2="126" '+d+'/>'+L(150,162,"base a = "+val("a"))+L(128,84,"h = "+val("h"));}
+    return '<svg viewBox="0 0 300 178" width="320" role="img" aria-label="'+GEO_SHAPES[shape].name+' diagram">'+inner+'</svg>';
+  }
+  function update(){
+    var shape=shapeEl.value,unit=unitEl.value,v=readVals();
+    diaEl.innerHTML=diagram(shape,v);
+    var res=geoCalc(shape,v);last=res;
+    if(!res.ok){outEl.innerHTML='<div class="gc-warn">'+res.error+'</div>';return;}
+    $("gcGuessLabel").textContent="Your answer for "+res.results[0].label+" ("+unitLabel(res.results[0].pow,unit)+")";
+    if(practiceEl.checked&&!revealed){
+      outEl.innerHTML='<div class="gc-result">Answers hidden for practice. Work out the <b>'+res.results[0].label+'</b> on paper, type it above, and check. The full step-by-step answers appear when you reveal them.</div>';
+      return;
+    }
+    var ou=otherUnit(unit),html='<div class="gc-result">',i,r;
+    for(i=0;i<res.results.length;i++){r=res.results[i];
+      html+='<div><b>'+r.label+': '+geoFmt(r.value)+' '+unitLabel(r.pow,unit)+'</b> ('+geoFmt(geoConvert(r.value,r.pow,unit,ou))+' '+unitLabel(r.pow,ou)+')<br><span class="gc-note">'+r.label+' = '+r.formula+' = '+r.sub+' = '+geoFmt(r.value)+' '+unitLabel(r.pow,unit)+'</span></div>';
+    }
+    html+='</div>';
+    if(res.note){html+='<div class="gc-warn">'+res.note+'</div>';}
+    outEl.innerHTML=html;
+  }
+  function onShapeOrUnit(){buildFields();revealed=false;msgEl.innerHTML="";update();updateReverse();}
+  shapeEl.addEventListener("change",onShapeOrUnit);
+  unitEl.addEventListener("change",onShapeOrUnit);
+  practiceEl.addEventListener("change",function(){practiceBox.style.display=practiceEl.checked?"block":"none";revealed=false;msgEl.innerHTML="";update();});
+  $("gcCheck").addEventListener("click",function(){
+    if(!last||!last.ok){msgEl.innerHTML='<div class="gc-warn">Fix the measurements first.</div>';return;}
+    var ans=last.results[0],chk=geoCheckGuess(parseFloat(guessEl.value),ans.value);
+    if(!chk.ok){msgEl.innerHTML='<div class="gc-warn">Type your answer as a number first.</div>';return;}
+    if(chk.correct){msgEl.innerHTML='<div class="gc-privacy"><strong>Correct.</strong> '+ans.label+' = '+ans.sub+' = '+geoFmt(ans.value)+' '+unitLabel(ans.pow,unitEl.value)+'. Reveal the answers to see every result.</div>';}
+    else{msgEl.innerHTML='<div class="gc-warn">Not quite: your answer is about '+geoFmt(chk.diffPct)+'% away. Check the formula with the hint, watch for radius versus diameter, and try again.</div>';}
+  });
+  $("gcHint").addEventListener("click",function(){
+    if(!last||!last.ok){return;}
+    msgEl.innerHTML='<div class="gc-privacy"><strong>Hint:</strong> '+last.results[0].label+' = '+last.results[0].formula+'. Substitute the measurements from the diagram.</div>';
+  });
+  $("gcReveal").addEventListener("click",function(){revealed=true;update();});
+  var REV_LABELS={circleArea:["Circle area (sq unit)",null],circleCirc:["Circumference (unit)",null],squareArea:["Square area (sq unit)",null],squarePerim:["Square perimeter (unit)",null],rectArea:["Rectangle area (sq unit)","Width (unit)"],triArea:["Triangle area (sq unit)","Base (unit)"],cubeVol:["Cube volume (cu unit)",null],sphereVol:["Sphere volume (cu unit)",null],cylVol:["Cylinder volume (cu unit)","Radius (unit)"]};
+  function updateReverse(){
+    var type=$("gcRevType").value,labels=REV_LABELS[type],unit=unitEl.value;
+    $("gcRevXLabel").textContent=labels[0].replace("unit",unit);
+    $("gcRevYWrap").style.display=labels[1]?"block":"none";
+    if(labels[1]){$("gcRevYLabel").textContent=labels[1].replace("unit",unit);}
+    var res=geoReverse(type,parseFloat($("gcRevX").value),parseFloat($("gcRevY").value));
+    if(!res.ok){$("gcRevOut").innerHTML='<div class="gc-warn">'+res.error+'</div>';return;}
+    var ou=otherUnit(unit);
+    $("gcRevOut").innerHTML='<div class="gc-result"><b>'+res.label+': '+geoFmt(res.value)+' '+unit+'</b> ('+geoFmt(geoConvert(res.value,1,unit,ou))+' '+ou+')<br><span class="gc-note">'+res.label+' = '+res.formula+' = '+res.sub+' = '+geoFmt(res.value)+' '+unit+'</span></div>';
+  }
+  $("gcRevType").addEventListener("change",updateReverse);
+  $("gcRevX").addEventListener("input",updateReverse);
+  $("gcRevY").addEventListener("input",updateReverse);
+  buildFields();update();updateReverse();
+})();
+</script>

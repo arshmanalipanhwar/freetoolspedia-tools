@@ -1,0 +1,262 @@
+<!-- Suggested title: College Cost Calculator: Compare 3 Colleges Net Price -->
+<!-- Search description: Compare 3 colleges side by side: 4-year sticker vs net price after grants, funding gap and loans shown separately. Free, no sign-up. -->
+<!-- Slug: college-cost-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): A sticker $30,990 net $22,990, 4yr sticker $129,651 net $97,651, gap after family+loan $51,651; B sticker $65,470 net $37,470, 4yr sticker $278,016 net $166,016, gap $104,016; C sticker $38,800 net $26,800, 4yr sticker $162,325 net $114,325, gap $64,325. Cheapest 4yr net = College A. Loans never subtracted from net price. College Board Trends in College Pricing and Student Aid 2025, 2025-26 averages verified Dec 15 2026. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.cc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cc-college{border:1px solid #dce5dc;border-radius:12px;padding:14px;background:#fbfdfb}.cc-college .controls{grid-template-columns:1fr}.cc-college.best{border:2px solid #14532d;background:#eaf7ee}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}.result .big{font-size:20px;font-weight:800;color:#14532d}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.act:hover{background:#1d6b3c}button.act.alt{background:#fff;color:#14532d;border:1.5px solid #14532d;font-size:13px;padding:8px 10px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;min-width:640px;background:#fff}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:right;white-space:nowrap}table.plain th:first-child,table.plain td:first-child{text-align:left;white-space:normal}table.plain th{background:#14532d;color:#fff}table.plain td.best{background:#d9f2e0;font-weight:800;color:#14532d}table.plain tr.total td{font-weight:800;background:#f2f8f2}
+.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+textarea.out{width:100%;min-height:120px;padding:10px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;font-size:13px}
+@media(max-width:900px){.cc-grid{grid-template-columns:1fr}.cc-college .controls{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.controls,.cc-college .controls{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+<p class="sub"><strong>The college with the highest sticker price is not always the most expensive, and a loan is not a discount.</strong> Compare up to three colleges side by side: enter each college's yearly costs and its grants and scholarships, and see the one-year and four-year sticker price, the net price after grants only, and the funding gap that is still left after family help, work-study and any loan you choose to take. The cheapest four-year net price is highlighted, so an award letter that looks generous can be checked against the real total.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This calculator runs in your browser, so the college names and dollar amounts you type are not uploaded to a server. It is an estimate for planning and comparing offers, not financial advice and not a promise of what any college will charge or award you.</div>
+
+<div class="card">
+<h2>College Cost Calculator - compare 3 colleges</h2>
+<p>Start from the example numbers below, or press a preset button on any college to load the College Board 2025-26 average costs for that type of college, then replace every figure with the numbers from your own award letters. Costs are per year. Grants and scholarships are the only aid subtracted from the price. Work-study, family contribution and loans are shown separately as ways to cover what is left, because work must be earned, family money must be paid, and a loan must be repaid with interest.</p>
+<div class="cc-grid">
+<div class="cc-college" id="cc-card-a">
+<h3 class="sec">College A</h3>
+<div class="controls"><div style="grid-column:1/-1"><label for="cc-a-name">College name</label><input id="cc-a-name" type="text" value="College A - Public in-state example" maxlength="70"></div>
+<div><label for="cc-a-tuition">Tuition and fees ($ / year)</label><input id="cc-a-tuition" type="number" min="0" step="1" value="11950" inputmode="decimal"></div>
+<div><label for="cc-a-housing">Housing and food ($ / year)</label><input id="cc-a-housing" type="number" min="0" step="1" value="13900" inputmode="decimal"></div>
+<div><label for="cc-a-books">Books and supplies ($ / year)</label><input id="cc-a-books" type="number" min="0" step="1" value="1240" inputmode="decimal"></div>
+<div><label for="cc-a-transport">Transport and personal ($ / year)</label><input id="cc-a-transport" type="number" min="0" step="1" value="3900" inputmode="decimal"></div>
+<div><label for="cc-a-grants">Grants and scholarships ($ / year)</label><input id="cc-a-grants" type="number" min="0" step="1" value="8000" inputmode="decimal"></div>
+<div><label for="cc-a-family">Work-study + family contribution ($ / year, optional)</label><input id="cc-a-family" type="number" min="0" step="1" value="6000" inputmode="decimal"></div>
+<div><label for="cc-a-loan">Student loan you would take ($ / year, optional)</label><input id="cc-a-loan" type="number" min="0" step="1" value="5500" inputmode="decimal"></div>
+<div><label for="cc-a-increase">Yearly cost increase (%)</label><input id="cc-a-increase" type="number" min="0" step="0.1" value="3" inputmode="decimal"></div>
+</div>
+<p><button class="act alt" type="button" data-preset="public" data-target="a">Use public in-state average costs</button>
+<button class="act alt" type="button" data-preset="private" data-target="a">Use private nonprofit average costs</button></p>
+</div>
+<div class="cc-college" id="cc-card-b">
+<h3 class="sec">College B</h3>
+<div class="controls"><div style="grid-column:1/-1"><label for="cc-b-name">College name</label><input id="cc-b-name" type="text" value="College B - Private nonprofit example" maxlength="70"></div>
+<div><label for="cc-b-tuition">Tuition and fees ($ / year)</label><input id="cc-b-tuition" type="number" min="0" step="1" value="45000" inputmode="decimal"></div>
+<div><label for="cc-b-housing">Housing and food ($ / year)</label><input id="cc-b-housing" type="number" min="0" step="1" value="15920" inputmode="decimal"></div>
+<div><label for="cc-b-books">Books and supplies ($ / year)</label><input id="cc-b-books" type="number" min="0" step="1" value="1200" inputmode="decimal"></div>
+<div><label for="cc-b-transport">Transport and personal ($ / year)</label><input id="cc-b-transport" type="number" min="0" step="1" value="3350" inputmode="decimal"></div>
+<div><label for="cc-b-grants">Grants and scholarships ($ / year)</label><input id="cc-b-grants" type="number" min="0" step="1" value="28000" inputmode="decimal"></div>
+<div><label for="cc-b-family">Work-study + family contribution ($ / year, optional)</label><input id="cc-b-family" type="number" min="0" step="1" value="10000" inputmode="decimal"></div>
+<div><label for="cc-b-loan">Student loan you would take ($ / year, optional)</label><input id="cc-b-loan" type="number" min="0" step="1" value="5500" inputmode="decimal"></div>
+<div><label for="cc-b-increase">Yearly cost increase (%)</label><input id="cc-b-increase" type="number" min="0" step="0.1" value="4" inputmode="decimal"></div>
+</div>
+<p><button class="act alt" type="button" data-preset="public" data-target="b">Use public in-state average costs</button>
+<button class="act alt" type="button" data-preset="private" data-target="b">Use private nonprofit average costs</button></p>
+</div>
+<div class="cc-college" id="cc-card-c">
+<h3 class="sec">College C</h3>
+<div class="controls"><div style="grid-column:1/-1"><label for="cc-c-name">College name</label><input id="cc-c-name" type="text" value="College C - Example college" maxlength="70"></div>
+<div><label for="cc-c-tuition">Tuition and fees ($ / year)</label><input id="cc-c-tuition" type="number" min="0" step="1" value="22000" inputmode="decimal"></div>
+<div><label for="cc-c-housing">Housing and food ($ / year)</label><input id="cc-c-housing" type="number" min="0" step="1" value="12500" inputmode="decimal"></div>
+<div><label for="cc-c-books">Books and supplies ($ / year)</label><input id="cc-c-books" type="number" min="0" step="1" value="1100" inputmode="decimal"></div>
+<div><label for="cc-c-transport">Transport and personal ($ / year)</label><input id="cc-c-transport" type="number" min="0" step="1" value="3200" inputmode="decimal"></div>
+<div><label for="cc-c-grants">Grants and scholarships ($ / year)</label><input id="cc-c-grants" type="number" min="0" step="1" value="12000" inputmode="decimal"></div>
+<div><label for="cc-c-family">Work-study + family contribution ($ / year, optional)</label><input id="cc-c-family" type="number" min="0" step="1" value="7000" inputmode="decimal"></div>
+<div><label for="cc-c-loan">Student loan you would take ($ / year, optional)</label><input id="cc-c-loan" type="number" min="0" step="1" value="5500" inputmode="decimal"></div>
+<div><label for="cc-c-increase">Yearly cost increase (%)</label><input id="cc-c-increase" type="number" min="0" step="0.1" value="3" inputmode="decimal"></div>
+</div>
+<p><button class="act alt" type="button" data-preset="public" data-target="c">Use public in-state average costs</button>
+<button class="act alt" type="button" data-preset="private" data-target="c">Use private nonprofit average costs</button></p>
+</div>
+
+</div>
+<p><button class="act" type="button" id="cc-calc">Compare colleges</button>
+<button class="act alt" type="button" id="cc-reset">Reset to example numbers</button></p>
+<div id="cc-out" aria-live="polite"></div>
+<p class="note">Preset source: College Board, <em>Trends in College Pricing and Student Aid 2025</em>, average budgets for full-time undergraduates in 2025-26. Public four-year in-state: tuition and fees $11,950, housing and food $13,900, books, transport and other expenses $5,140, total budget $30,990. Private nonprofit four-year: tuition and fees $45,000, housing and food $15,920, books, transport and other expenses $4,550, total budget $65,470. The preset splits the combined books, transport and other amount into an editable example split that adds back to the published total; edit it to match your college. Last updated December 15, 2026.</p>
+</div>
+<noscript><div class="warn"><strong>JavaScript is off, so the calculator cannot run.</strong> The worked example table below still shows the full method with the default numbers: net price equals sticker price minus grants and scholarships only, and loans are never subtracted from net price. Turn JavaScript on to compare your own colleges.</div></noscript>
+
+<h2 class="sec">How to use this calculator with real award letters</h2>
+<p>Open each college's financial aid offer and copy the cost of attendance lines into the matching boxes: tuition and fees, housing and food, books and supplies, and transport and personal expenses. If a college only gives you a single total cost of attendance, put that total in tuition and fees and set the other cost boxes to zero; the maths still works, you just lose the breakdown. Then add only the grants and scholarships in the grants box. That includes federal Pell Grants, state grants, and the college's own merit or need-based scholarships, because none of that money has to be repaid. Do not put loans or work-study in the grants box, even if the award letter lists them under a heading like "total aid" - that single habit is what makes many offers look cheaper than they are.</p>
+<p>Next, enter what your family can realistically pay each year plus any work-study you expect to earn, and separately enter the student loan amount you would actually be willing to borrow each year. Many families type zero for the loan at first, which is a good way to see the true gap before debt enters the picture. Finally, set a yearly cost increase. College prices rarely stay flat for four years, so testing 3% or 4% shows how a small yearly rise compounds: a $30,990 first year at 3% growth costs about $129,651 over four years, not the $123,960 you get by simply multiplying by four. Try a low and a high increase for each college and check whether the cheapest college stays cheapest in both cases.</p>
+
+<h2 class="sec">Sticker price, net price and funding gap - the three numbers that matter</h2>
+<p>The <strong>sticker price</strong> is the full published cost of attendance for one year before any aid. It is useful for seeing what a college charges, but almost nobody should compare colleges on sticker price alone, because grant aid differs so much between colleges. The <strong>net price</strong> is the sticker price minus grants and scholarships only. That is the amount your family actually has to cover from savings, income, work and borrowing, so it is the fairest single number for comparing offers. A private college charging $65,470 with a $28,000 scholarship has a net price of $37,470, while a public college charging $30,990 with an $8,000 grant has a net price of $22,990 - the public college is still cheaper in that example, but by far less than the $34,480 sticker gap suggests.</p>
+<p>The <strong>funding gap</strong> is what remains after you apply the money you plan to use: net price minus work-study and family contribution, and then, shown as a separate step, minus any loan you choose to take. If the gap after the loan is still positive, that amount has to come from somewhere - more savings, more work, a payment plan, a parent loan, or a cheaper college. If it is negative, your planned funding covers the net price with room to spare, and you may be able to borrow less than you entered. Keeping the loan as its own line matters because borrowing $5,500 a year covers $22,000 of the gap over four years but creates a debt that must be repaid with interest after college; it does not make the college $22,000 cheaper.</p>
+<div class="formula">Sticker price (year 1) = tuition and fees + housing and food + books + transport and personal
+Net price (year 1) = sticker price - grants and scholarships   (loans are NEVER subtracted here)
+4-year sticker = year 1 sticker x [1 + (1+r) + (1+r)^2 + (1+r)^3], where r = yearly increase
+4-year net price = 4-year sticker - (grants per year x 4)
+Funding gap = net price - work-study/family contribution - loan you choose to take</div>
+<p>Two assumptions are built into the four-year figures, and you should know both. First, costs grow by the yearly increase you enter, applied to the whole sticker price. Second, grants, family contribution, work-study and the loan amount stay at the same dollar figure each year. Real life is messier: some scholarships renew automatically, some require a minimum GPA, and some are one-year awards that disappear after freshman year. If a scholarship is not guaranteed for four years, run the calculator twice - once with it included and once with a lower grant figure - and plan around the worse result rather than the better one.</p>
+
+<h2 class="sec">Worked example using the default numbers</h2>
+<p>The calculator loads with three example colleges so you can check the maths before trusting it with your own offers. College A uses the College Board 2025-26 public four-year in-state average budget of $30,990, with $8,000 a year in grants, $6,000 from family and work, a $5,500 yearly loan and 3% yearly cost growth. College B uses the private nonprofit average budget of $65,470, with a larger $28,000 scholarship, $10,000 from family and work, the same $5,500 loan and 4% growth. College C is a made-up example college charging $38,800 with $12,000 in grants. The grant, family and loan figures are examples only, not averages and not promises.</p>
+<div class="scroll"><table class="plain">
+<tr><th>Worked example</th><th>College A - Public in-state example</th><th>College B - Private nonprofit example</th><th>College C - Example college</th></tr>
+<tr><td>Year 1 sticker price</td><td>$30,990</td><td>$65,470</td><td>$38,800</td></tr>
+<tr><td>Grants and scholarships per year</td><td>$8,000</td><td>$28,000</td><td>$12,000</td></tr>
+<tr><td>Year 1 net price (sticker minus grants only)</td><td>$22,990</td><td>$37,470</td><td>$26,800</td></tr>
+<tr><td>4-year sticker price with yearly increases</td><td>$129,651</td><td>$278,016</td><td>$162,325</td></tr>
+<tr><td>4-year grants (same amount each year)</td><td>$32,000</td><td>$112,000</td><td>$48,000</td></tr>
+<tr class="total"><td>4-year net price</td><td class="best">$97,651 - cheapest</td><td>$166,016</td><td>$114,325</td></tr>
+<tr><td>Work-study + family over 4 years</td><td>$24,000</td><td>$40,000</td><td>$28,000</td></tr>
+<tr><td>Loans over 4 years (covers gap, not a discount)</td><td>$22,000</td><td>$22,000</td><td>$22,000</td></tr>
+<tr class="total"><td>Funding gap still left after family, work and loans</td><td>$51,651</td><td>$104,016</td><td>$64,325</td></tr>
+</table></div>
+<p>Read the last row carefully. Even after four years of family contributions, work and borrowing $5,500 a year, College A still leaves a $51,651 gap in this example, because the family contribution entered was only $6,000 a year against a net price starting at $22,990 and rising. That is exactly the kind of shortfall families discover too late when they only look at the first-year award letter. If your own comparison shows a gap like this, the honest options are to raise the family contribution if savings allow, look for outside scholarships, ask the college to review the aid offer if your circumstances have changed, consider starting at a lower-cost college, or choose the college whose gap you can actually close. Borrowing more is also an option some families take, but it should be a deliberate decision made with the four-year debt total in view, not a surprise in senior year.</p>
+
+<h2 class="sec">Common mistakes when comparing college costs</h2>
+<p>The most common mistake is treating the whole aid package as a discount. An offer that says "total aid $33,500" might contain $28,000 of scholarship, $5,500 of loans, or $20,000 of scholarship and $13,500 of loans and work-study - two very different deals with the same headline. This calculator forces the split, which is why grants, work and loans have separate boxes. A second mistake is comparing one college's tuition only against another college's full cost of attendance. Housing and food alone average $13,900 a year at public four-year colleges and $15,920 at private nonprofit colleges in the College Board 2025-26 figures, so leaving them out badly distorts the comparison, especially if one student would live at home and another would live on campus. If living at home is a real option, enter your actual food and transport costs instead of the on-campus housing figure and see how much the net price falls.</p>
+<p>A third mistake is assuming freshman-year aid lasts four years. Check each scholarship's renewal conditions, whether the grant rises when tuition rises, and whether outside scholarships reduce the college's own grant instead of adding to it. A fourth mistake is forgetting costs that sit outside the published budget: program fees, lab fees, a laptop, health insurance if you are not covered by a family plan, and travel home. Add those to transport and personal expenses so they are counted. Finally, remember that graduating in five years instead of four adds a whole extra year of net price, which can erase the advantage of a cheaper college if credits do not transfer or required classes are hard to get. The four-year total here assumes four years; if a five-year path is likely, add roughly one more year of net price to that college before deciding.</p>
+
+<h2 class="sec">What this calculator cannot tell you</h2>
+<p>This tool compares costs, not value. It cannot tell you which college has the stronger program for your major, better graduation rates, better support for first-generation students, or better job outcomes, and the cheapest net price is not automatically the right choice. It also cannot predict your actual aid: the College Board figures are national averages across many colleges, weighted by enrollment, so your college may charge far more or far less, and your grant depends on your family's finances, the college's aid policy and deadlines you must meet, including the FAFSA. Loan interest, loan fees and repayment are not modelled here either; borrowing $22,000 over four years costs more than $22,000 by the time it is repaid, so check the total debt and estimated monthly payment before committing. Use this page to compare offers on equal terms, then confirm every figure with the college's financial aid office in writing.</p>
+<p>Sources and limits: preset costs are from College Board, <em>Trends in College Pricing and Student Aid 2025</em> (2025-26 average budgets for full-time undergraduate students), verified December 15, 2026. Last updated December 15, 2026. Example grants, family contributions, loans and yearly increases are illustrations you should replace with your own numbers. This page gives general educational estimates, not personal financial advice.</p>
+
+<h2 class="sec">More free tools</h2>
+<p>Estimate your aid eligibility first with the <a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a>, then see what borrowing really costs over time with the <a href="https://www.freetoolspedia.com/p/student-loan-payoff-calculator.html">Student Loan Payoff Calculator</a>. To plan the family contribution month by month, try the <a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> and the <a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a>. Students still in school can also check grades with the <a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a>.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Why are loans not subtracted from the net price?</strong><br>Because a loan is not a discount. It covers part of the funding gap now but must be repaid with interest later, so subtracting it from the price would make a college look cheaper without reducing what you ultimately pay. This calculator shows loans on their own line as gap coverage, exactly so you can see both the true net price and the debt you would take on.</p>
+<p><strong>What is the difference between sticker price and net price?</strong><br>The sticker price is the full published cost of attendance for a year: tuition and fees, housing and food, books, transport and personal expenses. The net price is the sticker price minus grants and scholarships only. Net price is the amount your family must cover from savings, income, work and borrowing, which makes it the right number for comparing colleges.</p>
+<p><strong>Where do the preset college costs come from?</strong><br>They are College Board average budgets for full-time undergraduates in 2025-26, from <em>Trends in College Pricing and Student Aid 2025</em>: $30,990 a year for public four-year in-state students and $65,470 for private nonprofit four-year students, including housing, food, books, transport and other expenses. They are national averages to start from, not the price of any specific college, so replace them with your award letter figures.</p>
+<p><strong>How does the four-year total handle rising costs?</strong><br>Each college has a yearly cost increase percentage. The sticker price grows by that percentage every year, so the four-year sticker is year one plus the grown amounts for years two, three and four. Grants, family contribution, work-study and loans are kept at the same dollar amount each year, which is a cautious assumption because many scholarships do not rise with tuition.</p>
+<p><strong>What does the funding gap mean?</strong><br>It is the money still needed after grants, family contribution, work-study and the loan you entered. A positive gap means the plan does not yet cover the net price and something must change: more savings, more work, outside scholarships, an aid review, more borrowing or a lower-cost college. A negative gap is shown as covered with room to spare, meaning you could borrow less.</p>
+<p><strong>Does work-study reduce the price like a grant?</strong><br>No. Work-study is a job you must find, work and get paid for during the year, so it helps cover the gap but does not lower the college's price and is not guaranteed income. That is why it is grouped with family contribution as funding, separate from grants and scholarships.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEYS=["a","b","c"];
+var PRESETS={
+ public:{tuition:11950,housing:13900,books:1240,transport:3900,label:"public four-year in-state average budget $30,990"},
+ private:{tuition:45000,housing:15920,books:1200,transport:3350,label:"private nonprofit four-year average budget $65,470"}
+};
+var DEFAULTS={
+ a:{name:"College A - Public in-state example",tuition:11950,housing:13900,books:1240,transport:3900,grants:8000,family:6000,loan:5500,increase:3},
+ b:{name:"College B - Private nonprofit example",tuition:45000,housing:15920,books:1200,transport:3350,grants:28000,family:10000,loan:5500,increase:4},
+ c:{name:"College C - Example college",tuition:22000,housing:12500,books:1100,transport:3200,grants:12000,family:7000,loan:5500,increase:3}
+};
+function $(id){return document.getElementById(id);}
+function money(n){var neg=n<0;var v=Math.round(Math.abs(n));var s=String(v).replace(/\B(?=(\d{3})+(?!\d))/g,",");return (neg?"-$":"$")+s;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function calcCollege(c){
+ var sticker=c.tuition+c.housing+c.books+c.transport;
+ var r=c.increase/100;
+ var sticker4=0,net4=0,y;
+ for(y=0;y<4;y++){var sy=sticker*Math.pow(1+r,y);sticker4+=sy;net4+=Math.max(0,sy-c.grants);}
+ var net1=Math.max(0,sticker-c.grants);
+ return {name:c.name,sticker:sticker,net1:net1,sticker4:sticker4,net4:net4,
+  grants:c.grants,grants4:c.grants*4,family:c.family,family4:c.family*4,
+  loan:c.loan,loan4:c.loan*4,
+  gapBeforeLoan1:net1-c.family,gap1:net1-c.family-c.loan,
+  gapBeforeLoan4:net4-c.family*4,gap4:net4-c.family*4-c.loan*4,
+  year4Sticker:sticker*Math.pow(1+r,3),increase:c.increase};
+}
+function readCollege(key,errors){
+ var name=$("cc-"+key+"-name").value.trim()||("College "+key.toUpperCase());
+ var required=["tuition","housing","books","transport","grants","increase"];
+ var optional=["family","loan"];
+ var labels={tuition:"tuition and fees",housing:"housing and food",books:"books",transport:"transport and personal",grants:"grants and scholarships",family:"work-study + family contribution",loan:"student loan",increase:"yearly cost increase"};
+ var c={name:name};
+ required.concat(optional).forEach(function(f){
+  var raw=$("cc-"+key+"-"+f).value.trim();
+  if(raw===""){
+   if(optional.indexOf(f)>=0){c[f]=0;return;}
+   errors.push(name+": "+labels[f]+" is empty. Enter 0 if it does not apply.");c[f]=NaN;return;
+  }
+  var v=Number(raw);
+  if(!isFinite(v)){errors.push(name+": "+labels[f]+" is not a valid number.");c[f]=NaN;return;}
+  if(v<0){errors.push(name+": "+labels[f]+" cannot be negative.");}
+  c[f]=v;
+ });
+ if(isFinite(c.increase)&&c.increase>20){errors.push(name+": yearly cost increase above 20% is not realistic for planning. Enter 20 or less.");}
+ return c;
+}
+function row(label,results,fn,cls){
+ var h="<tr"+(cls?" class=\""+cls+"\"":"")+"><td>"+label+"</td>";
+ results.forEach(function(r,i){h+="<td"+(r.cheapest?" class=\"best\"":"")+">"+fn(r,i)+"</td>";});
+ return h+"</tr>";
+}
+function render(){
+ var errors=[];
+ var inputs=KEYS.map(function(k){return readCollege(k,errors);});
+ var out=$("cc-out");
+ KEYS.forEach(function(k){$("cc-card-"+k).className="cc-college";});
+ if(errors.length){
+  out.innerHTML="<div class=\"err\"><strong>Please fix these fields:</strong><br>"+errors.map(esc).join("<br>")+"</div>";
+  return;
+ }
+ var results=inputs.map(calcCollege);
+ var minNet=Math.min(results[0].net4,results[1].net4,results[2].net4);
+ results.forEach(function(r,i){r.cheapest=(r.net4===minNet);if(r.cheapest){$("cc-card-"+KEYS[i]).className="cc-college best";}});
+ var cheap=results.filter(function(r){return r.cheapest;})[0];
+ var sorted=results.slice().sort(function(x,y){return x.net4-y.net4;});
+ var h="<div class=\"result\"><span class=\"big\">Cheapest 4-year net price: "+esc(cheap.name)+" at "+money(cheap.net4)+"</span><br>";
+ h+="That is "+money(sorted[1].net4-cheap.net4)+" less than the next cheapest ("+esc(sorted[1].name)+", "+money(sorted[1].net4)+") and "+money(sorted[2].net4-cheap.net4)+" less than "+esc(sorted[2].name)+" ("+money(sorted[2].net4)+"). Net price subtracts grants and scholarships only - loans are shown separately below as gap coverage, never as a discount.</div>";
+ h+="<div class=\"scroll\"><table class=\"plain\"><tr><th>Comparison</th>"+results.map(function(r){return "<th>"+esc(r.name)+(r.cheapest?" (cheapest net)":"")+"</th>";}).join("")+"</tr>";
+ h+=row("Year 1 sticker price",results,function(r){return money(r.sticker);});
+ h+=row("Grants and scholarships per year",results,function(r){return money(r.grants);});
+ h+=row("Year 1 net price (sticker minus grants only)",results,function(r){return money(r.net1);},"total");
+ h+=row("Year 4 sticker price after yearly increases",results,function(r){return money(r.year4Sticker);});
+ h+=row("4-year sticker price",results,function(r){return money(r.sticker4);});
+ h+=row("4-year grants and scholarships",results,function(r){return money(r.grants4);});
+ h+=row("4-year net price",results,function(r){return money(r.net4);},"total");
+ h+=row("Work-study + family contribution over 4 years",results,function(r){return money(r.family4);});
+ h+=row("Gap before loans, 4 years",results,function(r){return r.gapBeforeLoan4>0?money(r.gapBeforeLoan4):"Covered";});
+ h+=row("Student loans over 4 years (covers gap, must be repaid)",results,function(r){return money(r.loan4);});
+ h+=row("Funding gap still left after family, work and loans (4 years)",results,function(r){return r.gap4>0?money(r.gap4):"Covered, "+money(-r.gap4)+" to spare";},"total");
+ h+=row("Funding gap still left in year 1",results,function(r){return r.gap1>0?money(r.gap1):"Covered";});
+ h+="</table></div>";
+ results.forEach(function(r){
+  if(r.grants>r.sticker){h+="<div class=\"warn\"><strong>"+esc(r.name)+":</strong> grants are larger than the year 1 sticker price, so the net price is shown as $0. Check whether the scholarship can really exceed the full cost of attendance, and whether it renews for four years.</div>";}
+  if(r.gap4>0){h+="<p class=\"note\">"+esc(r.name)+" still needs "+money(r.gap4)+" over four years after the family contribution, work and loans entered. That gap must come from savings, outside scholarships, an aid review, more borrowing or a lower-cost choice.</p>";}
+ });
+ var lines=results.map(function(r){
+  return r.name+": sticker "+money(r.sticker)+"/yr, grants "+money(r.grants)+"/yr, net "+money(r.net1)+"/yr, 4-year net "+money(r.net4)+", loans over 4 years "+money(r.loan4)+" (gap coverage, not a discount), funding gap after family/work/loans "+(r.gap4>0?money(r.gap4):"covered")+".";
+ });
+ h+="<p><label for=\"cc-summary\" style=\"font-weight:600;font-size:14px\">Copy-ready summary</label></p><textarea class=\"out\" id=\"cc-summary\" readonly>"+esc(lines.join("\n"))+"</textarea>";
+ h+="<p class=\"note\">Assumptions: costs rise by the yearly increase entered; grants, family contribution, work-study and loan amounts stay the same each year. Confirm renewal conditions and every figure with each college financial aid office.</p>";
+ out.innerHTML=h;
+}
+function applyPreset(target,kind){
+ var p=PRESETS[kind];
+ ["tuition","housing","books","transport"].forEach(function(f){$("cc-"+target+"-"+f).value=p[f];});
+ render();
+}
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+ btn.addEventListener("click",function(){applyPreset(btn.getAttribute("data-target"),btn.getAttribute("data-preset"));});
+});
+$("cc-calc").addEventListener("click",render);
+$("cc-reset").addEventListener("click",function(){
+ KEYS.forEach(function(k){var d=DEFAULTS[k];$("cc-"+k+"-name").value=d.name;
+  ["tuition","housing","books","transport","grants","family","loan","increase"].forEach(function(f){$("cc-"+k+"-"+f).value=d[f];});});
+ render();
+});
+KEYS.forEach(function(k){
+ ["name","tuition","housing","books","transport","grants","family","loan","increase"].forEach(function(f){
+  $("cc-"+k+"-"+f).addEventListener("input",render);
+ });
+});
+render();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"College Cost Calculator","url":"https://www.freetoolspedia.com/p/college-cost-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare 3 colleges side by side: 4-year sticker price vs net price after grants and scholarships, funding gap, and student loans shown separately as gap coverage. Free, no sign-up, runs in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why are loans not subtracted from the net price?","acceptedAnswer":{"@type":"Answer","text":"Because a loan is not a discount. It covers part of the funding gap now but must be repaid with interest later, so subtracting it from the price would make a college look cheaper without reducing what you ultimately pay. This calculator shows loans on their own line as gap coverage, exactly so you can see both the true net price and the debt you would take on."}},
+{"@type":"Question","name":"What is the difference between sticker price and net price?","acceptedAnswer":{"@type":"Answer","text":"The sticker price is the full published cost of attendance for a year: tuition and fees, housing and food, books, transport and personal expenses. The net price is the sticker price minus grants and scholarships only. Net price is the amount your family must cover from savings, income, work and borrowing, which makes it the right number for comparing colleges."}},
+{"@type":"Question","name":"Where do the preset college costs come from?","acceptedAnswer":{"@type":"Answer","text":"They are College Board average budgets for full-time undergraduates in 2025-26, from Trends in College Pricing and Student Aid 2025: $30,990 a year for public four-year in-state students and $65,470 for private nonprofit four-year students, including housing, food, books, transport and other expenses. They are national averages to start from, not the price of any specific college, so replace them with your award letter figures."}},
+{"@type":"Question","name":"How does the four-year total handle rising costs?","acceptedAnswer":{"@type":"Answer","text":"Each college has a yearly cost increase percentage. The sticker price grows by that percentage every year, so the four-year sticker is year one plus the grown amounts for years two, three and four. Grants, family contribution, work-study and loans are kept at the same dollar amount each year, which is a cautious assumption because many scholarships do not rise with tuition."}},
+{"@type":"Question","name":"What does the funding gap mean?","acceptedAnswer":{"@type":"Answer","text":"It is the money still needed after grants, family contribution, work-study and the loan you entered. A positive gap means the plan does not yet cover the net price and something must change: more savings, more work, outside scholarships, an aid review, more borrowing or a lower-cost college. A negative gap is shown as covered with room to spare, meaning you could borrow less."}},
+{"@type":"Question","name":"Does work-study reduce the price like a grant?","acceptedAnswer":{"@type":"Answer","text":"No. Work-study is a job you must find, work and get paid for during the year, so it helps cover the gap but does not lower the college price and is not guaranteed income. That is why it is grouped with family contribution as funding, separate from grants and scholarships."}}
+]}
+</script>
