@@ -1,0 +1,201 @@
+<!-- Suggested title: Social Security Benefits Estimator (62-70) | FreeToolsPedia -->
+<!-- Search description: Estimate Social Security at 62, 67 and 70 from your full-retirement benefit or earnings, with break-even ages. Rough estimate only - check ssa.gov. -->
+<!-- Slug: social-security-benefits-estimator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): born 1964, FRA 67, PIA/FRA benefit $2,000, COLA 0%, life expectancy 85. Age 62: $1,400/mo, $16,800/yr, $386,400 lifetime. Age 67: $2,000/mo, $24,000/yr, $432,000 lifetime. Age 70: $2,480/mo, $29,760/yr, $446,400 lifetime. Break-even 62 vs 67 about 78y 7m, 62 vs 70 about 80y 4m, 67 vs 70 about 82y 5m. Earnings mode check: $60,000/yr for 35 years, AIME $5,000, 2026 bend points, PIA $2,345.80. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input[type=range]{padding:0;accent-color:#14532d}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.err{color:#9b1c1c;font-weight:700}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched tr.sel td{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>Should you claim Social Security at 62, wait until full retirement age, or hold out to 70?</strong> This estimator shows the trade-off in plain numbers. Enter your birth year and either your estimated benefit at full retirement age or your current earnings, then move the claim-age slider from 62 to 70. You will see the monthly benefit, first-year amount, lifetime total to a life expectancy you choose, and break-even ages.</p>
+<div class="warn"><strong>Important - this is a rough estimate only, not an official SSA estimate and not a guarantee.</strong> The Social Security Administration (SSA) decides your real benefit from your full earnings record. For your official, personalized estimate, sign in to your <em>my Social Security</em> account at <a href="https://www.ssa.gov/myaccount" rel="noopener">ssa.gov/myaccount</a> (also linked from <a href="https://www.ssa.gov/" rel="noopener">ssa.gov</a>). Check that estimate, and your earnings record, before making a claiming decision.</div>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculation runs in your browser; nothing you type is uploaded. Do not enter your Social Security number anywhere on this page - it is never needed here.</div>
+
+<div class="card">
+<h2>Estimate your benefit by claim age</h2>
+<div class="controls">
+<div><label for="ss-mode">How do you want to start?</label>
+<select id="ss-mode">
+<option value="pia" selected>I know my estimated benefit at full retirement age (PIA)</option>
+<option value="earn">Estimate from my current earnings</option>
+</select>
+<p class="note">Best input: the full-retirement-age amount from your my Social Security statement.</p></div>
+<div><label for="ss-birth">Year of birth</label>
+<input id="ss-birth" type="number" min="1937" max="2010" step="1" value="1964">
+<p class="note" id="ss-age-note">About age 62 in 2026. If you were born on January 1, SSA uses the previous year for these tables, so enter that year instead.</p></div>
+<div id="ss-pia-wrap"><label for="ss-pia">Estimated monthly benefit at full retirement age ($)</label>
+<input id="ss-pia" type="number" min="1" max="10000" step="10" value="2000">
+<p class="note">This full amount is your primary insurance amount (PIA) before early-claim reductions or delayed credits.</p></div>
+<div id="ss-earn-wrap" style="display:none"><label for="ss-earn">Current annual earnings ($)</label>
+<input id="ss-earn" type="number" min="0" max="500000" step="1000" value="60000">
+<p class="note">Rough mode only: assumes similar indexed earnings across your working years. It ignores the taxable wage cap, wage indexing, gaps and future raises.</p></div>
+<div id="ss-years-wrap" style="display:none"><label for="ss-years">Years of earnings (up to 35 counted)</label>
+<input id="ss-years" type="number" min="1" max="50" step="1" value="35">
+<p class="note">SSA averages your highest 35 years; years below 35 are filled with zeros in this rough mode.</p></div>
+<div><label for="ss-claim">Claim age: <span id="ss-claim-label">67</span></label>
+<input id="ss-claim" type="range" min="62" max="70" step="1" value="67">
+<p class="note">Whole years for simplicity. In real life you can claim in any month from 62 to 70, and each month changes the amount slightly.</p></div>
+<div><label for="ss-life">Life expectancy for lifetime total (age)</label>
+<input id="ss-life" type="number" min="71" max="110" step="1" value="85">
+<p class="note">Only used for the lifetime total. Nobody knows this number; try 80, 85, 90 and 95 to see how the answer flips.</p></div>
+<div><label for="ss-cola">Assumed yearly COLA (%) - optional</label>
+<input id="ss-cola" type="number" min="0" max="10" step="0.1" value="0">
+<p class="note">0% shows amounts in today's dollars. If you enter a COLA, it is applied from age 62 to every option, so later claims start from a COLA-grown base. Future COLAs are not guaranteed.</p></div>
+</div>
+<div class="result" id="ss-result" aria-live="polite"></div>
+<p class="err" id="ss-error" aria-live="polite"></p>
+<h3>Compare every claim age, 62 to 70</h3>
+<div class="tblwrap"><table class="sched"><thead><tr><th>Claim age</th><th>% of full benefit</th><th>Monthly</th><th>First year</th><th>Lifetime to chosen age</th></tr></thead><tbody id="ss-table"></tbody></table></div>
+<h3>Break-even ages</h3>
+<div id="ss-breakeven"></div>
+<p class="note">Break-even means the age at which the later claim's running total catches up with the earlier claim's total. Live past it and waiting paid more in total; die before it and claiming early paid more. It ignores taxes, investment returns on early checks, spousal and survivor effects, and the earnings test if you keep working.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript to run. The worked example below still shows the method: with a $2,000 full benefit and full retirement age 67, claiming at 62 pays about $1,400 a month, at 67 pays $2,000, and at 70 pays $2,480, before any cost-of-living adjustments.</div></noscript>
+
+<h2 class="sec">How the estimate works</h2>
+<p>Your full retirement age (FRA) depends on your birth year. Under SSA's table, it is 66 for people born from 1943 to 1954, then rises by two months a year - 66 and 2 months for 1955 up to 66 and 10 months for 1959 - and it is 67 for anyone born in 1960 or later. The benefit at FRA is your primary insurance amount, or PIA.</p>
+<p>Claim before FRA and SSA reduces the benefit permanently for every month you are early: 5/9 of 1% per month for the first 36 months, then 5/12 of 1% for each additional month. With an FRA of 67, claiming at exactly 62 is 60 months early, so the reduction is 36 x 5/9% + 24 x 5/12% = 20% + 10% = 30%, leaving 70% of the full benefit. Claim after FRA and delayed retirement credits raise the benefit: for anyone born in 1943 or later the credit is 8% a year (2/3 of 1% a month), and it stops at age 70, so there is no benefit increase for waiting past 70. With an FRA of 67, waiting to 70 adds 36 months x 2/3% = 24%, paying 124% of the full benefit.</p>
+<div class="formula">Months early = FRA in months - claim age in months
+Early reduction = 5/9% x first 36 months early + 5/12% x months beyond 36
+Delayed credit = 8% per year past FRA (born 1943 or later), stopping at 70
+Monthly benefit = PIA x (1 - reduction)  or  PIA x (1 + delayed credit)
+Lifetime total = monthly benefits added up from claim age to life expectancy</div>
+<p>If you use the earnings mode, the tool first makes a rough PIA. It treats your entered earnings as your average indexed monthly earnings (AIME) - annual earnings divided by 12, scaled down if you have fewer than 35 years - then applies SSA's PIA formula using the <strong>2026 bend points</strong>: 90% of the first $1,286 of AIME, plus 32% of AIME between $1,286 and $7,749, plus 15% of AIME above $7,749, rounded down to the next 10 cents. Bend points belong to the year you turn 62, so the 2026 figures are exact only for people first eligible in 2026; for younger workers they are a stand-in, which is one more reason the earnings mode is only a rough guide. Real AIME uses your highest 35 years of wage-indexed earnings, not one current salary.</p>
+
+<h2 class="sec">Worked example (the default settings)</h2>
+<p>The defaults match SSA's own published example. A worker born in 1964 turns 62 in 2026, has an FRA of 67, and has a full benefit (PIA) of $2,000 a month, with no COLA assumed and a life expectancy of 85. Claiming at 62 pays 70% of $2,000 = <strong>$1,400 a month</strong> ($16,800 in the first year, $386,400 in total by age 85). Claiming at 67 pays the full <strong>$2,000 a month</strong> ($24,000 a year, $432,000 by 85). Claiming at 70 pays 124% = <strong>$2,480 a month</strong> ($29,760 a year, $446,400 by 85) - about 77% more per month than at 62, but with eight fewer years of checks.</p>
+<p>The break-even ages for this example are about <strong>78 years 7 months</strong> for 67 versus 62, about <strong>80 years 4 months</strong> for 70 versus 62, and about <strong>82 years 5 months</strong> for 70 versus 67. So in this example, if the worker lives to 85, waiting wins on total dollars; if they die at 75, claiming at 62 would have paid more in total. Change the life expectancy input to 75 and watch the lifetime column reverse - that sensitivity is the whole claiming question in one move.</p>
+<p>For the earnings mode, $60,000 a year for 35 years gives an AIME of $5,000. Using the 2026 bend points: 90% of $1,286 = $1,157.40, plus 32% of ($5,000 - $1,286) = $1,188.48, for a PIA of $2,345.88, rounded down to $2,345.80. Treat it as a ballpark only.</p>
+
+<h2 class="sec">What this estimator does not include</h2>
+<p>Several real-world factors are outside this tool, and each can matter as much as the break-even age. It does not model the earnings test, which can withhold some benefits if you claim before FRA and keep working above an annual limit (withheld amounts are credited back later, but cash flow changes). It does not model taxes on benefits, Medicare premium deductions, spousal or divorced-spouse benefits, survivor benefits - where delaying can raise the amount a surviving spouse receives - disability benefits, or the Windfall Elimination Provision and Government Pension Offset rules for some public-sector workers. It assumes the law stays as it is; SSA itself notes that Congress can change benefit rules, and long-range projections have raised the possibility of future adjustments if no action is taken. Use it as a starting point, not a final answer.</p>
+<p>Health, family longevity, whether you are still working, other income, and a spouse's own benefit all belong in the decision. Poor health may favor claiming early; a healthy person with a younger spouse may favor delaying, which also protects the survivor. The right question is not only "which total is bigger" but "which risk do I most need to protect against" - running short late in life, or needing income now.</p>
+
+<h2 class="sec">Sources</h2>
+<p>Rules and figures above come from official Social Security Administration sources, checked December 15, 2026: SSA, "When to Start Receiving Retirement Benefits" (Publication No. 05-10147, October 2026) for the $2,000 / $1,400 / $2,480 example and claiming from 62 to 70; SSA, "Early or Late Retirement" (ssa.gov/oact/quickcalc/early_late.html) for the 5/9% and 5/12% early-reduction formula and delayed retirement credits of 8% a year for those born in 1943 or later; SSA retirement planner pages for full retirement age by birth year (66 for 1943-1954, rising to 67 for 1960 or later); and SSA's 2026 cost-of-living and bend-point determination (Federal Register notice, November 2025) for the 2026 PIA bend points of $1,286 and $7,749 at 90% / 32% / 15%. For your own record and official estimate, use <a href="https://www.ssa.gov/myaccount" rel="noopener">ssa.gov/myaccount</a>. Last updated December 15, 2026.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is this my official Social Security estimate?</strong><br>No. This is a rough estimate for comparing claim ages, based only on the numbers you enter. Your official, personalized estimate is in your my Social Security account at ssa.gov/myaccount, where SSA uses your actual earnings record. Nothing here is a guarantee of what you will be paid.</p>
+<p><strong>How much less do I get if I claim at 62?</strong><br>It depends on your full retirement age. If you were born in 1960 or later, your FRA is 67 and claiming at 62 cuts the benefit by 30%, permanently. If your FRA is 66 (born 1943 to 1954), claiming at 62 cuts it by 25%. Each month you wait before FRA shrinks the reduction a little.</p>
+<p><strong>How much more do I get if I wait until 70?</strong><br>For people born in 1943 or later, delayed retirement credits add 8% a year past full retirement age, stopping at 70. With an FRA of 67 that is 24% more than the full benefit at 70; with an FRA of 66 it is 32% more. There is no extra credit for waiting past 70.</p>
+<p><strong>What is a break-even age, and should it decide for me?</strong><br>It is the age where the total paid by a later claim catches up with the total from an earlier claim - around the late 70s to early 80s in the default example. It is a useful guide, not a decision by itself: health, work, taxes, a spouse's benefit and survivor protection can all outweigh a simple total.</p>
+<p><strong>Why does the earnings mode give a different answer from my SSA statement?</strong><br>Because it guesses your career average from one salary figure and uses the 2026 bend points ($1,286 and $7,749). SSA instead wage-indexes your highest 35 years of actual earnings. If you have your statement, use the full-retirement-age amount from it in the first mode instead.</p>
+<p><strong>Does the COLA setting change which claim age wins?</strong><br>Only slightly in this model, because the same COLA is applied from age 62 to every option. It mainly converts lifetime totals into future, inflated dollars. Leave it at 0% to compare in today's dollars, which is usually the clearer comparison.</p>
+</div>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Social Security Benefits Estimator","url":"https://www.freetoolspedia.com/2026/12/social-security-benefits-estimator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate Social Security at 62, 67 and 70 from your full-retirement benefit or earnings, with break-even ages. Rough estimate only - check ssa.gov."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this my official Social Security estimate?","acceptedAnswer":{"@type":"Answer","text":"No. This is a rough estimate for comparing claim ages, based only on the numbers you enter. Your official, personalized estimate is in your my Social Security account at ssa.gov/myaccount, where SSA uses your actual earnings record. Nothing here is a guarantee of what you will be paid."}},{"@type":"Question","name":"How much less do I get if I claim at 62?","acceptedAnswer":{"@type":"Answer","text":"It depends on your full retirement age. If you were born in 1960 or later, your FRA is 67 and claiming at 62 cuts the benefit by 30%, permanently. If your FRA is 66 (born 1943 to 1954), claiming at 62 cuts it by 25%. Each month you wait before FRA shrinks the reduction a little."}},{"@type":"Question","name":"How much more do I get if I wait until 70?","acceptedAnswer":{"@type":"Answer","text":"For people born in 1943 or later, delayed retirement credits add 8% a year past full retirement age, stopping at 70. With an FRA of 67 that is 24% more than the full benefit at 70; with an FRA of 66 it is 32% more. There is no extra credit for waiting past 70."}},{"@type":"Question","name":"What is a break-even age, and should it decide for me?","acceptedAnswer":{"@type":"Answer","text":"It is the age where the total paid by a later claim catches up with the total from an earlier claim - around the late 70s to early 80s in the default example. It is a useful guide, not a decision by itself: health, work, taxes, a spouse's benefit and survivor protection can all outweigh a simple total."}},{"@type":"Question","name":"Why does the earnings mode give a different answer from my SSA statement?","acceptedAnswer":{"@type":"Answer","text":"Because it guesses your career average from one salary figure and uses the 2026 bend points ($1,286 and $7,749). SSA instead wage-indexes your highest 35 years of actual earnings. If you have your statement, use the full-retirement-age amount from it in the first mode instead."}},{"@type":"Question","name":"Does the COLA setting change which claim age wins?","acceptedAnswer":{"@type":"Answer","text":"Only slightly in this model, because the same COLA is applied from age 62 to every option. It mainly converts lifetime totals into future, inflated dollars. Leave it at 0% to compare in today's dollars, which is usually the clearer comparison."}}]}</script>
+<script>
+function ssFraMonths(birthYear){
+  if(birthYear<=1937)return 65*12;
+  if(birthYear<=1942)return 65*12+(birthYear-1937)*2;
+  if(birthYear<=1954)return 66*12;
+  if(birthYear<=1959)return 66*12+(birthYear-1954)*2;
+  return 67*12;
+}
+function ssDelayedRate(birthYear){
+  if(birthYear<=1938)return 0.065;
+  if(birthYear<=1940)return 0.07;
+  if(birthYear<=1942)return 0.075;
+  return 0.08;
+}
+function ssFactor(birthYear,claimAge){
+  var diff=claimAge*12-ssFraMonths(birthYear);
+  if(diff<0){
+    var early=-diff;
+    var red=(5/900)*Math.min(early,36)+(5/1200)*Math.max(early-36,0);
+    return 1-red;
+  }
+  return 1+(ssDelayedRate(birthYear)/12)*diff;
+}
+function ssPiaFromEarnings(annual,years){
+  var aime=(annual/12)*(Math.min(years,35)/35);
+  var pia=0.90*Math.min(aime,1286)+0.32*Math.min(Math.max(aime-1286,0),7749-1286)+0.15*Math.max(aime-7749,0);
+  return Math.floor(pia*10)/10;
+}
+function ssMonthlyAt(pia,birthYear,claimAge,ageMonths,cola){
+  var yearsSince62=Math.floor((ageMonths-62*12)/12);
+  return pia*ssFactor(birthYear,claimAge)*Math.pow(1+cola,Math.max(yearsSince62,0));
+}
+function ssLifetime(pia,birthYear,claimAge,lifeAge,cola){
+  var total=0;
+  for(var m=claimAge*12;m<lifeAge*12;m++){total+=ssMonthlyAt(pia,birthYear,claimAge,m,cola);}
+  return total;
+}
+function ssBreakEven(pia,birthYear,earlyAge,lateAge,cola){
+  var earlyTotal=0,lateTotal=0;
+  for(var m=earlyAge*12;m<=110*12;m++){
+    earlyTotal+=ssMonthlyAt(pia,birthYear,earlyAge,m,cola);
+    if(m>=lateAge*12){lateTotal+=ssMonthlyAt(pia,birthYear,lateAge,m,cola);}
+    if(m>=lateAge*12&&lateTotal>=earlyTotal){return m;}
+  }
+  return null;
+}
+function ssMoney(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function ssAgeText(months){
+  if(months===null)return "not by age 110";
+  return Math.floor(months/12)+" years "+(months%12)+" months";
+}
+function ssFraText(birthYear){
+  var f=ssFraMonths(birthYear);
+  return Math.floor(f/12)+(f%12?(" years "+(f%12)+" months"):"");
+}
+function ssInit(){
+  var ids=["ss-mode","ss-birth","ss-pia","ss-earn","ss-years","ss-claim","ss-life","ss-cola"];
+  var el={};
+  ids.forEach(function(id){el[id]=document.getElementById(id);});
+  function calc(){
+    var mode=el["ss-mode"].value;
+    var birth=parseFloat(el["ss-birth"].value);
+    var piaIn=parseFloat(el["ss-pia"].value);
+    var earn=parseFloat(el["ss-earn"].value);
+    var years=parseFloat(el["ss-years"].value);
+    var claim=parseInt(el["ss-claim"].value,10);
+    var life=parseFloat(el["ss-life"].value);
+    var colaPct=parseFloat(el["ss-cola"].value);
+    document.getElementById("ss-pia-wrap").style.display=(mode==="pia")?"":"none";
+    document.getElementById("ss-earn-wrap").style.display=(mode==="earn")?"":"none";
+    document.getElementById("ss-years-wrap").style.display=(mode==="earn")?"":"none";
+    document.getElementById("ss-claim-label").textContent=claim;
+    var err="";
+    if(!isFinite(birth)||birth<1937||birth>2010)err="Enter a birth year between 1937 and 2010.";
+    else if(mode==="pia"&&(!isFinite(piaIn)||piaIn<=0||piaIn>10000))err="Enter an estimated full-retirement benefit between $1 and $10,000 a month.";
+    else if(mode==="earn"&&(!isFinite(earn)||earn<0||earn>500000))err="Enter annual earnings between $0 and $500,000.";
+    else if(mode==="earn"&&(!isFinite(years)||years<1||years>50))err="Enter years of earnings between 1 and 50.";
+    else if(!isFinite(life)||life<71||life>110)err="Enter a life expectancy age between 71 and 110.";
+    else if(!isFinite(colaPct)||colaPct<0||colaPct>10)err="Enter a COLA between 0% and 10%.";
+    document.getElementById("ss-error").textContent=err;
+    if(err){document.getElementById("ss-result").innerHTML="";document.getElementById("ss-table").innerHTML="";document.getElementById("ss-breakeven").innerHTML="";return;}
+    birth=Math.round(birth);life=Math.round(life);
+    var cola=colaPct/100;
+    var pia=(mode==="pia")?piaIn:ssPiaFromEarnings(earn,years);
+    document.getElementById("ss-age-note").textContent="About age "+(2026-birth)+" in 2026; full retirement age "+ssFraText(birth)+". If you were born on January 1, SSA uses the previous year for these tables, so enter that year instead.";
+    var monthly=ssMonthlyAt(pia,birth,claim,claim*12,cola);
+    var firstYear=ssLifetime(pia,birth,claim,claim+1,cola);
+    var lifetime=ssLifetime(pia,birth,claim,life,cola);
+    var pct=Math.round(ssFactor(birth,claim)*1000)/10;
+    document.getElementById("ss-result").innerHTML=
+      "<span class=\"big\">"+ssMoney(monthly)+" a month</span> if you claim at "+claim+
+      " ("+pct+"% of your full benefit of "+ssMoney(pia)+" at full retirement age "+ssFraText(birth)+").<br>"+
+      "First year: <strong>"+ssMoney(firstYear)+"</strong>. Lifetime total to age "+life+": <strong>"+ssMoney(lifetime)+"</strong>"+
+      (cola>0?" (including your assumed "+colaPct+"% yearly COLA).":", in today's dollars (no COLA).")+
+      "<br><span class=\"note\">Rough estimate only - not an official SSA figure. Check ssa.gov/myaccount for your personalized estimate.</span>";
+    var rows="";
+    for(var age=62;age<=70;age++){
+      var m=ssMonthlyAt(pia,birth,age,age*12,cola);
+      rows+="<tr"+(age===claim?" class=\"sel\"":"")+"><td>"+age+(age*12===ssFraMonths(birth)?" (full)":"")+"</td><td>"+
+        (Math.round(ssFactor(birth,age)*1000)/10)+"%</td><td>"+ssMoney(m)+"</td><td>"+
+        ssMoney(ssLifetime(pia,birth,age,age+1,cola))+"</td><td>"+ssMoney(ssLifetime(pia,birth,age,life,cola))+"</td></tr>";
+    }
+    document.getElementById("ss-table").innerHTML=rows;
+    var pairs=[[62,67],[62,70],[67,70]];
+    var be="<ul>";
+    pairs.forEach(function(p){
+      var b=ssBreakEven(pia,birth,p[0],p[1],cola);
+      be+="<li>Claiming at <strong>"+p[1]+"</strong> catches up with claiming at <strong>"+p[0]+"</strong> at about <strong>"+ssAgeText(b)+"</strong>.</li>";
+    });
+    be+="</ul>";
+    document.getElementById("ss-breakeven").innerHTML=be;
+  }
+  ids.forEach(function(id){el[id].addEventListener("input",calc);el[id].addEventListener("change",calc);});
+  calc();
+}
+if(typeof document!=="undefined"){ssInit();}
+</script>

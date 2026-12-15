@@ -1,0 +1,229 @@
+<!-- Suggested title: Home Battery Payback Calculator - Free Online Estimator -->
+<!-- Search description: Estimate home battery payback from cost, usable kWh, peak and off-peak rates, cycles, efficiency and degradation. Free, no sign-up. -->
+<!-- Slug: home-battery-payback-calculator | data-cat: home -->
+<!-- Verified test: defaults cost $12,000, incentive $0, 13.5 kWh, 90% usable, peak $0.45/kWh, charging $0.15/kWh, 300 cycles/yr, 90% round-trip efficiency, 2%/yr degradation, 0% rate increase, 500 W backup load = usable 12.15 kWh, delivered 3,645 kWh/yr, charged 4,050 kWh/yr, value $1,640.25, charging cost $607.50, year-1 savings $1,032.75, simple payback 11.6 yr, degradation-adjusted payback 13.1 yr, 10-yr cumulative $9,445.90 net -$2,554.10, 15-yr cumulative $13,499.64 net $1,499.64, backup 24.3 hours, $987.65 per usable kWh, $3.44 savings per cycle. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.err{background:#fdecec;border:1px solid #f3b8b8;border-radius:12px;padding:12px 16px;margin:14px 0;color:#7a1f1f;line-height:1.6}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}ul{line-height:1.65}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}.result td:last-child{white-space:normal}}</style>
+<p class="sub"><strong>Will a home battery pay for itself, and how long will it take?</strong> Enter the installed cost, battery size, usable share, your peak and off-peak electricity rates, cycles per year, round-trip efficiency and yearly degradation. This free calculator estimates year-1 savings, simple and degradation-adjusted payback, the 10-year and 15-year net result, and backup hours for an essential load.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculation runs in your browser and nothing you type is uploaded. Browse more free tools in <a href="/p/home-diy-tools.html">Home and DIY Tools</a> and <a href="/p/everyday-tools.html">Everyday Tools</a>.</div>
+<div class="warn"><strong>Estimate only - not a savings guarantee and not financial advice.</strong> A battery only saves money when the price gap it captures is wide enough, it cycles often enough, and your home can actually use the stored energy at the expensive time. Rates, export credits, utility programs, weather, solar output and battery health all change. The incentive box starts at $0 on purpose: enter an incentive only after you have confirmed in writing that you qualify for that amount. If payback lands beyond the warranty period, treat bill savings as a weak reason to buy and weigh backup power honestly instead.</div>
+
+<div class="card">
+<h2>Home battery payback calculator</h2>
+<p>The defaults are the worked example further down the page. Change any value and the result updates. Use your own quote and your own utility rates - a national average price or a salesperson's rate guess can move payback by years.</p>
+<div class="controls">
+<div><label for="hb-mode">How will the battery mainly earn?</label><select id="hb-mode"><option value="arbitrage" selected>Peak / off-peak price arbitrage</option><option value="solar">Solar self-consumption</option></select><div class="note">Same math, different meaning for the two rates below. See the guide under the calculator.</div></div>
+<div><label for="hb-cost">Installed battery cost ($)</label><input id="hb-cost" type="number" inputmode="decimal" min="100" max="100000" step="100" value="12000"><div class="note">Full installed quote: battery, inverter work, panel work, permits and labor.</div></div>
+<div><label for="hb-incentive">Confirmed incentive or rebate ($)</label><input id="hb-incentive" type="number" inputmode="decimal" min="0" max="100000" step="100" value="0"><div class="note">Default $0. Enter only an amount you have confirmed you qualify for.</div></div>
+<div><label for="hb-capacity">Battery capacity (kWh)</label><input id="hb-capacity" type="number" inputmode="decimal" min="1" max="100" step="0.1" value="13.5"><div class="note">Nameplate capacity from the spec sheet, for all batteries combined.</div></div>
+<div><label for="hb-usable">Usable share of capacity (%)</label><input id="hb-usable" type="number" inputmode="decimal" min="10" max="100" step="1" value="90"><div class="note">Usable kWh or depth of discharge from the spec sheet. If the maker quotes usable kWh directly, you can set capacity to that figure and this to 100%.</div></div>
+<div><label for="hb-peak">Peak rate avoided ($ per kWh)</label><input id="hb-peak" type="number" inputmode="decimal" min="0" max="2" step="0.01" value="0.45"><div class="note">Price of the grid electricity each discharged kWh replaces, including per-kWh taxes and fees you truly avoid.</div></div>
+<div><label for="hb-charge">Charging cost ($ per kWh)</label><input id="hb-charge" type="number" inputmode="decimal" min="0" max="2" step="0.01" value="0.15"><div class="note">Off-peak price you pay to charge, or for solar, the export credit you give up by storing instead of exporting.</div></div>
+<div><label for="hb-cycles">Full cycles per year</label><input id="hb-cycles" type="number" inputmode="decimal" min="0" max="730" step="10" value="300"><div class="note">One cycle means discharging the usable capacity once. Daily use with days off is often 250 to 330.</div></div>
+<div><label for="hb-rte">Round-trip efficiency (%)</label><input id="hb-rte" type="number" inputmode="decimal" min="50" max="100" step="1" value="90"><div class="note">Energy out divided by energy in, from the spec sheet. Losses mean you must buy or store more than you get back.</div></div>
+<div><label for="hb-deg">Capacity degradation (% per year)</label><input id="hb-deg" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2"><div class="note">Your assumption. Check the warranty: many guarantee a capacity floor after a set number of years or cycles.</div></div>
+<div><label for="hb-esc">Electricity rate increase (% per year)</label><input id="hb-esc" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="0"><div class="note">Default 0% keeps the estimate cautious. Raising it shortens payback on paper only.</div></div>
+<div><label for="hb-load">Essential backup load (watts)</label><input id="hb-load" type="number" inputmode="decimal" min="10" max="20000" step="50" value="500"><div class="note">Average watts of the loads you would run in an outage, such as fridge, lights, router and a fan.</div></div>
+</div>
+<button class="act" type="button" id="hb-calc">Calculate</button>
+<button class="act" type="button" id="hb-reset">Reset to worked example</button>
+<div id="hb-error" class="err" style="display:none" role="alert"></div>
+<div id="hb-result" class="result" aria-live="polite"></div>
+<noscript><div class="warn">This calculator needs JavaScript to run in your browser. The formula and a fully worked example below still let you do the same estimate by hand: usable kWh = capacity x usable %, delivered per year = usable kWh x cycles, charged per year = delivered / round-trip efficiency, and year-1 savings = delivered x peak rate - charged x charging cost.</div></noscript>
+</div>
+
+<h2 class="sec">How to use it in one minute</h2>
+<p>Start with the real installed quote, not the battery-only shelf price: panel upgrades, a backup gateway, permits and labor must also pay back. Leave the incentive at $0 unless a program has confirmed your amount. Capacity in kWh is how much energy the battery holds; power in kW is how fast it can deliver it. Payback runs on kWh cycled, while backup comfort also depends on the kW limit, which this tool does not model.</p>
+<p>For <strong>peak and off-peak arbitrage</strong>, the peak rate is the time-of-use price when the battery discharges and the charging cost is the off-peak price when it charges. Use only per-kWh charges that change with usage; fixed monthly fees do not shrink because you own a battery. For <strong>solar self-consumption</strong>, the peak rate is the evening import price you avoid and the charging cost is the export credit you give up by storing midday solar. If exports earn almost as much as imports cost, storing solar saves little; if exports earn a few cents while evening imports cost far more, storage can be worth much more.</p>
+<p>Cycles per year deserves honesty. A battery kept full for outages may cycle only a few dozen times a year and will almost never pay back on bill savings alone; its value is resilience, not dollars. Daily cycling might reach 300 cycles. Check your home uses enough electricity during the discharge window, and run the tool twice: hopeful inputs, then fewer cycles and a narrower rate gap. If it only works in the hopeful run, you have your answer.</p>
+
+<h2 class="sec">Formula used</h2>
+<div class="formula">Net cost = installed cost - confirmed incentive
+Usable kWh per cycle = capacity kWh x usable % / 100
+Delivered per year = usable kWh x cycles per year
+Charged per year = delivered per year / (round-trip efficiency / 100)
+Year-1 savings = delivered x peak rate - charged x charging cost
+Simple payback years = net cost / year-1 savings
+Savings in year Y = year-1 savings x (1 - degradation)^ (Y-1) x (1 + rate increase)^(Y-1)
+Adjusted payback = first year cumulative savings reach net cost, with a fraction of that year
+10-year / 15-year net = cumulative savings over 10 / 15 years - net cost
+Backup hours = usable kWh / (backup load watts / 1,000)</div>
+<p>Round-trip efficiency is why the charging side is larger than the delivered side: at 90%, delivering 12.15 kWh takes 13.5 kWh of charging. The peak rate must beat charging cost divided by efficiency - about $0.167 per kWh in the example - or every cycle loses money before the purchase price is considered. Degradation shrinks savings yearly; the optional rate increase pushes the other way. Adjusted payback adds yearly savings until they cover net cost, searching up to 30 years. It ignores financing interest, maintenance, replacement, standby draw, demand-charge savings, program payments and the time value of money, so use it to compare quotes, not as a bill promise.</p>
+
+<h2 class="sec">Worked example (the defaults)</h2>
+<p>Take a battery installed for $12,000 with no confirmed incentive, 13.5 kWh of capacity, 90% usable, a $0.45 peak rate, a $0.15 charging cost, 300 cycles a year, 90% round-trip efficiency, 2% yearly degradation, no rate increase, and a 500-watt essential backup load. Usable energy per cycle is 13.5 x 90% = <strong>12.15 kWh</strong>. Over 300 cycles the battery delivers 12.15 x 300 = <strong>3,645 kWh per year</strong>, and charging it takes 3,645 / 0.90 = <strong>4,050 kWh per year</strong>.</p>
+<p>The delivered energy avoids 3,645 x $0.45 = $1,640.25 of peak electricity, while charging costs 4,050 x $0.15 = $607.50, so year-1 savings are $1,640.25 - $607.50 = <strong>$1,032.75</strong>, about $3.44 per cycle. Simple payback is $12,000 / $1,032.75 = <strong>11.6 years</strong>. Because capacity fades 2% a year, cumulative savings reach $12,000 a little later, at about <strong>13.1 years</strong>. After 10 years cumulative savings are about $9,445.90, a net of <strong>-$2,554.10</strong>; after 15 years they are about $13,499.64, a net of <strong>$1,499.64</strong>. In other words, on these inputs the battery is still underwater at year 10 and only modestly ahead at year 15, before interest or repairs.</p>
+<p>For backup, 12.15 usable kWh at a 0.5 kW essential load gives about <strong>24.3 hours</strong> from full. Fridges cycle, pumps and furnace blowers draw far more, and the inverter kW limit decides what can start, so treat this as a planning sketch. Energy kept in reserve for outages is also energy not cycled for savings.</p>
+
+<h2 class="sec">What the official guidance says - and what it does not</h2>
+<p>The U.S. Department of Energy (DOE) defines round-trip efficiency as discharged energy divided by charging energy, with real systems losing energy in conversion and auxiliary loads. DOE and National Renewable Energy Laboratory (NREL) material separates capacity in kWh from power in kW, defines degradation as capacity decrease over time and use, and treats depth of discharge as the share of capacity used. Those definitions are this calculator's backbone.</p>
+<p>Official guidance cannot give your payback: that depends on your utility windows, export credit, program payments, evening usage and quote. Incentives need care - ENERGY STAR notes the federal battery credit applied to property placed in service before January 1, 2026, so do not assume it in late 2026 without checking current IRS, state and utility rules. Hence the $0 incentive default. Before signing, get each installer's installed price, usable kWh, continuous kW, efficiency, warranty years and capacity guarantee, cycle limits and program eligibility, then run every quote through the same rates and cycles.</p>
+
+<h2 class="sec">Limits of this estimate</h2>
+<ul>
+<li><strong>No financing or time value:</strong> loan interest makes payback longer; savings far in the future are worth less than savings today.</li>
+<li><strong>No demand charges or program payments:</strong> virtual power plant or demand-response income can help, but only count contracted amounts.</li>
+<li><strong>Steady assumptions:</strong> real cycles vary by season, solar output, outages, reserve settings and how much power your home uses at peak times.</li>
+<li><strong>Backup is simplified:</strong> inverter kW limits, starting surges, temperature and starting charge are not modeled.</li>
+<li><strong>Warranty is not lifespan:</strong> the battery may work past warranty, but repairs or replacement after warranty are your cost.</li>
+<li><strong>Rates can change:</strong> utilities can narrow the peak gap or cut export credits, which can stretch payback after you buy.</li>
+</ul>
+<p>More home energy and project tools are collected in <a href="/p/home-diy-tools.html">Home and DIY Tools</a>. Last updated December 15, 2026.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How long does a home battery take to pay for itself?</strong><br>It depends on the rate gap and cycles. In the worked example, simple payback is 11.6 years and degradation-adjusted payback about 13.1 years. A wider gap, lower cost or confirmed incentive shortens it; backup-only use may never pay back on savings alone.</p>
+<p><strong>Is a home battery worth it without solar?</strong><br>It can be, if the peak to off-peak gap is large and it cycles most days. Without that gap or a program payment, its value is backup power, not bill savings.</p>
+<p><strong>What rates should I enter for solar self-consumption?</strong><br>Enter the evening import price you avoid as the peak rate and the export credit you give up as the charging cost. Storage is valuable only when that gap is wide after losses.</p>
+<p><strong>Why does the incentive start at $0?</strong><br>Rules change and eligibility varies; ENERGY STAR notes the federal credit applied before January 1, 2026. Enter only a confirmed amount, so payback is not built on money you may never receive.</p>
+<p><strong>How many backup hours will a battery give me?</strong><br>Divide usable kWh by average essential load in kW: 12.15 kWh at 500 watts is about 24.3 hours from full, before starting-charge, appliance-cycle and inverter limits.</p>
+<p><strong>Does degradation really change payback?</strong><br>Yes. At 2% yearly degradation, payback moves from 11.6 to about 13.1 years and the 10-year net is still about -$2,554. Check the warranty capacity guarantee.</p>
+</div>
+
+<h2 class="sec">Sources</h2>
+<ul>
+<li>U.S. Department of Energy - Energy Storage Technology and Cost Characterization Report: round-trip efficiency is discharged energy divided by charging energy, with conversion and auxiliary losses in real systems. <a href="https://www.energy.gov/sites/default/files/2019/07/f65/Storage%20Cost%20and%20Performance%20Characterization%20Report_Final.pdf" rel="nofollow">DOE storage cost and performance report (PDF)</a></li>
+<li>National Renewable Energy Laboratory (NREL), now National Laboratory of the Rockies - energy storage basics: energy in kWh versus power in kW, degradation as capacity decrease over time and use, depth of discharge and state of charge. <a href="https://www.nlr.gov/docs/fy25osti/93921.pdf" rel="nofollow">NREL energy storage basics (PDF)</a></li>
+<li>ENERGY STAR - Battery Storage Technology Tax Credit: the federal credit amounts listed apply to property placed in service before January 1, 2026, so confirm current rules before counting any incentive. <a href="https://www.energystar.gov/about/federal-tax-credits/battery-storage-technology" rel="nofollow">ENERGY STAR battery storage tax credit</a></li>
+</ul>
+<p class="note">Installed cost, capacity, rates, cycles, efficiency and degradation in this calculator are your inputs or clearly labelled assumptions. They do not guarantee savings, payback, backup runtime or incentive eligibility for any home.</p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Home Battery Payback Calculator","url":"https://www.freetoolspedia.com/p/home-battery-payback-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate home battery payback from cost, usable kWh, peak and off-peak rates, cycles, efficiency and degradation. Free, no sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does a home battery take to pay for itself?","acceptedAnswer":{"@type":"Answer","text":"It depends mostly on the rate gap and cycles. In the worked example, $12,000 installed with a $0.45 peak rate, $0.15 charging cost and 300 cycles a year gives 11.6 years simple payback and about 13.1 years after 2% yearly degradation."}},{"@type":"Question","name":"Is a home battery worth it without solar?","acceptedAnswer":{"@type":"Answer","text":"It can be if your utility has a large peak to off-peak price gap and the battery cycles most days. Without a time-of-use gap or program payment, its value is mainly backup power rather than bill savings."}},{"@type":"Question","name":"What rates should I enter for solar self-consumption?","acceptedAnswer":{"@type":"Answer","text":"Enter the evening import price you avoid as the peak rate and the export credit you give up as the charging cost."}},{"@type":"Question","name":"Why does the incentive start at $0?","acceptedAnswer":{"@type":"Answer","text":"Incentive rules change and eligibility varies. Enter an incentive only after confirming the current amount for your home, utility and tax situation."}},{"@type":"Question","name":"How many backup hours will a battery give me?","acceptedAnswer":{"@type":"Answer","text":"Divide usable kWh by your average essential load in kW. A battery with 12.15 usable kWh at a 500-watt average load lasts about 24.3 hours from full, before real-world limits."}}]}
+</script>
+<script>
+function hbCalc(o) {
+  var netCost = o.cost - o.incentive;
+  var usableKwh = o.capacity * o.usablePct / 100;
+  var delivered = usableKwh * o.cycles;
+  var charged = delivered / (o.rtePct / 100);
+  var value = delivered * o.peakRate;
+  var chargingCost = charged * o.chargeRate;
+  var year1 = value - chargingCost;
+  var factor = (1 - o.degPct / 100) * (1 + o.escPct / 100);
+  function cumulative(years) {
+    var total = 0, i;
+    for (i = 0; i < years; i++) { total += year1 * Math.pow(factor, i); }
+    return total;
+  }
+  var cum10 = cumulative(10);
+  var cum15 = cumulative(15);
+  var simplePayback = null;
+  if (netCost <= 0) { simplePayback = 0; }
+  else if (year1 > 0) { simplePayback = netCost / year1; }
+  var adjPayback = null;
+  if (netCost <= 0) { adjPayback = 0; }
+  else if (year1 > 0) {
+    var running = 0, y, s;
+    for (y = 1; y <= 30; y++) {
+      s = year1 * Math.pow(factor, y - 1);
+      if (s <= 0) { break; }
+      if (running + s >= netCost) { adjPayback = (y - 1) + (netCost - running) / s; break; }
+      running += s;
+    }
+  }
+  return {
+    netCost: netCost, usableKwh: usableKwh, delivered: delivered, charged: charged,
+    value: value, chargingCost: chargingCost, year1: year1,
+    perCycle: o.cycles > 0 ? year1 / o.cycles : 0,
+    breakEvenPeak: o.chargeRate / (o.rtePct / 100),
+    simplePayback: simplePayback, adjPayback: adjPayback,
+    cum10: cum10, net10: cum10 - netCost,
+    cum15: cum15, net15: cum15 - netCost,
+    backupHours: usableKwh / (o.loadW / 1000),
+    costPerUsable: usableKwh > 0 ? netCost / usableKwh : 0
+  };
+}
+function hbMoney(v) {
+  var sign = v < 0 ? "-$" : "$";
+  return sign + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function hbNum(v, d) { return v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function hbYears(v) {
+  if (v === null) { return "not within 30 years on these inputs"; }
+  if (v === 0) { return "already covered by the confirmed incentive"; }
+  return hbNum(v, 1) + " years";
+}
+function hbRun() {
+  var fields = [
+    ["hb-cost", "Installed cost", 100, 100000], ["hb-incentive", "Confirmed incentive", 0, 100000],
+    ["hb-capacity", "Battery capacity", 1, 100], ["hb-usable", "Usable share", 10, 100],
+    ["hb-peak", "Peak rate avoided", 0, 2], ["hb-charge", "Charging cost", 0, 2],
+    ["hb-cycles", "Cycles per year", 0, 730], ["hb-rte", "Round-trip efficiency", 50, 100],
+    ["hb-deg", "Degradation", 0, 10], ["hb-esc", "Rate increase", 0, 15],
+    ["hb-load", "Essential backup load", 10, 20000]
+  ];
+  var vals = {}, errors = [], firstBad = null;
+  fields.forEach(function (f) {
+    var el = document.getElementById(f[0]);
+    var v = parseFloat(el.value);
+    if (!isFinite(v) || v < f[2] || v > f[3]) {
+      errors.push(f[1] + " must be a number from " + f[2] + " to " + f[3] + ".");
+      if (!firstBad) { firstBad = el; }
+    } else { vals[f[0]] = v; }
+  });
+  if (!errors.length && vals["hb-incentive"] > vals["hb-cost"]) {
+    errors.push("Confirmed incentive cannot be more than the installed cost.");
+    firstBad = document.getElementById("hb-incentive");
+  }
+  var errBox = document.getElementById("hb-error");
+  var out = document.getElementById("hb-result");
+  if (errors.length) {
+    errBox.style.display = "block";
+    errBox.innerHTML = "<strong>Please fix:</strong><br>" + errors.join("<br>");
+    out.innerHTML = "";
+    if (firstBad) { firstBad.focus(); }
+    return;
+  }
+  errBox.style.display = "none";
+  var mode = document.getElementById("hb-mode").value;
+  var r = hbCalc({
+    cost: vals["hb-cost"], incentive: vals["hb-incentive"], capacity: vals["hb-capacity"],
+    usablePct: vals["hb-usable"], peakRate: vals["hb-peak"], chargeRate: vals["hb-charge"],
+    cycles: vals["hb-cycles"], rtePct: vals["hb-rte"], degPct: vals["hb-deg"],
+    escPct: vals["hb-esc"], loadW: vals["hb-load"]
+  });
+  var modeText = mode === "solar" ? "solar self-consumption" : "peak / off-peak arbitrage";
+  var html = "<div class=\"big\">Adjusted payback: " + hbYears(r.adjPayback) + "</div>";
+  html += "<p>Year-1 savings estimate <strong>" + hbMoney(r.year1) + "</strong> from " + modeText + " - an estimate, not a savings guarantee.</p>";
+  if (r.year1 <= 0) {
+    html += "<p><strong>Warning:</strong> on these rates each cycle loses money or saves nothing after efficiency losses. The peak rate must beat about $" + hbNum(r.breakEvenPeak, 3) + " per kWh just to break even on charging.</p>";
+  } else if (r.adjPayback === null || r.adjPayback > 15) {
+    html += "<p><strong>Caution:</strong> payback is beyond 15 years on these inputs. Compare that with the warranty period and value backup power separately.</p>";
+  }
+  if (vals["hb-cycles"] > 365) {
+    html += "<p><strong>Check cycles:</strong> more than one full cycle per day can hit warranty throughput limits. Confirm the warranty allows this use.</p>";
+  }
+  html += "<table>";
+  html += "<tr><td>Net cost after confirmed incentive</td><td>" + hbMoney(r.netCost) + "</td></tr>";
+  html += "<tr><td>Usable energy per cycle</td><td>" + hbNum(r.usableKwh, 2) + " kWh</td></tr>";
+  html += "<tr><td>Delivered / charged per year</td><td>" + hbNum(r.delivered, 0) + " kWh / " + hbNum(r.charged, 0) + " kWh</td></tr>";
+  html += "<tr><td>Value avoided / charging cost, year 1</td><td>" + hbMoney(r.value) + " / " + hbMoney(r.chargingCost) + "</td></tr>";
+  html += "<tr><td>Savings per cycle, year 1</td><td>" + hbMoney(r.perCycle) + "</td></tr>";
+  html += "<tr><td>Simple payback (no degradation)</td><td>" + hbYears(r.simplePayback) + "</td></tr>";
+  html += "<tr><td>Adjusted payback (degradation and rate change)</td><td>" + hbYears(r.adjPayback) + "</td></tr>";
+  html += "<tr><td>10-year cumulative savings / net</td><td>" + hbMoney(r.cum10) + " / " + hbMoney(r.net10) + "</td></tr>";
+  html += "<tr><td>15-year cumulative savings / net</td><td>" + hbMoney(r.cum15) + " / " + hbMoney(r.net15) + "</td></tr>";
+  html += "<tr><td>Net cost per usable kWh</td><td>" + hbMoney(r.costPerUsable) + "</td></tr>";
+  html += "<tr><td>Backup hours at " + hbNum(vals["hb-load"], 0) + " W average load</td><td>" + hbNum(r.backupHours, 1) + " hours</td></tr>";
+  html += "</table>";
+  html += "<p>Before buying, confirm rates, export credits, incentive eligibility, warranty capacity and cycle limits in writing.</p>";
+  out.innerHTML = html;
+}
+if (typeof document !== "undefined") {
+  ["hb-mode", "hb-cost", "hb-incentive", "hb-capacity", "hb-usable", "hb-peak", "hb-charge", "hb-cycles", "hb-rte", "hb-deg", "hb-esc", "hb-load"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", hbRun);
+    document.getElementById(id).addEventListener("change", hbRun);
+  });
+  document.getElementById("hb-calc").addEventListener("click", hbRun);
+  document.getElementById("hb-reset").addEventListener("click", function () {
+    var d = { "hb-cost": 12000, "hb-incentive": 0, "hb-capacity": 13.5, "hb-usable": 90, "hb-peak": 0.45, "hb-charge": 0.15, "hb-cycles": 300, "hb-rte": 90, "hb-deg": 2, "hb-esc": 0, "hb-load": 500 };
+    Object.keys(d).forEach(function (id) { document.getElementById(id).value = d[id]; });
+    document.getElementById("hb-mode").value = "arbitrage";
+    hbRun();
+  });
+  hbRun();
+}
+</script>

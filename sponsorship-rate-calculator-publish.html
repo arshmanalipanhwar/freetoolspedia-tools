@@ -1,0 +1,306 @@
+<!-- Suggested title: Sponsorship Rate Calculator by Views | FreeToolsPedia -->
+<!-- Search description: Free sponsorship rate calculator: price placements by views, engagement, niche, usage and exclusivity, then check a brand offer. No sign-up. -->
+<!-- Slug: sponsorship-rate-calculator | data-cat: money -->
+<!-- Verified defaults test: 50,000 views x $25 CPM / 1,000 = $1,250; engagement factor at 4% = 1.00; niche 1.2 = $1,500 per placement; 2 placements = $3,000; 10% package discount = $300; net $2,700; 90-day usage 40% = $1,080; 30-day exclusivity 20% = $540; ask $4,320; low 80% = $3,456; high 125% = $5,400; per deliverable $2,160; offer $2,200 is 50.9% of ask and $1,256 below low. Node test results reported in build summary. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}
+.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+button.spbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.spbtn:hover{background:#1d6b3c}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.good{color:#14532d;font-weight:700}.bad{color:#a11;font-weight:700}
+table.spt{border-collapse:collapse;width:100%;margin:10px 0}table.spt th,table.spt td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left}table.spt th{background:#14532d;color:#fff}table.spt td:last-child,table.spt th:last-child{text-align:right;white-space:nowrap}
+.big{font-size:24px;font-weight:800;color:#14532d}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}table.spt th,table.spt td{padding:7px 6px;font-size:14px}}
+</style>
+<p class="sub"><strong>Price a sponsorship placement by the audience it actually reaches, not by follower count alone.</strong> Enter your platform, followers or subscribers, average views per post, engagement rate and niche, then add deliverables, paid usage and category exclusivity. You get a low, ask and high rate range, the price per deliverable, the package discount, and a check on any offer a brand has already made you.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - your audience numbers and rates are never uploaded to a server. Every percentage and the CPM below are editable negotiating starting points, not an industry standard and not a promise that any brand will pay them, so change them to match your market, niche and track record.</div>
+
+<div class="card">
+<h2>Sponsorship Rate Calculator</h2>
+<div class="controls">
+<div><label for="sp-platform">Platform</label>
+<select id="sp-platform">
+<option value="YouTube" selected>YouTube</option>
+<option value="Instagram">Instagram</option>
+<option value="TikTok">TikTok</option>
+<option value="Podcast">Podcast</option>
+<option value="Newsletter">Newsletter</option>
+<option value="Twitch">Twitch</option>
+<option value="X">X</option>
+<option value="Blog">Blog</option>
+</select></div>
+<div><label for="sp-deliverable">Deliverable type (for the summary)</label>
+<select id="sp-deliverable">
+<option value="dedicated video" selected>Dedicated video / episode</option>
+<option value="integration">Integration / mention</option>
+<option value="post">Feed post</option>
+<option value="story set">Story set</option>
+<option value="live segment">Live segment</option>
+<option value="newsletter placement">Newsletter placement</option>
+</select></div>
+<div><label for="sp-followers">Followers / subscribers</label><input id="sp-followers" type="number" min="1" max="1000000000" step="1" value="100000"></div>
+<div><label for="sp-views">Average views per placement</label><input id="sp-views" type="number" min="1" max="1000000000" step="1" value="50000"></div>
+<div><label for="sp-engagement">Engagement rate (%)</label><input id="sp-engagement" type="number" min="0" max="100" step="0.1" value="4"></div>
+<div><label for="sp-cpm">CPM - example only, edit it ($ per 1,000 views)</label><input id="sp-cpm" type="number" min="0.01" max="10000" step="0.5" value="25"></div>
+<div><label for="sp-niche">Niche multiplier (editable)</label><input id="sp-niche" type="number" min="0.1" max="10" step="0.05" value="1.2"></div>
+<div><label for="sp-count">Deliverables in this package</label><input id="sp-count" type="number" min="1" max="100" step="1" value="2"></div>
+<div><label for="sp-discount">Package discount (% off placements, 2+ deliverables)</label><input id="sp-discount" type="number" min="0" max="90" step="1" value="10"></div>
+<div><label for="sp-usage">Paid usage rights for the brand</label>
+<select id="sp-usage">
+<option value="none">None - placement only</option>
+<option value="30">30 days paid usage</option>
+<option value="90" selected>90 days paid usage</option>
+<option value="180">180 days paid usage</option>
+<option value="perp">Perpetual / buyout</option>
+</select></div>
+<div><label for="sp-usage30">Usage 30 days (% of net placements)</label><input id="sp-usage30" type="number" min="0" max="1000" step="1" value="25"></div>
+<div><label for="sp-usage90">Usage 90 days (% of net placements)</label><input id="sp-usage90" type="number" min="0" max="1000" step="1" value="40"></div>
+<div><label for="sp-usage180">Usage 180 days (% of net placements)</label><input id="sp-usage180" type="number" min="0" max="1000" step="1" value="60"></div>
+<div><label for="sp-usageperp">Perpetual usage (% of net placements)</label><input id="sp-usageperp" type="number" min="0" max="1000" step="1" value="150"></div>
+<div><label for="sp-excl">Category exclusivity</label>
+<select id="sp-excl">
+<option value="none">None</option>
+<option value="30" selected>30 days exclusivity</option>
+<option value="90">90 days exclusivity</option>
+</select></div>
+<div><label for="sp-excl30">Exclusivity 30 days (% of net placements)</label><input id="sp-excl30" type="number" min="0" max="1000" step="1" value="20"></div>
+<div><label for="sp-excl90">Exclusivity 90 days (% of net placements)</label><input id="sp-excl90" type="number" min="0" max="1000" step="1" value="40"></div>
+<div><label for="sp-lowpct">Low end of range (% of ask)</label><input id="sp-lowpct" type="number" min="1" max="100" step="1" value="80"></div>
+<div><label for="sp-highpct">High end of range (% of ask)</label><input id="sp-highpct" type="number" min="100" max="500" step="1" value="125"></div>
+<div><label for="sp-offer">Brand offer to check ($) - 0 if none yet</label><input id="sp-offer" type="number" min="0" max="100000000" step="1" value="2200"></div>
+</div>
+<p class="note">Use average views from your last 10 to 20 similar placements, not your best video and not your follower count. The $25 CPM is an example starting point for the worked example below, not a market rate: edit it up or down for your niche, country and audience quality. A niche multiplier of 1.0 means no adjustment; 1.2 adds 20%.</p>
+<div id="sp-error" class="err" style="display:none"></div>
+<div id="sp-result" class="result" aria-live="polite"></div>
+<button type="button" class="spbtn" id="sp-copy">Copy negotiation summary</button>
+<p class="note" id="sp-copy-status" aria-live="polite"></p>
+</div>
+
+<h2 class="sec">Sponsorship pricing is not UGC pricing</h2>
+<p>This calculator prices <strong>sponsorship placement</strong>: a brand paying to appear in front of your audience, on your channel or account, where your reach, views and engagement are the product. That is different from UGC (user-generated content) work, where a brand mainly pays you to produce a video or photo it can run in its own ads, whether or not anyone follows you. A creator with no audience can still sell UGC production, and a large channel can sell a sponsorship without handing over any ad-usage rights at all. If a brand wants content production without posting to your audience, price it with our <a href="https://www.freetoolspedia.com/p/ugc-rate-calculator.html">UGC Rate Calculator</a> instead. If a brand wants both - a post to your audience plus the right to reuse it in paid ads - price the placement here and add the usage percentage, and say in writing exactly which rights are included.</p>
+<p>Brands buy sponsorships for attention they cannot easily get elsewhere: a trusted voice, a specific niche, and viewers who actually watch. That is why average views matter more than followers. A channel with 100,000 subscribers and 50,000 average views is usually worth more to a sponsor than a channel with 500,000 subscribers whose videos average 20,000 views, because the brand is paying for people who will see the placement, not for a number on a profile page. Engagement matters for the same reason. Comments, shares, saves and watch time suggest the audience trusts the creator and may act on a recommendation, while silent or bought views do not. Neither number guarantees sales, which is why honest creators share recent average views and engagement with brands instead of promising results.</p>
+
+<h2 class="sec">Formula used by this calculator</h2>
+<p>The math is deliberately simple and fully editable, so you can defend every line in a negotiation:</p>
+<p><strong>Base placement value = (average views / 1,000) x CPM.</strong> CPM means cost per thousand views. It is only a starting anchor: there is no official or standard sponsorship CPM, and real rates vary widely by niche, country, platform, audience income, season and the creator's past results. That is why the CPM field is labelled as an example and is yours to edit.</p>
+<p><strong>Engagement factor = 0.80 + (engagement % x 0.05), capped between 0.70 and 1.60.</strong> At 4% engagement the factor is exactly 1.00, so nothing changes. At 8% it is 1.20, and at 1% it is 0.85. The cap stops one viral post or an unusual engagement definition from producing a silly rate. Platforms define engagement differently, so use one consistent definition - for example likes plus comments plus shares, divided by average views - and tell the brand which one you used.</p>
+<p><strong>Price per placement = base value x engagement factor x niche multiplier.</strong> The niche multiplier is where you price how valuable and hard to reach your audience is. A small audience of business owners, doctors or software buyers can be worth more per view than a large general entertainment audience, while broad or low-income audiences usually price lower. There is no correct multiplier; 1.0 is neutral, and the default 1.2 in the example simply adds 20%.</p>
+<p><strong>Package total = (price per placement x deliverables) minus package discount, plus usage, plus exclusivity.</strong> The discount only applies when the package has two or more deliverables, and it applies to placements only. Usage and exclusivity are percentages of the discounted placement total, because both restrict what you can do next: usage lets the brand keep running your content in ads after the post, and exclusivity blocks you from working with competitors for the agreed period. The <strong>ask</strong> is that package total. The <strong>low</strong> end is your walk-away floor (default 80% of ask) and the <strong>high</strong> end (default 125%) is what you quote when scope grows, timelines are tight, or the brand wants more rights. The counter-offer check compares a brand's offer with that range, shows it as a percentage of your ask, converts it to an effective CPM across all placements, and suggests a counter at or above your floor.</p>
+
+<h2 class="sec">Worked example (the defaults on this page)</h2>
+<p>A YouTube creator with 100,000 subscribers averages 50,000 views per dedicated video, with 4% engagement. Using the example CPM of $25: 50,000 / 1,000 x $25 = $1,250 base value per placement. The engagement factor at 4% is 0.80 + (4 x 0.05) = 1.00, so it changes nothing. A niche multiplier of 1.2 gives $1,250 x 1.00 x 1.2 = <strong>$1,500 per placement</strong>. Two placements total $3,000, and a 10% package discount removes $300, leaving $2,700 in net placements. Ninety days of paid usage at 40% adds $1,080, and 30 days of category exclusivity at 20% adds $540. The ask is therefore $2,700 + $1,080 + $540 = <strong>$4,320</strong>, or $2,160 per deliverable. The low end at 80% is $3,456 and the high end at 125% is $5,400. If the brand offers $2,200, that is 50.9% of the ask and $1,256 below the low end, so the sensible counter is the $3,456 floor for the same scope - or the brand's budget for reduced scope, such as one placement, no paid usage and no exclusivity. Notice what drives the number: views and rights, not the 100,000 subscriber count, which is shown only as an audience health check (here, average views equal 50% of subscribers).</p>
+
+<h2 class="sec">Negotiating without underselling yourself</h2>
+<p>Quote the ask, know your floor, and never discount the same scope twice. If a brand cannot meet your floor, trade scope instead of price: fewer deliverables, a shorter integration instead of a dedicated video, no paid usage, shorter exclusivity, or a longer delivery window. Each trade protects your rate card for the next brand. Package discounts work the same way - a modest discount for two or more placements is reasonable because it saves you pitching and production overhead, but the discount should buy the brand commitment, not become the new single-placement price. Also price the invisible work honestly: scripting, filming, revisions, posting, replying to comments and reporting results all take hours, and if the placement fee does not cover your time at a fair rate, the deal is too cheap however large the audience looks. Our <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a> helps sanity-check the hours side.</p>
+<p>Put the deal in writing before you publish: deliverables and dates, placement length and position, talking points and approval rounds, usage rights and their end date, exclusivity category and dates, payment amount and timing, cancellation terms, and who owns the content afterwards. Ask new brands for part payment upfront, and do not hand over perpetual usage or broad exclusivity as a free extra to close a deal - those two lines are often worth more than the placement itself. When it is time to bill, the <a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> makes a clean invoice, the <a href="https://www.freetoolspedia.com/p/late-fee-calculator.html">Late Fee Calculator</a> helps if payment slips, and the <a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> shows what to charge so card or PayPal fees do not eat your rate.</p>
+
+<h2 class="sec">Disclosure is part of the deal, not an optional extra</h2>
+<p>Paid sponsorships must be disclosed clearly. In the USA, the Federal Trade Commission (FTC) Endorsement Guides and its staff brochure <em>Disclosures 101 for Social Media Influencers</em> say that a material connection - payment, free product, commission or another financial relationship - must be disclosed clearly and conspicuously with the endorsement itself, in words viewers will understand, such as "ad", "sponsored" or "Brand X paid me to talk about this". A disclosure buried in hashtags, hidden behind a "more" link, or placed only in a video description when the endorsement is in the video may not be enough; for video, disclose in the video as well. Never agree to hide a sponsorship, and never claim you used or liked a product when you have not. Other countries have their own advertising rules, so check the rules where you and your audience are. Source: U.S. Federal Trade Commission, <a href="https://www.ftc.gov/node/60343">Disclosures 101 for Social Media Influencers</a> and the FTC Endorsement Guides. Last updated: December 15, 2026.</p>
+
+<h2 class="sec">Common sponsorship pricing mistakes</h2>
+<p><strong>Pricing from followers instead of views.</strong> Followers who never watch are worth little to a sponsor, and brands check average views anyway. Price from the views a placement will realistically get.</p>
+<p><strong>Using one viral post as your average.</strong> A single breakout video inflates the quote and sets the brand up to feel misled. Use a recent average across similar placements, and say so.</p>
+<p><strong>Giving away usage and exclusivity.</strong> "Can we also run it as an ad forever, and please do not work with competitors this quarter?" can double the real value of a deal. Price both lines separately, with end dates.</p>
+<p><strong>Discounting instead of reducing scope.</strong> Cutting price for identical deliverables trains brands to negotiate you down every time. Keep the rate, shrink the package.</p>
+<p><strong>Promising sales or views.</strong> You can report past average views and engagement honestly; you cannot guarantee future performance. A rate built on honest averages survives a disappointing post, a guaranteed one does not.</p>
+<p><strong>Forgetting taxes and fees.</strong> Sponsorship income is still income. Keep invoices and contracts, and set money aside for tax under your local rules.</p>
+
+<div class="warn"><strong>Honest limits.</strong> The CPM, niche multiplier and percentages in this tool are negotiating starting points chosen to make the math clear - they are not an industry standard, an official rate card, or a guarantee that any brand will pay them or that a sponsorship will produce views, clicks or sales. Real rates vary widely by niche, country, platform, audience quality, season, experience and past results, and some creators will charge far more or far less than this formula suggests. This tool is not legal or tax advice: for large, perpetual or exclusive deals, have a qualified professional review your contract. Disclosure guidance above follows the U.S. Federal Trade Commission (FTC) Endorsement Guides; other countries have their own advertising rules. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much should I charge for a sponsorship?</strong><br>There is no standard rate. Start from average views, not followers: multiply views per thousand by a CPM you choose for your niche, adjust for engagement and audience value, then add paid usage and exclusivity. The defaults here - 50,000 average views, an example $25 CPM and a 1.2 niche multiplier - give $1,500 per placement before package terms, purely as a negotiating starting point to edit.</p>
+<p><strong>What CPM should I use?</strong><br>Whatever fits your niche, country and audience, which is why the field is editable and labelled as an example. Audiences that are expensive to reach through ads, or that buy high-value products, usually support a higher CPM than broad entertainment audiences. If past sponsors paid you happily, work backwards from those deals to find the CPM your market already accepts.</p>
+<p><strong>Do followers matter at all?</strong><br>They are a health check, not the price. This tool shows average views as a percentage of followers so you can see whether your audience actually watches. Brands may still glance at follower count for credibility, but views, engagement and audience fit are what they are paying for.</p>
+<p><strong>What is the difference between sponsorship and UGC pricing?</strong><br>A sponsorship prices access to your audience on your own channel or account. UGC pricing pays for content production that the brand runs itself, with no audience access included. If a deal includes both a post to your audience and ad usage rights, price the placement here and add the usage line, or use our UGC Rate Calculator for production-only work.</p>
+<p><strong>A brand offered far below my low end. What do I do?</strong><br>Do not discount the same package. Counter at your floor with the itemized breakdown, or accept their budget for reduced scope: fewer deliverables, a shorter placement, no paid usage, or no exclusivity. The counter-offer check above shows the gap and suggests a counter at or above your floor.</p>
+<p><strong>Do I have to disclose a sponsorship?</strong><br>Yes. When you are paid, gifted product or earn commission, that material connection must be disclosed clearly with the endorsement itself. In the USA this follows the FTC Endorsement Guides and Disclosures 101 for Social Media Influencers; use plain words like "ad" or "sponsored" where viewers will actually see or hear them, and check local rules outside the USA.</p>
+<p><strong>Are my numbers uploaded anywhere?</strong><br>No. The rate range, package math and counter-offer check are all calculated in your browser. Nothing is uploaded and there is no sign-up.</p>
+</div>
+
+<noscript><p><strong>Without JavaScript:</strong> base value = average views / 1,000 x CPM; multiply by the engagement factor (0.80 + engagement % x 0.05, capped 0.70 to 1.60) and your niche multiplier for the price per placement; multiply by deliverables, subtract any package discount, then add usage and exclusivity as percentages of the discounted total. Example: 50,000 views at a $25 example CPM = $1,250; x 1.00 engagement x 1.2 niche = $1,500 per placement; 2 placements = $3,000 minus 10% discount = $2,700; plus 40% usage ($1,080) and 20% exclusivity ($540) = $4,320 ask, with a low of $3,456 and a high of $5,400. Enable JavaScript for the live range and counter-offer check.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/ugc-rate-calculator.html">UGC Rate Calculator</a> - price content production, usage rights and whitelisting.</p>
+<p><a href="https://www.freetoolspedia.com/p/ugc-hook-generator.html">UGC Hook Generator</a> - opening lines that stop the scroll.</p>
+<p><a href="https://www.freetoolspedia.com/p/ugc-script-generator.html">UGC Script Generator</a> - plan a short brand video script.</p>
+<p><a href="https://www.freetoolspedia.com/p/tiktok-shop-profit-calculator.html">TikTok Shop Profit Calculator</a> - fees, commission and profit per sale.</p>
+<p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - bill the brand cleanly.</p>
+<p><a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a> - check your rate against your hours.</p>
+<p><a href="https://www.freetoolspedia.com/p/late-fee-calculator.html">Late Fee Calculator</a> - charge fairly when payment is late.</p>
+<p><a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> - keep fees from eating your rate.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(n){return n.toLocaleString("en-US");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function val(id){return parseFloat($(id).value);}
+function engagementFactor(pct){var f=0.80+(pct*0.05);if(f<0.70){f=0.70;}if(f>1.60){f=1.60;}return f;}
+function compute(inp){
+  var base=(inp.views/1000)*inp.cpm;
+  var factor=engagementFactor(inp.engagement);
+  var perPlacement=base*factor*inp.niche;
+  var gross=perPlacement*inp.count;
+  var discountPct=(inp.count>=2)?inp.discount:0;
+  var discountAmt=gross*discountPct/100;
+  var net=gross-discountAmt;
+  var usageAmt=net*inp.usagePct/100;
+  var exclAmt=net*inp.exclPct/100;
+  var ask=net+usageAmt+exclAmt;
+  var low=ask*inp.lowPct/100;
+  var high=ask*inp.highPct/100;
+  var offerPct=(inp.offer>0&&ask>0)?(inp.offer/ask*100):0;
+  var counter=0;
+  if(inp.offer>0&&inp.offer<ask){counter=Math.max(low,(inp.offer+ask)/2);if(counter>ask){counter=ask;}}
+  var offerCpm=(inp.offer>0)?(inp.offer/((inp.views*inp.count)/1000)):0;
+  return {base:base,factor:factor,perPlacement:perPlacement,gross:gross,discountPct:discountPct,discountAmt:discountAmt,net:net,usageAmt:usageAmt,exclAmt:exclAmt,ask:ask,low:low,high:high,perDeliverable:ask/inp.count,offerPct:offerPct,counter:counter,offerCpm:offerCpm,viewRatio:inp.views/inp.followers*100};
+}
+function usagePct(){
+  var v=$("sp-usage").value;
+  if(v==="30"){return val("sp-usage30");}
+  if(v==="90"){return val("sp-usage90");}
+  if(v==="180"){return val("sp-usage180");}
+  if(v==="perp"){return val("sp-usageperp");}
+  return 0;
+}
+function exclPct(){
+  var v=$("sp-excl").value;
+  if(v==="30"){return val("sp-excl30");}
+  if(v==="90"){return val("sp-excl90");}
+  return 0;
+}
+function readInputs(){
+  return {platform:$("sp-platform").value,deliverable:$("sp-deliverable").value,
+    followers:val("sp-followers"),views:val("sp-views"),engagement:val("sp-engagement"),
+    cpm:val("sp-cpm"),niche:val("sp-niche"),count:val("sp-count"),discount:val("sp-discount"),
+    usage:$("sp-usage").value,usagePct:usagePct(),excl:$("sp-excl").value,exclPct:exclPct(),
+    lowPct:val("sp-lowpct"),highPct:val("sp-highpct"),offer:val("sp-offer")};
+}
+function validate(inp){
+  var checks=[
+    [inp.followers,"Followers / subscribers",1,1000000000],
+    [inp.views,"Average views",1,1000000000],
+    [inp.engagement,"Engagement rate",0,100],
+    [inp.cpm,"CPM",0.01,10000],
+    [inp.niche,"Niche multiplier",0.1,10],
+    [inp.discount,"Package discount",0,90],
+    [inp.usagePct,"Usage percentage",0,1000],
+    [inp.exclPct,"Exclusivity percentage",0,1000],
+    [inp.lowPct,"Low end percentage",1,100],
+    [inp.highPct,"High end percentage",100,500],
+    [inp.offer,"Brand offer",0,100000000]
+  ];
+  for(var i=0;i<checks.length;i++){
+    var c=checks[i];
+    if(!isFinite(c[0])||c[0]<c[2]||c[0]>c[3]){return c[1]+" must be between "+c[2]+" and "+c[3]+".";}
+  }
+  if(!isFinite(inp.count)||inp.count<1||inp.count>100||Math.floor(inp.count)!==inp.count){
+    return "Deliverables must be a whole number between 1 and 100.";
+  }
+  return "";
+}
+var last=null,lastInp=null;
+function usageLabel(v){return v==="none"?"No paid usage":(v==="perp"?"Perpetual paid usage":v+" days paid usage");}
+function exclLabel(v){return v==="none"?"No exclusivity":v+" days category exclusivity";}
+function render(){
+  var inp=readInputs(),err=validate(inp);
+  if(err){
+    $("sp-error").style.display="block";
+    $("sp-error").textContent=err;
+    $("sp-result").innerHTML="<p>Fix the input above to see your rate range.</p>";
+    last=null;lastInp=null;return;
+  }
+  $("sp-error").style.display="none";
+  var r=compute(inp);last=r;lastInp=inp;
+  var h="<p>Your <strong>"+esc(inp.platform)+"</strong> sponsorship range for "+inp.count+" x "+esc(inp.deliverable)+":</p>";
+  h+="<p><span class=\"big\">"+money(r.ask)+"</span> ask &nbsp;|&nbsp; low <strong>"+money(r.low)+"</strong> &nbsp;|&nbsp; high <strong>"+money(r.high)+"</strong></p>";
+  h+="<p><strong>"+money(r.perDeliverable)+"</strong> per deliverable at the ask price. Average views are "+r.viewRatio.toFixed(1)+"% of your "+num(inp.followers)+" followers/subscribers.</p>";
+  h+="<table class=\"spt\"><tr><th>Line</th><th>Amount</th></tr>";
+  h+="<tr><td>Base value per placement ("+num(inp.views)+" views / 1,000 x "+money(inp.cpm)+" CPM)</td><td>"+money(r.base)+"</td></tr>";
+  h+="<tr><td>Engagement factor at "+inp.engagement+"% (0.80 + "+inp.engagement+" x 0.05, capped 0.70-1.60)</td><td>x "+r.factor.toFixed(2)+"</td></tr>";
+  h+="<tr><td>Price per placement after niche multiplier x "+inp.niche+"</td><td>"+money(r.perPlacement)+"</td></tr>";
+  h+="<tr><td>Placements gross ("+inp.count+" deliverable(s))</td><td>"+money(r.gross)+"</td></tr>";
+  h+="<tr><td>Package discount ("+r.discountPct+"%"+(inp.count<2?", needs 2+ deliverables":"")+")</td><td>-"+money(r.discountAmt)+"</td></tr>";
+  h+="<tr><td>Net placements</td><td>"+money(r.net)+"</td></tr>";
+  h+="<tr><td>"+usageLabel(inp.usage)+" ("+inp.usagePct+"% of net)</td><td>"+money(r.usageAmt)+"</td></tr>";
+  h+="<tr><td>"+exclLabel(inp.excl)+" ("+inp.exclPct+"% of net)</td><td>"+money(r.exclAmt)+"</td></tr>";
+  h+="<tr><td><strong>Ask total</strong></td><td><strong>"+money(r.ask)+"</strong></td></tr>";
+  h+="</table>";
+  if(inp.offer>0){
+    h+="<h3 class=\"sec\">Counter-offer check</h3>";
+    h+="<p>Brand offer <strong>"+money(inp.offer)+"</strong> is <strong>"+r.offerPct.toFixed(1)+"%</strong> of your ask, an effective CPM of "+money(r.offerCpm)+" across all placements.</p>";
+    if(inp.offer>=r.ask){
+      h+="<p class=\"good\">At or above your ask. Confirm scope, usage end date, exclusivity dates and payment timing in writing before you publish.</p>";
+    }else if(inp.offer>=r.low){
+      h+="<p>Inside your range, "+money(r.ask-inp.offer)+" below ask. Suggested counter: <strong>"+money(r.counter)+"</strong>, or accept for reduced scope.</p>";
+    }else{
+      h+="<p class=\"bad\">Below your low end by "+money(r.low-inp.offer)+". Suggested counter: <strong>"+money(r.counter)+"</strong> for the same scope, or their budget for reduced scope (fewer deliverables, no usage, no exclusivity).</p>";
+    }
+  }else{
+    h+="<p class=\"note\">Enter a brand offer above to check it against this range.</p>";
+  }
+  h+="<p class=\"note\">Rates are negotiating starting points, not a standard and not a guarantee of payment, views or sales. Disclose paid sponsorships clearly, as the FTC Endorsement Guides require in the USA.</p>";
+  $("sp-result").innerHTML=h;
+}
+function summaryText(){
+  var r=last,inp=lastInp;
+  var lines=[
+    "Sponsorship rate summary ("+inp.platform+", "+inp.count+" x "+inp.deliverable+")",
+    "Followers/subscribers: "+num(inp.followers)+" | Average views: "+num(inp.views)+" | Engagement: "+inp.engagement+"%",
+    "CPM used (editable example): "+money(inp.cpm)+" | Niche multiplier: "+inp.niche,
+    "Price per placement: "+money(r.perPlacement)+" | Package discount: "+r.discountPct+"% (-"+money(r.discountAmt)+")",
+    usageLabel(inp.usage)+": "+money(r.usageAmt)+" | "+exclLabel(inp.excl)+": "+money(r.exclAmt),
+    "Ask: "+money(r.ask)+" ("+money(r.perDeliverable)+" per deliverable) | Low: "+money(r.low)+" | High: "+money(r.high)
+  ];
+  if(inp.offer>0){
+    lines.push("Brand offer: "+money(inp.offer)+" ("+r.offerPct.toFixed(1)+"% of ask)"+(r.counter>0?" | Suggested counter: "+money(r.counter):""));
+  }
+  lines.push("Rates are negotiating starting points, not a standard or guarantee. Paid sponsorships will be disclosed clearly.");
+  lines.push("Calculated with the free Sponsorship Rate Calculator at FreeToolsPedia.");
+  return lines.join("\n");
+}
+function copyText(text){
+  function done(){ $("sp-copy-status").textContent="Negotiation summary copied."; }
+  function fail(){ $("sp-copy-status").textContent="Copy failed in this browser. Select the result text and copy it manually."; }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fail);
+  }else{
+    var ta=document.createElement("textarea");
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){fail();}
+    document.body.removeChild(ta);
+  }
+}
+document.querySelectorAll(".card input,.card select").forEach(function(el){
+  el.addEventListener("input",render);el.addEventListener("change",render);
+});
+$("sp-copy").addEventListener("click",function(){
+  if(!last){$("sp-copy-status").textContent="Fix the inputs above first, then copy the summary.";return;}
+  copyText(summaryText());
+});
+render();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sponsorship Rate Calculator","url":"https://www.freetoolspedia.com/p/sponsorship-rate-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free sponsorship rate calculator: price placements by average views, engagement, niche multiplier, package discount, paid usage and exclusivity, then check a brand offer against your low, ask and high range. No sign-up, runs in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much should I charge for a sponsorship?","acceptedAnswer":{"@type":"Answer","text":"There is no standard rate. Start from average views, not followers: multiply views per thousand by a CPM you choose for your niche, adjust for engagement and audience value, then add paid usage and exclusivity. The defaults here - 50,000 average views, an example $25 CPM and a 1.2 niche multiplier - give $1,500 per placement before package terms, purely as a negotiating starting point to edit."}},
+{"@type":"Question","name":"What CPM should I use for sponsorship pricing?","acceptedAnswer":{"@type":"Answer","text":"Whatever fits your niche, country and audience, which is why the CPM field is editable and labelled as an example. Audiences that are expensive to reach through ads, or that buy high-value products, usually support a higher CPM than broad entertainment audiences. If past sponsors paid you happily, work backwards from those deals to find the CPM your market already accepts."}},
+{"@type":"Question","name":"Do followers matter for sponsorship rates?","acceptedAnswer":{"@type":"Answer","text":"Followers are a health check, not the price. This tool shows average views as a percentage of followers so you can see whether your audience actually watches. Brands may glance at follower count for credibility, but views, engagement and audience fit are what they are paying for."}},
+{"@type":"Question","name":"What is the difference between sponsorship and UGC pricing?","acceptedAnswer":{"@type":"Answer","text":"A sponsorship prices access to your audience on your own channel or account. UGC pricing pays for content production that the brand runs itself, with no audience access included. If a deal includes both a post to your audience and ad usage rights, price the placement here and add the usage line, or use a UGC rate calculator for production-only work."}},
+{"@type":"Question","name":"A brand offered far below my low end. What do I do?","acceptedAnswer":{"@type":"Answer","text":"Do not discount the same package. Counter at your floor with the itemized breakdown, or accept their budget for reduced scope: fewer deliverables, a shorter placement, no paid usage, or no exclusivity. The counter-offer check shows the gap and suggests a counter at or above your floor."}},
+{"@type":"Question","name":"Do I have to disclose a sponsorship?","acceptedAnswer":{"@type":"Answer","text":"Yes. When you are paid, gifted product or earn commission, that material connection must be disclosed clearly with the endorsement itself. In the USA this follows the FTC Endorsement Guides and Disclosures 101 for Social Media Influencers; use plain words like ad or sponsored where viewers will actually see or hear them, and check local rules outside the USA."}},
+{"@type":"Question","name":"Are my numbers uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The rate range, package math and counter-offer check are all calculated in your browser. Nothing is uploaded and there is no sign-up."}}
+]}
+</script>

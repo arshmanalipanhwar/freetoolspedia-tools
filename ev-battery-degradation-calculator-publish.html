@@ -1,0 +1,231 @@
+<!-- Suggested title: EV Battery Degradation Calculator | FreeToolsPedia -->
+<!-- Search description: Estimate EV battery health, current range and years to 80% from age, miles, chemistry, fast charging and climate. Free, no sign-up. -->
+<!-- Slug: ev-battery-degradation-calculator | data-cat: everyday -->
+<!-- Verified test: defaults 300 mi, 75 kWh, 4 yr, 48,000 mi, NMC assumed 1.00%/yr + 0.60%/10k mi, 20% fast charge x 0.80 max extra, mild climate 0, future 12,000 mi/yr = loss 7.52%, health 92.48% (shown 92.5%), current range 277.4 mi, usable 69.4 kWh, range lost 22.6 mi, future rate 1.88%/yr, 3-yr 86.8% / 260.5 mi, 5-yr 83.1% / 249.2 mi, to 80% 6.6 yr / 79,660 addl mi, to 70% 12.0 yr / 143,489 addl mi. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.err{background:#fdecec;border:1px solid #f3b8b8;border-radius:12px;padding:12px 16px;margin:14px 0;color:#7a1f1f;line-height:1.6}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}ul{line-height:1.65}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}.result td:last-child{white-space:normal}}</style>
+<p class="sub"><strong>How much range has an electric car battery probably lost, and how long until it reaches 80% or 70% health?</strong> Enter the original range, battery size, age, miles driven, battery chemistry, fast-charging share and climate. This free calculator estimates current battery health, current range, usable kWh, range lost, health and range in 3 and 5 years, and the years and miles to the 80% and 70% marks at the assumed future rate.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculation runs in your browser and nothing you type is uploaded. Browse more free tools in <a href="/p/everyday-tools.html">Everyday Tools</a> and <a href="/p/home-diy-tools.html">Home and DIY Tools</a>.</div>
+<div class="warn"><strong>Planning estimate only - not a battery test and not a guarantee.</strong> Real degradation varies by model, thermal management, charge habits, time spent near 100% or near empty, temperature, software buffers and plain luck between individual packs. Two identical cars can age differently. Before buying, selling or making a warranty claim, get a real state-of-health reading from an OBD scan tool that supports your model, a dealer health check, or an independent battery report. A sudden drop in range is not normal gradual degradation - have the car checked.</div>
+
+<div class="card">
+<h2>EV battery degradation calculator</h2>
+<p>Defaults below are the worked example further down the page. Change any value and the result updates. The degradation rates are <strong>clearly labelled assumptions that you can edit</strong> - they are planning inputs, not measured facts about your car.</p>
+<div class="controls">
+<div><label for="ev-range">Original range when new (miles)</label><input id="ev-range" type="number" inputmode="decimal" min="30" max="600" step="1" value="300"><div class="note">EPA or maker rating when new, 30 to 600 miles.</div></div>
+<div><label for="ev-kwh">Battery size (kWh)</label><input id="ev-kwh" type="number" inputmode="decimal" min="10" max="250" step="0.1" value="75"><div class="note">Usable kWh if you know it, otherwise the advertised size.</div></div>
+<div><label for="ev-age">Battery age (years)</label><input id="ev-age" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="4"><div class="note">Years since the car was first put in service, 0 to 30.</div></div>
+<div><label for="ev-miles">Miles driven</label><input id="ev-miles" type="number" inputmode="numeric" min="0" max="600000" step="100" value="48000"><div class="note">Odometer reading, 0 to 600,000 miles.</div></div>
+<div><label for="ev-chem">Battery chemistry (sets assumed rates)</label><select id="ev-chem"><option value="lfp">LFP (lithium iron phosphate)</option><option value="nmc" selected>NMC / NCA (nickel-based)</option><option value="other">Other / not sure</option></select><div class="note">Choosing a chemistry fills the two assumed rates below. Edit them freely after.</div></div>
+<div><label for="ev-future">Future driving (miles per year)</label><input id="ev-future" type="number" inputmode="numeric" min="0" max="60000" step="500" value="12000"><div class="note">Used only for the 3-year, 5-year and to-80%/70% projections.</div></div>
+<div><label for="ev-annual">Assumed calendar rate (% per year, editable)</label><input id="ev-annual" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="1.00"><div class="note">Assumption: LFP 0.70, NMC 1.00, other 1.10. Aging with time alone.</div></div>
+<div><label for="ev-per10k">Assumed mileage rate (% per 10,000 miles, editable)</label><input id="ev-per10k" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="0.60"><div class="note">Assumption: LFP 0.35, NMC 0.60, other 0.70. Wear from use and charging cycles.</div></div>
+<div><label for="ev-fast">DC fast-charging share of charging (%)</label><input id="ev-fast" type="number" inputmode="decimal" min="0" max="100" step="1" value="20"><div class="note">Rough share of your charging that is DC fast charging, 0 to 100%.</div></div>
+<div><label for="ev-fastmax">Assumed fast-charge extra at 100% share (% per year, editable)</label><input id="ev-fastmax" type="number" inputmode="decimal" min="0" max="3" step="0.05" value="0.80"><div class="note">Assumption: the extra yearly loss if all charging were fast charging. Your share scales it down.</div></div>
+<div><label for="ev-climate">Climate where the car lives (sets assumed extra)</label><select id="ev-climate"><option value="mild" selected>Mild / moderate</option><option value="hot">Hot</option><option value="veryhot">Very hot most of the year</option><option value="cold">Cold / long winters</option></select><div class="note">Choosing a climate fills the assumed climate extra below.</div></div>
+<div><label for="ev-climateextra">Assumed climate extra (% per year, editable)</label><input id="ev-climateextra" type="number" inputmode="decimal" min="0" max="2" step="0.05" value="0"><div class="note">Assumption: mild 0, hot 0.40, very hot 0.60, cold 0.15. See research notes below.</div></div>
+</div>
+<button class="act" type="button" id="ev-calc">Calculate</button>
+<button class="act" type="button" id="ev-reset">Reset to worked example</button>
+<div id="ev-error" class="err" style="display:none" role="alert"></div>
+<div id="ev-result" class="result" aria-live="polite"></div>
+<noscript><div class="warn">This calculator needs JavaScript to run in your browser. The formula and a fully worked example below still let you do the same estimate by hand: loss % = age x annual rate + (miles / 10,000) x mileage rate + age x (fast-charge share x fast-charge extra + climate extra), and health % = 100 - loss %, kept between 50% and 100%.</div></noscript>
+</div>
+
+<h2 class="sec">How to use it in one minute</h2>
+<p>Find the range the car was rated at when new - the EPA figure for US cars, or the maker figure for your exact trim and wheel size, because wheels and options change the rating. Enter the battery size in kWh, ideally the usable capacity rather than the gross capacity if both are published; many packs hold back a buffer at the top and bottom, so usable kWh is the number that matches real range. Enter age in years from first registration or in-service date, not model year alone, and the current odometer reading.</p>
+<p>Pick the chemistry if you know it. LFP packs are common in standard-range versions of several popular models and are generally expected to tolerate more full charges and more cycles; nickel-based NMC and NCA packs are common in long-range versions. If you do not know, choose "Other / not sure" - it uses slightly cautious assumed rates - or check the owner manual, the charge-limit screen in the car, or a VIN decoder. Then estimate what share of charging has been DC fast charging: a car charged at home overnight with a few road trips might be 5 to 20%, while a car with no home charging that lives on public fast chargers could be 70 to 100%. Pick the climate the car has mostly lived in, set your expected future miles per year, and read the result as a range of plausibility, not a verdict.</p>
+<p>Try a sensitivity check before you rely on any single number. Run the same car with the annual and mileage rates each raised and lowered by about a third, and with a higher fast-charging share. If the buying decision, trip plan or warranty expectation only works at the rosiest setting, the honest answer is that you need a measured health check, not a better guess. This is also a good moment to compare against the range the car itself shows at 100% charge in mild weather, remembering that the dashboard estimate also reflects recent driving style, temperature and heater use, so it is not a pure capacity meter.</p>
+
+<h2 class="sec">Formula used</h2>
+<div class="formula">Fast-charge extra per year = (fast-charge share / 100) x assumed extra at 100% share
+Total loss % = age x assumed calendar rate
+             + (miles driven / 10,000) x assumed mileage rate
+             + age x (fast-charge extra per year + assumed climate extra)
+Estimated health % = 100 - total loss %, capped between 50% and 100%
+Current range = original range x health % / 100
+Usable kWh now = battery kWh x health % / 100
+Range lost = original range - current range
+Future loss rate %/yr = calendar rate + mileage rate x (future miles/yr / 10,000)
+                      + fast-charge extra per year + climate extra
+Health in N years = health % - N x future loss rate, capped at 50%
+Years to a target = (health % - target %) / future loss rate
+Miles to a target = years to target x future miles per year</div>
+<p>The model deliberately splits wear into a calendar part and a mileage part, so each assumed rate is smaller than the total yearly loss you may see quoted in studies. A car driven 12,000 miles a year on the default NMC assumptions loses about 1.00% to calendar aging, 0.72% to mileage, plus any fast-charge and climate extras - roughly 1.7 to 1.9% a year in total before extras, which sits inside the range reported by the large fleet studies summarized below. The split also means a low-mileage older car and a high-mileage younger car can arrive at similar health for different reasons, which matches how owners actually shop for used EVs.</p>
+<p>Health is capped at 100% (a battery cannot gain capacity in this model) and floored at 50%. The floor is a sanity limit, not a prediction: if your inputs push the raw result below 50%, the tool shows 50% and warns that the inputs describe a pack far outside normal gradual degradation - for example a very old, very high-mileage car, rates set far too high, or a genuinely failing pack that needs professional diagnosis rather than arithmetic. Projections also stop at the 50% floor, and if the future loss rate is zero the tool says the target is not reached at that rate instead of dividing by zero.</p>
+
+<h2 class="sec">Worked example (the defaults)</h2>
+<p>Take a nickel-based (NMC) car rated at 300 miles with a 75 kWh battery, 4 years old, with 48,000 miles driven, about 20% of charging done on DC fast chargers, living in a mild climate, and expected to drive 12,000 miles a year from now on. The assumed rates are 1.00% per year for calendar aging, 0.60% per 10,000 miles, a fast-charge extra of 0.80% per year at a 100% fast-charging share, and a climate extra of 0%.</p>
+<p>Calendar loss is 4 x 1.00% = 4.00%. Mileage loss is (48,000 / 10,000) x 0.60% = 4.8 x 0.60% = 2.88%. The fast-charge extra is 20% x 0.80% = 0.16% per year, so over 4 years that adds 0.64%, and the mild-climate extra adds nothing. Total estimated loss is 4.00 + 2.88 + 0.64 = 7.52%, so estimated health is 100 - 7.52 = 92.48%, shown as <strong>92.5%</strong>. Current range is 300 x 0.9248 = <strong>277.4 miles</strong>, usable capacity is 75 x 0.9248 = <strong>69.4 kWh</strong>, and range lost is 300 - 277.4 = <strong>22.6 miles</strong>.</p>
+<p>The future loss rate is 1.00 + 0.60 x 1.2 + 0.16 + 0 = 1.88% per year. In 3 years health is about 92.48 - 5.64 = <strong>86.8%</strong> and range about <strong>260.5 miles</strong>; in 5 years health is about 92.48 - 9.40 = <strong>83.1%</strong> and range about <strong>249.2 miles</strong>. Reaching 80% takes (92.48 - 80) / 1.88 = about <strong>6.6 more years</strong>, or about <strong>79,660 more miles</strong> at 12,000 miles a year (an odometer near 127,660). Reaching 70% takes (92.48 - 70) / 1.88 = about <strong>12.0 more years</strong>, or about <strong>143,489 more miles</strong> (an odometer near 191,489). Change any default and every one of these figures moves - that sensitivity is the point of making the rates editable.</p>
+
+<h2 class="sec">What the research says - and what it does not</h2>
+<p>Geotab, a fleet telematics company, analyzed real-world battery health from more than 22,700 electric vehicles across 21 makes and models and reported an average degradation rate of about 2.3% per year, which would leave about 81.6% of original capacity after eight years. In the same Geotab analysis, vehicles relying heavily on high-power DC fast charging above 100 kW degraded at up to about 3.0% per year, roughly double the roughly 1.5% per year of vehicles mainly using AC or lower-power charging, and vehicles in hotter regions degraded about 0.4% per year faster than those in mild climates. Those figures are fleet averages across many models and duty cycles; they are the reason this tool treats frequent high-power fast charging and sustained heat as extras, but they do not tell you the health of one specific car.</p>
+<p>Recurrent, which tracks connected consumer EVs, reports that most EVs in its data retain at least 90% of their original range after 100,000 miles, with range loss commonly around 1% to 2% per year and faster loss concentrated early in the pack's life before the curve flattens. That early-then-flatter shape is important: this calculator uses straight-line rates for transparency, so it can overstate later-life loss for a car whose early drop is already behind it, and understate the first-year dip of a brand-new car. Treat the 3-year and 5-year projections as "if the assumed rate continued" scenarios, not forecasts.</p>
+<p>The U.S. Department of Energy's Alternative Fuels Data Center notes that studies have shown an EV battery could still have at least 70% of its initial capacity at the end of its vehicle life if it has not failed or been damaged, and that many manufacturers offer 8-year/100,000-mile battery warranties, often tied to a capacity threshold. That is why 70% appears in so much warranty language, and why this tool shows time and miles to both 80% (a common "still very usable" planning line) and 70% (a common warranty-style line). Your own warranty terms - years, miles, capacity threshold and exclusions - are in your warranty booklet and control any claim; this page cannot interpret them for you.</p>
+<p>On chemistry, the honest summary is directional rather than precise. LFP cells are widely expected to handle more charge cycles and regular charging to 100% better than nickel-based cells, while nickel-based packs offer more range for their size and weight. Published fleet datasets rarely split cleanly by chemistry for the same model, age, climate and charging pattern, so this tool does not claim a measured LFP-versus-NMC gap. It simply starts LFP from lower assumed rates and NMC from higher ones, labels them as assumptions, and lets you edit them. If a seller claims a specific health percentage, ask how it was measured.</p>
+
+<h2 class="sec">Reading the result like a buyer or owner</h2>
+<p>Health percentage only matters through the range you actually need. A car at 85% health that still covers a 90-mile round-trip commute with a comfortable buffer may be a better buy than a car at 92% whose original range was short. Compare the estimated current range with your longest regular day, add margin for winter heating, highway speed, detours and not charging to 100% every day, and remember that cold weather can cut usable range temporarily without meaning the battery has permanently degraded. Permanent degradation and temporary weather loss are different things, and confusing them leads to both panic and bad purchases.</p>
+<p>For a used-EV shortlist, use the calculator to rank cars on equal assumptions, then verify the finalist. Ask for a full-charge range photo in mild weather, service and recall history, and any battery health report; check whether the pack was ever replaced under warranty or recall, because a replacement pack resets the age and miles that matter. Where supported, an OBD reader with a model-specific app can report state of health directly from the car, and dealers and some independent shops offer battery health checks. If the measured figure and this estimate disagree, trust the measurement and adjust the assumed rates to learn what your car's history implies.</p>
+<p>For owners, the controllable levers are modest but real: follow the maker's daily charge-limit guidance for your chemistry, avoid leaving the car parked for long periods at very high or very low charge in extreme heat where practical, use DC fast charging when you need it without treating every road trip as damage, and precondition in cold weather when the car supports it. None of this stops calendar aging, and none of it needs to become anxiety - the fleet data above show modern packs generally lasting well beyond the warranty window. Keep records of full-charge range a few times a year in similar weather; a stable slow drift is normal, while a sudden step down deserves a dealer visit while warranty coverage may still apply.</p>
+
+<h2 class="sec">Limits of this estimate</h2>
+<ul>
+<li><strong>Straight-line model:</strong> real degradation is often faster early, then flattens. Long projections inherit that simplification.</li>
+<li><strong>No model-specific data:</strong> thermal management, buffer size, cell supplier and software differ by model and year, and are not in the inputs.</li>
+<li><strong>History is guessed:</strong> past fast-charging share, heat exposure, storage charge level and deep discharges are rarely known for a used car.</li>
+<li><strong>Range is not capacity alone:</strong> tires, alignment, roof racks, speed, wind and cabin heating change miles per kWh even at the same health.</li>
+<li><strong>Gross vs usable kWh:</strong> if you enter gross capacity, usable kWh now is overstated in the same proportion; health % and range are unaffected.</li>
+<li><strong>Not a warranty tool:</strong> only the manufacturer's test procedure and your warranty terms decide a capacity claim.</li>
+</ul>
+<p>More everyday planning tools are collected in <a href="/p/everyday-tools.html">Everyday Tools</a>, and home charging and garage projects pair well with <a href="/p/home-diy-tools.html">Home and DIY Tools</a>. Last updated: December 15, 2026.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much range does a typical EV lose per year?</strong><br>Large fleet studies put average loss roughly in the 1% to 2.3% per year range depending on the vehicles and use, with Geotab reporting about 2.3% per year across more than 22,700 EVs and Recurrent commonly observing about 1% to 2% per year in consumer cars. Your car can sit outside that range, which is why the rates here are editable assumptions.</p>
+<p><strong>Does DC fast charging ruin an EV battery?</strong><br>No. Occasional fast charging is normal use the car is designed for. Geotab found vehicles relying heavily on high-power DC fast charging above 100 kW degraded faster - up to about 3.0% per year versus about 1.5% for mainly lower-power charging - so frequency and power matter, but a road trip is not damage. This tool models fast charging as a scaled assumed extra, not a penalty per session.</p>
+<p><strong>Is LFP better than NMC for battery life?</strong><br>LFP is generally expected to tolerate more cycles and regular 100% charging, while NMC and NCA give more range for the size and weight. Clean head-to-head fleet numbers for identical cars are scarce, so this calculator uses lower assumed starting rates for LFP and labels them as assumptions you can change, rather than claiming a precise measured advantage.</p>
+<p><strong>What do 80% and 70% health mean?</strong><br>They are planning landmarks, not failure points. Many owners still find a car at 80% perfectly usable if the remaining range fits their day. Around 70% is a common warranty capacity threshold, and the U.S. DOE Alternative Fuels Data Center notes a pack could retain at least 70% at end of vehicle life if not failed or damaged. Check your own warranty booklet for the exact terms.</p>
+<p><strong>Why does my range drop so much in winter if health is fine?</strong><br>Cold slows battery chemistry and cabin heating uses energy, so winter range loss is largely temporary and returns in mild weather. Permanent degradation is the slow year-over-year capacity loss this calculator estimates. Judge health from mild-weather full-charge range or a measured state-of-health reading, not a January dashboard number.</p>
+<p><strong>How can I measure my real battery health?</strong><br>Use an OBD scan tool and app that support your model's state-of-health data, ask a dealer for a battery health check, or get an independent battery report before buying. Compare the measurement with this estimate, and trust the measurement. If range drops suddenly rather than gradually, have the car inspected promptly.</p>
+</div>
+
+<h2 class="sec">Sources</h2>
+<ul>
+<li>Geotab - EV battery health study of more than 22,700 vehicles: average degradation about 2.3% per year, up to about 3.0% with heavy high-power DC fast charging versus about 1.5% with mainly lower-power charging, hot climates about 0.4% per year faster. <a href="https://www.geotab.com/ie/press-release/ev-battery-health-degradation-fast-charging-study/" rel="nofollow">Geotab press release</a></li>
+<li>Recurrent - consumer EV data: most EVs retain at least 90% of original range after 100,000 miles; loss commonly about 1% to 2% per year, faster early then flattening. <a href="https://www.recurrentauto.com/questions/what-are-the-misunderstandings-about-ev-battery-degradation" rel="nofollow">Recurrent on degradation misunderstandings</a></li>
+<li>U.S. Department of Energy, Alternative Fuels Data Center - batteries could retain at least 70% of initial capacity at end of vehicle life if not failed or damaged; many makers offer 8-year/100,000-mile battery warranties. <a href="https://afdc.energy.gov/vehicles/electric-batteries" rel="nofollow">DOE AFDC: Batteries for Electric Vehicles</a></li>
+</ul>
+<p class="note">Assumed calendar, mileage, fast-charge and climate rates in the calculator are planning assumptions chosen to sit inside the ranges above. They are not published figures for any specific model and they do not guarantee any individual battery's health, range or lifespan.</p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"EV Battery Degradation Calculator","url":"https://www.freetoolspedia.com/p/ev-battery-degradation-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate EV battery health, current range and years to 80% from age, miles, chemistry, fast charging and climate. Free, no sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much range does a typical EV lose per year?","acceptedAnswer":{"@type":"Answer","text":"Large fleet studies put average loss roughly in the 1% to 2.3% per year range depending on vehicles and use, with Geotab reporting about 2.3% per year across more than 22,700 EVs and Recurrent commonly observing about 1% to 2% per year in consumer cars."}},{"@type":"Question","name":"Does DC fast charging ruin an EV battery?","acceptedAnswer":{"@type":"Answer","text":"No. Occasional fast charging is normal use. Geotab found vehicles relying heavily on high-power DC fast charging above 100 kW degraded faster, up to about 3.0% per year versus about 1.5% for mainly lower-power charging, so frequency and power matter."}},{"@type":"Question","name":"Is LFP better than NMC for battery life?","acceptedAnswer":{"@type":"Answer","text":"LFP is generally expected to tolerate more cycles and regular 100% charging, while NMC and NCA give more range for size and weight. This calculator uses lower assumed starting rates for LFP and labels them as editable assumptions."}},{"@type":"Question","name":"What do 80% and 70% battery health mean?","acceptedAnswer":{"@type":"Answer","text":"They are planning landmarks, not failure points. Around 70% is a common warranty capacity threshold. Check your own warranty booklet for exact terms."}},{"@type":"Question","name":"How can I measure my real EV battery health?","acceptedAnswer":{"@type":"Answer","text":"Use an OBD scan tool and app that support your model state-of-health data, ask a dealer for a battery health check, or get an independent battery report before buying."}}]}
+</script>
+<script>
+function evClamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function evCalc(o) {
+  var fastExtra = (o.fastShare / 100) * o.fastMax;
+  var lossCalendar = o.age * o.annualRate;
+  var lossMiles = (o.miles / 10000) * o.per10kRate;
+  var lossExtras = o.age * (fastExtra + o.climateExtra);
+  var totalLoss = lossCalendar + lossMiles + lossExtras;
+  var rawHealth = 100 - totalLoss;
+  var health = evClamp(rawHealth, 50, 100);
+  var capped = rawHealth < 50 || rawHealth > 100;
+  var currentRange = o.origRange * health / 100;
+  var usableKwh = o.batteryKwh * health / 100;
+  var futureRate = o.annualRate + o.per10kRate * (o.futureMiles / 10000) + fastExtra + o.climateExtra;
+  function project(years) {
+    var h = evClamp(health - years * futureRate, 50, 100);
+    return { health: h, range: o.origRange * h / 100 };
+  }
+  function toTarget(target) {
+    if (health <= target) { return { years: 0, addMiles: 0, odometer: o.miles, already: true }; }
+    if (futureRate <= 0) { return null; }
+    var years = (health - target) / futureRate;
+    var addMiles = years * o.futureMiles;
+    return { years: years, addMiles: addMiles, odometer: o.miles + addMiles, already: false };
+  }
+  return {
+    fastExtra: fastExtra, lossCalendar: lossCalendar, lossMiles: lossMiles,
+    lossExtras: lossExtras, totalLoss: totalLoss, rawHealth: rawHealth,
+    health: health, capped: capped, currentRange: currentRange,
+    usableKwh: usableKwh, rangeLost: o.origRange - currentRange,
+    kwhLost: o.batteryKwh - usableKwh, futureRate: futureRate,
+    proj3: project(3), proj5: project(5),
+    to80: toTarget(80), to70: toTarget(70)
+  };
+}
+var EV_CHEM = { lfp: { annual: 0.70, per10k: 0.35 }, nmc: { annual: 1.00, per10k: 0.60 }, other: { annual: 1.10, per10k: 0.70 } };
+var EV_CLIMATE = { mild: 0, hot: 0.40, veryhot: 0.60, cold: 0.15 };
+function evFmt(v, d) { return v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function evTargetText(t, label) {
+  if (!t) { return "not reached at a 0%/yr future rate"; }
+  if (t.already) { return "already at or below " + label + " in this estimate"; }
+  return evFmt(t.years, 1) + " more years / " + evFmt(Math.round(t.addMiles), 0) + " more miles (odometer about " + evFmt(Math.round(t.odometer), 0) + ")";
+}
+function evRun() {
+  var fields = [
+    ["ev-range", "Original range", 30, 600], ["ev-kwh", "Battery size", 10, 250],
+    ["ev-age", "Battery age", 0, 30], ["ev-miles", "Miles driven", 0, 600000],
+    ["ev-future", "Future miles per year", 0, 60000],
+    ["ev-annual", "Assumed calendar rate", 0, 5], ["ev-per10k", "Assumed mileage rate", 0, 5],
+    ["ev-fast", "Fast-charging share", 0, 100], ["ev-fastmax", "Assumed fast-charge extra", 0, 3],
+    ["ev-climateextra", "Assumed climate extra", 0, 2]
+  ];
+  var vals = {}, errors = [], firstBad = null;
+  fields.forEach(function (f) {
+    var el = document.getElementById(f[0]);
+    var v = parseFloat(el.value);
+    if (!isFinite(v) || v < f[2] || v > f[3]) {
+      errors.push(f[1] + " must be a number from " + f[2] + " to " + f[3] + ".");
+      if (!firstBad) { firstBad = el; }
+    } else { vals[f[0]] = v; }
+  });
+  var errBox = document.getElementById("ev-error");
+  var out = document.getElementById("ev-result");
+  if (errors.length) {
+    errBox.style.display = "block";
+    errBox.innerHTML = "<strong>Please fix:</strong><br>" + errors.join("<br>");
+    out.innerHTML = "";
+    if (firstBad) { firstBad.focus(); }
+    return;
+  }
+  errBox.style.display = "none";
+  var r = evCalc({
+    origRange: vals["ev-range"], batteryKwh: vals["ev-kwh"], age: vals["ev-age"],
+    miles: vals["ev-miles"], futureMiles: vals["ev-future"],
+    annualRate: vals["ev-annual"], per10kRate: vals["ev-per10k"],
+    fastShare: vals["ev-fast"], fastMax: vals["ev-fastmax"],
+    climateExtra: vals["ev-climateextra"]
+  });
+  var html = "<div class=\"big\">Estimated battery health: " + evFmt(r.health, 1) + "%</div>";
+  html += "<p>Estimated current range <strong>" + evFmt(r.currentRange, 1) + " miles</strong> - a planning estimate, not a measured state of health or a guarantee.</p>";
+  if (r.capped) {
+    html += "<p><strong>Note:</strong> the raw model result was " + evFmt(r.rawHealth, 1) + "%, outside the sensible 50% to 100% band, so health is capped at " + evFmt(r.health, 1) + "%. Check the inputs and get a real OBD or dealer health check.</p>";
+  }
+  html += "<table>";
+  html += "<tr><td>Current range (full charge, mild weather)</td><td>" + evFmt(r.currentRange, 1) + " miles</td></tr>";
+  html += "<tr><td>Usable battery now</td><td>" + evFmt(r.usableKwh, 1) + " kWh</td></tr>";
+  html += "<tr><td>Range lost vs new</td><td>" + evFmt(r.rangeLost, 1) + " miles (" + evFmt(r.kwhLost, 1) + " kWh)</td></tr>";
+  html += "<tr><td>Loss breakdown: calendar / miles / fast-charge + climate</td><td>" + evFmt(r.lossCalendar, 2) + "% / " + evFmt(r.lossMiles, 2) + "% / " + evFmt(r.lossExtras, 2) + "%</td></tr>";
+  html += "<tr><td>Assumed future loss rate</td><td>" + evFmt(r.futureRate, 2) + "% per year</td></tr>";
+  html += "<tr><td>In 3 years</td><td>" + evFmt(r.proj3.health, 1) + "% health, " + evFmt(r.proj3.range, 1) + " miles</td></tr>";
+  html += "<tr><td>In 5 years</td><td>" + evFmt(r.proj5.health, 1) + "% health, " + evFmt(r.proj5.range, 1) + " miles</td></tr>";
+  html += "<tr><td>Time / miles to 80% health</td><td>" + evTargetText(r.to80, "80%") + "</td></tr>";
+  html += "<tr><td>Time / miles to 70% health</td><td>" + evTargetText(r.to70, "70%") + "</td></tr>";
+  html += "</table>";
+  html += "<p>Before buying, selling or claiming on warranty, confirm with an OBD state-of-health reading, a dealer health check or an independent battery report.</p>";
+  out.innerHTML = html;
+}
+if (typeof document !== "undefined") {
+  document.getElementById("ev-chem").addEventListener("change", function () {
+    var p = EV_CHEM[this.value];
+    if (p) {
+      document.getElementById("ev-annual").value = p.annual.toFixed(2);
+      document.getElementById("ev-per10k").value = p.per10k.toFixed(2);
+    }
+    evRun();
+  });
+  document.getElementById("ev-climate").addEventListener("change", function () {
+    var v = EV_CLIMATE[this.value];
+    if (typeof v === "number") { document.getElementById("ev-climateextra").value = v; }
+    evRun();
+  });
+  ["ev-range", "ev-kwh", "ev-age", "ev-miles", "ev-future", "ev-annual", "ev-per10k", "ev-fast", "ev-fastmax", "ev-climateextra"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", evRun);
+  });
+  document.getElementById("ev-calc").addEventListener("click", evRun);
+  document.getElementById("ev-reset").addEventListener("click", function () {
+    var d = { "ev-range": 300, "ev-kwh": 75, "ev-age": 4, "ev-miles": 48000, "ev-future": 12000, "ev-annual": "1.00", "ev-per10k": "0.60", "ev-fast": 20, "ev-fastmax": "0.80", "ev-climateextra": 0 };
+    Object.keys(d).forEach(function (id) { document.getElementById(id).value = d[id]; });
+    document.getElementById("ev-chem").value = "nmc";
+    document.getElementById("ev-climate").value = "mild";
+    evRun();
+  });
+  evRun();
+}
+</script>

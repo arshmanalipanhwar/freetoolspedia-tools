@@ -1,0 +1,176 @@
+<!-- Suggested title: Home Insurance Estimator: Coverage & Cost Range Calculator -->
+<!-- Search description: Estimate home insurance coverage and a cost range from rebuild cost, deductible and risk factors. Estimate only, not a quote. Free, no sign-up. -->
+<!-- Slug: home-insurance-estimator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): 2,000 sq ft x $200 = $400,000 replacement cost; 100% coverage = $400,000 dwelling, $40,000 other structures (10%), $200,000 personal property (50%), $80,000 loss of use (20%), $300,000 liability; example rate $4.50 per $1,000 = $1,800 base; roof +5% risk, $1,000 deductible 0% = $1,890 mid estimate, $1,512 low (-20%), $2,362.50 high (+25%), $157.50/month. Estimate only, not a quote. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:480px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}ul{line-height:1.7}a{color:#14532d}button{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>How much home insurance coverage do you need, and what might it cost?</strong> This home insurance estimator starts with the cost to rebuild your home, turns it into dwelling, personal property, liability and loss-of-use limits, then shows a low, mid and high annual cost range. It is a planning estimate only. It is <strong>not a quote</strong>, it does not use any insurer's prices, and no company will sell you a policy at the number shown here. Use it to understand your coverage needs and to budget, then get real quotes from licensed insurers or agents in your state.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark, and nothing to upload. Your numbers are calculated in your browser and are not sent anywhere. Last updated: December 15, 2026.</div>
+<div class="warn"><strong>Estimate range only - not a quote:</strong> the dollar range below comes from an example rate that you can edit. It is not a market price, not an average premium, and not a promise that any insurer will charge that amount. Real premiums depend on your state, ZIP code, construction, roof, claims history, credit-based insurance score where allowed, and each insurer's own filed rates.</div>
+
+<div class="card">
+<h2>Home insurance estimator</h2>
+<p>Start with your home's size and a rebuild cost per square foot. If you already have a replacement-cost figure from an insurer, a builder or your current policy declarations page, adjust the square feet and cost per square foot until the replacement cost matches it. Then set your coverage percentages, deductible and risk adjustments. Every assumption is editable, because there is no single correct rate for every home.</p>
+<div class="controls">
+<div><label for="sqft">Home size (square feet)</label><input id="sqft" type="number" value="2000" min="100" max="50000" step="10"></div>
+<div><label for="cpsf">Rebuild cost per square foot ($)</label><input id="cpsf" type="number" value="200" min="10" max="2000" step="5"><span class="note">Editable. Local labor and materials change this a lot.</span></div>
+<div><label for="covPct">Dwelling coverage (% of replacement cost)</label><input id="covPct" type="number" value="100" min="10" max="200" step="1"><span class="note">100% means insuring the full rebuild cost.</span></div>
+<div><label for="baseRate">Example rate per $1,000 of dwelling coverage ($/year)</label><input id="baseRate" type="number" value="4.50" min="0.10" max="50" step="0.10"><span class="note">Example rate only, not a market quote. Change it to test other rates.</span></div>
+<div><label for="ppPct">Personal property (% of dwelling limit)</label><input id="ppPct" type="number" value="50" min="0" max="200" step="1"></div>
+<div><label for="otherPct">Other structures (% of dwelling limit)</label><input id="otherPct" type="number" value="10" min="0" max="100" step="1"></div>
+<div><label for="louPct">Loss of use (% of dwelling limit)</label><input id="louPct" type="number" value="20" min="0" max="100" step="1"></div>
+<div><label for="liability">Personal liability limit</label><select id="liability"><option value="100000">$100,000</option><option value="300000" selected>$300,000</option><option value="500000">$500,000</option><option value="1000000">$1,000,000</option></select></div>
+<div><label for="deductible">Deductible (amount you pay first on a claim)</label><select id="deductible"><option value="500"> $500 (illustrative +8% on estimate)</option><option value="1000" selected>$1,000 (illustrative 0%)</option><option value="2500">$2,500 (illustrative -7%)</option><option value="5000">$5,000 (illustrative -12%)</option><option value="10000">$10,000 (illustrative -18%)</option></select><span class="note">Percentages are planning assumptions, not insurer discounts.</span></div>
+<div><label for="roofAge">Roof age (years)</label><input id="roofAge" type="number" value="12" min="0" max="80" step="1"></div>
+<div><label for="roofAdj">Roof-age adjustment to estimate (%)</label><input id="roofAdj" type="number" value="5" min="-50" max="200" step="1"><span class="note">Editable. Older or worn roofs often cost more to insure.</span></div>
+<div><label for="dist">Distance to fire station (miles)</label><input id="dist" type="number" value="3" min="0" max="100" step="0.5"></div>
+<div><label for="distAdj">Fire-distance adjustment to estimate (%)</label><input id="distAdj" type="number" value="0" min="-50" max="200" step="1"><span class="note">Editable. Farther from fire protection can raise cost.</span></div>
+<div><label for="claims">Claims in the last 5 years</label><input id="claims" type="number" value="0" min="0" max="20" step="1"></div>
+<div><label for="claimsAdj">Claims-history adjustment to estimate (%)</label><input id="claimsAdj" type="number" value="0" min="-50" max="300" step="1"><span class="note">Editable. Past claims can raise cost or limit choices.</span></div>
+<div><label for="lowPct">Low end of range (% below mid estimate)</label><input id="lowPct" type="number" value="20" min="0" max="90" step="1"></div>
+<div><label for="highPct">High end of range (% above mid estimate)</label><input id="highPct" type="number" value="25" min="0" max="300" step="1"></div>
+</div>
+<div id="err" class="warn" style="display:none"></div>
+<div class="result" id="result" aria-live="polite"></div>
+<div id="coverageWarn"></div>
+<h3>Deductible options compared</h3>
+<p>The table applies the illustrative deductible percentages above to your current inputs. A higher deductible usually lowers a real premium because you take on more of each claim yourself, but the saving any insurer actually offers can be smaller or larger than shown. Only raise a deductible to an amount you could pay tomorrow from savings, and remember some policies use a separate percentage deductible for wind or hurricane damage, which is a percentage of the dwelling limit, not a flat dollar amount.</p>
+<div class="tblwrap"><table class="sched"><thead><tr><th>Deductible</th><th>Illustrative adjustment</th><th>Mid estimate / year</th><th>Mid estimate / month</th></tr></thead><tbody id="dedTable"></tbody></table></div>
+<button type="button" id="copyBtn">Copy summary</button>
+<p class="note" id="copyMsg"></p>
+<noscript><p class="warn">This calculator needs JavaScript to run. The worked example below still shows the method: 2,000 square feet at $200 per square foot is a $400,000 replacement cost, and at the example rate of $4.50 per $1,000 with a +5% roof adjustment, the mid estimate is $1,890 per year, with a $1,512 to $2,362.50 range. That is an estimate only, not a quote.</p></noscript>
+</div>
+
+<h2 class="sec">How the estimate is calculated</h2>
+<p>The method has three steps. First, replacement cost is your home's square footage multiplied by a rebuild cost per square foot. This is the cost to rebuild the structure with similar materials at today's prices. It is not your home's market value, purchase price or tax assessment, because those include land, and land does not burn down. The National Association of Insurance Commissioners (NAIC), the organization of state insurance regulators, says in its consumer guide that dwelling coverage should equal the full replacement cost of your home.</p>
+<p>Second, your dwelling limit is the replacement cost multiplied by your coverage percentage. The other limits are then set as percentages of the dwelling limit. The NAIC consumer guide gives typical examples of 10% for other structures, 50% for personal property and 20% for loss of use, while noting your own policy may use different percentages. Those are the defaults here, and all three are editable. Personal liability is a dollar limit you choose, so it is a drop-down instead of a percentage. Changing the personal property, loss-of-use or liability limit changes the protection shown, but it does not change the dollar estimate by itself, because the example rate is assumed to cover a standard package; if you want to model a richer package, raise the example rate.</p>
+<p>Third, the cost range is built from the example rate. The base amount is the dwelling limit divided by $1,000, multiplied by the rate per $1,000. That base is then adjusted by the deductible percentage and by the sum of your three risk adjustments for roof age, distance to a fire station and claims history. The result is the mid estimate. The low end is the mid estimate minus your low percentage, and the high end is the mid estimate plus your high percentage. A range is shown on purpose: a single number would pretend to a precision that no estimator can honestly offer without your address, construction details and an insurer's filed rates.</p>
+<div class="formula">Replacement cost = square feet x rebuild cost per sq ft
+Dwelling limit = replacement cost x coverage %
+Base amount = (dwelling limit / 1,000) x example rate per $1,000
+Mid estimate = base x (1 + deductible %) x (1 + roof % + distance % + claims %)
+Low = mid x (1 - low %)     High = mid x (1 + high %)</div>
+
+<h2 class="sec">Worked example (the default numbers)</h2>
+<p>A 2,000 square foot home at an editable $200 per square foot gives a replacement cost of $400,000. At 100% coverage the dwelling limit is $400,000. Other structures at 10% are $40,000, personal property at 50% is $200,000, loss of use at 20% is $80,000, and the liability limit chosen is $300,000. At the example rate of $4.50 per $1,000, the base amount is 400 x $4.50 = $1,800 per year. The $1,000 deductible carries a 0% illustrative adjustment, the 12-year-old roof adds an editable +5%, and the fire-distance and claims adjustments are 0%, so the mid estimate is $1,800 x 1.05 = $1,890 per year, or $157.50 per month. With a low end 20% below and a high end 25% above, the estimate range is $1,512 to $2,362.50 per year. None of these figures is a quote or an insurer's price; change the example rate and the whole range moves with it.</p>
+<p>One warning matters in the example: if dwelling coverage falls below 80% of full replacement cost, the NAIC guide says your insurer may reduce what it pays on a claim, even on a partial loss. That is why the calculator warns you when coverage is under 80%. Saving a little premium by under-insuring the structure can cost far more after a fire. If rebuild costs have risen since you bought your policy, ask your insurer how they calculated your dwelling limit and whether extended or guaranteed replacement cost options are available.</p>
+
+<h2 class="sec">What a standard policy covers - and what it does not</h2>
+<p>A standard homeowners policy is a package. Dwelling coverage pays for damage to the house and attached structures, including fixtures such as plumbing, wiring and heating. Other structures covers detached items such as fences, sheds and a freestanding garage. Personal property covers belongings such as furniture, electronics and clothing, including some property away from home. Loss of use pays some additional living expenses, such as a hotel and extra food costs, while the home is being repaired after a covered loss. Personal liability covers your financial loss if you are sued and found legally responsible for injuries or damage to someone else, and medical payments covers medical bills for people hurt on your property. You are covered only when the cause of loss is a peril your policy covers, so read the exclusions as carefully as the limits.</p>
+<p>Two gaps surprise many owners. Standard homeowners policies do not cover flood damage; flood coverage is separate, available through the National Flood Insurance Program, which is run by the Federal Emergency Management Agency (FEMA), or through some private insurers. Earthquake damage is also commonly excluded and sold separately where it is offered. The Insurance Information Institute (III), an industry education organization, also explains the difference between replacement cost settlement, which pays to repair or replace with similar kind and quality without deducting for depreciation, and actual cash value, which subtracts age and wear and can leave a large gap on an older roof or belongings. Check which settlement basis your policy uses for the dwelling and for personal property, because they can differ.</p>
+
+<h2 class="sec">Coverage checklist before you buy or renew</h2>
+<ul>
+<li><strong>Dwelling limit:</strong> at or near full replacement cost, reviewed after renovations and after construction-cost increases.</li>
+<li><strong>Other structures:</strong> enough for detached garage, shed, fence and any guest structure.</li>
+<li><strong>Personal property:</strong> compare the limit with a room-by-room inventory; ask about special sublimits for jewelry, electronics, firearms or collectibles, and whether settlement is replacement cost or actual cash value.</li>
+<li><strong>Loss of use:</strong> enough months of rent or hotel costs if repairs take a long time; check any time limit as well as the dollar limit.</li>
+<li><strong>Liability and medical payments:</strong> consider whether the liability limit matches your assets and income, and whether an umbrella policy is worth asking about.</li>
+<li><strong>Deductibles:</strong> flat deductible plus any separate wind, hurricane or percentage deductible, in dollars, so there are no surprises.</li>
+<li><strong>Exclusions and endorsements:</strong> flood, earthquake, sewer backup, ordinance or law coverage for bringing an older home up to current code, and scheduled items.</li>
+<li><strong>Lender requirements:</strong> if you have a mortgage, your lender may require certain coverage and may be listed on the policy.</li>
+</ul>
+
+<h2 class="sec">Ways to lower the cost without cutting protection</h2>
+<ul>
+<li><strong>Shop and compare:</strong> prices for similar coverage vary widely between insurers, so compare the same limits and deductibles, not just the headline price. The cheapest policy may carry the least coverage.</li>
+<li><strong>Raise the deductible carefully:</strong> a higher deductible generally lowers the premium, but only choose an amount you can pay out of savings on short notice.</li>
+<li><strong>Ask about bundling:</strong> buying home and auto coverage from the same insurer may earn a discount; compare the combined total, because a bundle is not always cheapest overall.</li>
+<li><strong>Protective devices:</strong> smoke detectors, dead-bolt locks, burglar alarms, sprinklers and water-leak shutoff devices may earn discounts with some insurers.</li>
+<li><strong>Update the home and tell your insurer:</strong> a new roof, updated wiring, plumbing or heating can change how a home is rated. Report improvements instead of assuming they are noticed.</li>
+<li><strong>Insure the rebuild cost, not the sale price:</strong> including land value over-insures the structure, while insuring below 80% of replacement cost can reduce claim payments.</li>
+<li><strong>Review limits you no longer need:</strong> if belongings or other structures have changed, adjust those limits rather than cutting dwelling or liability protection.</li>
+<li><strong>Ask, do not assume:</strong> discounts differ by insurer and state. Ask each insurer which discounts you qualify for and what proof they need.</li>
+</ul>
+<p>Be careful with savings that only look like savings. Switching from replacement cost to actual cash value, dropping liability limits, or letting the dwelling limit fall behind rebuild costs lowers the premium by shifting risk back onto you. The goal is the lowest price for protection that would actually rebuild your home and cover a serious liability claim.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is this a home insurance quote?</strong><br>No. It is a planning estimate range built from an example rate that you can edit. It uses no insurer's prices and cannot tell you what any company will charge. Only a licensed insurer or agent, using your address and home details, can give you a quote.</p>
+<p><strong>Why is replacement cost different from my home's value?</strong><br>Market value includes land and location, which do not need rebuilding after a fire. Replacement cost is the price of rebuilding the structure itself with similar materials at today's labor and material costs, and the NAIC says dwelling coverage should equal that full replacement cost.</p>
+<p><strong>What happens if I insure for less than 80% of replacement cost?</strong><br>The NAIC consumer guide warns that if dwelling coverage drops below 80% of full replacement cost, the insurer may reduce what it pays on a claim. The calculator flags coverage under 80% for that reason.</p>
+<p><strong>How are personal property and loss of use limits set?</strong><br>They are commonly set as percentages of the dwelling limit. The NAIC guide gives typical examples of 50% for personal property, 20% for loss of use and 10% for other structures, and your policy may differ, so all three percentages are editable here.</p>
+<p><strong>Does a higher deductible always save money?</strong><br>A higher deductible generally lowers the premium, but you pay more yourself on every claim, and two claims in a year mean paying it twice. The percentages in the deductible table are illustrative planning assumptions, not any insurer's discount, so ask insurers to price two or three deductible levels.</p>
+<p><strong>Does homeowners insurance cover flooding?</strong><br>Standard homeowners policies do not cover flood damage. Flood insurance is separate, through FEMA's National Flood Insurance Program or some private insurers. Earthquake coverage is also commonly separate. Check your policy exclusions before you need them.</p>
+<p><strong>Why do roof age, fire-station distance and claims history matter?</strong><br>Insurers rate risk, and an older roof, greater distance from fire protection and past claims can each raise the price or limit your choices. The adjustment percentages here are editable assumptions so you can model your situation; they are not rating factors from any insurer.</p>
+</div>
+
+<p class="note">Sources: National Association of Insurance Commissioners (NAIC), <a href="https://content.naic.org/sites/default/files/publication-hoi-pp-consumer-homeowners.pdf">A Consumer's Guide to Home Insurance</a> - coverage parts, typical percentage limits, full replacement cost and the 80% warning. Insurance Information Institute (III) guidance on replacement cost versus actual cash value and ways to lower premiums. Federal Emergency Management Agency (FEMA) National Flood Insurance Program for separate flood coverage. Last updated: December 15, 2026.</p>
+<p class="note"><strong>Disclaimer:</strong> This estimator is for general education and budgeting only. It is not insurance, financial or legal advice, it is not a quote, and it does not predict any insurer's premium, discount or claim decision. Coverage, exclusions, deductibles and rates vary by insurer and state. Read your policy and declarations page, confirm details with a licensed insurer or agent, and check with your state insurance department if you have questions or a complaint.</p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Home Insurance Estimator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate home insurance coverage limits and an annual cost range from rebuild cost, deductible and risk factors. Estimate only, not a quote."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a home insurance quote?","acceptedAnswer":{"@type":"Answer","text":"No. It is a planning estimate range built from an editable example rate. It uses no insurer prices. Only a licensed insurer or agent can give a quote."}},{"@type":"Question","name":"Why is replacement cost different from my home value?","acceptedAnswer":{"@type":"Answer","text":"Market value includes land and location. Replacement cost is the price of rebuilding the structure with similar materials at today's costs, and the NAIC says dwelling coverage should equal full replacement cost."}},{"@type":"Question","name":"What happens if I insure for less than 80 percent of replacement cost?","acceptedAnswer":{"@type":"Answer","text":"The NAIC consumer guide warns the insurer may reduce what it pays on a claim if dwelling coverage drops below 80 percent of full replacement cost."}},{"@type":"Question","name":"Does homeowners insurance cover flooding?","acceptedAnswer":{"@type":"Answer","text":"Standard homeowners policies do not cover flood damage. Flood insurance is separate, through FEMA's National Flood Insurance Program or some private insurers."}}]}
+</script>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money0(n){return "$"+Math.round(n).toLocaleString("en-US");}
+var dedFactors=[[500,8],[1000,0],[2500,-7],[5000,-12],[10000,-18]];
+function num(id){return parseFloat($(id).value);}
+function calc(){
+  var sqft=num("sqft"),cpsf=num("cpsf"),cov=num("covPct"),rate=num("baseRate");
+  var pp=num("ppPct"),other=num("otherPct"),lou=num("louPct"),liab=parseFloat($("liability").value);
+  var ded=parseFloat($("deductible").value);
+  var roofAge=num("roofAge"),roofAdj=num("roofAdj"),dist=num("dist"),distAdj=num("distAdj");
+  var claims=num("claims"),claimsAdj=num("claimsAdj"),low=num("lowPct"),high=num("highPct");
+  var err=$("err"),msgs=[];
+  if(!(sqft>=100&&sqft<=50000))msgs.push("Home size must be between 100 and 50,000 square feet.");
+  if(!(cpsf>=10&&cpsf<=2000))msgs.push("Rebuild cost per square foot must be between $10 and $2,000.");
+  if(!(cov>=10&&cov<=200))msgs.push("Dwelling coverage must be between 10% and 200% of replacement cost.");
+  if(!(rate>=0.10&&rate<=50))msgs.push("Example rate must be between $0.10 and $50 per $1,000.");
+  if(!(pp>=0&&pp<=200))msgs.push("Personal property must be between 0% and 200%.");
+  if(!(other>=0&&other<=100))msgs.push("Other structures must be between 0% and 100%.");
+  if(!(lou>=0&&lou<=100))msgs.push("Loss of use must be between 0% and 100%.");
+  if(!(roofAge>=0&&roofAge<=80))msgs.push("Roof age must be between 0 and 80 years.");
+  if(!(dist>=0&&dist<=100))msgs.push("Distance to fire station must be between 0 and 100 miles.");
+  if(!(claims>=0&&claims<=20))msgs.push("Claims in the last 5 years must be between 0 and 20.");
+  if(!(roofAdj>=-50&&roofAdj<=200))msgs.push("Roof adjustment must be between -50% and 200%.");
+  if(!(distAdj>=-50&&distAdj<=200))msgs.push("Fire-distance adjustment must be between -50% and 200%.");
+  if(!(claimsAdj>=-50&&claimsAdj<=300))msgs.push("Claims adjustment must be between -50% and 300%.");
+  if(!(low>=0&&low<=90))msgs.push("Low end must be between 0% and 90% below the mid estimate.");
+  if(!(high>=0&&high<=300))msgs.push("High end must be between 0% and 300% above the mid estimate.");
+  if(msgs.length){err.style.display="block";err.innerHTML="<strong>Please fix:</strong> "+msgs.join(" ");$("result").innerHTML="";$("dedTable").innerHTML="";$("coverageWarn").innerHTML="";return null;}
+  err.style.display="none";
+  var repl=sqft*cpsf,dwell=repl*cov/100;
+  var otherAmt=dwell*other/100,ppAmt=dwell*pp/100,louAmt=dwell*lou/100;
+  var base=(dwell/1000)*rate;
+  var dedPct=0,i;
+  for(i=0;i<dedFactors.length;i++){if(dedFactors[i][0]===ded)dedPct=dedFactors[i][1];}
+  var risk=roofAdj+distAdj+claimsAdj;
+  var mid=base*(1+dedPct/100)*(1+risk/100);
+  var lowAmt=mid*(1-low/100),highAmt=mid*(1+high/100);
+  $("result").innerHTML=
+    "<span class='big'>Estimate range: "+money(lowAmt)+" to "+money(highAmt)+" per year</span><br>"+
+    "Mid estimate: <strong>"+money(mid)+" per year</strong> ("+money(mid/12)+" per month). Estimate only - not a quote.<br>"+
+    "Replacement cost: "+money0(repl)+" ("+sqft.toLocaleString("en-US")+" sq ft x "+money(cpsf)+" per sq ft)<br>"+
+    "Dwelling limit: "+money0(dwell)+" ("+cov+"% of replacement cost) | Other structures: "+money0(otherAmt)+"<br>"+
+    "Personal property: "+money0(ppAmt)+" | Loss of use: "+money0(louAmt)+" | Liability: "+money0(liab)+"<br>"+
+    "Base at example rate: "+money(base)+" ("+money(rate)+" per $1,000) | Deductible "+money0(ded)+" adjustment: "+dedPct+"% | Risk adjustments total: "+risk+"%";
+  var w="";
+  if(cov<80){w="<div class='warn'><strong>Coverage warning:</strong> dwelling coverage is below 80% of replacement cost. The NAIC guide says an insurer may reduce what it pays on a claim in that situation, even on a partial loss.</div>";}
+  else if(cov>100){w="<div class='warn'><strong>Note:</strong> dwelling coverage is above 100% of your replacement-cost estimate. That can make sense with extended replacement cost, but confirm the rebuild figure so you are not paying for limit you cannot use.</div>";}
+  $("coverageWarn").innerHTML=w;
+  var rows="";
+  for(i=0;i<dedFactors.length;i++){
+    var m=base*(1+dedFactors[i][1]/100)*(1+risk/100);
+    var cls=(dedFactors[i][0]===ded)?" class='best'":"";
+    rows+="<tr><td"+cls+">"+money0(dedFactors[i][0])+(dedFactors[i][0]===ded?" (selected)":"")+"</td><td"+cls+">"+(dedFactors[i][1]>0?"+":"")+dedFactors[i][1]+"%</td><td"+cls+">"+money(m)+"</td><td"+cls+">"+money(m/12)+"</td></tr>";
+  }
+  $("dedTable").innerHTML=rows;
+  return {repl:repl,dwell:dwell,otherAmt:otherAmt,ppAmt:ppAmt,louAmt:louAmt,liab:liab,base:base,ded:ded,dedPct:dedPct,risk:risk,mid:mid,lowAmt:lowAmt,highAmt:highAmt};
+}
+var ids=["sqft","cpsf","covPct","baseRate","ppPct","otherPct","louPct","liability","deductible","roofAge","roofAdj","dist","distAdj","claims","claimsAdj","lowPct","highPct"];
+for(var j=0;j<ids.length;j++){$(ids[j]).addEventListener("input",calc);$(ids[j]).addEventListener("change",calc);}
+$("copyBtn").addEventListener("click",function(){
+  var r=calc();if(!r)return;
+  var text="Home insurance estimate (not a quote): replacement cost "+money0(r.repl)+", dwelling limit "+money0(r.dwell)+", other structures "+money0(r.otherAmt)+", personal property "+money0(r.ppAmt)+", loss of use "+money0(r.louAmt)+", liability "+money0(r.liab)+", deductible "+money0(r.ded)+". Mid estimate "+money(r.mid)+" per year, range "+money(r.lowAmt)+" to "+money(r.highAmt)+" per year. Example rate only - get real quotes from licensed insurers.";
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){$("copyMsg").textContent="Summary copied.";},function(){$("copyMsg").textContent=text;});}
+  else{$("copyMsg").textContent=text;}
+});
+calc();
+})();
+</script>

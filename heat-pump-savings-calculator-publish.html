@@ -1,0 +1,197 @@
+<!-- Suggested title: Heat Pump Savings Calculator | FreeToolsPedia -->
+<!-- Search description: Free heat pump savings calculator: compare gas, oil, propane or electric heat with COP/HSPF2, payback, lifetime savings and CO2. -->
+<!-- Slug: heat-pump-savings-calculator | data-cat: home -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.btn{display:inline-block;padding:12px 22px;font-size:16px;font-weight:700;border:none;border-radius:10px;background:#14532d;color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn.secondary{background:#fff;color:#14532d;border:1.5px solid #14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result strong{font-size:17px}.tblwrap{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}th,td{border:1px solid #dce5dc;padding:8px 10px;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;line-height:1.7}ul{line-height:1.7}@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}}</style>
+<p class="sub">Will a heat pump really lower your heating bill, and how long until it pays for itself? That depends on the fuel you heat with now, how much of it you use, what you pay for it, how efficient your furnace or boiler is, how efficient the heat pump is over a whole season, and what you pay for electricity. A home burning heating oil or propane often sees a very different answer from a home with cheap natural gas, and a home with electric resistance heat (baseboards or an electric furnace) usually sees the largest drop of all, because a heat pump moves heat instead of making it. This free heat pump savings calculator uses your own numbers for all of those inputs. It estimates the heat your home actually receives each year in million Btu (MMBtu), your current heating cost per year, the heat pump electricity use in kilowatt-hours and its cost per year, your savings per year, simple payback, payback counting yearly energy price rises, total and net lifetime savings, an estimated CO2 change using labelled U.S. Environmental Protection Agency (EPA) factors, and a sensitivity table showing what happens if your electricity price is lower or higher than you entered.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser - nothing is uploaded.</div>
+<div class="card"><h2>Heat Pump Savings Calculator</h2><div class="controls">
+<div><label for="fuel">Current heating fuel</label><select id="fuel"><option value="gas">Natural gas (therms)</option><option value="oil" selected>Heating oil (gallons)</option><option value="propane">Propane (gallons)</option><option value="electric">Electric resistance (kWh)</option></select></div>
+<div><label for="usage" id="usageLabel">Heating oil used per year (gallons)</label><input id="usage" type="number" min="0" step="1" value="700"></div>
+<div><label for="fuelPrice" id="fuelPriceLabel">Heating oil price ($ per gallon)</label><input id="fuelPrice" type="number" min="0" step="0.01" value="3.80"></div>
+<div><label for="eff">Current furnace / boiler efficiency, AFUE (%)</label><input id="eff" type="number" min="0" step="1" value="85"></div>
+<div><label for="hpMode">Heat pump efficiency entered as</label><select id="hpMode"><option value="hspf2" selected>HSPF2 (seasonal rating)</option><option value="cop">Seasonal COP</option></select></div>
+<div><label for="hpEff" id="hpEffLabel">Heat pump HSPF2</label><input id="hpEff" type="number" min="0" step="0.1" value="9.0"></div>
+<div><label for="elecRate">Electricity price ($ per kWh)</label><input id="elecRate" type="number" min="0" step="0.01" value="0.18"></div>
+<div><label for="coolSave">Extra cooling savings per year ($, optional)</label><input id="coolSave" type="number" min="0" step="10" value="0"></div>
+<div><label for="install">Heat pump install cost, total quote ($)</label><input id="install" type="number" min="0" step="100" value="15000"></div>
+<div><label for="incentive">Confirmed incentives / rebates ($, 0 if none)</label><input id="incentive" type="number" min="0" step="100" value="0"></div>
+<div><label for="years">Years to calculate</label><input id="years" type="number" min="1" max="40" step="1" value="15"></div>
+<div><label for="rise">Energy price rise (% per year)</label><input id="rise" type="number" min="0" step="0.1" value="3"></div>
+</div>
+<p class="note">The starting numbers are the worked example below, so you can check the math. They are editable examples only - not a quote and not a claim about your bills. Changing the fuel loads a rough example usage, price and efficiency for that fuel, which you must replace with your own bills. For electric resistance heat, set efficiency to 100% and enter the same price per kWh as your electricity price. Incentives start at $0 on purpose: federal credits have changed, so only enter an amount you have confirmed for your own home - check the IRS and the DSIRE database of state incentives, plus your state and utility, before relying on any credit or rebate.</p>
+<div class="result" id="result" aria-live="polite"></div>
+<div class="tblwrap" id="sensWrap"></div>
+<button type="button" class="btn secondary" id="copyBtn">Copy result</button><p class="note" id="status"></p></div>
+<noscript><div class="warn">This calculator needs JavaScript turned on. The formula and worked example below still show how to do the math by hand.</div></noscript>
+
+<h2 class="sec">Why the fuel you replace matters so much</h2>
+<p>A heat pump does not burn anything. It uses electricity to move heat from the outdoor air into your home, so over a season it can deliver two to three units of heat for each unit of electricity it uses. Whether that saves money depends on what each unit of heat costs you today. The U.S. Energy Information Administration (EIA) lists the heat content of the common fuels: 1 therm of natural gas is 100,000 Btu, 1 gallon of heating oil is about 138,500 Btu, 1 gallon of propane is about 91,452 Btu, and 1 kilowatt-hour of electricity is 3,412 Btu. Those four numbers are the conversion factors inside this calculator, and they explain why the same heat pump can be a clear win in an oil-heated home and a close call in a gas-heated home: a gallon of oil and a therm of gas hold different amounts of heat and are sold at very different prices, so the cost of one million Btu of delivered heat differs a lot by fuel.</p>
+<p>Your current system also wastes some of the fuel it burns. An older furnace rated at 80% AFUE (annual fuel utilization efficiency) turns only 80% of the fuel energy into heat for the house; the rest goes up the flue. A newer condensing furnace may reach the mid-90s. Electric resistance heat is effectively 100% efficient at the heater itself, which is why the calculator asks for 100% there - its problem is not waste, it is that electricity per unit of heat usually costs more than gas, oil or propane per unit of heat. The calculator therefore works in delivered heat: it takes your yearly fuel use, converts it to Btu, keeps only the share your furnace actually delivers, and then asks how much electricity a heat pump needs to deliver that same amount of heat. That keeps the comparison honest, because both systems are asked to heat the same home to the same comfort.</p>
+
+<h2 class="sec">COP and HSPF2, in plain English</h2>
+<p>COP (coefficient of performance) is heat delivered divided by electricity used. A seasonal COP of 2.6 means that, averaged over the heating season, the heat pump delivered 2.6 units of heat for each unit of electricity. HSPF2 (heating seasonal performance factor 2) is the U.S. seasonal rating on heat pump paperwork: seasonal heating delivered in Btu divided by electricity used in watt-hours, measured under the federal test procedure. Because one watt-hour equals 3.412 Btu, dividing HSPF2 by 3.412 gives the seasonal COP - so an HSPF2 of 9.0 is a seasonal COP of about 2.64. The U.S. Department of Energy (DOE) and ENERGY STAR publish these ratings and minimums; ENERGY STAR certified split heat pumps start at 7.8 HSPF2, and its cold-climate tier requires more, including a minimum COP at 5 degrees F. Use the HSPF2 from your quote if you have it. Be careful with a single-temperature COP from a brochure, such as COP at 47 degrees F: that is a mild-weather snapshot, not a season average, and using it here will overstate savings in a cold winter. If your quote lists both, HSPF2 is the safer input for yearly cost.</p>
+<p>Climate matters too. HSPF2 is measured for a standard rating climate, so a heat pump in a very cold region, or one that leans often on electric backup heat strips, may deliver a lower real seasonal COP than the label suggests, while a mild-climate home may do better. Duct losses, poor sizing, a poorly insulated home and a high thermostat setting also raise real electricity use. A practical approach is to run the calculator three times: with the rated HSPF2, with a value about 10% lower as a cautious case, and with your electricity price raised in the sensitivity table. If the cautious case still works for your budget, the decision is much sturdier than one built on the best numbers.</p>
+
+<h2 class="sec">How the calculator works</h2>
+<div class="formula">Heat delivered (MMBtu/yr) = fuel used x Btu per unit x efficiency % / 100 / 1,000,000<br>Btu per unit (EIA): gas 100,000/therm, oil 138,500/gal, propane 91,452/gal, electricity 3,412/kWh<br>Seasonal COP = HSPF2 / 3.412, or the COP you enter<br>Heat pump electricity (kWh/yr) = heat delivered x 1,000,000 / 3,412 / seasonal COP<br>Current cost/yr = fuel used x fuel price<br>Heat pump cost/yr = heat pump kWh x electricity price<br>Savings/yr = current cost - heat pump cost + cooling savings you enter<br>Net install cost = install cost - confirmed incentives<br>Simple payback (years) = net install cost / savings per year<br>Lifetime savings = sum of savings each year, rising at your energy price rise %<br>Net lifetime savings = lifetime savings - net install cost</div>
+<p>Two payback figures are shown. Simple payback divides the net install cost by first-year savings and ignores price changes; it is the quick figure most quotes use. Payback with yearly price rises walks through the years one by one, growing savings at the percentage you entered, and finds when cumulative savings first cover the net cost. The price rise is applied to savings as a whole, which assumes your current fuel, electricity and any cooling savings all rise at roughly the same rate. That is a simplification: if electricity rises faster than your current fuel, real savings grow more slowly or shrink, and if your fuel rises faster, savings grow more quickly. Set the rise to 0% for the most cautious view, where energy never gets more expensive. If savings per year are zero or negative, the calculator says so plainly instead of inventing a payback date - that can genuinely happen when cheap natural gas meets expensive electricity, and it is useful to know before signing a contract.</p>
+<p>The CO2 estimate uses labelled EPA factors, CO2 only: natural gas 5.306 kg per therm (53.06 kg per MMBtu), heating oil 10.21 kg per gallon, propane 5.72 kg per gallon, from the EPA GHG Emission Factors Hub, and electricity at 0.3499 kg per kWh, the U.S. average grid rate (771.5 lb per MWh, EPA eGRID2023 as listed in the Hub). Your local grid may be much cleaner or dirtier than the U.S. average, so treat the CO2 change as an estimate, not a measurement. For electric resistance heat, both the current system and the heat pump use the electricity factor, so the CO2 saving simply follows the kilowatt-hours saved.</p>
+
+<h2 class="sec">Worked example (the starting numbers)</h2>
+<p>Say your home burns <strong>700 gallons of heating oil</strong> a year at an example price of <strong>$3.80 per gallon</strong>, your boiler is <strong>85% efficient</strong>, and you are quoted <strong>$15,000</strong> for a heat pump rated <strong>9.0 HSPF2</strong>, with electricity at an example <strong>$0.18 per kWh</strong>, no confirmed incentives, no extra cooling savings, energy prices rising <strong>3% a year</strong>, over <strong>15 years</strong>.</p>
+<p>Heat delivered = 700 x 138,500 x 0.85 / 1,000,000 = <strong>82.41 MMBtu per year</strong>. Seasonal COP = 9.0 / 3.412 = about <strong>2.64</strong>. Heat pump electricity = 82.4075 x 1,000,000 / 3,412 / 2.6377 = <strong>9,156.39 kWh per year</strong>, costing 9,156.39 x $0.18 = <strong>$1,648.15 per year</strong>. Your current oil cost is 700 x $3.80 = <strong>$2,660.00 per year</strong>, so savings are $2,660.00 - $1,648.15 = <strong>$1,011.85 per year</strong>, about $84 a month averaged over the year. Simple payback = $15,000 / $1,011.85 = <strong>about 14.82 years</strong>. Counting 3% yearly price rises, cumulative savings cover the $15,000 at <strong>about 12.44 years</strong>, total savings over 15 years are <strong>$18,819.31</strong>, and net lifetime savings after the install cost are <strong>$3,819.31</strong>.</p>
+<p>On CO2, the oil system emits about 700 x 10.21 = <strong>7,147 kg per year</strong>, while the heat pump electricity at the EPA U.S. average grid factor emits about 9,156.39 x 0.3499 = <strong>3,203.82 kg per year</strong>, an estimated reduction of <strong>3,943.18 kg per year</strong>. The sensitivity table shows the risk clearly: if electricity actually costs 25% more ($0.2250 per kWh), yearly savings fall to $599.81 and simple payback stretches to about 25.01 years, while 25% cheaper electricity ($0.1350 per kWh) raises savings to $1,423.89 and shortens payback to about 10.53 years. These are the exact numbers the calculator shows when it loads, so you can verify the tool against the text before entering your own bills.</p>
+
+<h2 class="sec">Finding your real inputs</h2>
+<div class="tblwrap"><table><tr><th>Input</th><th>Where to find it</th><th>Watch out for</th></tr>
+<tr><td>Fuel used per year</td><td>12 months of bills or delivery slips, heating only</td><td>Gas also used for water heating and cooking inflates heating use</td></tr>
+<tr><td>Fuel price</td><td>Your bill: total heating charge divided by units used</td><td>Fixed monthly charges may stay even after switching</td></tr>
+<tr><td>Furnace efficiency</td><td>AFUE on the nameplate or in the manual</td><td>Old, dirty or oversized systems may run below the rating</td></tr>
+<tr><td>HSPF2 or seasonal COP</td><td>The heat pump quote or ENERGY STAR listing</td><td>Do not use a mild-weather COP as a season average</td></tr>
+<tr><td>Electricity price</td><td>Your bill: total divided by kWh, including delivery</td><td>Time-of-use and winter rates can change the answer</td></tr>
+<tr><td>Install cost</td><td>Written contractor quote, all-in</td><td>Ask about electrical panel, duct and backup heat costs</td></tr>
+<tr><td>Incentives</td><td>IRS, DSIRE, your state and your utility</td><td>Federal credits have changed - confirm before entering</td></tr></table></div>
+<p>A heat pump also cools, which a furnace or boiler does not. If it replaces an old, inefficient air conditioner, or lets you stop running window units, enter that expected yearly cooling saving in the optional box - but only an amount you can justify from your summer bills, because an invented cooling saving can make a weak heating case look strong. If you are adding cooling you never had before, that is extra comfort you are buying, not a saving, and it belongs at $0 here. Maintenance differences, repair risk, how long you plan to stay in the home, and whether the old system must be replaced anyway all matter as well: if your furnace is at the end of its life, the fair comparison is often the heat pump cost minus the cost of the new furnace you avoided, which you can model by entering only that extra amount as the install cost and noting that you did so.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using a brochure COP as a seasonal average.</strong> COP at 47 degrees F is not COP in January. Use HSPF2, or a seasonal COP, for yearly cost.</p>
+<p><strong>Counting all your gas as heating.</strong> Water heating, cooking and dryers also burn gas. Using the full bill overstates the heat a heat pump must replace and overstates savings.</p>
+<p><strong>Assuming an incentive.</strong> Federal credits have changed and state and utility programs vary and run out. The calculator starts incentives at $0; confirm with the IRS, DSIRE, your state and your utility, then enter only the confirmed amount.</p>
+<p><strong>Ignoring the electricity price.</strong> The sensitivity table shows payback can double if electricity is 25% dearer. Use your full delivered price per kWh, not just the energy charge.</p>
+<p><strong>Forgetting backup heat and ducts.</strong> Electric backup strips on the coldest days and leaky ducts both raise real electricity use above the rating.</p>
+<p><strong>Comparing against a free furnace.</strong> If the old system must be replaced soon anyway, compare the extra cost over a new furnace, not the whole heat pump price against zero.</p>
+
+<h2 class="sec">Frequently asked questions</h2><div class="faq">
+<p><strong>How much can a heat pump save per year?</strong><br>It depends on your current fuel, its price, your furnace efficiency, the heat pump HSPF2 and your electricity price. In the worked example, replacing 700 gallons of oil at $3.80 with a 9.0 HSPF2 heat pump at $0.18 per kWh saves $1,011.85 per year. Homes on cheap natural gas may save little or even pay more, while electric resistance homes usually save the most. Enter your own bills to see your case.</p>
+<p><strong>What is the payback period for a heat pump?</strong><br>Simple payback is net install cost divided by yearly savings. In the example, $15,000 divided by $1,011.85 gives about 14.82 years, or about 12.44 years counting 3% yearly energy price rises. Confirmed incentives shorten payback because they lower the net cost, which is why you should confirm them with the IRS, DSIRE, your state and your utility before entering any amount.</p>
+<p><strong>Should I enter COP or HSPF2?</strong><br>Enter HSPF2 from the quote if you have it; the calculator converts it to seasonal COP by dividing by 3.412, so 9.0 HSPF2 is a seasonal COP of about 2.64. Only choose the COP option if you have a true seasonal COP. A COP quoted at one mild temperature will overstate winter savings.</p>
+<p><strong>Does a heat pump cut CO2 emissions?</strong><br>Usually yes when it replaces oil, propane or gas, but the size depends on your electricity grid. Using EPA factors - oil at 10.21 kg per gallon and U.S. average electricity at 0.3499 kg per kWh - the worked example falls from 7,147 kg to 3,203.82 kg per year, a reduction of about 3,943.18 kg. A cleaner local grid makes the reduction larger.</p>
+<p><strong>What if the calculator shows negative savings?</strong><br>That means, at the prices you entered, heating with the heat pump costs more per year than your current fuel, which can happen with low gas prices and high electricity prices. Check your inputs first, especially full delivered prices and HSPF2, then look at the sensitivity table. Comfort, cooling, emissions or avoiding a furnace replacement may still justify it, but do not count on bill savings that the math does not show.</p>
+<p><strong>Does this calculator guarantee my savings?</strong><br>No. It is an estimate from the numbers you enter. Real savings depend on weather, sizing, installation quality, duct condition, backup heat use, thermostat habits and future energy prices. Get written contractor quotes, confirm incentives from official sources, and test cautious cases before deciding.</p>
+</div>
+<div class="warn"><strong>Estimate only:</strong> This calculator gives an estimate from the numbers you enter, not a quote or a guarantee. It does not include maintenance, repairs, financing interest, electrical or duct upgrades beyond the install cost you enter, fixed utility charges that may remain, home value changes or taxes. Federal credits have changed - check the IRS and DSIRE, plus your state and utility, for current incentives. A contractor quote for your home, with proper sizing, is needed before you decide. Last updated December 15, 2026.</div>
+<p class="note">Sources: U.S. Energy Information Administration (EIA), British thermal units (Btu), Energy Explained (eia.gov) for heat content - natural gas 100,000 Btu per therm, heating oil 138,500 Btu per gallon, propane 91,452 Btu per gallon, electricity 3,412 Btu per kWh; U.S. Department of Energy (DOE) and ENERGY STAR heat pump criteria (energy.gov, energystar.gov) for HSPF2 as the seasonal heating rating, COP, and ENERGY STAR and cold-climate minimums; U.S. Environmental Protection Agency (EPA) GHG Emission Factors Hub and eGRID2023 (epa.gov) for CO2 factors - natural gas 5.306 kg per therm, heating oil 10.21 kg per gallon, propane 5.72 kg per gallon, U.S. average electricity 0.3499 kg per kWh. All prices, usage, install costs and incentives in the calculator are entered by you.</p>
+<h2 class="sec">More free home tools</h2><ul><li><a href="https://www.freetoolspedia.com/p/appliance-electricity-cost-calculator.html">Appliance Electricity Cost Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/solar-panel-savings-calculator.html">Solar Panel Savings Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/attic-insulation-calculator.html">Attic Insulation Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/blown-in-insulation-calculator.html">Blown-In Insulation Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/portable-ac-running-cost-calculator.html">Portable AC Running Cost Calculator</a></li><li><a href="https://www.freetoolspedia.com/p/ev-home-charging-cost-calculator.html">EV Home Charging Cost Calculator</a></li></ul>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Heat Pump Savings Calculator","url":"https://www.freetoolspedia.com/p/heat-pump-savings-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free heat pump savings calculator: compare gas, oil, propane or electric heat with COP/HSPF2, payback, lifetime savings and CO2."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much can a heat pump save per year?","acceptedAnswer":{"@type":"Answer","text":"It depends on your current fuel, its price, furnace efficiency, heat pump HSPF2 and electricity price. In the worked example, replacing 700 gallons of oil at $3.80 with a 9.0 HSPF2 heat pump at $0.18 per kWh saves $1,011.85 per year."}},{"@type":"Question","name":"What is the payback period for a heat pump?","acceptedAnswer":{"@type":"Answer","text":"Simple payback is net install cost divided by yearly savings. In the example, $15,000 divided by $1,011.85 gives about 14.82 years, or about 12.44 years counting 3% yearly energy price rises."}},{"@type":"Question","name":"Should I enter COP or HSPF2?","acceptedAnswer":{"@type":"Answer","text":"Enter HSPF2 from the quote if you have it; dividing by 3.412 gives seasonal COP, so 9.0 HSPF2 is about 2.64. Only use the COP option for a true seasonal COP, not a single mild-temperature rating."}},{"@type":"Question","name":"Does a heat pump cut CO2 emissions?","acceptedAnswer":{"@type":"Answer","text":"Usually yes when replacing oil, propane or gas, depending on your grid. With EPA factors the worked example falls from 7,147 kg to 3,203.82 kg per year, a reduction of about 3,943.18 kg."}},{"@type":"Question","name":"Does this calculator guarantee my savings?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate from the numbers you enter. Get written contractor quotes, confirm incentives with the IRS, DSIRE, your state and your utility, and test cautious cases before deciding."}}]}]}
+</script>
+<script>
+var FUELS={
+ gas:{unit:'therms',label:'Natural gas',btu:100000,co2:5.306,usage:800,price:1.50,eff:80},
+ oil:{unit:'gallons',label:'Heating oil',btu:138500,co2:10.21,usage:700,price:3.80,eff:85},
+ propane:{unit:'gallons',label:'Propane',btu:91452,co2:5.72,usage:700,price:2.80,eff:85},
+ electric:{unit:'kWh',label:'Electric resistance',btu:3412,co2:0.3499,usage:15000,price:0.18,eff:100}
+};
+function raw(id){return document.getElementById(id).value.trim();}
+function num(id){var v=parseFloat(raw(id));return isNaN(v)?null:v;}
+function money(v){var s=v<0?'-$':'$';return s+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function calcHP(o){
+  var f=FUELS[o.fuel];
+  var heat=o.usage*f.btu*(o.eff/100)/1000000;
+  var cop=o.hpMode==='hspf2'?o.hpEff/3.412:o.hpEff;
+  var kwh=heat*1000000/3412/cop;
+  var cur=o.usage*o.fuelPrice;
+  var hpCost=kwh*o.elecRate;
+  var sav=cur-hpCost+o.coolSave;
+  var net=o.install-o.incentive;
+  var total=0,cum=0,payAdj=null;
+  for(var y=1;y<=o.years;y++){
+    var s=sav*Math.pow(1+o.rise/100,y-1);
+    var prev=cum;cum+=s;total+=s;
+    if(payAdj===null&&net<=0){payAdj=0;}
+    else if(payAdj===null&&sav>0&&cum>=net&&s>0){payAdj=(y-1)+(net-prev)/s;}
+  }
+  var co2Cur=o.usage*f.co2;
+  var co2Hp=kwh*0.3499;
+  var sens=[];
+  var factors=[0.75,0.9,1,1.1,1.25,1.5];
+  for(var i=0;i<factors.length;i++){
+    var r=o.elecRate*factors[i];
+    var c=kwh*r;
+    var sv=cur-c+o.coolSave;
+    sens.push({factor:factors[i],rate:r,cost:c,sav:sv,pay:sv>0?net/sv:null});
+  }
+  return {heat:heat,cop:cop,kwh:kwh,cur:cur,hpCost:hpCost,sav:sav,net:net,
+    simple:sav>0?net/sav:null,payAdj:payAdj,total:total,netLife:total-net,
+    co2Cur:co2Cur,co2Hp:co2Hp,co2Save:co2Cur-co2Hp,sens:sens};
+}
+function validate(o){
+  var req=[['usage','fuel used per year'],['fuelPrice','fuel price'],['eff','furnace efficiency'],['hpEff','heat pump efficiency'],['elecRate','electricity price'],['coolSave','cooling savings'],['install','install cost'],['incentive','incentives'],['years','years'],['rise','energy price rise']];
+  for(var i=0;i<req.length;i++){if(raw(req[i][0])===''||o[req[i][0]]===null)return 'Please enter a number for '+req[i][1]+'. Empty boxes cannot be calculated.';}
+  if(o.usage<=0)return 'Fuel used per year must be more than 0. Use 12 months of heating bills.';
+  if(o.fuelPrice<=0)return 'Fuel price must be more than $0 per unit.';
+  if(o.eff<=0||o.eff>100)return 'Furnace efficiency must be more than 0 and no more than 100 percent. Use 100 for electric resistance heat.';
+  if(o.hpMode==='hspf2'&&(o.hpEff<4||o.hpEff>20))return 'HSPF2 looks out of range. Enter a value between 4 and 20 from your quote.';
+  if(o.hpMode==='cop'&&(o.hpEff<1||o.hpEff>6))return 'Seasonal COP looks out of range. Enter a value between 1 and 6, and do not use a single mild-weather COP.';
+  if(o.elecRate<=0||o.elecRate>3)return 'Electricity price must be more than $0 and no more than $3 per kWh. Use your full delivered price.';
+  if(o.coolSave<0)return 'Cooling savings cannot be negative. Enter 0 if you have none.';
+  if(o.install<=0)return 'Install cost must be more than $0. Use a written contractor quote.';
+  if(o.incentive<0)return 'Incentives cannot be negative. Enter 0 if none are confirmed.';
+  if(o.incentive>o.install)return 'Incentives cannot be more than the install cost.';
+  if(o.years<1||o.years>40||Math.floor(o.years)!==o.years)return 'Years must be a whole number between 1 and 40.';
+  if(o.rise<0||o.rise>30)return 'Energy price rise must be between 0 and 30 percent per year.';
+  return '';
+}
+function paybackText(v){return v===null?'never at these prices':'about '+fmt(v,2)+' years';}
+function render(){
+  var o={fuel:document.getElementById('fuel').value,usage:num('usage'),fuelPrice:num('fuelPrice'),
+    eff:num('eff'),hpMode:document.getElementById('hpMode').value,hpEff:num('hpEff'),
+    elecRate:num('elecRate'),coolSave:num('coolSave'),install:num('install'),
+    incentive:num('incentive'),years:num('years'),rise:num('rise')};
+  var el=document.getElementById('result');
+  var sw=document.getElementById('sensWrap');
+  var err=validate(o);
+  if(err){el.innerHTML='<strong>Check your numbers:</strong> '+err;sw.innerHTML='';return;}
+  var r=calcHP(o);
+  var f=FUELS[o.fuel];
+  var html='<strong>Savings: '+money(r.sav)+' per year</strong> (about '+money(r.sav/12)+' a month averaged over the year)<br>';
+  html+='Heat delivered to your home: <strong>'+fmt(r.heat,2)+' MMBtu per year</strong> from '+fmt(o.usage,0)+' '+f.unit+' at '+fmt(o.eff,0)+'% efficiency<br>';
+  html+='Current heating cost: <strong>'+money(r.cur)+' per year</strong><br>';
+  html+='Heat pump: seasonal COP '+fmt(r.cop,2)+', uses <strong>'+fmt(r.kwh,2)+' kWh per year</strong>, costing <strong>'+money(r.hpCost)+' per year</strong>';
+  if(o.coolSave>0)html+=' plus '+money(o.coolSave)+' cooling savings you entered';
+  html+='<br>Net install cost after confirmed incentives: <strong>'+money(r.net)+'</strong><br>';
+  if(r.sav<=0){
+    html+='Payback: <strong>none - at these prices the heat pump costs more to run than your current fuel.</strong> Check the sensitivity table below.<br>';
+  }else{
+    html+='Simple payback: <strong>'+paybackText(r.simple)+'</strong> | Payback with '+fmt(o.rise,1)+'% yearly price rises: <strong>'+paybackText(r.payAdj)+'</strong><br>';
+  }
+  html+='Over '+o.years+' years: total savings <strong>'+money(r.total)+'</strong>, net lifetime savings after install cost <strong>'+money(r.netLife)+'</strong><br>';
+  html+='Estimated CO2 (EPA factors, CO2 only): current '+fmt(r.co2Cur,2)+' kg/yr, heat pump '+fmt(r.co2Hp,2)+' kg/yr at the U.S. average grid factor 0.3499 kg/kWh, change <strong>'+fmt(r.co2Save,2)+' kg/yr saved</strong>';
+  el.innerHTML=html;
+  var t='<table><tr><th>Electricity price scenario</th><th>$/kWh</th><th>Heat pump cost/yr</th><th>Savings/yr</th><th>Simple payback</th></tr>';
+  for(var i=0;i<r.sens.length;i++){
+    var s=r.sens[i];
+    var name=s.factor===1?'Your price':(s.factor<1?fmt((1-s.factor)*100,0)+'% cheaper':fmt((s.factor-1)*100,0)+'% dearer');
+    t+='<tr><td>'+name+'</td><td>$'+fmt(s.rate,4)+'</td><td>'+money(s.cost)+'</td><td>'+money(s.sav)+'</td><td>'+(s.pay===null?'never':fmt(s.pay,2)+' years')+'</td></tr>';
+  }
+  t+='</table><p class="note">Sensitivity: only the electricity price changes. Your current fuel price, usage and heat pump efficiency stay as entered.</p>';
+  sw.innerHTML=t;
+}
+function onFuelChange(){
+  var f=FUELS[document.getElementById('fuel').value];
+  document.getElementById('usageLabel').textContent=f.label+' used per year ('+f.unit+')';
+  document.getElementById('fuelPriceLabel').textContent=f.label+' price ($ per '+(f.unit==='kWh'?'kWh':f.unit.slice(0,-1))+')';
+  document.getElementById('usage').value=f.usage;
+  document.getElementById('fuelPrice').value=f.price.toFixed(2);
+  document.getElementById('eff').value=f.eff;
+  render();
+}
+function onModeChange(){
+  var mode=document.getElementById('hpMode').value;
+  document.getElementById('hpEffLabel').textContent=mode==='hspf2'?'Heat pump HSPF2':'Heat pump seasonal COP';
+  document.getElementById('hpEff').value=mode==='hspf2'?'9.0':'2.64';
+  render();
+}
+var ids=['usage','fuelPrice','eff','hpEff','elecRate','coolSave','install','incentive','years','rise'];
+for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).addEventListener('input',render);}
+document.getElementById('fuel').addEventListener('change',onFuelChange);
+document.getElementById('hpMode').addEventListener('change',onModeChange);
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var text=document.getElementById('result').innerText;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){document.getElementById('status').textContent='Result copied.';},function(){document.getElementById('status').textContent='Copy failed - select the result text manually.';});
+  }else{document.getElementById('status').textContent='Copy is not available in this browser - select the result text manually.';}
+});
+render();
+</script>

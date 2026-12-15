@@ -1,0 +1,208 @@
+<!-- Suggested title: Savings Goal Calculator: Save by Your Date | FreeToolsPedia -->
+<!-- Search description: Savings goal calculator: find the monthly amount to reach your goal by your target date, your finish date, weekly amounts and year-by-year growth. -->
+<!-- Slug: savings-goal-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.bar{background:#dce5dc;border-radius:99px;height:16px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:#14532d;border-radius:99px}.btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}.btn:hover{background:#1b6b3a}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>A savings goal is easier to reach when it becomes one clear monthly number.</strong> This savings goal calculator works in both directions. First, it finds the monthly amount you need to save to reach your goal by your target date. Second, it shows the date you will reach the goal if you keep saving your current monthly amount. It also converts the answer into weekly and every-two-weeks amounts for people who are paid that way, shows your progress so far, tests what saving an extra $50 a month would do, and lays out your balance year by year so you can see contributions and interest separately.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your savings numbers are not uploaded.</div>
+<div class="card"><h2>Savings Goal Calculator</h2>
+<div class="controls">
+<div><label for="goal">Savings goal amount ($)</label><input id="goal" type="number" min="0" step="100" value="20000"></div>
+<div><label for="saved">Already saved ($)</label><input id="saved" type="number" min="0" step="50" value="2000"></div>
+<div><label for="monthly">You save now, per month ($)</label><input id="monthly" type="number" min="0" step="10" value="300"></div>
+<div><label for="apy">Annual interest / APY (%)</label><input id="apy" type="number" min="0" step="0.1" value="4"></div>
+<div><label for="months">Months until your target date</label><input id="months" type="number" min="1" step="1" value="36"></div>
+</div>
+<div id="out"></div>
+<p><button class="btn" id="copyBtn" type="button">Copy summary</button> <span class="note" id="copyMsg"></span></p>
+<p class="note">Enter the months between now and the date you want the money ready - for example, 36 for a goal three years away. The calculator shows that target date for you. Use the APY (annual percentage yield) from your savings account statement; enter 0 if your money earns no interest. Deposits are treated as made at the end of each month, and interest is estimated monthly at one twelfth of the APY you enter.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: with a $20,000 goal, $2,000 already saved, $300 saved per month, 4% APY and 36 months to the target date, you would need to save about $464.77 a month to finish on time, while $300 a month reaches the goal in about 54 months.</div></noscript>
+<script>
+//PURE START
+function savingsCalc(o){
+  var r=o.apy/100/12;
+  function bal(m,pmt){
+    if(r===0)return o.saved+pmt*m;
+    var g=Math.pow(1+r,m);
+    return o.saved*g+pmt*(g-1)/r;
+  }
+  function monthsTo(pmt){
+    if(o.saved>=o.goal)return 0;
+    if(r===0){
+      if(pmt<=0)return Infinity;
+      return Math.ceil((o.goal-o.saved)/pmt-1e-9);
+    }
+    var denom=o.saved+pmt/r;
+    if(denom<=0)return Infinity;
+    var n=Math.log((o.goal+pmt/r)/denom)/Math.log(1+r);
+    if(!isFinite(n)||n<0)return Infinity;
+    return Math.ceil(n-1e-9);
+  }
+  var fvExist=bal(o.months,0);
+  var needed;
+  if(o.saved>=o.goal)needed=0;
+  else if(r===0)needed=(o.goal-o.saved)/o.months;
+  else needed=(o.goal-fvExist)*r/(Math.pow(1+r,o.months)-1);
+  if(needed<0)needed=0;
+  var mCur=monthsTo(o.monthly);
+  var mPlus=monthsTo(o.monthly+50);
+  var rows=[];
+  var tableMonths=isFinite(mCur)?mCur:o.months;
+  var years=Math.min(50,Math.ceil(tableMonths/12));
+  for(var y=0;y<=years;y++){
+    var b=bal(y*12,o.monthly);
+    rows.push({year:y,balance:b,contributed:o.monthly*y*12,interest:b-o.saved-o.monthly*y*12});
+  }
+  return{needed:needed,
+    weeklyNeeded:needed*12/52,biweeklyNeeded:needed*12/26,
+    weeklyCur:o.monthly*12/52,biweeklyCur:o.monthly*12/26,
+    progress:o.saved/o.goal*100,remaining:Math.max(0,o.goal-o.saved),
+    fvExist:fvExist,balTargetCur:bal(o.months,o.monthly),
+    balTargetPlus:bal(o.months,o.monthly+50),
+    shortfall:Math.max(0,o.goal-bal(o.months,o.monthly)),
+    surplus:Math.max(0,bal(o.months,o.monthly)-o.goal),
+    mCur:mCur,mPlus:mPlus,
+    savedMonths:(isFinite(mCur)&&isFinite(mPlus))?mCur-mPlus:null,
+    balAtReach:isFinite(mCur)?bal(mCur,o.monthly):null,
+    totalContribCur:isFinite(mCur)?o.monthly*mCur:null,
+    interestCur:isFinite(mCur)?bal(mCur,o.monthly)-o.saved-o.monthly*mCur:null,
+    rows:rows,tableCapped:tableMonths>600};
+}
+function validSavings(o){
+  return isFinite(o.goal)&&isFinite(o.saved)&&isFinite(o.monthly)&&isFinite(o.apy)&&isFinite(o.months)&&
+    o.goal>0&&o.goal<=100000000&&o.saved>=0&&o.saved<=100000000&&
+    o.monthly>=0&&o.monthly<=1000000&&o.apy>=0&&o.apy<=30&&
+    o.months>=1&&o.months<=600&&Math.floor(o.months)===o.months;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function dateAfter(months){
+  var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+months);
+  return d.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+}
+function monthsText(m){
+  if(!isFinite(m))return "never at this rate";
+  if(m===0)return "already reached";
+  var y=Math.floor(m/12),mo=m%12;
+  var parts=[];
+  if(y>0)parts.push(y+(y===1?" year":" years"));
+  if(mo>0)parts.push(mo+(mo===1?" month":" months"));
+  return parts.join(" ")+" ("+m+" months)";
+}
+var lastSummary="";
+function calc(){
+  function v(id){var el=document.getElementById(id);return el.value.trim()===""?NaN:+el.value;}
+  var o={goal:v("goal"),saved:v("saved"),monthly:v("monthly"),apy:v("apy"),months:v("months")};
+  var out=document.getElementById("out");
+  document.getElementById("copyMsg").textContent="";
+  if(!validSavings(o)){
+    lastSummary="";
+    out.innerHTML="<div class='warn'>Check the inputs: the goal must be above $0, amounts already saved and per month cannot be negative, APY must be between 0% and 30%, and the target must be a whole number of months between 1 and 600. Empty boxes are not treated as zero - type 0 if that is what you mean.</div>";return;
+  }
+  var r=savingsCalc(o);
+  var pct=Math.min(100,r.progress);
+  var finishHtml;
+  if(r.mCur===0){
+    finishHtml="<p><strong>You have already reached this goal.</strong> Your "+fmt(o.saved)+" saved covers the "+fmt(o.goal)+" goal, so no monthly saving is required for it.</p>";
+  }else if(!isFinite(r.mCur)){
+    finishHtml="<p><strong>At "+fmt(o.monthly)+" a month and "+o.apy+"% APY, this goal is never reached.</strong> Add a monthly amount, or interest on the balance, to get a finish date. To hit the target date you would need "+fmt(r.needed)+" a month.</p>";
+  }else{
+    finishHtml="<p>At your current <strong>"+fmt(o.monthly)+" a month</strong>, you reach the goal in <strong>"+monthsText(r.mCur)+"</strong>, around <strong>"+dateAfter(r.mCur)+"</strong>. By then you will have added "+fmt(r.totalContribCur)+" in deposits and earned about "+fmt(r.interestCur)+" in interest, for a balance of about "+fmt(r.balAtReach)+".</p>";
+  }
+  var targetHtml;
+  if(r.shortfall>0.005){
+    targetHtml="<p>On your target date ("+dateAfter(o.months)+", "+o.months+" months from now), saving "+fmt(o.monthly)+" a month leaves you at "+fmt(r.balTargetCur)+" - <strong>"+fmt(r.shortfall)+" short</strong> of the goal. Raising the monthly amount to "+fmt(r.needed)+" closes that gap.</p>";
+  }else{
+    targetHtml="<p>On your target date ("+dateAfter(o.months)+"), saving "+fmt(o.monthly)+" a month puts you at "+fmt(r.balTargetCur)+", which is <strong>"+fmt(r.surplus)+" above</strong> the goal. You could lower the monthly amount toward "+fmt(r.needed)+" and still finish on time.</p>";
+  }
+  var whatIfHtml;
+  if(r.mPlus===0){
+    whatIfHtml="<p><strong>What if you save $50 more?</strong> The goal is already covered, so the extra $50 a month is not needed for this goal.</p>";
+  }else if(isFinite(r.mPlus)){
+    whatIfHtml="<p><strong>What if you save $50 more?</strong> At "+fmt(o.monthly+50)+" a month you would finish in "+monthsText(r.mPlus)+", around "+dateAfter(r.mPlus)+(r.savedMonths!==null&&r.savedMonths>0?" - <strong>"+r.savedMonths+(r.savedMonths===1?" month":" months")+" sooner</strong>":"")+". By your target date the balance would be "+fmt(r.balTargetPlus)+" instead of "+fmt(r.balTargetCur)+".</p>";
+  }else{
+    whatIfHtml="<p><strong>What if you save $50 more?</strong> Even at "+fmt(o.monthly+50)+" a month the goal is not reached under these inputs.</p>";
+  }
+  var rowsHtml="";
+  for(var i=0;i<r.rows.length;i++){
+    var row=r.rows[i];
+    var best=(row.balance>=o.goal&&i>0&&r.rows[i-1].balance<o.goal)?" class='best'":"";
+    rowsHtml+="<tr><td>Year "+row.year+(row.year===0?" (today)":"")+"</td><td"+best+">"+fmt(row.balance)+"</td><td>"+fmt(row.contributed)+"</td><td>"+fmt(row.interest)+"</td></tr>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>Save "+fmt(r.needed)+" a month to reach "+fmt0(o.goal)+" by "+dateAfter(o.months)+"</div>"+
+  "<p>That is <strong>"+fmt(r.weeklyNeeded)+" a week</strong> or <strong>"+fmt(r.biweeklyNeeded)+" every two weeks</strong>. Your current "+fmt(o.monthly)+" a month equals "+fmt(r.weeklyCur)+" a week or "+fmt(r.biweeklyCur)+" every two weeks.</p>"+
+  "<p><strong>Progress so far: "+r.progress.toFixed(1)+"%</strong> - "+fmt(o.saved)+" saved of "+fmt(o.goal)+", with "+fmt(r.remaining)+" still to go before interest.</p>"+
+  "<div class='bar'><span style='width:"+pct+"%'></span></div>"+
+  finishHtml+targetHtml+whatIfHtml+
+  "<h3>Year by year at "+fmt(o.monthly)+" a month</h3>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>When</th><th>Balance</th><th>You deposited</th><th>Interest earned</th></tr>"+rowsHtml+"</table></div>"+
+  (r.tableCapped?"<p class='note'>The table stops at year 50; the finish estimate above still uses the full calculation.</p>":"")+
+  "<p class='note'>Estimate only: it assumes the same deposit every month and a steady "+o.apy+"% APY. Real account rates change, and fees or taxes are not included.</p></div>";
+  lastSummary="Savings goal: "+fmt(o.goal)+"\nAlready saved: "+fmt(o.saved)+" ("+r.progress.toFixed(1)+"% of the goal)\n"+
+  "Monthly amount needed by "+dateAfter(o.months)+" ("+o.months+" months): "+fmt(r.needed)+
+  " ("+fmt(r.weeklyNeeded)+" a week, "+fmt(r.biweeklyNeeded)+" every two weeks)\n"+
+  "At "+fmt(o.monthly)+" a month: "+(r.mCur===0?"goal already reached":isFinite(r.mCur)?"goal reached in "+monthsText(r.mCur)+", around "+dateAfter(r.mCur):"goal never reached")+"\n"+
+  "Balance on target date at current saving: "+fmt(r.balTargetCur)+"\n"+
+  "Saving $50 more a month: "+(isFinite(r.mPlus)&&r.mPlus>0?"finish in "+monthsText(r.mPlus)+", around "+dateAfter(r.mPlus):"see calculator")+"\n"+
+  "Assumed APY: "+o.apy+"%. Estimate only, not financial advice. Calculated with FreeToolsPedia Savings Goal Calculator.";
+}
+["goal","saved","monthly","apy","months"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var msg=document.getElementById("copyMsg");
+  if(!lastSummary){msg.textContent="Fix the inputs first, then copy.";return;}
+  function done(){msg.textContent="Summary copied.";}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=lastSummary;
+    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand("copy");done();}
+    catch(e){msg.textContent="Copy did not work in this browser - select the result text instead.";}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummary).then(done,fallback);
+  }else{fallback();}
+});
+calc();
+</script>
+<h2 class="sec">Why this calculator gives two answers</h2>
+<p>Most savings calculators answer only one question, but a real goal has two sides. If the date is fixed - a wedding, a school term, a home deposit, a tax bill - you need to know the monthly amount that gets you there on time, even if that amount is uncomfortable. If the monthly amount is fixed by your budget, you need to know the honest finish date, even if it is later than you hoped. Seeing both numbers together turns a vague wish into a choice: save more each month, move the date, lower the goal, or accept a mix of all three. The weekly and every-two-weeks conversions matter for the same reason. Many people are paid weekly or biweekly, and a monthly figure can hide how the saving fits a real paycheck. The progress bar and the year-by-year table then show whether the plan is actually moving, separating the money you deposited from the interest the account added.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter your goal amount and how much you have already saved toward it. Enter what you currently save each month, the APY on the account where the money sits, and the number of months until your target date. Read the large result first: that is the monthly amount needed to finish on time. Then compare it with the finish date at your current monthly amount. If the needed amount is too high, try a later target date and watch the monthly figure fall; if the finish date is too far away, try a higher monthly amount and watch the date move closer. Use the extra-$50 test to see whether a small increase buys a meaningful amount of time, and use the copy button to save a plain-text summary of the plan for your notes or to share with a partner.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Monthly rate r = APY / 100 / 12
+Balance after m months =
+  saved x (1 + r)^m + monthly x [((1 + r)^m - 1) / r]
+Monthly needed by target date =
+  (goal - saved x (1 + r)^months) x r / ((1 + r)^months - 1)
+Months to goal at current saving =
+  ln((goal + monthly / r) / (saved + monthly / r)) / ln(1 + r),
+  rounded up to a whole month
+Weekly amount = monthly x 12 / 52
+Every-two-weeks amount = monthly x 12 / 26
+Progress % = already saved / goal x 100</div>
+<p>When the APY is 0%, the interest parts drop out and the formulas become simple division: the monthly amount needed is the remaining goal divided by the months left. Deposits are treated as made at the end of each month, so a deposit earns its first interest in the following month. The finish date is rounded up to the next whole month because the goal is only crossed once that month's deposit and interest land. Weekly figures use 52 weeks a year and biweekly figures use 26 pay periods, which is why a monthly amount divided by four would understate the true weekly saving.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The calculator opens with a <strong>$20,000 goal</strong>, <strong>$2,000 already saved</strong>, <strong>$300 saved per month</strong>, a <strong>4% APY</strong> and <strong>36 months</strong> until the target date. Progress so far is $2,000 divided by $20,000, which is <strong>10.0%</strong>, with $18,000 still to go before interest. Left alone for 36 months at 4% APY, the $2,000 would grow to about $2,254.54, so the monthly deposits must build the remaining $17,745.46 plus their own interest. That works out to <strong>$464.77 a month</strong>, which is $107.25 a week or $214.51 every two weeks. At the current $300 a month - $69.23 a week or $138.46 every two weeks - the balance on the target date would be only $13,709.01, leaving a <strong>$6,290.99 shortfall</strong>. Keeping $300 a month going reaches $20,000 in <strong>54 months</strong>, after $16,200 of deposits and about $1,911.03 of interest, for a balance of about $20,111.03. Saving $50 more, at $350 a month, finishes in 47 months - <strong>7 months sooner</strong> - and the year-by-year table shows the $300 plan passing $5,748.22 after year 1, $9,649.15 after year 2, $13,709.01 after year 3 and $17,934.28 after year 4.</p>
+<h2 class="sec">Choosing a realistic APY and goal</h2>
+<p>The APY you enter should come from the account that will actually hold the money. A regular savings account may pay well under 1%, while a high-yield savings account or a certificate of deposit may pay several percent; rates change over time, so check your statement rather than guessing. The U.S. Consumer Financial Protection Bureau (CFPB) explains that APY is the rate that reflects compounding over a year, which makes it the right figure for comparing deposit accounts, and Investor.gov, the U.S. Securities and Exchange Commission site for individual investors, notes that compound interest means earning interest on both your savings and the interest already earned. Both sources also stress the other side: money kept for a near-term goal is usually kept somewhere safe and easy to reach, even if the return is modest, because an investment that falls in value just before the date can break the plan. If you are saving for a goal many years away and the money is invested, treat the rate here as an assumed average return, not a promised APY, and test a lower figure to see how the plan holds up.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Counting the same money twice:</strong> the already-saved amount should be money set aside for this goal only, not your whole account balance if part of it is an emergency fund. <strong>Using a hoped-for return:</strong> entering 10% because stocks have averaged something like that over long periods makes a three-year goal look far easier than a savings account will deliver. <strong>Forgetting irregular costs:</strong> annual insurance, car repairs and holidays can raid a goal account, so many people keep a separate small buffer. <strong>Dividing by four for weekly saving:</strong> a month is not four weeks; $300 a month is $69.23 a week, not $75, and using the wrong conversion quietly oversaves or undersaves. <strong>Never revisiting the plan:</strong> a raise, a rent increase or a rate change moves both answers, so rerun the numbers when life changes and adjust the automatic transfer to match.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is an educational estimate, not financial advice. It assumes the same deposit every month, a steady APY for the whole period, deposits at month-end, and no withdrawals, fees, penalties or taxes on interest. Real accounts credit interest on their own schedule, variable rates move up and down, and inflation means a goal set years ahead may need to be larger in future dollars than it looks today. If the goal is essential and the date cannot move, consider planning with a slightly lower APY or a slightly higher monthly amount so a small setback does not break the plan. Background guidance named above comes from the U.S. Consumer Financial Protection Bureau (CFPB) on APY and deposit accounts, and from Investor.gov (U.S. Securities and Exchange Commission) on compound interest and saving for goals.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator</a>, <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a>, <a href="https://www.freetoolspedia.com/p/student-loan-payoff-calculator.html">Student Loan Payoff Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much do I need to save each month to reach my goal?</strong><br>It depends on the goal, what you have already saved, the interest rate and the time left. In the pre-filled example - a $20,000 goal, $2,000 saved, 4% APY and 36 months - the answer is $464.77 a month, or $107.25 a week. Enter your own numbers and the large result at the top is your monthly amount.</p>
+<p><strong>When will I reach my goal at my current monthly saving?</strong><br>The calculator solves for the month your balance first reaches the goal, including interest. Saving $300 a month toward the $20,000 example goal at 4% APY takes 54 months, with $16,200 deposited and about $1,911.03 earned in interest. The result shows both the number of months and the calendar month and year.</p>
+<p><strong>What APY should I enter?</strong><br>Use the APY printed on your savings account statement or the account offer page. The CFPB notes that APY reflects compounding over a year, so it is the correct rate for comparing deposit accounts. If your money earns nothing, enter 0 and the calculator uses plain division. For invested money, enter a cautious assumed return and treat the result as an estimate, not a promise.</p>
+<p><strong>Why is the weekly amount not just the monthly amount divided by four?</strong><br>Because a year has 52 weeks but only 12 months, so one month averages about 4.33 weeks. The weekly amount is the monthly amount times 12 divided by 52: $464.77 a month becomes $107.25 a week. Every-two-weeks saving uses 26 periods a year, giving $214.51 in the example.</p>
+<p><strong>What if I save an extra $50 a month?</strong><br>The what-if line reruns the finish date with $50 added. In the example, going from $300 to $350 a month moves the finish from 54 months to 47 months, reaching the goal 7 months sooner, and raises the balance on the original target date from $13,709.01 to $15,618.09.</p>
+<p><strong>Does this calculator include taxes, fees or inflation?</strong><br>No. It assumes steady deposits, a steady APY, and no withdrawals, fees, penalties or tax on interest, and it does not adjust the goal for inflation. It is an educational estimate to help you plan the monthly amount and date, not financial advice for your personal situation.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial advice. Sources named above: U.S. Consumer Financial Protection Bureau (CFPB) guidance on APY and deposit accounts, and Investor.gov (U.S. Securities and Exchange Commission) guidance on compound interest.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Savings Goal Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do I need to save each month to reach my goal?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the goal, what you have already saved, the interest rate and the time left. In the pre-filled example - a $20,000 goal, $2,000 saved, 4% APY and 36 months - the answer is $464.77 a month, or $107.25 a week. Enter your own numbers and the large result at the top is your monthly amount."}}, {"@type": "Question", "name": "When will I reach my goal at my current monthly saving?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator solves for the month your balance first reaches the goal, including interest. Saving $300 a month toward the $20,000 example goal at 4% APY takes 54 months, with $16,200 deposited and about $1,911.03 earned in interest. The result shows both the number of months and the calendar month and year."}}, {"@type": "Question", "name": "What APY should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Use the APY printed on your savings account statement or the account offer page. The CFPB notes that APY reflects compounding over a year, so it is the correct rate for comparing deposit accounts. If your money earns nothing, enter 0 and the calculator uses plain division. For invested money, enter a cautious assumed return and treat the result as an estimate, not a promise."}}, {"@type": "Question", "name": "Why is the weekly amount not just the monthly amount divided by four?", "acceptedAnswer": {"@type": "Answer", "text": "Because a year has 52 weeks but only 12 months, so one month averages about 4.33 weeks. The weekly amount is the monthly amount times 12 divided by 52: $464.77 a month becomes $107.25 a week. Every-two-weeks saving uses 26 periods a year, giving $214.51 in the example."}}, {"@type": "Question", "name": "What if I save an extra $50 a month?", "acceptedAnswer": {"@type": "Answer", "text": "The what-if line reruns the finish date with $50 added. In the example, going from $300 to $350 a month moves the finish from 54 months to 47 months, reaching the goal 7 months sooner, and raises the balance on the original target date from $13,709.01 to $15,618.09."}}, {"@type": "Question", "name": "Does this calculator include taxes, fees or inflation?", "acceptedAnswer": {"@type": "Answer", "text": "No. It assumes steady deposits, a steady APY, and no withdrawals, fees, penalties or tax on interest, and it does not adjust the goal for inflation. It is an educational estimate to help you plan the monthly amount and date, not financial advice for your personal situation."}}]}</script>

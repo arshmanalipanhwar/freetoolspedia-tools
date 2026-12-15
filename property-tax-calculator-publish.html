@@ -1,0 +1,161 @@
+<!-- Suggested title: Property Tax Calculator - Mills, Escrow | FreeToolsPedia -->
+<!-- Search description: Property tax calculator: home value, assessment ratio, homestead exemption, rate or mills, monthly escrow, projection and reverse home value. -->
+<!-- Slug: property-tax-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): home $400,000, ratio 100%, assessed $400,000, homestead $25,000, taxable $375,000, rate 1.2% = 12 mills, annual $4,500, monthly/escrow $375, effective rate 1.125%, exemption saving $300, 2-month escrow cushion $750, year-5 tax at 3% growth $5,264.52, reverse from $4,500 tax = $400,000 home. Use exact input values in this file. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Your property tax bill is not simply your home price times one national rate.</strong> It depends on the value your local assessor puts on the property, the assessment ratio, exemptions you qualify for, and the combined rate set by your county, city, school district and other local taxing bodies. This property tax calculator works through each step: enter your home value, assessment ratio and homestead or other exemptions, then enter your local rate as a percentage or in mills. It shows the annual tax, the monthly amount to budget or escrow, your effective rate on the full home value, how the bill could change if the assessed value rises each year, and - in reverse - what home value would produce a target tax bill.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your home and tax numbers are not uploaded.</div>
+<div class="card"><h2>Property Tax Calculator</h2>
+<h3>Home value, assessment and exemptions</h3>
+<div class="controls">
+<div><label for="homeValue">Home (market) value ($)</label><input id="homeValue" type="number" min="0" step="1000" value="400000"></div>
+<div><label for="ratioPct">Assessment ratio (% of market value)</label><input id="ratioPct" type="number" min="0" step="1" value="100"></div>
+<div><label for="assessedOverride">Assessed value from your notice ($) - 0 = calculate it</label><input id="assessedOverride" type="number" min="0" step="1000" value="0"></div>
+<div><label for="homestead">Homestead exemption ($)</label><input id="homestead" type="number" min="0" step="1000" value="25000"></div>
+<div><label for="otherExempt">Other exemptions - senior, veteran, disability ($)</label><input id="otherExempt" type="number" min="0" step="1000" value="0"></div>
+</div>
+<h3>Local tax rate - percent or mills</h3>
+<div class="controls">
+<div><label for="rateMode">Rate entered as</label><select id="rateMode"><option value="percent" selected>Percent (%)</option><option value="mills">Mills (per $1,000)</option></select></div>
+<div><label for="ratePct">Tax rate (%)</label><input id="ratePct" type="number" min="0" step="0.05" value="1.2"></div>
+<div><label for="mills">Tax rate (mills)</label><input id="mills" type="number" min="0" step="0.5" value="12"></div>
+<div><label for="cushion">Escrow cushion (months, for the upfront deposit)</label><input id="cushion" type="number" min="0" step="1" value="2"></div>
+</div>
+<h3>Reassessment projection and reverse solver</h3>
+<div class="controls">
+<div><label for="growthPct">Assumed yearly increase in home value (%)</label><input id="growthPct" type="number" step="0.5" value="3"></div>
+<div><label for="years">Projection years</label><input id="years" type="number" min="1" max="30" step="1" value="5"></div>
+<div><label for="targetTax">Reverse: target annual tax ($) - what home value gives this?</label><input id="targetTax" type="number" min="0" step="100" value="4500"></div>
+</div>
+<div id="out"></div>
+<p class="note">Where to find your real numbers: your assessment notice or county assessor website shows the assessed value and any exemptions on file; your tax bill or county tax collector shows the combined rate. If the bill quotes mills, choose Mills above - 1 mill is $1 of tax per $1,000 of taxable value, so mills divided by 10 equals the percent rate (12 mills = 1.2%). If you already know the assessed value, type it in and the calculator uses it directly instead of home value times ratio. Rates, ratios and exemptions are set locally and can change, so treat any result here as a planning estimate and confirm the figures for your own parcel.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: a $400,000 home assessed at 100% with a $25,000 homestead exemption has $375,000 of taxable value, and at a 1.2% (12-mill) rate the annual tax is $4,500, or $375 a month.</div></noscript>
+<script>
+//PURE START
+function propertyTaxCalc(o){
+  var ratePct=(o.rateMode==="mills")?o.mills/10:o.ratePct;
+  var mills=ratePct*10;
+  var assessed=(o.assessedOverride>0)?o.assessedOverride:o.homeValue*o.ratioPct/100;
+  var exemptions=o.homestead+o.otherExempt;
+  var taxable=Math.max(0,assessed-exemptions);
+  var annual=taxable*ratePct/100;
+  var monthly=annual/12;
+  var rows=[];
+  var totalProjected=0;
+  for(var y=1;y<=o.years;y++){
+    var hv=o.homeValue*Math.pow(1+o.growthPct/100,y);
+    var av=(o.assessedOverride>0)?o.assessedOverride*Math.pow(1+o.growthPct/100,y):hv*o.ratioPct/100;
+    var tv=Math.max(0,av-exemptions);
+    var tax=tv*ratePct/100;
+    totalProjected+=tax;
+    rows.push({year:y,homeValue:hv,assessed:av,taxable:tv,annual:tax,monthly:tax/12});
+  }
+  var reverseHome=null;
+  if(ratePct>0&&o.ratioPct>0){
+    reverseHome=(o.targetTax/(ratePct/100)+exemptions)/(o.ratioPct/100);
+  }
+  return{ratePct:ratePct,mills:mills,assessed:assessed,exemptions:exemptions,
+    taxable:taxable,annual:annual,monthly:monthly,
+    semiannual:annual/2,quarterly:annual/4,
+    effectiveRatePct:o.homeValue>0?annual/o.homeValue*100:0,
+    exemptionSaving:Math.min(exemptions,assessed)*ratePct/100,
+    escrowMonthly:monthly,cushionDeposit:monthly*o.cushion,
+    rows:rows,totalProjected:totalProjected,reverseHome:reverseHome,
+    exemptionsExceed:exemptions>assessed};
+}
+function validPropertyTax(o){
+  return o.homeValue>0&&o.homeValue<=100000000&&
+    o.ratioPct>0&&o.ratioPct<=100&&
+    o.assessedOverride>=0&&o.assessedOverride<=100000000&&
+    o.homestead>=0&&o.homestead<=10000000&&
+    o.otherExempt>=0&&o.otherExempt<=10000000&&
+    (o.rateMode==="percent"||o.rateMode==="mills")&&
+    o.ratePct>=0&&o.ratePct<=10&&o.mills>=0&&o.mills<=100&&
+    o.cushion>=0&&o.cushion<=12&&
+    o.growthPct>=-10&&o.growthPct<=20&&
+    o.years>=1&&o.years<=30&&Math.floor(o.years)===o.years&&
+    o.targetTax>=0&&o.targetTax<=1000000;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+  function v(id){return +document.getElementById(id).value;}
+  var o={homeValue:v("homeValue"),ratioPct:v("ratioPct"),assessedOverride:v("assessedOverride"),
+    homestead:v("homestead"),otherExempt:v("otherExempt"),
+    rateMode:document.getElementById("rateMode").value,
+    ratePct:v("ratePct"),mills:v("mills"),cushion:v("cushion"),
+    growthPct:v("growthPct"),years:v("years"),targetTax:v("targetTax")};
+  var out=document.getElementById("out");
+  if(!validPropertyTax(o)){
+    out.innerHTML="<div class='warn'>Check the inputs: home value above $0, assessment ratio between 0% and 100%, exemptions of $0 or more, a rate between 0% and 10% (0 to 100 mills), an escrow cushion of 0 to 12 months, yearly growth between -10% and 20%, and 1 to 30 whole projection years.</div>";return;
+  }
+  var r=propertyTaxCalc(o);
+  var warnHtml=r.exemptionsExceed?"<div class='warn'><strong>Exemptions exceed the assessed value,</strong> so taxable value is held at $0 and the estimated tax is $0. Check whether the exemption amount you entered is meant to come off the assessed value in your area - some exemptions are capped or apply to only part of the bill.</div>":"";
+  var rowsHtml="";
+  for(var i=0;i<r.rows.length;i++){
+    var row=r.rows[i];
+    rowsHtml+="<tr><td>Year "+row.year+"</td><td>"+fmt(row.homeValue)+"</td><td>"+fmt(row.taxable)+"</td><td>"+fmt(row.annual)+"</td><td>"+fmt(row.monthly)+"</td></tr>";
+  }
+  var last=r.rows[r.rows.length-1];
+  var reverseHtml=(r.reverseHome===null)
+    ?"<p><strong>Reverse solver:</strong> enter a tax rate above 0 to work backwards from a target tax bill to a home value.</p>"
+    :"<p><strong>Reverse solver:</strong> at this ratio, exemptions and rate, an annual tax of "+fmt(o.targetTax)+" corresponds to a home value of about <strong>"+fmt(r.reverseHome)+"</strong>. This uses home value x ratio, so it ignores any assessed-value override above.</p>";
+  out.innerHTML=warnHtml+"<div class='result'><div class='big'>Estimated property tax: "+fmt(r.annual)+" a year - "+fmt(r.monthly)+" a month</div>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Step</th><th>Amount</th></tr>"+
+  "<tr><td>Assessed value"+(o.assessedOverride>0?" (from your notice)":" ("+o.ratioPct+"% of "+fmt(o.homeValue)+")")+"</td><td>"+fmt(r.assessed)+"</td></tr>"+
+  "<tr><td>Less exemptions (homestead "+fmt(o.homestead)+(o.otherExempt>0?" + other "+fmt(o.otherExempt):"")+")</td><td>-"+fmt(r.exemptions)+"</td></tr>"+
+  "<tr><td><strong>Taxable value</strong></td><td class='best'>"+fmt(r.taxable)+"</td></tr>"+
+  "<tr><td>Rate: "+r.ratePct.toFixed(3)+"% = "+r.mills.toFixed(2)+" mills ($"+r.mills.toFixed(2)+" per $1,000)</td><td>"+fmt(r.annual)+" / year</td></tr>"+
+  "<tr><td>Monthly budget / escrow amount</td><td class='best'>"+fmt(r.escrowMonthly)+"</td></tr>"+
+  "<tr><td>If billed twice a year / four times a year</td><td>"+fmt(r.semiannual)+" / "+fmt(r.quarterly)+"</td></tr>"+
+  "<tr><td>Effective rate on the full home value</td><td>"+r.effectiveRatePct.toFixed(3)+"%</td></tr>"+
+  "<tr><td>What your exemptions save at this rate</td><td>"+fmt(r.exemptionSaving)+" / year</td></tr>"+
+  "<tr><td>Upfront escrow cushion ("+o.cushion+" months, if your servicer collects one)</td><td>"+fmt(r.cushionDeposit)+"</td></tr>"+
+  "</table></div>"+
+  "<p>The <strong>effective rate</strong> - tax divided by the full market value - is the fair number for comparing two homes or two towns, because it already accounts for the assessment ratio and exemptions. A high millage on a low assessment ratio can cost less than a low millage on full value.</p>"+
+  "<h3 style='color:#14532d'>If the value rises "+o.growthPct+"% a year (rate and exemptions unchanged)</h3>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Year</th><th>Home value</th><th>Taxable value</th><th>Annual tax</th><th>Monthly</th></tr>"+rowsHtml+"</table></div>"+
+  "<p>By year "+o.years+" the estimated bill reaches <strong>"+fmt(last.annual)+" a year</strong> ("+fmt(last.monthly)+" a month), and the "+o.years+" projected years total "+fmt(r.totalProjected)+". This is a what-if, not a forecast: reassessment cycles, caps on assessed-value growth, exemption changes and new local levies can all move the real bill differently.</p>"+
+  reverseHtml+"</div>";
+}
+["homeValue","ratioPct","assessedOverride","homestead","otherExempt","rateMode","ratePct","mills","cushion","growthPct","years","targetTax"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">Why two similar homes can have very different tax bills</h2>
+<p>Property tax is a local tax, not a national one. Your county, city or township, school district and sometimes fire, library, water or other special districts each set a levy, and your bill is the sum of those pieces applied to your taxable value. That is why the same $400,000 home can carry a modest bill in one county and a bill several times larger in another, and why no single "average rate" can tell you what you will pay. For context only, the Tax Foundation's 2026 analysis of U.S. Census Bureau American Community Survey data (2024 data) put statewide effective rates on owner-occupied housing between about 0.29% in Hawaii and about 1.88% in New Jersey and Illinois. Those are state averages across many localities, useful for seeing how wide the range is - they are not the rate for any particular home, and this calculator deliberately asks you to enter your own local rate or assessed value instead of guessing one from your state.</p>
+<h2 class="sec">How to use it</h2>
+<p>Start with the market value of the home - roughly what it would sell for - or, better, type the assessed value straight from your assessment notice into the override box. Set the assessment ratio your area uses: many places assess at 100% of market value, while others tax only a fraction, such as a third or a quarter, and then apply a higher-looking millage to that smaller base. Enter any homestead exemption for a primary residence, plus senior, veteran or disability exemptions you actually qualify for. Then enter the combined local rate, either as a percent or in mills, whichever your bill uses. Finally, set a yearly value-growth assumption and projection period to see how reassessment could move the bill, and use the reverse solver to see what home value a given tax bill implies at your local settings - handy when a listing shows the tax but not the value behind it.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Assessed value = home (market) value x assessment ratio
+  (or the assessed value on your notice, if you enter it)
+Taxable value = assessed value - exemptions (never below $0)
+Annual tax = taxable value x rate %
+           = taxable value x mills / 1,000
+Mills to percent: mills / 10 = percent
+  (1 mill = $1 per $1,000 = 0.1%)
+Monthly / escrow amount = annual tax / 12
+Effective rate = annual tax / home (market) value
+Exemption saving = exemption x rate
+Reverse: home value = (target tax / rate + exemptions)
+  / assessment ratio</div>
+<p>Exemptions come off the value before the rate is applied, which is why their cash saving equals the exemption multiplied by the rate. The projection grows the home value (or the entered assessed value) by your assumed percentage each year while holding the ratio, exemptions and rate fixed, so it isolates the effect of rising values. The escrow line simply spreads the annual bill over twelve monthly payments; the cushion line multiplies that monthly amount by the number of cushion months you choose, to estimate an upfront escrow deposit if your loan servicer collects one.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The calculator opens with a $400,000 home, a 100% assessment ratio, a $25,000 homestead exemption and a 1.2% rate. The assessed value is $400,000, and after the exemption the taxable value is <strong>$375,000</strong>. At 1.2% - which is 12 mills, or $12 per $1,000 of taxable value - the annual tax is $375,000 x 0.012 = <strong>$4,500 a year</strong>, which is <strong>$375 a month</strong> to budget or escrow, $2,250 if billed twice a year, or $1,125 quarterly. The effective rate on the full $400,000 value is $4,500 / $400,000 = <strong>1.125%</strong>, a little below the headline 1.2% because the exemption shields part of the value. That exemption itself saves $25,000 x 0.012 = $300 a year. A two-month escrow cushion would be a $750 upfront deposit on top of the monthly collection. If the home value rises 3% a year with the rate and exemption unchanged, the bill reaches about $4,644 in year 1 and <strong>$5,264.52 a year ($438.71 a month) by year 5</strong>, when the home would be worth about $463,709.63. The reverse solver confirms the loop: a $4,500 target tax at these settings points back to a $400,000 home.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Applying the rate to the sale price when your area assesses at a fraction.</strong> If the ratio is 33% and the millage looks high, the two are designed to work together; use both, or enter the assessed value directly. <strong>Comparing millage rates across states</strong> without the ratio and exemptions - compare effective rates instead. <strong>Forgetting to claim the homestead exemption</strong>, or assuming it applies automatically after a purchase or move; in many places you must file for it, and deadlines matter. <strong>Assuming every exemption covers the whole bill:</strong> some apply only to school taxes or only to certain districts, so a single combined-rate estimate can overstate the saving. <strong>Budgeting from the seller's old bill</strong> when buying: a sale can trigger reassessment and the loss of the previous owner's caps or exemptions, so your first bill can be higher. <strong>Treating the projection as a promise:</strong> assessment caps, reassessment cycles and levy changes mean real bills rarely follow a smooth percentage path.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is an educational estimate, not tax, legal or financial advice, and it is not a tax bill. It assumes one combined rate applied to one taxable value; real bills may split land and buildings, apply different exemptions to different districts, add special assessments or fees, or cap how fast assessed value can rise. Escrow amounts, cushion requirements and payment schedules are set by your loan servicer and local tax calendar - check your escrow statement and tax bill for the exact figures. The statewide effective-rate range quoted above is from the Tax Foundation's 2026 property tax analysis using U.S. Census Bureau American Community Survey data for 2024, included only to show how much rates vary by state and locality; your own rate must come from your county assessor or tax collector.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/home-affordability-calculator.html">Home Affordability Calculator</a>, <a href="https://www.freetoolspedia.com/p/hoa-true-cost-calculator.html">HOA True Cost Calculator</a>, <a href="https://www.freetoolspedia.com/p/mortgage-refinance-break-even-calculator.html">Mortgage Refinance Break-Even Calculator</a>, <a href="https://www.freetoolspedia.com/p/rent-affordability-calculator.html">Rent Affordability Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How is property tax calculated?</strong><br>Assessed value is your home's market value multiplied by the local assessment ratio (or the figure on your assessment notice). Subtract exemptions such as a homestead exemption to get taxable value, then multiply by the combined local rate. A $400,000 home at a 100% ratio with a $25,000 exemption and a 1.2% rate gives $375,000 x 0.012 = $4,500 a year.</p>
+<p><strong>What is a mill, and how do I convert mills to a percent?</strong><br>One mill is $1 of tax per $1,000 of taxable value, which is 0.1%. Divide mills by 10 to get the percent rate: 12 mills is 1.2%, and 25 mills is 2.5%. Multiply a percent rate by 10 to get mills. This calculator accepts either form and shows both.</p>
+<p><strong>What is the difference between assessed value and market value?</strong><br>Market value is roughly what the home would sell for. Assessed value is the figure your local assessor taxes, often a set percentage of market value called the assessment ratio. If you know the assessed value from your notice, enter it directly and the calculator uses it instead of estimating it from the ratio.</p>
+<p><strong>How much does a homestead exemption save?</strong><br>It saves the exemption amount multiplied by your tax rate, because it reduces taxable value before the rate applies. A $25,000 homestead exemption at a 1.2% rate saves $300 a year. Some exemptions apply to only part of the bill, such as school taxes, so confirm the rules with your assessor.</p>
+<p><strong>How much should I escrow each month for property tax?</strong><br>Divide the estimated annual tax by 12: $4,500 a year is $375 a month. Your loan servicer may also collect an upfront cushion of a few months, which this calculator estimates from the cushion setting, but the exact escrow amount comes from your servicer's escrow analysis.</p>
+<p><strong>Why is there no state rate built into this calculator?</strong><br>Because property tax is set locally, effective rates vary widely even inside one state. The Tax Foundation's 2026 analysis of 2024 Census Bureau data found statewide effective rates from about 0.29% to about 1.88%, but your bill depends on your county, city and school district, so entering your own rate or assessed value gives a far better estimate.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not tax, legal or financial advice. Sources named above: Tax Foundation 2026 property tax analysis using U.S. Census Bureau American Community Survey data (2024) for the statewide effective-rate range; your local assessor and tax collector for your own assessed value, exemptions and rate.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Property Tax Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is property tax calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Assessed value is your home's market value multiplied by the local assessment ratio (or the figure on your assessment notice). Subtract exemptions such as a homestead exemption to get taxable value, then multiply by the combined local rate. A $400,000 home at a 100% ratio with a $25,000 exemption and a 1.2% rate gives $375,000 x 0.012 = $4,500 a year."}}, {"@type": "Question", "name": "What is a mill, and how do I convert mills to a percent?", "acceptedAnswer": {"@type": "Answer", "text": "One mill is $1 of tax per $1,000 of taxable value, which is 0.1%. Divide mills by 10 to get the percent rate: 12 mills is 1.2%, and 25 mills is 2.5%. Multiply a percent rate by 10 to get mills. This calculator accepts either form and shows both."}}, {"@type": "Question", "name": "What is the difference between assessed value and market value?", "acceptedAnswer": {"@type": "Answer", "text": "Market value is roughly what the home would sell for. Assessed value is the figure your local assessor taxes, often a set percentage of market value called the assessment ratio. If you know the assessed value from your notice, enter it directly and the calculator uses it instead of estimating it from the ratio."}}, {"@type": "Question", "name": "How much does a homestead exemption save?", "acceptedAnswer": {"@type": "Answer", "text": "It saves the exemption amount multiplied by your tax rate, because it reduces taxable value before the rate applies. A $25,000 homestead exemption at a 1.2% rate saves $300 a year. Some exemptions apply to only part of the bill, such as school taxes, so confirm the rules with your assessor."}}, {"@type": "Question", "name": "How much should I escrow each month for property tax?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the estimated annual tax by 12: $4,500 a year is $375 a month. Your loan servicer may also collect an upfront cushion of a few months, which this calculator estimates from the cushion setting, but the exact escrow amount comes from your servicer's escrow analysis."}}, {"@type": "Question", "name": "Why is there no state rate built into this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Because property tax is set locally, effective rates vary widely even inside one state. The Tax Foundation's 2026 analysis of 2024 Census Bureau data found statewide effective rates from about 0.29% to about 1.88%, but your bill depends on your county, city and school district, so entering your own rate or assessed value gives a far better estimate."}}]}</script>

@@ -1,0 +1,176 @@
+<!-- Suggested title: Investment Return Calculator with DCA | FreeToolsPedia -->
+<!-- Search description: Investment return calculator with monthly DCA, fees, tax drag, inflation, year-by-year growth, goal solver and lump sum vs DCA comparison. -->
+<!-- Slug: investment-return-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): initial $10,000 + $500/month DCA, 20 years, 7% nominal compounded monthly, fees 0%, tax drag 0%, inflation 2.5% = ending $300,850.72, contributed $130,000, growth $170,850.72, inflation-adjusted $183,600.45, effective annual 7.23%. Lump sum $130,000 on day one = $525,036.05. Target $300,000 solver: required monthly $498.37 at 7%, or required return 6.98% at $500/month. Use exact input values in this file. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.chart{width:100%;height:auto;display:block;margin:8px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>How much could regular investing grow to - and how much of that ending balance is money you put in, versus growth on growth?</strong> This investment return calculator combines a starting lump sum with a monthly dollar-cost averaging (DCA) contribution, applies the annual return and compounding frequency you choose, and can subtract fund fees and an estimated tax drag. It shows total contributed versus investment growth, an inflation-adjusted balance in today's money, a year-by-year table and chart, a goal solver for the monthly amount or return you would need, and a fair lump sum versus DCA comparison using the same total cash.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your investment numbers are not uploaded.</div>
+<div class="card"><h2>Investment Return Calculator with DCA</h2>
+<h3>Your investment plan</h3>
+<div class="controls">
+<div><label for="initial">Initial investment ($)</label><input id="initial" type="number" min="0" step="500" value="10000"></div>
+<div><label for="monthly">Monthly DCA contribution ($)</label><input id="monthly" type="number" min="0" step="25" value="500"></div>
+<div><label for="years">Years invested</label><input id="years" type="number" min="1" max="50" step="1" value="20"></div>
+<div><label for="ret">Expected annual return before fees and tax (%)</label><input id="ret" type="number" step="0.25" value="7"></div>
+<div><label for="comp">Compounding frequency</label><select id="comp"><option value="1">Annually</option><option value="2">Semiannually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div>
+<div><label for="target">Goal target for the solver ($)</label><input id="target" type="number" min="0" step="5000" value="300000"></div>
+</div>
+<h3>Optional drags: fees, tax and inflation</h3>
+<div class="controls">
+<div><label for="fee">Annual fund / account fees (% of balance)</label><input id="fee" type="number" min="0" step="0.05" value="0"></div>
+<div><label for="tax">Estimated annual tax drag (% of balance)</label><input id="tax" type="number" min="0" step="0.05" value="0"></div>
+<div><label for="infl">Inflation per year (%) for today's-money value</label><input id="infl" type="number" step="0.1" value="2.5"></div>
+</div>
+<div id="out"></div>
+<p class="note">Contributions are added at the end of each month. Fees and tax drag are simplified as a steady percentage subtracted from the annual return each year - real fund fees are charged on the balance and real taxes depend on your account type, dividends, realized gains and tax bracket, so treat the tax box as a rough estimate, or leave it at 0 for a tax-advantaged account. The return you enter is an assumption for illustration, not a promise: real investments go up and down, can lose value, and past performance does not guarantee future results.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: $10,000 plus $500 a month for 20 years at an assumed 7% compounded monthly grows to $300,850.72, of which $130,000 is money contributed and $170,850.72 is growth.</div></noscript>
+<script>
+//PURE START
+function monthlyRate(o){
+  var net=(o.ret-o.fee-o.tax)/100;
+  return Math.pow(1+net/o.comp,o.comp/12)-1;
+}
+function investCalc(o){
+  var mr=monthlyRate(o);
+  var bal=o.initial,contrib=o.initial,rows=[];
+  for(var y=1;y<=o.years;y++){
+    for(var k=0;k<12;k++){bal=bal*(1+mr)+o.monthly;contrib+=o.monthly;}
+    rows.push({year:y,contrib:contrib,bal:bal,growth:bal-contrib});
+  }
+  var lumpContrib=o.initial+o.monthly*12*o.years;
+  var lump=lumpContrib*Math.pow(1+mr,12*o.years);
+  var net=(o.ret-o.fee-o.tax)/100;
+  return{bal:bal,contrib:contrib,growth:bal-contrib,rows:rows,
+    real:bal/Math.pow(1+o.infl/100,o.years),
+    lump:lump,lumpContrib:lumpContrib,lumpGrowth:lump-lumpContrib,
+    eff:(Math.pow(1+net/o.comp,o.comp)-1)*100,
+    growthShare:bal>0?(bal-contrib)/bal*100:0};
+}
+function requiredMonthly(o,target){
+  var mr=monthlyRate(o),n=o.years*12;
+  var fvInit=o.initial*Math.pow(1+mr,n);
+  if(Math.abs(mr)<1e-12)return (target-fvInit)/n;
+  return (target-fvInit)*mr/(Math.pow(1+mr,n)-1);
+}
+function requiredReturn(o,target){
+  var lo=-50,hi=100;
+  function balAt(r){var c={initial:o.initial,monthly:o.monthly,years:o.years,ret:r,comp:o.comp,fee:o.fee,tax:o.tax,infl:o.infl};return investCalc(c).bal;}
+  if(balAt(lo)>=target)return{value:lo,below:true};
+  if(balAt(hi)<target)return{value:hi,above:true};
+  for(var i=0;i<80;i++){var mid=(lo+hi)/2;if(balAt(mid)<target)lo=mid;else hi=mid;}
+  return{value:(lo+hi)/2};
+}
+function validInvest(o){
+  return o.initial>=0&&o.initial<=10000000&&o.monthly>=0&&o.monthly<=100000&&
+    (o.initial>0||o.monthly>0)&&
+    o.years>=1&&o.years<=50&&Math.floor(o.years)===o.years&&
+    o.ret>=-20&&o.ret<=30&&o.fee>=0&&o.fee<=10&&o.tax>=0&&o.tax<=10&&
+    o.infl>=-5&&o.infl<=20&&o.target>=0&&o.target<=100000000&&
+    (o.comp===1||o.comp===2||o.comp===4||o.comp===12||o.comp===365);
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function chartSvg(rows){
+  var W=680,H=240,padL=8,padB=22,padT=10;
+  var max=0,i;for(i=0;i<rows.length;i++){if(rows[i].bal>max)max=rows[i].bal;if(rows[i].contrib>max)max=rows[i].contrib;}
+  if(max<=0)max=1;
+  var bw=(W-padL*2)/rows.length;
+  var s="<svg class='chart' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='Bar chart of balance versus total contributed by year'>";
+  for(i=0;i<rows.length;i++){
+    var bh=(H-padB-padT)*rows[i].bal/max;
+    var ch=(H-padB-padT)*rows[i].contrib/max;
+    var x=padL+i*bw;
+    s+="<rect x='"+(x+1)+"' y='"+(H-padB-bh)+"' width='"+Math.max(1,bw-2)+"' height='"+bh+"' fill='#14532d'></rect>";
+    s+="<rect x='"+(x+1)+"' y='"+(H-padB-ch)+"' width='"+Math.max(1,bw-2)+"' height='"+ch+"' fill='#9fd3ae'></rect>";
+    if(rows.length<=25||(i+1)%5===0||i===rows.length-1){
+      s+="<text x='"+(x+bw/2)+"' y='"+(H-6)+"' font-size='10' text-anchor='middle' fill='#4b5b4b'>"+rows[i].year+"</text>";
+    }
+  }
+  s+="</svg><p class='note'>Chart: dark green bar = ending balance each year; light green portion = total you had contributed by then. The gap that opens up is compounding growth. Year numbers along the bottom.</p>";
+  return s;
+}
+function calc(){
+  function v(id){return +document.getElementById(id).value;}
+  var o={initial:v("initial"),monthly:v("monthly"),years:v("years"),ret:v("ret"),
+    comp:v("comp"),fee:v("fee"),tax:v("tax"),infl:v("infl"),target:v("target")};
+  var out=document.getElementById("out");
+  if(!validInvest(o)){
+    out.innerHTML="<div class='warn'>Check the inputs: an initial amount or monthly contribution above $0, whole years from 1 to 50, an expected return between -20% and 30%, fees and tax drag between 0% and 10% each, and inflation between -5% and 20%.</div>";return;
+  }
+  var r=investCalc(o);
+  var reqM=requiredMonthly(o,o.target);
+  var reqR=requiredReturn(o,o.target);
+  var reqMHtml=reqM<=0?"<strong>$0 a month</strong> - your initial investment alone is projected to pass the goal at this assumed return":
+    "<strong>"+fmt(reqM)+" a month</strong> at your assumed "+o.ret+"% return";
+  var reqRHtml;
+  if(reqR.below)reqRHtml="already reached even at a -50% yearly return on these contributions";
+  else if(reqR.above)reqRHtml="above 100% a year - not a realistic planning assumption; raise the contribution or the time instead";
+  else reqRHtml="an assumed return of <strong>"+reqR.value.toFixed(2)+"% a year</strong> at your current "+fmt(o.monthly)+" monthly contribution";
+  var lumpWinner=r.lump>r.bal?"the lump sum ends ahead in this smooth-return model, because every dollar is invested from day one and compounds for the full period":
+    (r.lump<r.bal?"the DCA plan ends ahead in this model, which happens when the assumed net return is negative and later contributions avoid earlier losses":"both end the same");
+  var rowsHtml="";
+  for(var i=0;i<r.rows.length;i++){
+    var row=r.rows[i];
+    rowsHtml+="<tr><td>Year "+row.year+"</td><td>"+fmt(row.contrib)+"</td><td>"+fmt(row.growth)+"</td><td>"+fmt(row.bal)+"</td></tr>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>Ending balance: "+fmt(r.bal)+" after "+o.years+" years</div>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Summary</th><th>Amount</th></tr>"+
+  "<tr><td>Total you contribute ("+fmt(o.initial)+" initial + "+fmt(o.monthly)+" x "+(o.years*12)+" months)</td><td>"+fmt(r.contrib)+"</td></tr>"+
+  "<tr><td>Investment growth (ending balance minus contributions)</td><td class='best'>"+fmt(r.growth)+"</td></tr>"+
+  "<tr><td>Growth share of the ending balance</td><td>"+r.growthShare.toFixed(1)+"%</td></tr>"+
+  "<tr><td>Effective annual return after fees/tax drag and compounding</td><td>"+r.eff.toFixed(2)+"%</td></tr>"+
+  "<tr><td>Ending balance in today's money (inflation "+o.infl+"% a year)</td><td>"+fmt(r.real)+"</td></tr>"+
+  "</table></div>"+
+  "<p><strong>Goal solver for "+fmt(o.target)+":</strong> you would need "+reqMHtml+", or "+reqRHtml+". If the required return looks far above what you can reasonably assume, the honest levers are contributing more, starting earlier, or lowering the goal - not assuming a heroic return.</p>"+
+  "<h3>Lump sum vs DCA, same total cash</h3>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Approach</th><th>Total cash in</th><th>Growth</th><th>Ending balance</th></tr>"+
+  "<tr><td>Your DCA plan ("+fmt(o.initial)+" now + "+fmt(o.monthly)+"/month)</td><td>"+fmt(r.contrib)+"</td><td>"+fmt(r.growth)+"</td><td>"+fmt(r.bal)+"</td></tr>"+
+  "<tr><td>Lump sum ("+fmt(r.lumpContrib)+" all on day one)</td><td>"+fmt(r.lumpContrib)+"</td><td>"+fmt(r.lumpGrowth)+"</td><td class='best'>"+fmt(r.lump)+"</td></tr>"+
+  "</table></div>"+
+  "<p>Difference: <strong>"+fmt(Math.abs(r.lump-r.bal))+"</strong> - "+lumpWinner+". This comparison assumes you actually have the full "+fmt(r.lumpContrib)+" available today, which monthly savers usually do not; DCA from each paycheck is how most people invest, and it also spreads purchases across high and low prices instead of betting on one day. In real markets the path is bumpy, so neither line is a guarantee.</p>"+
+  chartSvg(r.rows)+
+  "<div class='tblwrap'><table class='sched'><tr><th>Year</th><th>Total contributed</th><th>Growth so far</th><th>Balance</th></tr>"+rowsHtml+"</table></div>"+
+  "</div>";
+}
+["initial","monthly","years","ret","comp","fee","tax","infl","target"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">Why regular contributions plus compounding do the heavy lifting</h2>
+<p>Two forces build an investment balance: the money you put in, and growth earned on money already invested. Early on, contributions dominate - in the worked example below, after one year you have contributed $16,000 of a $16,919.19 balance, so almost all of it is your own cash. Given time, compounding takes over: by year 20 of that same plan, $170,850.72 of the $300,850.72 balance is growth, more than everything contributed. That crossover is why starting earlier usually matters more than finding a slightly better return, and why the year-by-year table is worth reading instead of only the final number. Dollar-cost averaging - investing a fixed amount on a regular schedule - is simply the practical way most people fund this from a paycheck: the same $500 buys more shares when prices are low and fewer when prices are high, and the habit continues through market noise without needing to time anything.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter what you can invest now, what you can add every month, and how many years the money can stay invested. Set an assumed annual return - many people test a cautious, a middle and an optimistic figure rather than trusting one number - and pick the compounding frequency that matches the account. Add your fund's annual fee percentage, an estimated tax drag if the account is taxable, and an inflation rate to see the balance in today's money. Finally, set a goal target and read the solver: it tells you the monthly contribution needed at your assumed return, and the return that would be needed at your current contribution. If that required return is unrealistic, increase the contribution or the time horizon in the calculator and watch the requirement fall to something plausible.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Net annual rate = expected return - fees - tax drag
+Monthly rate = (1 + net rate / compounding periods)
+  ^ (compounding periods / 12) - 1
+Each month: balance = balance x (1 + monthly rate)
+  + monthly contribution (added at month end)
+Total contributed = initial + monthly x 12 x years
+Growth = ending balance - total contributed
+Today's-money value = ending balance
+  / (1 + inflation) ^ years
+Lump sum = total contributed x (1 + monthly rate)
+  ^ (12 x years)</div>
+<p>The goal solver reverses the same math. Required monthly contribution is the payment whose future value, together with the grown initial amount, equals the target. Required return is found by testing returns until the projected balance matches the target. Both solvers use your fees, tax drag and compounding settings, so a high-fee plan correctly shows a higher required contribution or return.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The calculator opens with $10,000 invested today, $500 added every month, 20 years, an assumed 7% annual return compounded monthly, no fees or tax drag, 2.5% inflation and a $300,000 goal. The monthly rate is 7% divided by 12, about 0.5833%, an effective annual return of 7.23%. Over 240 months you contribute $10,000 plus 240 payments of $500, a total of <strong>$130,000</strong>. The projected ending balance is <strong>$300,850.72</strong>, so <strong>$170,850.72</strong> - about 56.8% of the final balance - is investment growth rather than money you put in. Adjusted for 2.5% yearly inflation, that balance is worth about <strong>$183,600.45 in today's money</strong>, a reminder that a nominal target far in the future buys less than the same number today. For the $300,000 goal, the solver says $498.37 a month would be enough at the assumed 7% - slightly less than the $500 entered - or, keeping $500 a month, an assumed return of 6.98% a year. If instead the whole $130,000 had been available and invested on day one, the same assumed return would produce $525,036.05, because every dollar compounds for the full 20 years; most monthly savers never have that choice, which is exactly why the comparison is shown with its assumption stated.</p>
+<h2 class="sec">Fees, taxes and inflation: the quiet drags</h2>
+<p>Small yearly percentages compound just like returns do, only against you. Try setting fees to 1% in the worked example: the ending balance falls from $300,850.72 to about $264,122.49, a difference of roughly $36,728 for a fee that sounds tiny - which is why low-cost funds are such a common recommendation. Tax drag works the same way in a taxable account, though the real amount depends on dividends, turnover, realized gains and your bracket; in a tax-advantaged retirement account it may be near zero while the money stays invested. Inflation does not reduce the account balance, but it reduces what the balance buys, so the today's-money line is the honest figure to compare against a goal priced in current dollars. Testing your plan with and without these three drags shows how much of the headline return you actually keep.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Treating the assumed return as a promise.</strong> A steady 7% every year never happens in real markets; returns arrive unevenly, with losing years, and past performance does not guarantee future results. Use the calculator to compare plans and test sensitivity, not to predict an exact balance. <strong>Ignoring fees</strong> because 1% sounds small - over decades it can consume a large share of growth, as shown above. <strong>Comparing a lump sum you do not have</strong> with DCA from your paycheck and feeling behind; the lump sum only wins in the model because the cash was available on day one. <strong>Forgetting inflation</strong> when setting a goal 20 or 30 years away. <strong>Raising the return assumption to make the goal work</strong> instead of raising the contribution or extending the time - the solver exposes this by showing the return your goal secretly requires. <strong>Stopping contributions in a downturn,</strong> which removes exactly the cheap purchases that make DCA work over a full cycle.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is an educational estimate, not financial, tax or investment advice, and it is not a guarantee of any return. It assumes a smooth, constant return, contributions at each month end, and fees and tax drag as a steady percentage of return; it does not model market volatility, sequence of returns, contribution increases, withdrawals, employer matches, or the specific tax rules of any account. The compounding method follows the U.S. Securities and Exchange Commission (SEC) investor education site Investor.gov, which explains compound interest as earning returns on both the original investment and on accumulated earnings, and provides its own compound interest calculator using the same principle. Try several return assumptions, including a low one, before relying on any single projection.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/401k-employer-match-calculator.html">401(k) Employer Match Calculator</a>, <a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator</a>, <a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is dollar-cost averaging (DCA)?</strong><br>Dollar-cost averaging means investing a fixed amount on a regular schedule, such as $500 every month, regardless of market prices. The same amount buys more shares when prices fall and fewer when they rise, and the routine removes the need to guess the best day to invest. This calculator models DCA contributions added at the end of each month.</p>
+<p><strong>How much will $500 a month grow to in 20 years?</strong><br>At an assumed 7% annual return compounded monthly, $500 a month for 20 years plus a $10,000 starting amount grows to $300,850.72, from $130,000 contributed. Without the starting amount the monthly contributions alone would reach about $260,000 at the same assumption. Real returns vary year to year, so treat this as an illustration, not a guarantee.</p>
+<p><strong>Is a lump sum better than dollar-cost averaging?</strong><br>In a smooth-return model with the same total cash, the lump sum ends ahead - $525,036.05 versus $300,850.72 in the worked example - because all the money compounds from day one. But that assumes the full $130,000 is available today. If the money arrives monthly from a paycheck, DCA is the practical option, and it also spreads purchase prices instead of relying on one day's market level.</p>
+<p><strong>What return should I assume?</strong><br>Use a range rather than one number: test a cautious, middle and optimistic assumption and see whether your plan still works at the low end. The goal solver helps by showing the return your target requires - if it is far above your cautious assumption, contribute more or allow more time instead of assuming higher returns. Past performance does not guarantee future results.</p>
+<p><strong>How do fees and taxes change the result?</strong><br>They subtract from the return every year and compound against you. Adding a 1% annual fee to the worked example cuts the ending balance from $300,850.72 to about $264,122.49. Enter your fund fee and an estimated tax drag to see your own figures; for a tax-advantaged account the tax drag while invested may be near zero.</p>
+<p><strong>What does the inflation-adjusted balance mean?</strong><br>It restates the future balance in today's purchasing power. At 2.5% inflation, the worked example's $300,850.72 in 20 years buys roughly what $183,600.45 buys today. Compare goals priced in today's money against this line, not against the nominal balance.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial, tax or investment advice, and not a guarantee of returns; past performance does not guarantee future results. Source named above: U.S. Securities and Exchange Commission (SEC) Investor.gov compound interest guidance.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Investment Return Calculator with DCA", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is dollar-cost averaging (DCA)?", "acceptedAnswer": {"@type": "Answer", "text": "Dollar-cost averaging means investing a fixed amount on a regular schedule, such as $500 every month, regardless of market prices. The same amount buys more shares when prices fall and fewer when they rise, and the routine removes the need to guess the best day to invest. This calculator models DCA contributions added at the end of each month."}}, {"@type": "Question", "name": "How much will $500 a month grow to in 20 years?", "acceptedAnswer": {"@type": "Answer", "text": "At an assumed 7% annual return compounded monthly, $500 a month for 20 years plus a $10,000 starting amount grows to $300,850.72, from $130,000 contributed. Without the starting amount the monthly contributions alone would reach about $260,000 at the same assumption. Real returns vary year to year, so treat this as an illustration, not a guarantee."}}, {"@type": "Question", "name": "Is a lump sum better than dollar-cost averaging?", "acceptedAnswer": {"@type": "Answer", "text": "In a smooth-return model with the same total cash, the lump sum ends ahead - $525,036.05 versus $300,850.72 in the worked example - because all the money compounds from day one. But that assumes the full $130,000 is available today. If the money arrives monthly from a paycheck, DCA is the practical option, and it also spreads purchase prices instead of relying on one day's market level."}}, {"@type": "Question", "name": "What return should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "Use a range rather than one number: test a cautious, middle and optimistic assumption and see whether your plan still works at the low end. The goal solver helps by showing the return your target requires - if it is far above your cautious assumption, contribute more or allow more time instead of assuming higher returns. Past performance does not guarantee future results."}}, {"@type": "Question", "name": "How do fees and taxes change the result?", "acceptedAnswer": {"@type": "Answer", "text": "They subtract from the return every year and compound against you. Adding a 1% annual fee to the worked example cuts the ending balance from $300,850.72 to about $264,122.49. Enter your fund fee and an estimated tax drag to see your own figures; for a tax-advantaged account the tax drag while invested may be near zero."}}, {"@type": "Question", "name": "What does the inflation-adjusted balance mean?", "acceptedAnswer": {"@type": "Answer", "text": "It restates the future balance in today's purchasing power. At 2.5% inflation, the worked example's $300,850.72 in 20 years buys roughly what $183,600.45 buys today. Compare goals priced in today's money against this line, not against the nominal balance."}}]}</script>

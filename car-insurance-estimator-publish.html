@@ -1,0 +1,266 @@
+<!-- Suggested title: Car Insurance Estimator: Monthly Range | FreeToolsPedia -->
+<!-- Search description: Estimate a car insurance cost range - not a quote. Adjust coverage, deductible, miles, record and vehicle, see low/mid/high and deductible break-even. -->
+<!-- Slug: car-insurance-estimator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): example base $1,500/yr (NOT a quote), full coverage 0%, $500 deductible +6%, 14,000 miles +10%, age 25-34 +15%, licensed 8 years 0%, 0 accidents, 1 ticket +15%, good credit tier 0%, vehicle $28,000 +15%, vehicle age 4 years 0%, average garaging 0%. Factor 1.06 x 1.10 x 1.15 x 1.15 x 1.15 = 1.77334. Mid $2,660.01/yr, $221.67/mo, $1,330.01/6 months. Low (-20%) $2,128.01/yr, $177.33/mo. High (+25%) $3,325.01/yr, $277.08/mo. $1,000 deductible alternative $2,509.44/yr, saving $150.57/yr, extra out of pocket $500, break-even 3.32 claim-free years. Use exact input values in this file. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}table.sched input{width:90px;padding:6px 8px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:7px;font-family:inherit;text-align:right}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}table.sched{min-width:460px}}</style>
+<p class="sub"><strong>How much might car insurance cost you each month - and what is pushing that number up or down?</strong> This car insurance estimator builds a low, middle and high cost range from an editable example base rate and transparent adjustment factors for coverage level, deductible, annual miles, driver age, years licensed, accidents and tickets, credit tier where it is allowed, vehicle value and age, and garaging risk. Every percentage is shown in a table and every percentage can be edited, so you can test your own assumptions instead of trusting a black box.</p>
+<div class="warn"><strong>This is an estimate range only - it is not a quote.</strong> No insurer has priced your policy here, and no company will honor these numbers. Real premiums are set by each insurer using your exact garaging ZIP code, vehicle identification number, driving record, prior insurance history, chosen limits and many other rating factors, under rules approved in your state. Use this page to understand the direction and rough size of each factor, then get real quotes from licensed insurers or agents before you buy, cancel or change any coverage.</div>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark, and no name, ZIP code or VIN is asked for. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Car Insurance Estimator</h2>
+<h3>Example base rate and coverage</h3>
+<div class="controls">
+<div><label for="base">Example base rate, per year ($) - editable, NOT a quote</label><input id="base" type="number" min="1" max="50000" step="50" value="1500"></div>
+<div><label for="coverage">Coverage level</label><select id="coverage"><option value="liability">Liability only (no cover for your own car)</option><option value="full" selected>Full coverage (liability + collision + comprehensive)</option></select></div>
+<div><label for="deductible">Collision / comprehensive deductible ($)</label><select id="deductible"><option value="250">$250</option><option value="500" selected>$500</option><option value="1000">$1,000</option><option value="2000">$2,000</option><option value="2500">$2,500</option></select></div>
+<div><label for="altDeductible">Compare with this deductible ($) - for break-even</label><select id="altDeductible"><option value="250">$250</option><option value="500">$500</option><option value="1000" selected>$1,000</option><option value="2000">$2,000</option><option value="2500">$2,500</option></select></div>
+</div>
+<p class="note">The $1,500 example base rate is a round starting point chosen for the worked example below, before any adjustments. It is not an average premium, not a market rate and not a quote. If you already have a real quote or a current premium for a similar profile, type that yearly amount here instead and use the factors to see how changes might move it. "Full coverage" is everyday language, not a legal term: it usually means liability plus collision and comprehensive, each with its own deductible and limits.</p>
+<h3>Driver and driving record</h3>
+<div class="controls">
+<div><label for="miles">Miles driven per year</label><input id="miles" type="number" min="0" max="100000" step="500" value="14000"></div>
+<div><label for="ageBand">Driver age band</label><select id="ageBand"><option value="16-24">16 to 24</option><option value="25-34" selected>25 to 34</option><option value="35-54">35 to 54</option><option value="55-69">55 to 69</option><option value="70plus">70 or older</option></select></div>
+<div><label for="yearsLicensed">Years licensed</label><input id="yearsLicensed" type="number" min="0" max="80" step="1" value="8"></div>
+<div><label for="credit">Credit tier (only where allowed - see note)</label><select id="credit"><option value="excellent">Excellent</option><option value="good" selected>Good</option><option value="fair">Fair</option><option value="poor">Poor</option><option value="notused">Not used / not allowed in my state</option></select></div>
+<div><label for="accidents">At-fault accidents in the last 3 years</label><input id="accidents" type="number" min="0" max="10" step="1" value="0"></div>
+<div><label for="tickets">Moving-violation tickets in the last 3 years</label><input id="tickets" type="number" min="0" max="10" step="1" value="1"></div>
+</div>
+<p class="note">Credit-based insurance scores are restricted or banned for auto insurance in a few states, and the rules differ by state and by whether you are a new or renewing customer. If your state does not allow it, choose "Not used / not allowed in my state" and that factor becomes 0%. Insurers generally use a credit-based insurance score, which is not the same number as a lending credit score. Check your state Department of Insurance (DOI) for the rule where you live. Age and years licensed can overlap for young drivers; if both factors are charging you for the same inexperience, edit one percentage down in the table below.</p>
+<h3>Vehicle and garaging</h3>
+<div class="controls">
+<div><label for="vehValue">Vehicle value ($)</label><input id="vehValue" type="number" min="0" max="500000" step="500" value="28000"></div>
+<div><label for="vehAge">Vehicle age (years)</label><input id="vehAge" type="number" min="0" max="60" step="1" value="4"></div>
+<div><label for="garage">Garaging risk where the car is kept overnight</label><select id="garage"><option value="low">Low - rural / low claim area, garaged</option><option value="average" selected>Average - typical suburb or small city</option><option value="high">High - dense city, street parking</option><option value="veryhigh">Very high - high theft / claim area</option></select></div>
+</div>
+<p class="note">Where a car is garaged is one of the strongest real rating factors, and insurers price it by exact ZIP code and local claim history - which is why this estimator asks only for a rough risk level and lets you edit its percentage. Never use a garaging address where the car is not actually kept: misrepresenting it can void a claim and is treated as insurance fraud.</p>
+<h3>Adjustment factors - transparent and editable</h3>
+<p>Each row shows the percentage currently applied for your choices above. Changing a choice resets that row to its preset; typing your own percentage overrides the preset until you change that choice again. A negative percentage lowers the estimate, a positive percentage raises it, and the factors multiply together rather than simply adding up.</p>
+<div class="tblwrap"><table class="sched"><thead><tr><th>Factor</th><th>Your setting</th><th>Adjustment % (editable)</th></tr></thead><tbody>
+<tr><td>Coverage level</td><td id="setCoverage">Full coverage</td><td><input id="adjCoverage" type="number" step="1" value="0" aria-label="Coverage adjustment percent"></td></tr>
+<tr><td>Deductible (full coverage only)</td><td id="setDeductible">$500</td><td><input id="adjDeductible" type="number" step="1" value="6" aria-label="Deductible adjustment percent"></td></tr>
+<tr><td>Annual miles</td><td id="setMiles">14,000 miles</td><td><input id="adjMiles" type="number" step="1" value="10" aria-label="Miles adjustment percent"></td></tr>
+<tr><td>Driver age band</td><td id="setAge">25 to 34</td><td><input id="adjAge" type="number" step="1" value="15" aria-label="Age adjustment percent"></td></tr>
+<tr><td>Years licensed</td><td id="setLicensed">8 years</td><td><input id="adjLicensed" type="number" step="1" value="0" aria-label="Years licensed adjustment percent"></td></tr>
+<tr><td>At-fault accidents (per accident)</td><td id="setAccidents">0 accidents</td><td><input id="adjAccidentPer" type="number" step="1" value="35" aria-label="Per accident adjustment percent"></td></tr>
+<tr><td>Tickets (per ticket)</td><td id="setTickets">1 ticket</td><td><input id="adjTicketPer" type="number" step="1" value="15" aria-label="Per ticket adjustment percent"></td></tr>
+<tr><td>Credit tier, where allowed</td><td id="setCredit">Good</td><td><input id="adjCredit" type="number" step="1" value="0" aria-label="Credit tier adjustment percent"></td></tr>
+<tr><td>Vehicle value</td><td id="setVehValue">$28,000</td><td><input id="adjVehValue" type="number" step="1" value="15" aria-label="Vehicle value adjustment percent"></td></tr>
+<tr><td>Vehicle age</td><td id="setVehAge">4 years old</td><td><input id="adjVehAge" type="number" step="1" value="0" aria-label="Vehicle age adjustment percent"></td></tr>
+<tr><td>Garaging risk</td><td id="setGarage">Average</td><td><input id="adjGarage" type="number" step="1" value="0" aria-label="Garaging adjustment percent"></td></tr>
+<tr><td>Low end of range (vs middle)</td><td>Range width</td><td><input id="rangeLow" type="number" step="1" value="-20" aria-label="Low range percent"></td></tr>
+<tr><td>High end of range (vs middle)</td><td>Range width</td><td><input id="rangeHigh" type="number" step="1" value="25" aria-label="High range percent"></td></tr>
+</tbody></table></div>
+<div id="out" aria-live="polite"></div>
+<noscript><div class="warn"><strong>JavaScript is off, so the estimator cannot calculate.</strong> The worked example below still shows the full method: a $1,500 example base rate with factors of +6%, +10%, +15%, +15% and +15% gives a middle estimate of $2,660.01 a year ($221.67 a month), with a low end of $2,128.01 and a high end of $3,325.01 a year. Turn JavaScript on to change the inputs.</div></noscript>
+</div>
+<h2 class="sec">How the estimate is calculated</h2>
+<p>The estimator starts from the example base rate you set, then multiplies it by one factor for each row of the adjustment table. A +15% adjustment becomes a multiplier of 1.15, and a -10% adjustment becomes 0.90. Accidents and tickets apply once per event, so two tickets at +15% each multiply by 1.15 twice. The deductible factor applies only to full coverage, because liability-only policies have no collision or comprehensive deductible. The middle estimate is that product; the low and high ends then apply the range percentages you set, which default to -20% and +25% because real quotes for the same driver commonly spread widely between insurers.</p>
+<div class="formula">Middle estimate per year = example base rate
+  x (1 + coverage % / 100) x (1 + deductible % / 100)
+  x (1 + miles % / 100) x (1 + age % / 100)
+  x (1 + years licensed % / 100)
+  x (1 + per-accident % / 100) ^ accidents
+  x (1 + per-ticket % / 100) ^ tickets
+  x (1 + credit % / 100) x (1 + vehicle value % / 100)
+  x (1 + vehicle age % / 100) x (1 + garaging % / 100)
+Low estimate = middle x (1 + low range % / 100)
+High estimate = middle x (1 + high range % / 100)
+Monthly = yearly / 12. Six months = yearly / 2.</div>
+<h2 class="sec">Worked example with the default inputs</h2>
+<p>The defaults describe one specific driver so you can check every number by hand. The example base rate is $1,500 a year, labelled as an example and not a quote. Coverage is full at 0%, the deductible is $500 at +6%, annual miles are 14,000 at +10%, the driver is in the 25 to 34 age band at +15%, and 8 years licensed adds 0%. There are no at-fault accidents and one ticket at +15%. The credit tier is good at 0% where credit is allowed. The vehicle is worth $28,000 at +15% and is 4 years old at 0%, and garaging risk is average at 0%.</p>
+<p>Multiplying only the factors that are not zero: 1.06 x 1.10 x 1.15 x 1.15 x 1.15 = 1.77334. The middle estimate is $1,500 x 1.77334 = $2,660.01 a year, which is $221.67 a month or $1,330.01 for six months. The low end at -20% is $2,128.01 a year ($177.33 a month), and the high end at +25% is $3,325.01 a year ($277.08 a month). That spread is the honest part of the tool: it shows a range a real quote could plausibly land inside, not a single invented price.</p>
+<p>The deductible comparison uses the same inputs. Raising the deductible from $500 to $1,000 changes its factor from +6% to 0%, giving $2,660.01 / 1.06 = $2,509.44 a year, a saving of $150.57 a year. In exchange you would pay $500 more out of pocket on a covered claim. Dividing, $500 / $150.57 = 3.32, so the higher deductible pays for itself after about 3.32 claim-free years - and loses money if a claim comes sooner. That break-even test, not the monthly saving alone, is the right way to choose a deductible, and you should never pick a deductible you could not actually pay tomorrow.</p>
+<h2 class="sec">What each factor means</h2>
+<p><strong>Coverage level.</strong> Liability insurance pays for injury and property damage you cause to other people; it does not repair your own car. Collision pays for crash damage to your car, and comprehensive pays for theft, fire, flood, hail, vandalism and animal strikes. Dropping to liability only is the single biggest lever in this estimator, preset at -45%, but it leaves the full value of your car at risk. On an older car worth little, that trade can make sense; on a car you could not afford to replace, it usually does not. If you finance or lease, your lender or leasing company almost always requires collision and comprehensive, so liability only may not even be an option.</p>
+<p><strong>Deductible.</strong> The deductible is what you pay first on a collision or comprehensive claim before the insurer pays the rest. Higher deductibles lower the premium because you are keeping more of the risk and filing fewer small claims. The presets here run from +12% at a $250 deductible to -12% at $2,500, relative to $1,000. Real differences vary a lot by insurer and by how much of your premium is collision and comprehensive in the first place.</p>
+<p><strong>Miles, age and years licensed.</strong> More miles mean more time exposed to a crash, so low-mileage drivers often pay less and some insurers verify mileage or offer pay-per-mile and telematics programs. Young and newly licensed drivers have the highest crash rates in official safety data, which is why the 16 to 24 band and under 3 years licensed carry the largest presets here. Rates often ease through the late twenties and thirties, stay steadier through middle age, and can rise again at older ages, but every insurer draws its own age curve.</p>
+<p><strong>Accidents and tickets.</strong> An at-fault accident usually raises premiums more than a minor ticket, and both typically affect pricing for about three years, though the look-back period and surcharge rules vary by state and insurer. Serious violations such as DUI or reckless driving are far more expensive than the per-ticket preset here and can require special filings. The what-if table in the results shows the value of a clean record: with the defaults, removing the one ticket drops the middle estimate from $2,660.01 to $2,313.05 a year.</p>
+<p><strong>Credit tier, vehicle and garaging.</strong> Where state law allows it, many insurers use a credit-based insurance score because it statistically predicts claim frequency; where it is restricted or banned, choose the "not used" option. A more valuable vehicle costs more to repair or replace, so collision and comprehensive premiums rise with value, while very old vehicles can be cheaper to cover but may have pricier parts or weaker safety equipment. Garaging location captures local traffic density, theft, vandalism, weather and claim costs, and two otherwise identical drivers in different ZIP codes can receive very different quotes.</p>
+<h2 class="sec">Minimum coverage warning: state rules vary</h2>
+<div class="warn"><strong>State minimum liability limits are a legal floor, not a safe amount of cover.</strong> Every state except New Hampshire generally requires drivers to carry at least a minimum amount of liability insurance (New Hampshire requires proof of financial responsibility in other ways), and the required limits differ by state. Limits are written like 25/50/25, meaning $25,000 for bodily injury to one person, $50,000 per accident, and $25,000 for property damage - shown here only as an example of the format, not as your state's requirement. A single serious crash can cost far more than a state minimum, and you remain personally responsible for amounts above your limits. Some states also require uninsured motorist, personal injury protection or medical payments coverage. Check your state Department of Insurance for the exact requirements where you live, and consider limits well above the minimum, especially if you have savings, a home or future income to protect.</div>
+<h2 class="sec">Ways to lower your premium</h2>
+<p>The results include a what-if table that prices four changes with the same factors: the comparison deductible, a record with no tickets, driving under 7,500 miles a year, and switching to liability only. With the defaults those give $2,509.44, $2,313.05, $2,176.37 and $1,380.19 a year respectively (the liability-only figure also removes the deductible factor, since liability-only policies have no collision or comprehensive deductible) - useful for ranking levers, but each carries a trade-off described above, and the liability-only figure in particular is cheaper because it protects you less, not because it is a discount.</p>
+<p>Beyond those levers, consumer guidance from the National Association of Insurance Commissioners (NAIC) and the Insurance Information Institute (III) consistently points to the same steps: shop and compare quotes from several insurers at renewal and after life changes, because prices for the same driver spread widely; ask about discounts for bundling home and auto, paying in full, paperless billing, good students, defensive driving courses where your state recognizes them, anti-theft devices and telematics or safe-driving programs if you are comfortable with the data sharing; keep continuous coverage, since a lapse can raise future prices; review who is listed on the policy and which vehicles are covered; and raise deductibles only to a level you can pay from savings. None of these discounts is guaranteed, amounts vary by insurer and state, and the cheapest quote is not automatically the best value if its limits or claim service are weaker.</p>
+<h2 class="sec">Sources and last updated</h2>
+<p>Last updated: December 15, 2026. Factor explanations follow consumer guidance from the National Association of Insurance Commissioners (NAIC) on auto insurance shopping and rating factors, the Insurance Information Institute (III) on coverage types, deductibles and ways to save, and state Department of Insurance (DOI) guidance on minimum limits and credit-based insurance score rules. The adjustment percentages in this estimator are transparent example assumptions chosen to show direction and rough size; they are not filed insurer rates, not NAIC or III figures, and not a quote. Premiums, surcharges, discount rules and minimum limits change over time and differ by state and insurer, so confirm current requirements with your state DOI and get real quotes before deciding.</p>
+<div class="card faq"><h2>Frequently asked questions</h2>
+<p><strong>Is this estimator a real insurance quote?</strong><br>No. It is an estimate range built from an editable example base rate and editable adjustment percentages. No insurer has priced your policy, and the result cannot be used to buy coverage. Only a licensed insurer or agent, using your exact details and your state's approved rating rules, can give you a real quote.</p>
+<p><strong>Why is the answer a range instead of one price?</strong><br>Because real quotes for the same driver commonly differ a lot between insurers, each using its own rating plan, discounts and view of risk. A single invented number would look precise and be misleading. The low, middle and high figures, defaulting to -20% and +25% around the middle, show the spread honestly, and you can widen or narrow the range in the table.</p>
+<p><strong>What does full coverage mean, and do I need it?</strong><br>Full coverage is everyday language for liability plus collision and comprehensive. Liability pays for harm you cause to others; collision and comprehensive pay for damage to or loss of your own car, after your deductible. Lenders and leasing companies usually require collision and comprehensive. If your car is old and worth little, liability only may be reasonable, but you then carry the full cost of replacing it yourself.</p>
+<p><strong>How do I choose a deductible?</strong><br>Compare the yearly premium saving with the extra amount you would pay on a claim. In the worked example, moving from a $500 to a $1,000 deductible saves $150.57 a year but adds $500 of out-of-pocket risk, a break-even of about 3.32 claim-free years. Choose the highest deductible you could comfortably pay tomorrow from savings, not simply the one with the lowest monthly premium.</p>
+<p><strong>Does my credit score affect car insurance?</strong><br>In many states, insurers may use a credit-based insurance score, which is different from a lending credit score, as one rating factor. A few states restrict or ban this practice for auto insurance, and rules can differ for new and renewing policies. If it is not allowed where you live, select "Not used / not allowed in my state" so the factor is 0%, and check your state Department of Insurance for the exact rule.</p>
+<p><strong>Are state minimum limits enough coverage?</strong><br>Usually not. Minimum limits are the legal floor in your state, they vary by state, and a serious crash can cost far more than the minimum, leaving you personally responsible for the rest. Check your state Department of Insurance for required limits and any required uninsured motorist or personal injury protection coverage, and consider higher liability limits to protect your savings and income.</p>
+</div>
+<p class="note"><strong>Disclaimer:</strong> This estimator is for general education and planning only. It is not a quote, offer, binder or guarantee of any premium, discount or coverage, and it is not insurance, legal or financial advice. Actual premiums depend on each insurer's approved rating plan, your exact garaging address, vehicle, record, limits, deductibles, discounts and state law. Verify minimum coverage and credit-score rules with your state Department of Insurance, read any policy before buying, and get real quotes from licensed insurers or agents. Do not cancel existing coverage until new coverage is confirmed in force.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Car Insurance Estimator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate a car insurance cost range, not a quote, with editable adjustment factors, low middle and high monthly and yearly figures, and deductible break-even."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this estimator a real insurance quote?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate range built from an editable example base rate and editable adjustment percentages. No insurer has priced your policy, and the result cannot be used to buy coverage. Only a licensed insurer or agent, using your exact details and your state's approved rating rules, can give you a real quote."}},{"@type":"Question","name":"Why is the answer a range instead of one price?","acceptedAnswer":{"@type":"Answer","text":"Because real quotes for the same driver commonly differ a lot between insurers, each using its own rating plan, discounts and view of risk. A single invented number would look precise and be misleading. The low, middle and high figures, defaulting to -20% and +25% around the middle, show the spread honestly, and you can widen or narrow the range in the table."}},{"@type":"Question","name":"What does full coverage mean, and do I need it?","acceptedAnswer":{"@type":"Answer","text":"Full coverage is everyday language for liability plus collision and comprehensive. Liability pays for harm you cause to others; collision and comprehensive pay for damage to or loss of your own car, after your deductible. Lenders and leasing companies usually require collision and comprehensive. If your car is old and worth little, liability only may be reasonable, but you then carry the full cost of replacing it yourself."}},{"@type":"Question","name":"How do I choose a deductible?","acceptedAnswer":{"@type":"Answer","text":"Compare the yearly premium saving with the extra amount you would pay on a claim. In the worked example, moving from a $500 to a $1,000 deductible saves $150.57 a year but adds $500 of out-of-pocket risk, a break-even of about 3.32 claim-free years. Choose the highest deductible you could comfortably pay tomorrow from savings, not simply the one with the lowest monthly premium."}},{"@type":"Question","name":"Does my credit score affect car insurance?","acceptedAnswer":{"@type":"Answer","text":"In many states, insurers may use a credit-based insurance score, which is different from a lending credit score, as one rating factor. A few states restrict or ban this practice for auto insurance, and rules can differ for new and renewing policies. If it is not allowed where you live, select Not used / not allowed in my state so the factor is 0%, and check your state Department of Insurance for the exact rule."}},{"@type":"Question","name":"Are state minimum limits enough coverage?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Minimum limits are the legal floor in your state, they vary by state, and a serious crash can cost far more than the minimum, leaving you personally responsible for the rest. Check your state Department of Insurance for required limits and any required uninsured motorist or personal injury protection coverage, and consider higher liability limits to protect your savings and income."}}]}</script>
+<script>
+"use strict";
+var PRESETS = {
+  coverage: { liability: -45, full: 0 },
+  deductible: { "250": 12, "500": 6, "1000": 0, "2000": -8, "2500": -12 },
+  ageBand: { "16-24": 80, "25-34": 15, "35-54": 0, "55-69": -5, "70plus": 10 },
+  credit: { excellent: -15, good: 0, fair: 20, poor: 45, notused: 0 },
+  garage: { low: -10, average: 0, high: 20, veryhigh: 40 }
+};
+function milesPreset(m) { if (m < 7500) { return -10; } if (m <= 12000) { return 0; } if (m <= 20000) { return 10; } return 20; }
+function licensedPreset(y) { if (y < 3) { return 40; } if (y <= 5) { return 15; } return 0; }
+function vehValuePreset(v) { if (v < 10000) { return -15; } if (v < 25000) { return 0; } if (v <= 50000) { return 15; } return 30; }
+function vehAgePreset(a) { if (a <= 3) { return 5; } if (a <= 9) { return 0; } if (a <= 14) { return -10; } return -15; }
+function calcEstimate(o) {
+  var f = 1;
+  f *= 1 + o.adjCoverage / 100;
+  if (o.coverage === "full") { f *= 1 + o.adjDeductible / 100; }
+  f *= 1 + o.adjMiles / 100;
+  f *= 1 + o.adjAge / 100;
+  f *= 1 + o.adjLicensed / 100;
+  f *= Math.pow(1 + o.adjAccidentPer / 100, o.accidents);
+  f *= Math.pow(1 + o.adjTicketPer / 100, o.tickets);
+  f *= 1 + o.adjCredit / 100;
+  f *= 1 + o.adjVehValue / 100;
+  f *= 1 + o.adjVehAge / 100;
+  f *= 1 + o.adjGarage / 100;
+  var mid = o.base * f;
+  return { factor: f, mid: mid, low: mid * (1 + o.rangeLow / 100), high: mid * (1 + o.rangeHigh / 100) };
+}
+function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function num(id) { var el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; }
+function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+function setText(id, t) { var el = document.getElementById(id); if (el) { el.textContent = t; } }
+function setAdj(id, v) { var el = document.getElementById(id); if (el) { el.value = v; } }
+var lastTier = {};
+function syncDerived(key, preset, adjId) {
+  if (lastTier[key] !== preset) { lastTier[key] = preset; setAdj(adjId, preset); }
+}
+function readInputs() {
+  return {
+    base: num("base"), coverage: val("coverage"),
+    deductible: parseFloat(val("deductible")), altDeductible: parseFloat(val("altDeductible")),
+    miles: num("miles"), yearsLicensed: num("yearsLicensed"),
+    accidents: num("accidents"), tickets: num("tickets"),
+    vehValue: num("vehValue"), vehAge: num("vehAge"),
+    adjCoverage: num("adjCoverage"), adjDeductible: num("adjDeductible"),
+    adjMiles: num("adjMiles"), adjAge: num("adjAge"), adjLicensed: num("adjLicensed"),
+    adjAccidentPer: num("adjAccidentPer"), adjTicketPer: num("adjTicketPer"),
+    adjCredit: num("adjCredit"), adjVehValue: num("adjVehValue"),
+    adjVehAge: num("adjVehAge"), adjGarage: num("adjGarage"),
+    rangeLow: num("rangeLow"), rangeHigh: num("rangeHigh")
+  };
+}
+function validate(o) {
+  var errs = [];
+  if (!(o.base > 0) || o.base > 50000) { errs.push("Example base rate must be between $1 and $50,000 per year."); }
+  if (!(o.miles >= 0) || o.miles > 100000) { errs.push("Annual miles must be between 0 and 100,000."); }
+  if (!(o.yearsLicensed >= 0) || o.yearsLicensed > 80) { errs.push("Years licensed must be between 0 and 80."); }
+  if (!(o.accidents >= 0) || o.accidents > 10 || Math.floor(o.accidents) !== o.accidents) { errs.push("At-fault accidents must be a whole number from 0 to 10."); }
+  if (!(o.tickets >= 0) || o.tickets > 10 || Math.floor(o.tickets) !== o.tickets) { errs.push("Tickets must be a whole number from 0 to 10."); }
+  if (!(o.vehValue >= 0) || o.vehValue > 500000) { errs.push("Vehicle value must be between $0 and $500,000."); }
+  if (!(o.vehAge >= 0) || o.vehAge > 60) { errs.push("Vehicle age must be between 0 and 60 years."); }
+  var pcts = [o.adjCoverage, o.adjDeductible, o.adjMiles, o.adjAge, o.adjLicensed, o.adjAccidentPer, o.adjTicketPer, o.adjCredit, o.adjVehValue, o.adjVehAge, o.adjGarage];
+  for (var i = 0; i < pcts.length; i++) {
+    if (!(pcts[i] > -90) || pcts[i] > 300) { errs.push("Every adjustment percentage must be above -90% and no more than 300%."); break; }
+  }
+  if (!(o.rangeLow >= -90) || o.rangeLow > 0) { errs.push("Low range percentage must be between -90% and 0%."); }
+  if (!(o.rangeHigh >= 0) || o.rangeHigh > 200) { errs.push("High range percentage must be between 0% and 200%."); }
+  return errs;
+}
+function clone(o) { var c = {}; for (var k in o) { c[k] = o[k]; } return c; }
+function render() {
+  var o = readInputs();
+  if (isFinite(o.miles)) { syncDerived("miles", milesPreset(o.miles), "adjMiles"); }
+  if (isFinite(o.yearsLicensed)) { syncDerived("licensed", licensedPreset(o.yearsLicensed), "adjLicensed"); }
+  if (isFinite(o.vehValue)) { syncDerived("vehValue", vehValuePreset(o.vehValue), "adjVehValue"); }
+  if (isFinite(o.vehAge)) { syncDerived("vehAge", vehAgePreset(o.vehAge), "adjVehAge"); }
+  o = readInputs();
+  setText("setCoverage", o.coverage === "full" ? "Full coverage" : "Liability only");
+  setText("setDeductible", o.coverage === "full" ? money(o.deductible).replace(".00", "") : "Not applied (liability only)");
+  setText("setMiles", isFinite(o.miles) ? o.miles.toLocaleString("en-US") + " miles" : "-");
+  setText("setAge", val("ageBand") === "70plus" ? "70 or older" : val("ageBand").replace("-", " to "));
+  setText("setLicensed", isFinite(o.yearsLicensed) ? o.yearsLicensed + " years" : "-");
+  setText("setAccidents", isFinite(o.accidents) ? o.accidents + (o.accidents === 1 ? " accident" : " accidents") : "-");
+  setText("setTickets", isFinite(o.tickets) ? o.tickets + (o.tickets === 1 ? " ticket" : " tickets") : "-");
+  setText("setCredit", val("credit") === "notused" ? "Not used / not allowed" : val("credit").charAt(0).toUpperCase() + val("credit").slice(1));
+  setText("setVehValue", isFinite(o.vehValue) ? money(o.vehValue).replace(".00", "") : "-");
+  setText("setVehAge", isFinite(o.vehAge) ? o.vehAge + " years old" : "-");
+  setText("setGarage", val("garage") === "veryhigh" ? "Very high" : val("garage").charAt(0).toUpperCase() + val("garage").slice(1));
+  var out = document.getElementById("out");
+  var errs = validate(o);
+  if (errs.length) {
+    out.innerHTML = "<div class=\"warn\"><strong>Please fix:</strong><br>" + errs.join("<br>") + "</div>";
+    return;
+  }
+  var r = calcEstimate(o);
+  var html = "";
+  html += "<div class=\"result\">Estimated range (not a quote): <span class=\"big\">" + money(r.low / 12) + " to " + money(r.high / 12) + " per month</span><br>Middle estimate: <strong>" + money(r.mid / 12) + " per month</strong>, " + money(r.mid / 2) + " for 6 months, " + money(r.mid) + " per year. Combined adjustment factor: " + r.factor.toFixed(5) + " x the " + money(o.base) + " example base rate.</div>";
+  html += "<div class=\"tblwrap\"><table class=\"sched\"><thead><tr><th>Estimate</th><th>Per month</th><th>6 months</th><th>Per year</th></tr></thead><tbody>";
+  html += "<tr><td>Low (" + o.rangeLow + "%)</td><td>" + money(r.low / 12) + "</td><td>" + money(r.low / 2) + "</td><td>" + money(r.low) + "</td></tr>";
+  html += "<tr><td>Middle</td><td class=\"best\">" + money(r.mid / 12) + "</td><td class=\"best\">" + money(r.mid / 2) + "</td><td class=\"best\">" + money(r.mid) + "</td></tr>";
+  html += "<tr><td>High (+" + o.rangeHigh + "%)</td><td>" + money(r.high / 12) + "</td><td>" + money(r.high / 2) + "</td><td>" + money(r.high) + "</td></tr>";
+  html += "</tbody></table></div>";
+  html += "<h3>Deductible break-even</h3>";
+  if (o.coverage !== "full") {
+    html += "<p>Not applicable with liability only, because there is no collision or comprehensive deductible. Switch to full coverage to compare deductibles.</p>";
+  } else if (o.altDeductible === o.deductible) {
+    html += "<p>Choose a different comparison deductible above to see the break-even.</p>";
+  } else {
+    var alt = clone(o);
+    alt.adjDeductible = PRESETS.deductible[String(o.altDeductible)];
+    var altMid = calcEstimate(alt).mid;
+    var saving = r.mid - altMid;
+    var extra = o.altDeductible - o.deductible;
+    html += "<p>At a " + money(o.altDeductible).replace(".00", "") + " deductible (preset " + (alt.adjDeductible > 0 ? "+" : "") + alt.adjDeductible + "%), the middle estimate is <strong>" + money(altMid) + " per year</strong> (" + money(altMid / 12) + " per month), versus " + money(r.mid) + " at your current " + money(o.deductible).replace(".00", "") + " deductible.</p>";
+    if (saving > 0 && extra > 0) {
+      html += "<p>That saves <strong>" + money(saving) + " per year</strong> but adds " + money(extra).replace(".00", "") + " to what you pay on a covered claim. Break-even: " + money(extra).replace(".00", "") + " / " + money(saving) + " = <strong>" + (extra / saving).toFixed(2) + " claim-free years</strong>. A claim sooner than that makes the higher deductible the more expensive choice overall.</p>";
+    } else if (saving < 0 && extra < 0) {
+      html += "<p>That costs <strong>" + money(-saving) + " more per year</strong> but reduces what you pay on a covered claim by " + money(-extra).replace(".00", "") + ". The lower deductible pays back through one claim roughly every <strong>" + ((-extra) / (-saving)).toFixed(2) + " years</strong>; with no claims, the extra premium is simply a cost.</p>";
+    } else {
+      html += "<p>With the percentages currently in the table, this deductible change does not produce a saving to break even against. Check the deductible adjustment percentage.</p>";
+    }
+  }
+  var noTicket = clone(o); noTicket.tickets = 0;
+  var lowMiles = clone(o); lowMiles.adjMiles = milesPreset(6000);
+  var liability = clone(o); liability.coverage = "liability"; liability.adjCoverage = PRESETS.coverage.liability;
+  html += "<h3>What-if: ways the estimate could move</h3>";
+  html += "<div class=\"tblwrap\"><table class=\"sched\"><thead><tr><th>Scenario (middle estimate)</th><th>Per month</th><th>Per year</th><th>Change per year</th></tr></thead><tbody>";
+  function row(label, v) {
+    var d = v - r.mid;
+    return "<tr><td>" + label + "</td><td>" + money(v / 12) + "</td><td>" + money(v) + "</td><td>" + (d === 0 ? "$0.00" : (d > 0 ? "+" : "-") + money(Math.abs(d))) + "</td></tr>";
+  }
+  html += row("Your current inputs", r.mid);
+  if (o.coverage === "full" && o.altDeductible !== o.deductible) {
+    var alt2 = clone(o); alt2.adjDeductible = PRESETS.deductible[String(o.altDeductible)];
+    html += row("Deductible changed to " + money(o.altDeductible).replace(".00", ""), calcEstimate(alt2).mid);
+  }
+  html += row("No tickets on record", calcEstimate(noTicket).mid);
+  html += row("Driving under 7,500 miles a year (-10% preset)", calcEstimate(lowMiles).mid);
+  if (o.coverage === "full") {
+    html += row("Liability only (-45% preset, no cover for your own car)", calcEstimate(liability).mid);
+  }
+  html += "</tbody></table></div>";
+  html += "<p class=\"note\">What-if rows reuse your other inputs and the preset shown. They rank the levers; they are not discounts any insurer has offered you. Liability only is cheaper because it protects you less. Always compare real quotes at the same limits and deductibles, and check your state minimum requirements before reducing cover.</p>";
+  out.innerHTML = html;
+}
+if (typeof document !== "undefined") {
+  var presetBindings = [
+    ["coverage", "adjCoverage", PRESETS.coverage],
+    ["deductible", "adjDeductible", PRESETS.deductible],
+    ["ageBand", "adjAge", PRESETS.ageBand],
+    ["credit", "adjCredit", PRESETS.credit],
+    ["garage", "adjGarage", PRESETS.garage]
+  ];
+  presetBindings.forEach(function (b) {
+    var el = document.getElementById(b[0]);
+    if (el) {
+      el.addEventListener("change", function () { setAdj(b[1], b[2][el.value]); render(); });
+    }
+  });
+  var ids = ["base", "altDeductible", "miles", "yearsLicensed", "accidents", "tickets", "vehValue", "vehAge", "adjCoverage", "adjDeductible", "adjMiles", "adjAge", "adjLicensed", "adjAccidentPer", "adjTicketPer", "adjCredit", "adjVehValue", "adjVehAge", "adjGarage", "rangeLow", "rangeHigh"];
+  ids.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", render); el.addEventListener("change", render); }
+  });
+  render();
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { calcEstimate: calcEstimate, PRESETS: PRESETS, milesPreset: milesPreset, licensedPreset: licensedPreset, vehValuePreset: vehValuePreset, vehAgePreset: vehAgePreset };
+}
+</script>

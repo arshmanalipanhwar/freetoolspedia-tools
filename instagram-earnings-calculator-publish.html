@@ -1,0 +1,211 @@
+<!-- Suggested title: Instagram Earnings Calculator by Followers | FreeToolsPedia -->
+<!-- Search description: Free Instagram earnings calculator. Estimate sponsored posts, Reels, affiliate and product income with your own editable rates. No sign-up. -->
+<!-- Slug: instagram-earnings-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:26px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:21px}.card{padding:16px}}</style>
+<p class="sub"><strong>How much could your Instagram account earn in a month?</strong> There is no single Instagram pay rate, so this calculator does not pretend there is one. You enter your own sponsored post price, your own Reels RPM example, and your own affiliate, product and subscription numbers. It then adds the streams together, shows a yearly view, and works out what a target income would require.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark, no Instagram login. This tool runs in your browser - your numbers are not uploaded. Every rate below is editable, because only you know what brands actually pay you.</div>
+<div class="card"><h2>Instagram Earnings Calculator</h2>
+<h3 class="sec">Your audience</h3>
+<div class="controls">
+<div><label for="followers">Followers</label><input id="followers" type="number" min="0" step="1" value="50000"></div>
+<div><label for="engagement">Engagement rate (%)</label><input id="engagement" type="number" min="0" max="100" step="0.1" value="4"></div>
+</div>
+<p class="note">Engagement rate here means total engagements divided by followers, times 100. If you are not sure of yours, use the linked engagement rate calculator below and paste the result here.</p>
+<h3 class="sec">Sponsored posts</h3>
+<div class="controls">
+<div><label for="sponsoredPosts">Sponsored posts per month</label><input id="sponsoredPosts" type="number" min="0" step="1" value="4"></div>
+<div><label for="sponsoredPrice">Price per sponsored post ($)</label><input id="sponsoredPrice" type="number" min="0" step="1" value="250"></div>
+<div><label for="suggestLow">Suggested range example - low ($ per engaged follower)</label><input id="suggestLow" type="number" min="0" step="0.01" value="0.10"></div>
+<div><label for="suggestHigh">Suggested range example - high ($ per engaged follower)</label><input id="suggestHigh" type="number" min="0" step="0.01" value="0.20"></div>
+</div>
+<p class="note">The suggested range is an estimate only, built from the two editable example values above. It is not an Instagram or Meta rate, not a market average, and not a promise that a brand will pay it. Change both values to match deals in your niche, or ignore the range and use your real price.</p>
+<h3 class="sec">Reels, affiliate, products and subscriptions</h3>
+<div class="controls">
+<div><label for="reelsViews">Reels views per month</label><input id="reelsViews" type="number" min="0" step="1" value="200000"></div>
+<div><label for="reelsRpm">Reels RPM example ($ per 1,000 views, editable)</label><input id="reelsRpm" type="number" min="0" step="0.01" value="0.50"></div>
+<div><label for="affiliateOrders">Affiliate orders per month</label><input id="affiliateOrders" type="number" min="0" step="1" value="40"></div>
+<div><label for="affiliateCommission">Average affiliate commission per order ($)</label><input id="affiliateCommission" type="number" min="0" step="0.01" value="5"></div>
+<div><label for="productOrders">Product sales per month</label><input id="productOrders" type="number" min="0" step="1" value="20"></div>
+<div><label for="productProfit">Profit per product sale ($, after product costs)</label><input id="productProfit" type="number" min="0" step="0.01" value="15"></div>
+<div><label for="subscribers">Paying subscribers</label><input id="subscribers" type="number" min="0" step="1" value="50"></div>
+<div><label for="subscriptionPrice">Subscription price per month ($)</label><input id="subscriptionPrice" type="number" min="0" step="0.01" value="5"></div>
+</div>
+<p class="note">Enter 0 for any stream you do not have. The Reels RPM is only an example for planning: Meta does not publish one fixed Reels rate that fits every account, and bonuses or monetization programs can vary by invite, eligibility and region. Check the official Meta and Instagram help pages for what your account can actually use.</p>
+<h3 class="sec">Target solver</h3>
+<div class="controls">
+<div><label for="target">Target monthly income ($)</label><input id="target" type="number" min="0" step="1" value="3000"></div>
+</div>
+<div id="out"></div>
+<button class="act" type="button" id="copyBtn">Copy result summary</button>
+<p class="note" id="copyMsg"></p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function analyzeInstagram(input){
+  var engaged=input.followers*input.engagement/100;
+  var suggestedLow=engaged*input.suggestLow;
+  var suggestedHigh=engaged*input.suggestHigh;
+  var sponsored=input.sponsoredPosts*input.sponsoredPrice;
+  var reels=input.reelsViews/1000*input.reelsRpm;
+  var affiliate=input.affiliateOrders*input.affiliateCommission;
+  var products=input.productOrders*input.productProfit;
+  var subscriptions=input.subscribers*input.subscriptionPrice;
+  var monthly=sponsored+reels+affiliate+products+subscriptions;
+  var yearly=monthly*12;
+  var per1000=input.followers>0?monthly/input.followers*1000:null;
+  var shortfall=Math.max(0,input.target-monthly);
+  var extraPosts=null,totalPostsNeeded=null;
+  if(shortfall>0&&input.sponsoredPrice>0){
+    extraPosts=Math.ceil(shortfall/input.sponsoredPrice);
+    totalPostsNeeded=input.sponsoredPosts+extraPosts;
+  }else if(shortfall===0){
+    extraPosts=0;totalPostsNeeded=input.sponsoredPosts;
+  }
+  var followersNeeded=null;
+  if(monthly>0&&input.followers>0){
+    followersNeeded=Math.ceil(input.target*input.followers/monthly);
+  }
+  return {
+    engaged:engaged,suggestedLow:suggestedLow,suggestedHigh:suggestedHigh,
+    sponsored:sponsored,reels:reels,affiliate:affiliate,products:products,
+    subscriptions:subscriptions,monthly:monthly,yearly:yearly,per1000:per1000,
+    shortfall:shortfall,extraPosts:extraPosts,totalPostsNeeded:totalPostsNeeded,
+    followersNeeded:followersNeeded
+  };
+}
+//PURE END
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function money(n){
+  var sign=n<0?"-":"";
+  var parts=Math.abs(n).toFixed(2).split(".");
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return sign+"$"+parts.join(".");
+}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+var lastSummary="";
+function calc(){
+  var ids=["followers","engagement","sponsoredPosts","sponsoredPrice","suggestLow","suggestHigh","reelsViews","reelsRpm","affiliateOrders","affiliateCommission","productOrders","productProfit","subscribers","subscriptionPrice","target"];
+  var i,neg=false;
+  for(i=0;i<ids.length;i++){if(val(ids[i])<0)neg=true;}
+  var out=document.getElementById("out");
+  if(neg){out.innerHTML='<div class="warn">Numbers cannot be negative. Check the values and try again.</div>';lastSummary="";return;}
+  if(!(val("followers")>0)){out.innerHTML='<div class="warn">Enter followers above 0. The suggested range and income per 1,000 followers cannot be worked out from zero followers.</div>';lastSummary="";return;}
+  if(val("engagement")>100){out.innerHTML='<div class="warn">Engagement rate cannot be above 100% in this calculator. Check the percentage and try again.</div>';lastSummary="";return;}
+  if(val("suggestHigh")<val("suggestLow")){out.innerHTML='<div class="warn">The suggested range high value is lower than the low value. Swap them or edit the example values.</div>';lastSummary="";return;}
+  if(!(val("target")>0)){out.innerHTML='<div class="warn">Enter a target monthly income above $0 for the solver.</div>';lastSummary="";return;}
+  var input={
+    followers:val("followers"),engagement:val("engagement"),
+    sponsoredPosts:val("sponsoredPosts"),sponsoredPrice:val("sponsoredPrice"),
+    suggestLow:val("suggestLow"),suggestHigh:val("suggestHigh"),
+    reelsViews:val("reelsViews"),reelsRpm:val("reelsRpm"),
+    affiliateOrders:val("affiliateOrders"),affiliateCommission:val("affiliateCommission"),
+    productOrders:val("productOrders"),productProfit:val("productProfit"),
+    subscribers:val("subscribers"),subscriptionPrice:val("subscriptionPrice"),
+    target:val("target")
+  };
+  var r=analyzeInstagram(input);
+  var html='<div class="result"><div class="big">'+money(r.monthly)+' estimated per month</div>';
+  html+="<p>"+money(r.yearly)+" per year if every month matched this one. That is "+money(r.per1000)+" per 1,000 followers per month. These are gross estimates before platform fees, payment fees, product costs not already removed, refunds and tax.</p>";
+  html+="<table>";
+  html+="<tr><td>Sponsored posts ("+fmt(input.sponsoredPosts)+" x "+money(input.sponsoredPrice)+")</td><td>"+money(r.sponsored)+"</td></tr>";
+  html+="<tr><td>Reels ("+fmt(input.reelsViews)+" views at "+money(input.reelsRpm)+" RPM example)</td><td>"+money(r.reels)+"</td></tr>";
+  html+="<tr><td>Affiliate ("+fmt(input.affiliateOrders)+" orders x "+money(input.affiliateCommission)+")</td><td>"+money(r.affiliate)+"</td></tr>";
+  html+="<tr><td>Product sales ("+fmt(input.productOrders)+" x "+money(input.productProfit)+" profit)</td><td>"+money(r.products)+"</td></tr>";
+  html+="<tr><td>Subscriptions ("+fmt(input.subscribers)+" x "+money(input.subscriptionPrice)+")</td><td>"+money(r.subscriptions)+"</td></tr>";
+  html+="<tr><td><strong>Total monthly</strong></td><td>"+money(r.monthly)+"</td></tr>";
+  html+="<tr><td><strong>Total yearly</strong></td><td>"+money(r.yearly)+"</td></tr>";
+  html+="</table>";
+  html+="<p><strong>Suggested sponsored post range (estimate only): "+money(r.suggestedLow)+" to "+money(r.suggestedHigh)+".</strong> This uses "+fmt(r.engaged)+" engaged followers ("+fmt(input.followers)+" x "+input.engagement+"%) times your editable example values of "+money(input.suggestLow)+" to "+money(input.suggestHigh)+" per engaged follower. It is not an official rate and does not guarantee a brand will pay it. Your entered price is "+money(input.sponsoredPrice)+".</p>";
+  html+="<p><strong>Target solver for "+money(input.target)+" per month:</strong> ";
+  if(r.shortfall===0){
+    html+="your current estimate already reaches the target, with "+money(r.monthly-input.target)+" to spare. No extra sponsored posts are needed at these numbers.</p>";
+  }else{
+    html+="you are "+money(r.shortfall)+" short. ";
+    if(r.extraPosts!==null){
+      html+="At "+money(input.sponsoredPrice)+" per sponsored post, that is <strong>"+fmt(r.extraPosts)+" extra sponsored post(s)</strong>, or "+fmt(r.totalPostsNeeded)+" sponsored posts in total that month, if nothing else changes. ";
+    }else{
+      html+="Enter a sponsored post price above $0 to see how many extra sponsored posts would close the gap. ";
+    }
+    if(r.followersNeeded!==null){
+      html+="If income per follower stayed exactly the same, you would need about <strong>"+fmt(r.followersNeeded)+" followers</strong> in total. Real income rarely grows in a straight line with followers, so treat that as a scale check, not a forecast.</p>";
+    }else{
+      html+="Followers needed cannot be worked out while total monthly income is $0.</p>";
+    }
+  }
+  html+="</div>";
+  if(input.engagement===0){
+    html+='<div class="warn">Engagement rate is 0%, so the suggested range is $0. Enter your real engagement rate, or ignore the range and use your own sponsored price.</div>';
+  }
+  if(r.monthly===0){
+    html+='<div class="warn">Total income is $0 because every stream is zero. Add at least one sponsored post, Reels view count, order, sale or subscriber to see an estimate.</div>';
+  }
+  out.innerHTML=html;
+  lastSummary="Instagram earnings estimate: "+money(r.monthly)+" per month ("+money(r.yearly)+" per year) from "+fmt(input.followers)+" followers at "+input.engagement+"% engagement. Sponsored "+money(r.sponsored)+", Reels "+money(r.reels)+", affiliate "+money(r.affiliate)+", products "+money(r.products)+", subscriptions "+money(r.subscriptions)+". Suggested sponsored range (estimate only): "+money(r.suggestedLow)+" to "+money(r.suggestedHigh)+". Target "+money(input.target)+": shortfall "+money(r.shortfall)+(r.extraPosts!==null?", extra sponsored posts needed "+fmt(r.extraPosts):"")+(r.followersNeeded!==null?", followers needed at same income per follower "+fmt(r.followersNeeded):"")+". Gross estimate before fees and tax, no guarantee.";
+}
+var allIds=["followers","engagement","sponsoredPosts","sponsoredPrice","suggestLow","suggestHigh","reelsViews","reelsRpm","affiliateOrders","affiliateCommission","productOrders","productProfit","subscribers","subscriptionPrice","target"];
+for(var j=0;j<allIds.length;j++){
+  document.getElementById(allIds[j]).addEventListener("input",calc);
+  document.getElementById(allIds[j]).addEventListener("change",calc);
+}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var msg=document.getElementById("copyMsg");
+  if(!lastSummary){msg.textContent="Fix the numbers above first, then copy the summary.";return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummary).then(function(){msg.textContent="Copied.";},function(){msg.textContent=lastSummary;});
+  }else{msg.textContent=lastSummary;}
+});
+calc();
+</script>
+<h2 class="sec">The formula</h2>
+<div class="formula">Engaged followers = followers x engagement rate / 100
+Suggested range (estimate only) = engaged followers x your low to high example value
+
+Sponsored income = sponsored posts per month x price per post
+Reels income = Reels views / 1,000 x your RPM example
+Affiliate income = affiliate orders x average commission per order
+Product income = product sales x profit per sale
+Subscription income = paying subscribers x subscription price
+
+Monthly total = sponsored + Reels + affiliate + products + subscriptions
+Yearly total = monthly total x 12
+Extra sponsored posts for a target = shortfall / price per post (rounded up)
+Followers for a target = target x followers / current monthly total (rounded up)</div>
+<p>Notice what is not in the formula: an official Instagram rate per follower or per view. That rate does not exist as one public number. Brands negotiate sponsored prices account by account. Affiliate programs set their own commissions. Your product profit depends on your costs. Meta monetization and bonus programs have their own eligibility rules and can differ by invite and region. A calculator that hides a made-up rate inside the math would look precise and still be guessing, so this one shows every rate and lets you edit it.</p>
+<h2 class="sec">Worked example</h2>
+<p>The calculator opens with this example already filled in. An account has 50,000 followers and a 4% engagement rate, so engaged followers are 50,000 x 4% = 2,000. With the editable example values of $0.10 to $0.20 per engaged follower, the suggested sponsored post range is 2,000 x $0.10 = $200 to 2,000 x $0.20 = $400. That range is an estimate only. The creator in this example actually charges $250 per sponsored post, which sits inside the range, and does 4 sponsored posts a month: 4 x $250 = <strong>$1,000</strong>.</p>
+<p>Reels get 200,000 views a month. At the editable RPM example of $0.50 per 1,000 views, that is 200 x $0.50 = <strong>$100</strong>. Affiliate links bring 40 orders at $5 average commission: 40 x $5 = <strong>$200</strong>. Product sales are 20 sales at $15 profit each: 20 x $15 = <strong>$300</strong>. Subscriptions are 50 paying subscribers at $5 a month: 50 x $5 = <strong>$250</strong>.</p>
+<p>Add the streams: $1,000 + $100 + $200 + $300 + $250 = <strong>$1,850 per month</strong>. Over twelve identical months that is $1,850 x 12 = <strong>$22,200 per year</strong>, or $37.00 per 1,000 followers per month. For a $3,000 monthly target, the shortfall is $3,000 - $1,850 = $1,150. At $250 per sponsored post, closing the gap with sponsored posts alone needs $1,150 / $250 = 4.6, rounded up to <strong>5 extra posts</strong>, or 9 sponsored posts in total. If income per follower stayed exactly the same, the account would need about <strong>81,082 followers</strong> to reach $3,000. Both solver answers assume everything else stays fixed, which real months rarely do.</p>
+<h2 class="sec">How to choose your own rates</h2>
+<p><strong>Sponsored price:</strong> start from what you have actually been paid, or what a brand has actually offered. If you have no deals yet, use the suggested range only as a starting point for a conversation, then adjust for your niche, how much work the post takes, usage rights, exclusivity, revisions and how well your audience buys. A small account whose followers trust its recommendations can be worth more to a brand than a larger account with weak engagement, which is why engagement is in the range at all.</p>
+<p><strong>Reels RPM:</strong> if your account is in a Meta monetization or bonus program, look at what you were actually paid for a known number of views and work backwards: payment divided by views, times 1,000. If you are not in such a program, set Reels income to 0 or keep a small example value only for what-if planning. Do not copy an RPM from a screenshot or video and treat it as your rate; programs, eligibility and payouts vary, and some are invite-only or limited by region. Check Meta and Instagram official help for your account.</p>
+<p><strong>Affiliate, products and subscriptions:</strong> use last month's real orders where you can. For products, enter profit per sale after product and shipping costs, not the sticker price, or the total will flatter you. For subscriptions, remember the gross amount here is before any platform or payment fees and before cancellations. A short month of real data beats a perfect-looking guess.</p>
+<h2 class="sec">Disclosure and honest limits</h2>
+<p>If a brand pays you, gives you free products, or pays you commission, that relationship generally needs a clear disclosure that followers can see before they act on the post. In the United States, the Federal Trade Commission (FTC) Endorsement Guides explain how endorsements and testimonials should disclose material connections, and Instagram also provides paid partnership tools. Use plain words such as Ad or Sponsored where required, and check the FTC guidance and Instagram help for your situation. This calculator is not legal advice.</p>
+<p>Every result here is a gross estimate, not a guarantee of income. It does not subtract platform fees, payment processing fees, refunds, chargebacks, product costs beyond the profit figure you entered, the value of your time, or tax. Sponsored work is irregular, views swing from month to month, affiliate orders depend on trust and season, and subscribers cancel. Multiplying one good month by twelve shows scale; it does not promise a year. If the estimate matters for a decision, such as quitting a job or signing a contract, base that decision on several months of actual payouts, not on this page.</p>
+<h2 class="sec">Common mistakes</h2>
+<p>The biggest mistake is pricing only by follower count and ignoring engagement, niche and buying intent. The second is copying another creator's rate or RPM as if it were a standard. Others: counting product revenue instead of profit, forgetting fees and tax, assuming every month will match a viral month, doing so many sponsored posts that followers stop trusting recommendations, and hiding the ad disclosure where nobody sees it. Also be careful with the followers-needed solver: doubling followers does not automatically double sponsored prices, orders or subscribers, so use it to judge scale, then plan the actual income streams one by one.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much does Instagram pay per 1,000 followers?</strong><br>Instagram does not publish one fixed pay rate per 1,000 followers. Most creator income comes from brand deals, affiliate commission, product sales and subscriptions, plus any Meta monetization or bonus program an account is eligible for. This calculator uses your own editable rates instead of inventing an official one.</p>
+<p><strong>How much should I charge for a sponsored post?</strong><br>Start from deals you have actually done or been offered. The suggested range here multiplies engaged followers by editable example values and is an estimate only, not a market rate or a guarantee. Adjust for niche, engagement quality, work involved, usage rights and exclusivity.</p>
+<p><strong>What RPM should I enter for Reels?</strong><br>Use your own payout history if you have one: payment divided by views, times 1,000. If you have no Reels payout, enter 0 or a small example value for planning only. Meta programs and bonuses vary by invite, eligibility and region, so check official Meta and Instagram help.</p>
+<p><strong>Why is there no official Instagram earnings rate in this tool?</strong><br>Because there is no single public rate that fits every account, country and income stream. Showing editable rates keeps the guess visible. You can replace every example value with your real sponsored price, commission, profit and subscription price.</p>
+<p><strong>Do I need to disclose sponsored posts?</strong><br>Generally yes, when there is a material connection such as payment, free products or commission. In the United States the FTC Endorsement Guides cover disclosure, and Instagram provides paid partnership tools. Check both for your situation; this is not legal advice.</p>
+<p><strong>How many followers or sponsored posts do I need for my target?</strong><br>The solver divides your shortfall by your sponsored post price, rounded up, to show extra sponsored posts needed. It also scales followers at your current income per follower. Both assume everything else stays the same, so treat them as planning checks, not forecasts.</p>
+</div>
+<p class="note">Sources: Meta Help Centre and Instagram Help Centre, monetization, bonuses and paid partnership guidance (program availability and eligibility vary by invite and region - check the official pages for your account); U.S. Federal Trade Commission, Endorsement Guides and disclosure guidance for endorsements. No official Instagram or Meta earnings rate is used in this calculator; all rates are editable examples entered by you. Last updated: December 15, 2026.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/engagement-rate-calculator.html">Engagement Rate Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/sponsorship-rate-calculator.html">Sponsorship Rate Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/ugc-rate-calculator.html">UGC Rate Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/tiktok-earnings-calculator.html">TikTok Earnings Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/youtube-revenue-calculator.html">YouTube Revenue Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Instagram Earnings Calculator","url":"https://www.freetoolspedia.com/p/instagram-earnings-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Instagram earnings calculator. Estimate sponsored posts, Reels, affiliate and product income with your own editable rates. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does Instagram pay per 1,000 followers?","acceptedAnswer":{"@type":"Answer","text":"Instagram does not publish one fixed pay rate per 1,000 followers. Most creator income comes from brand deals, affiliate commission, product sales and subscriptions, plus any Meta monetization or bonus program an account is eligible for. This calculator uses your own editable rates instead of inventing an official one."}},
+{"@type":"Question","name":"How much should I charge for a sponsored post?","acceptedAnswer":{"@type":"Answer","text":"Start from deals you have actually done or been offered. The suggested range here multiplies engaged followers by editable example values and is an estimate only, not a market rate or a guarantee. Adjust for niche, engagement quality, work involved, usage rights and exclusivity."}},
+{"@type":"Question","name":"What RPM should I enter for Reels?","acceptedAnswer":{"@type":"Answer","text":"Use your own payout history if you have one: payment divided by views, times 1,000. If you have no Reels payout, enter 0 or a small example value for planning only. Meta programs and bonuses vary by invite, eligibility and region, so check official Meta and Instagram help."}},
+{"@type":"Question","name":"Why is there no official Instagram earnings rate in this tool?","acceptedAnswer":{"@type":"Answer","text":"Because there is no single public rate that fits every account, country and income stream. Showing editable rates keeps the guess visible. You can replace every example value with your real sponsored price, commission, profit and subscription price."}},
+{"@type":"Question","name":"Do I need to disclose sponsored posts?","acceptedAnswer":{"@type":"Answer","text":"Generally yes, when there is a material connection such as payment, free products or commission. In the United States the FTC Endorsement Guides cover disclosure, and Instagram provides paid partnership tools. Check both for your situation; this is not legal advice."}},
+{"@type":"Question","name":"How many followers or sponsored posts do I need for my target?","acceptedAnswer":{"@type":"Answer","text":"The solver divides your shortfall by your sponsored post price, rounded up, to show extra sponsored posts needed. It also scales followers at your current income per follower. Both assume everything else stays the same, so treat them as planning checks, not forecasts."}}
+]}
+</script>

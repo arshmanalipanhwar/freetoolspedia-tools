@@ -1,0 +1,205 @@
+<!-- Suggested title: Dropshipping Profit Calculator | FreeToolsPedia -->
+<!-- Search description: Free dropshipping profit calculator: product, shipping, payment and platform fees, ads, refunds and discounts. See margin and break-even ROAS. -->
+<!-- Slug: dropshipping-profit-calculator | data-cat: money -->
+<!-- Verified defaults test: price $40, discount 10%, product $12, supplier shipping $5, payment fee 2.9% + $0.30, platform fee 0%, ad cost $8/order (CPC $0.40 at 5% conversion also = $8), refunds/chargebacks 5%, fixed costs $100/month, 200 orders/month. Discounted price $36.00, expected kept revenue $34.20, payment fee $1.29, fixed allocation $0.50, profit $7.41/order, margin 21.7%, monthly profit $1,481.64 on $6,840 kept revenue, break-even list price $31.08 rounded up, max ad cost $15.41, break-even ROAS 2.34x, current ROAS 4.50x, max CPC at 5% conversion $0.77. Sensitivity ad $0/$4/$8/$12/$16/$20 profit $15.41/$11.41/$7.41/$3.41/-$0.59/-$4.59. Node tests reported in build summary. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 6px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b;line-height:1.5}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched tr.sel td{background:#d9f2e0;font-weight:700}
+.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap;line-height:1.6}
+button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}button.act:hover{background:#1d6b3c}button.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6;color:#7a1f1f}
+.neg{color:#a11;font-weight:800}.pos{color:#14532d;font-weight:800}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}
+</style>
+<p class="sub"><strong>A dropshipping product can sell every day and still lose money.</strong> The product cost is only one line: supplier shipping, payment fees, platform fees, ad cost, discounts, refunds, chargebacks and monthly store costs all take a share before you keep anything. This free calculator puts every one of those costs into a single profit per order and margin, then works backwards to your break-even price, your break-even ROAS and the most you can pay to get one order.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - your prices, supplier costs and margins are never uploaded anywhere.</div>
+
+<div class="card">
+<h2>Dropshipping Profit Calculator</h2>
+<div class="warn" style="margin:0 0 16px"><strong>Fees are editable examples, not a promise.</strong> The payment fee starts at 2.9% + $0.30 and the platform fee at 0% only as starting values. Your real rate depends on your provider, plan, country, card type and sales channel, and rates change. Check the current pricing page of your payment provider (for example Stripe or Shopify Payments) and your platform or marketplace, then type your real numbers in. This calculator estimates profit from the numbers you enter; it does not guarantee sales, profit or earnings of any kind.</div>
+<div class="controls">
+<div><label for="ds-price">Selling price before discount ($)</label><input id="ds-price" type="number" min="0" step="0.01" value="40"></div>
+<div><label for="ds-discount">Discount you offer (%)</label><input id="ds-discount" type="number" min="0" max="99" step="0.5" value="10"><div class="note">Sale or coupon discount funded by you. Enter 0 for full price.</div></div>
+<div><label for="ds-product">Product cost from supplier ($)</label><input id="ds-product" type="number" min="0" step="0.01" value="12"></div>
+<div><label for="ds-ship">Supplier shipping cost per order ($)</label><input id="ds-ship" type="number" min="0" step="0.01" value="5"><div class="note">What the supplier charges you to ship one order, even if shipping is free for the buyer.</div></div>
+<div><label for="ds-paypct">Payment fee (%)</label><input id="ds-paypct" type="number" min="0" max="99" step="0.1" value="2.9"><div class="note">Editable. Check your payment provider for your current rate.</div></div>
+<div><label for="ds-payfix">Payment fee fixed part ($ per order)</label><input id="ds-payfix" type="number" min="0" step="0.01" value="0.30"></div>
+<div><label for="ds-platpct">Platform / marketplace fee (%)</label><input id="ds-platpct" type="number" min="0" max="99" step="0.1" value="0"><div class="note">Editable. Enter 0 if your plan has no per-sale platform fee, or your marketplace percentage if it does.</div></div>
+<div><label for="ds-admode">How do you want to enter ad cost?</label><select id="ds-admode"><option value="direct" selected>Ad cost per order ($)</option><option value="cpc">CPC + conversion rate</option></select><div class="note">Both modes are filled in below; only the selected mode is used.</div></div>
+<div><label for="ds-ad">Ad cost per order ($)</label><input id="ds-ad" type="number" min="0" step="0.01" value="8"><div class="note">Total ad spend divided by orders in the same period.</div></div>
+<div><label for="ds-cpc">Cost per click, CPC ($)</label><input id="ds-cpc" type="number" min="0" step="0.01" value="0.40"><div class="note">Used only in CPC mode: ad cost per order = CPC / conversion rate.</div></div>
+<div><label for="ds-conv">Conversion rate (%)</label><input id="ds-conv" type="number" min="0" max="100" step="0.1" value="5"><div class="note">Orders divided by clicks, as a percent. 5% means 1 order per 20 clicks.</div></div>
+<div><label for="ds-refund">Refunds / chargebacks (% of orders)</label><input id="ds-refund" type="number" min="0" max="99" step="0.5" value="5"><div class="note">Share of orders where the sale money is returned or taken back.</div></div>
+<div><label for="ds-fixed">Monthly fixed costs ($)</label><input id="ds-fixed" type="number" min="0" step="1" value="100"><div class="note">Store subscription, apps, domain and other monthly costs.</div></div>
+<div><label for="ds-orders">Orders per month</label><input id="ds-orders" type="number" min="1" step="1" value="200"></div>
+</div>
+<p><button class="act" type="button" id="ds-calc">Calculate profit</button><button class="act alt" type="button" id="ds-reset">Reset to example</button></p>
+<div id="ds-result" aria-live="polite"></div>
+<noscript><div class="warn"><strong>JavaScript is off, so the calculator cannot run.</strong> The worked example below still shows the full method: a $40.00 price with a 10% discount, $12.00 product cost, $5.00 supplier shipping, a 2.9% + $0.30 payment fee, no platform fee, $8.00 ad cost per order, 5% refunds, $100 monthly fixed costs and 200 orders a month gives $7.41 profit per order, a 21.7% margin and $1,481.64 monthly profit. Turn JavaScript on to use your own numbers.</div></noscript>
+</div>
+
+<h2 class="sec">How the profit is calculated</h2>
+<p>The calculator uses an expected-value model per order. That means refunds and chargebacks are spread across all orders instead of pretending every order is kept: if 5% of orders are refunded, only 95% of the discounted price is counted as revenue you keep. The product cost, supplier shipping, ad cost and the fixed part of the payment fee are counted for every order, because in dropshipping you normally pay the supplier and the ad platform before you know whether the buyer will ask for a refund, and a returned item shipped from a supplier often cannot be resold by you. Percentage fees - the payment percentage and any platform percentage - are applied to the expected kept revenue, as if they are reversed on a refunded order. If your provider keeps some or all of the fee on refunds, your real profit is a little lower than shown; the honest fix is to raise the refund rate slightly or add the average lost fee to the fixed payment fee field.</p>
+<div class="formula">Discounted price = selling price x (1 - discount %)
+Expected kept revenue = discounted price x (1 - refunds %)
+Payment fee = expected kept revenue x payment % + fixed fee
+Platform fee = expected kept revenue x platform %
+Fixed cost per order = monthly fixed costs / orders per month
+Ad cost per order = entered directly, or CPC / conversion rate
+Profit per order = expected kept revenue - payment fee - platform fee
+  - product cost - supplier shipping - ad cost - fixed cost per order
+Margin % = profit per order / expected kept revenue x 100
+Monthly profit = profit per order x orders per month</div>
+<p>Three backwards numbers matter as much as the profit itself. The <strong>break-even price</strong> is the list price, before your discount, at which profit per order is exactly zero with every other input unchanged; it is rounded up to the next cent so you are never a fraction of a cent short. The <strong>maximum ad cost</strong> is the profit before ads, which is the most you can pay to acquire one order and still break even after every other cost, including your share of monthly fixed costs. The <strong>break-even ROAS</strong> is the discounted price divided by that maximum ad cost. ROAS here uses the discounted price because ad platforms report purchase value before refunds; your kept revenue is lower, so treat break-even ROAS as a floor to beat, not a target to sit on. If your current ROAS is below break-even ROAS, each order loses money even if the ad dashboard looks busy. In CPC mode the calculator also shows the maximum CPC you can pay at your conversion rate, which is the maximum ad cost multiplied by the conversion rate.</p>
+
+<h2 class="sec">Worked example (the numbers loaded above)</h2>
+<p>A product sells for <strong>$40.00</strong> with a <strong>10%</strong> discount, so the buyer pays $40.00 x 0.90 = <strong>$36.00</strong>. The supplier charges <strong>$12.00</strong> for the product and <strong>$5.00</strong> for shipping. The payment fee is <strong>2.9% + $0.30</strong>, the platform fee is <strong>0%</strong>, ad cost is <strong>$8.00</strong> per order, refunds and chargebacks are <strong>5%</strong>, monthly fixed costs are <strong>$100</strong> and the store gets <strong>200</strong> orders a month. Expected kept revenue is $36.00 x 0.95 = <strong>$34.20</strong> per order. The payment fee is 2.9% of $34.20 plus $0.30, which is $0.99 + $0.30 = <strong>$1.29</strong>. Fixed costs add $100 / 200 = <strong>$0.50</strong> per order. Profit is $34.20 - $1.29 - $12.00 - $5.00 - $8.00 - $0.50 = <strong>$7.41 per order</strong>, a margin of $7.41 / $34.20 = <strong>21.7%</strong>. Over 200 orders that is <strong>$1,481.64</strong> monthly profit on <strong>$6,840.00</strong> of expected kept revenue, with about 10 of the 200 orders refunded.</p>
+<p>Working backwards, the break-even list price is <strong>$31.08</strong> rounded up: below that price, this product loses money at a 10% discount and an $8.00 ad cost. The maximum ad cost is $7.41 + $8.00 = <strong>$15.41</strong> per order, so break-even ROAS is $36.00 / $15.41 = <strong>2.34x</strong>, while the current ROAS is $36.00 / $8.00 = <strong>4.50x</strong>. In CPC mode the same $8.00 ad cost comes from a $0.40 click at a 5% conversion rate ($0.40 / 0.05 = $8.00), and the most you could pay per click at that conversion rate is $15.41 x 5% = <strong>$0.77</strong>. If clicks get more expensive than that, or the conversion rate falls, the product stops working even though the price and supplier cost never changed.</p>
+<p>Ad cost is usually the number that moves first, so the result includes a sensitivity table. Holding everything else at the example values:</p>
+<div class="tblwrap"><table class="sched">
+<tr><th>Ad cost per order</th><th>Profit per order</th><th>Margin</th><th>Monthly profit (200 orders)</th></tr>
+<tr><td>$0.00</td><td>$15.41</td><td>45.1%</td><td>$3,081.64</td></tr>
+<tr><td>$4.00</td><td>$11.41</td><td>33.4%</td><td>$2,281.64</td></tr>
+<tr class="sel"><td>$8.00</td><td>$7.41</td><td>21.7%</td><td>$1,481.64</td></tr>
+<tr><td>$12.00</td><td>$3.41</td><td>10.0%</td><td>$681.64</td></tr>
+<tr><td>$16.00</td><td>-$0.59</td><td>-1.7%</td><td>-$118.36</td></tr>
+<tr><td>$20.00</td><td>-$4.59</td><td>-13.4%</td><td>-$918.36</td></tr>
+</table></div>
+<p>Every extra $4.00 of ad cost removes $800.00 of monthly profit at 200 orders. That is why a product that looks fine in a screenshot from a good week can be a loss over a full month: the ad auction, not the supplier, decides most of the margin. Test your product at an ad cost 50% higher than today before you commit to it, and check that the profit survives.</p>
+
+<h2 class="sec">Ad cost per order, CPC and conversion rate</h2>
+<p>Use the direct mode when you already know your cost per order: total ad spend for a period divided by all orders in that period. Use the CPC mode when you are planning a test and only have click prices: ad cost per order equals CPC divided by the conversion rate, so a $0.40 click needs a 5% conversion rate to cost $8.00 per order, but only a 2% conversion rate makes the same click cost $20.00 per order - more than the maximum this example product can pay. Small conversion-rate changes are therefore worth more than small CPC changes. Improving the product page, photos, shipping time promise and price presentation raises the conversion rate on every click you already buy. Be careful with attribution: ad platforms often claim orders that would have happened anyway, and view-through conversions can flatter ROAS. For a blended, honest number, divide total ad spend by total store orders for the same days, and compare that with the platform-reported figure. The gap between the two is where many dropshipping stores quietly lose money.</p>
+
+<h2 class="sec">Common pricing mistakes</h2>
+<p><strong>Pricing from product cost alone.</strong> A common rule says charge three times the product cost. Here three times $12.00 is $36.00, which is below the $40.00 list price in the example - and after a 10% discount, shipping, fees, refunds and $8.00 of ads, a $36.00 list price earns far less than the example. Rules of thumb ignore ad cost, which is often the largest line.</p>
+<p><strong>Forgetting supplier shipping because shipping is free for the buyer.</strong> Free shipping is a price presentation, not a cost saving. The $5.00 supplier shipping in the example is 14.6% of kept revenue. If your supplier raises shipping or adds a handling fee, enter the new number before you scale ads.</p>
+<p><strong>Discounting from a price that was never profitable.</strong> The 10% discount removes $4.00 from every order before any fee is calculated. Set the discount to your real campaign level first, then check the break-even price, instead of pricing for full price and discounting later to chase conversion.</p>
+<p><strong>Using the fee rate from a blog post.</strong> Payment and platform fees differ by provider, plan, country and channel, and they change over time. A rate copied from an old article can be wrong in either direction. The fee fields here are editable for exactly this reason: read your current provider pricing, or better, take one real order payout and work out the effective percentage you actually paid.</p>
+<p><strong>Ignoring refunds until they arrive.</strong> A 5% refund rate removes $1.80 of revenue from every order in the example, and chargebacks can add extra fees on top. Slow shipping, weak product quality and unclear delivery times all push this rate up. If your refund rate is 10%, the example profit falls by about $1.71 per order; try it in the calculator before choosing a supplier only on price.</p>
+<p><strong>Spreading fixed costs over orders you do not have yet.</strong> At 200 orders, $100 of monthly costs is $0.50 per order. At 20 orders it is $5.00 per order, which would cut the example profit to $2.91. Use your current order count for decisions today, and a separate run with a hoped-for count only to see what scale would change.</p>
+
+<h2 class="sec">More free money tools</h2>
+<p>Pair this calculator with the <a href="https://www.freetoolspedia.com/p/profit-margin-calculator.html">Profit Margin Calculator</a> for a quick margin check on any product, the <a href="https://www.freetoolspedia.com/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a> to find the price that leaves you a target amount after fees, and the <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">Break-Even Calculator</a> for the order volume that covers fixed costs. Selling on a marketplace instead of your own store? Try the <a href="https://www.freetoolspedia.com/p/tiktok-shop-profit-calculator.html">TikTok Shop Profit Calculator</a> and the <a href="https://www.freetoolspedia.com/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a>. Planning a sale price first? The <a href="https://www.freetoolspedia.com/p/discount-calculator.html">Discount Calculator</a> shows the final price and the amount saved.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is a good profit margin for dropshipping?</strong><br>There is no single safe number, because ad cost moves. As a planning habit, many sellers want a margin after all costs, including ads and refunds, that still survives a 50% rise in ad cost. In the example, a 21.7% margin falls to 10.0% if ad cost rises from $8.00 to $12.00. Judge your product by that stress test, not by margin on a good day. This page does not promise that any margin is achievable for your product.</p>
+<p><strong>What is break-even ROAS and how do I use it?</strong><br>Break-even ROAS is the discounted price divided by the maximum ad cost per order. In the example it is $36.00 / $15.41 = 2.34x. If your ads return less than 2.34 dollars of purchase value per ad dollar, orders lose money after all other costs. Because refunds reduce kept revenue below purchase value, aim to stay comfortably above break-even ROAS, not exactly on it.</p>
+<p><strong>Should I enter ad cost per order or CPC and conversion rate?</strong><br>Enter ad cost per order if you have real spend and order counts for the same period. Use CPC and conversion rate when planning a test, because it shows how sensitive profit is to conversion rate. Both modes feed the same formula; the example $0.40 CPC at 5% conversion equals the $8.00 direct ad cost.</p>
+<p><strong>What payment and platform fees should I enter?</strong><br>Enter your own current rates. The 2.9% + $0.30 payment fee and 0% platform fee are editable starting examples only. Check the current pricing of your payment provider, such as Stripe or Shopify Payments, and your platform or marketplace plan, because rates vary by country, plan and channel and can change. One real payout statement is the most reliable source.</p>
+<p><strong>How are refunds and chargebacks counted?</strong><br>Expected kept revenue is the discounted price multiplied by one minus the refund rate, so a 5% rate counts 95% of the price. Product, shipping, ad and fixed payment-fee costs are still counted on every order, because you usually pay them before a refund happens. Extra chargeback fees, return shipping you pay for, and payment fees your provider does not refund are not separate fields; add their average per order to the fixed payment fee or shipping field if they apply to you.</p>
+<p><strong>Does this calculator guarantee profit if the numbers look good?</strong><br>No. It is an estimate from the numbers you enter, not a guarantee of sales, profit or earnings, and not financial advice. Real results depend on demand, competition, ad auctions, supplier reliability, shipping times, product quality and platform rules, none of which a calculator can promise. Use it to reject products whose math cannot work and to set prices and ad limits before you spend.</p>
+</div>
+
+<div class="warn"><strong>Honest limits and sources.</strong> This is an estimate from the numbers you enter, not a profit or earnings guarantee and not financial advice. It does not include income tax, sales tax or VAT collected and remitted, currency conversion, your own labor, warehousing, packaging beyond what you add to product cost, chargeback penalty fees, return shipping, payment fees kept on refunds, payout reserves or delays, or the cost of unsold samples and test orders. Fee defaults are editable examples: check the current official pricing pages of your payment provider (for example Stripe or Shopify Payments) and your selling platform or marketplace, such as Shopify plan pricing, for the rates that apply to your account, country and channel, and confirm them against a real payout. Last updated: December 15, 2026.</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dropshipping Profit Calculator","url":"https://www.freetoolspedia.com/p/dropshipping-profit-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free dropshipping profit calculator: product, shipping, payment and platform fees, ads, refunds and discounts. See margin and break-even ROAS."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a good profit margin for dropshipping?","acceptedAnswer":{"@type":"Answer","text":"There is no single safe number because ad cost moves. Judge a product by a stress test: in the example a 21.7% margin falls to 10.0% if ad cost rises from $8.00 to $12.00 per order. No margin is guaranteed for any product."}},
+{"@type":"Question","name":"What is break-even ROAS and how do I use it?","acceptedAnswer":{"@type":"Answer","text":"Break-even ROAS is the discounted price divided by the maximum ad cost per order. In the example it is $36.00 / $15.41 = 2.34x. Below that return on ad spend, orders lose money after all other costs."}},
+{"@type":"Question","name":"Should I enter ad cost per order or CPC and conversion rate?","acceptedAnswer":{"@type":"Answer","text":"Enter ad cost per order if you have real spend and order counts. Use CPC and conversion rate when planning a test: ad cost per order equals CPC divided by conversion rate, so $0.40 at 5% equals $8.00 per order."}},
+{"@type":"Question","name":"What payment and platform fees should I enter?","acceptedAnswer":{"@type":"Answer","text":"Enter your own current rates. The 2.9% + $0.30 payment fee and 0% platform fee are editable starting examples. Check your payment provider and platform pricing, and confirm against a real payout."}},
+{"@type":"Question","name":"How are refunds and chargebacks counted?","acceptedAnswer":{"@type":"Answer","text":"Expected kept revenue is the discounted price multiplied by one minus the refund rate. Product, shipping, ad and fixed payment-fee costs are counted on every order because they are usually paid before a refund happens."}},
+{"@type":"Question","name":"Does this calculator guarantee profit if the numbers look good?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate from the numbers you enter, not a guarantee of sales, profit or earnings, and not financial advice."}}
+]}
+</script>
+<script>
+(function(){
+"use strict";
+var DEFAULTS={"ds-price":"40","ds-discount":"10","ds-product":"12","ds-ship":"5","ds-paypct":"2.9","ds-payfix":"0.30","ds-platpct":"0","ds-ad":"8","ds-cpc":"0.40","ds-conv":"5","ds-refund":"5","ds-fixed":"100","ds-orders":"200"};
+function el(id){return document.getElementById(id);}
+function num(id){var v=parseFloat(el(id).value);return isNaN(v)?null:v;}
+function money(v){var s=v<0?"-$":"$";return s+Math.abs(v).toFixed(2);}
+function pct(v){return v.toFixed(1)+"%";}
+function calc(){
+  var price=num("ds-price"),disc=num("ds-discount"),prod=num("ds-product"),ship=num("ds-ship");
+  var payPct=num("ds-paypct"),payFix=num("ds-payfix"),platPct=num("ds-platpct");
+  var mode=el("ds-admode").value,adDirect=num("ds-ad"),cpc=num("ds-cpc"),conv=num("ds-conv");
+  var refund=num("ds-refund"),fixed=num("ds-fixed"),orders=num("ds-orders");
+  var out=el("ds-result");
+  function err(msg){out.innerHTML='<div class="err"><strong>Please check your numbers:</strong> '+msg+'</div>';}
+  var vals=[price,disc,prod,ship,payPct,payFix,platPct,refund,fixed,orders];
+  for(var i=0;i<vals.length;i++){if(vals[i]===null){err("every field needs a number. Use 0 for a cost you do not have.");return;}}
+  if(price<=0){err("selling price must be more than $0.");return;}
+  if(prod<0||ship<0||payFix<0||fixed<0){err("costs cannot be negative. Use 0 for a cost you do not have.");return;}
+  if(disc<0||disc>=100){err("discount must be from 0% up to less than 100%.");return;}
+  if(refund<0||refund>=100){err("refunds / chargebacks must be from 0% up to less than 100%.");return;}
+  if(payPct<0||platPct<0||payPct+platPct>=100){err("payment fee % plus platform fee % must be from 0% up to less than 100%.");return;}
+  if(orders<1||Math.floor(orders)!==orders){err("orders per month must be a whole number of 1 or more.");return;}
+  var ad;
+  if(mode==="cpc"){
+    if(cpc===null||conv===null){err("CPC and conversion rate both need a number in CPC mode.");return;}
+    if(cpc<0){err("CPC cannot be negative.");return;}
+    if(conv<=0||conv>100){err("conversion rate must be more than 0% and at most 100% in CPC mode.");return;}
+    ad=cpc/(conv/100);
+  }else{
+    if(adDirect===null){err("ad cost per order needs a number.");return;}
+    if(adDirect<0){err("ad cost per order cannot be negative.");return;}
+    ad=adDirect;
+  }
+  var dp=price*(1-disc/100);
+  var kept=dp*(1-refund/100);
+  var payFee=kept*payPct/100+payFix;
+  var platFee=kept*platPct/100;
+  var alloc=fixed/orders;
+  var profit=kept-payFee-platFee-prod-ship-ad-alloc;
+  var margin=kept>0?profit/kept*100:0;
+  var monthly=profit*orders;
+  var maxAd=profit+ad;
+  var beKept=(prod+ship+ad+alloc+payFix)/(1-(payPct+platPct)/100);
+  var bePrice=beKept/((1-disc/100)*(1-refund/100));
+  var bePriceUp=Math.ceil(bePrice*100)/100;
+  var beRoas=maxAd>0?dp/maxAd:null;
+  var curRoas=ad>0?dp/ad:null;
+  var cls=profit<0?"neg":"pos";
+  var html='<div class="result"><div>Profit per order</div><div class="big '+cls+'">'+money(profit)+'</div>';
+  html+='<div>Margin <strong>'+pct(margin)+'</strong> of expected kept revenue &middot; Monthly profit <strong class="'+cls+'">'+money(monthly)+'</strong> on '+money(kept*orders)+' expected kept revenue</div>';
+  html+='<table>';
+  html+='<tr><td>Discounted price</td><td>'+money(dp)+'</td></tr>';
+  html+='<tr><td>Expected kept revenue after refunds</td><td>'+money(kept)+'</td></tr>';
+  html+='<tr><td>Product + supplier shipping</td><td>-'+money(prod+ship)+'</td></tr>';
+  html+='<tr><td>Payment fee</td><td>-'+money(payFee)+'</td></tr>';
+  html+='<tr><td>Platform fee</td><td>-'+money(platFee)+'</td></tr>';
+  html+='<tr><td>Ad cost per order'+(mode==="cpc"?' ('+money(cpc)+' CPC at '+conv+'% conversion)':'')+'</td><td>-'+money(ad)+'</td></tr>';
+  html+='<tr><td>Fixed costs per order</td><td>-'+money(alloc)+'</td></tr>';
+  html+='<tr><td>Break-even list price (before discount)</td><td>'+money(bePriceUp)+'</td></tr>';
+  html+='<tr><td>Maximum ad cost per order</td><td>'+money(maxAd)+'</td></tr>';
+  html+='<tr><td>Break-even ROAS</td><td>'+(beRoas===null?'Not possible - costs already exceed revenue':beRoas.toFixed(2)+'x')+'</td></tr>';
+  html+='<tr><td>Your current ROAS</td><td>'+(curRoas===null?'No ad spend entered':curRoas.toFixed(2)+'x')+'</td></tr>';
+  if(mode==="cpc"){html+='<tr><td>Maximum CPC at your conversion rate</td><td>'+money(maxAd*conv/100)+'</td></tr>';}
+  html+='</table>';
+  if(profit<0){html+='<div class="neg">This product loses money at these numbers. Raise the price, cut ad cost, or lower supplier, shipping, fee or refund costs before spending more on ads.</div>';}
+  html+='<h3>What if ad cost changes?</h3><div class="tblwrap"><table class="sched"><tr><th>Ad cost per order</th><th>Profit per order</th><th>Margin</th><th>Monthly profit</th></tr>';
+  var steps=ad>0?[0,ad*0.5,ad,ad*1.5,ad*2,ad*2.5]:[0,2,4,6,8,10];
+  var seen={};
+  steps.sort(function(a,b){return a-b;});
+  for(var j=0;j<steps.length;j++){
+    var a=Math.round(steps[j]*100)/100;
+    var key=a.toFixed(2);
+    if(seen[key]){continue;}
+    seen[key]=true;
+    var p=profit+(ad-a);
+    var m=kept>0?p/kept*100:0;
+    html+='<tr'+(Math.abs(a-ad)<0.005?' class="sel"':'')+'><td>'+money(a)+'</td><td>'+money(p)+'</td><td>'+pct(m)+'</td><td>'+money(p*orders)+'</td></tr>';
+  }
+  html+='</table></div><div class="note">Highlighted row is your current ad cost. Estimate only - no sales, profit or earnings are guaranteed. Check your current payment and platform fees with your provider.</div></div>';
+  out.innerHTML=html;
+}
+el("ds-calc").addEventListener("click",calc);
+el("ds-reset").addEventListener("click",function(){
+  for(var id in DEFAULTS){el(id).value=DEFAULTS[id];}
+  el("ds-admode").value="direct";
+  calc();
+});
+var ids=["ds-price","ds-discount","ds-product","ds-ship","ds-paypct","ds-payfix","ds-platpct","ds-ad","ds-cpc","ds-conv","ds-refund","ds-fixed","ds-orders","ds-admode"];
+for(var k=0;k<ids.length;k++){el(ids[k]).addEventListener("input",calc);el(ids[k]).addEventListener("change",calc);}
+calc();
+})();
+</script>

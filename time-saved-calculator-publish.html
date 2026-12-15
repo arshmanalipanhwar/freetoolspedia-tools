@@ -1,0 +1,160 @@
+<!-- Suggested title: Time Saved Calculator: Hours and Value | FreeToolsPedia -->
+<!-- Search description: Free time saved calculator: turn minutes saved per task into hours per year, days back, dollar value and break-even uses. No sign-up. -->
+<!-- Slug: time-saved-calculator | data-cat: money -->
+<!-- Verified test: A 15 min x 2/day x 250 days = 500 uses, 125 h/yr, 2.5 h/week (50 weeks), 10.42 h/month, 5.21 full days, 15.63 workdays, $3,125/yr at $25/h, net $3,005 after $120 tool, break-even 20 uses. B 30 min x 3/week x 50 weeks = 150 uses, 75 h/yr, $1,875/yr. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>Is that little shortcut, template, app or keyboard trick actually worth it?</strong> Fifteen minutes saved sounds small once, but done twice a day it can add up to weeks of your year. Enter the minutes saved each time, how often you do the task, and what an hour of your time is worth to you. You get hours back per week, month and year, the same time as full days and workdays, a dollar value, five and ten year totals, and how many uses it takes for a paid tool to cover its yearly cost. You can also compare two shortcuts side by side.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Time Saved Calculator</h2>
+<h3 class="sec">Shortcut A (main result)</h3>
+<div class="controls">
+<div><label for="minA">Minutes saved each time (A)</label><input id="minA" type="number" min="0" step="1" value="15"></div>
+<div><label for="freqA">Times you do it (A)</label><input id="freqA" type="number" min="0" step="1" value="2"></div>
+<div><label for="periodA">That many times per... (A)</label><select id="periodA"><option value="day" selected>Day</option><option value="week">Week</option><option value="month">Month</option></select></div>
+<div><label for="costA">Tool or app cost for A ($/year, optional)</label><input id="costA" type="number" min="0" step="1" value="120"></div>
+</div>
+<h3 class="sec">Shortcut B (optional comparison)</h3>
+<div class="controls">
+<div><label for="minB">Minutes saved each time (B)</label><input id="minB" type="number" min="0" step="1" value="30"></div>
+<div><label for="freqB">Times you do it (B)</label><input id="freqB" type="number" min="0" step="1" value="3"></div>
+<div><label for="periodB">That many times per... (B)</label><select id="periodB"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option></select></div>
+<div><label for="costB">Tool or app cost for B ($/year, optional)</label><input id="costB" type="number" min="0" step="1" value="60"></div>
+</div>
+<h3 class="sec">Your schedule and value of time</h3>
+<div class="controls">
+<div><label for="daysYear">Active days per year (for per-day tasks)</label><input id="daysYear" type="number" min="1" max="366" step="1" value="250"></div>
+<div><label for="weeksYear">Active weeks per year (for per-week tasks)</label><input id="weeksYear" type="number" min="1" max="53" step="1" value="50"></div>
+<div><label for="monthsYear">Active months per year (for per-month tasks)</label><input id="monthsYear" type="number" min="1" max="12" step="1" value="12"></div>
+<div><label for="hourly">Your value of one hour ($)</label><input id="hourly" type="number" min="0" step="1" value="25"></div>
+</div>
+<div id="out"></div>
+<p class="note">Only the schedule line that matches your choice is used: a per-day task uses active days per year, a per-week task uses active weeks, and a per-month task uses active months. The defaults describe a work task done on 250 days a year, about five days a week for 50 weeks, which leaves room for holidays and sick days. Change them to match your real routine: a daily home task might use 365 days, while a school task might use 180 days and 36 weeks.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function analyzeShortcut(minutes,freq,period,daysYear,weeksYear,monthsYear,hourly,costYear){
+  var periodsYear=period==="day"?daysYear:(period==="week"?weeksYear:monthsYear);
+  var usesYear=freq*periodsYear;
+  var hoursYear=minutes*usesYear/60;
+  var valuePerUse=minutes/60*hourly;
+  var valueYear=hoursYear*hourly;
+  var breakEvenUses=null;
+  if(costYear<=0){breakEvenUses=0;}
+  else if(valuePerUse>0){breakEvenUses=Math.ceil(costYear/valuePerUse);}
+  return{periodsYear:periodsYear,usesYear:usesYear,hoursYear:hoursYear,
+    hoursWeek:hoursYear/weeksYear,hoursMonth:hoursYear/12,
+    fullDays:hoursYear/24,workDays:hoursYear/8,
+    valuePerUse:valuePerUse,valueYear:valueYear,netYear:valueYear-costYear,
+    breakEvenUses:breakEvenUses,
+    breakEvenPeriods:breakEvenUses===null?null:breakEvenUses/freq,
+    hours5:hoursYear*5,value5:valueYear*5,net5:(valueYear-costYear)*5,
+    hours10:hoursYear*10,value10:valueYear*10,net10:(valueYear-costYear)*10};
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return Math.round(n).toLocaleString("en-US");}
+function fmt2(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function breakEvenText(r,freq,period,cost){
+  if(cost<=0){return "No tool cost entered, so there is nothing to break even on.";}
+  if(r.breakEvenUses===null){return "Never at a $0 hourly value - the time is still saved, but it has no dollar value in this calculation.";}
+  return fmt0(r.breakEvenUses)+" uses (about "+fmt2(r.breakEvenPeriods)+" active "+period+"s at "+freq+" per "+period+") to cover "+fmt(cost)+" a year.";
+}
+function calc(){
+  var ids=["minA","freqA","costA","minB","freqB","costB","daysYear","weeksYear","monthsYear","hourly"];
+  var out=document.getElementById("out"),i,v={};
+  for(i=0;i<ids.length;i++){v[ids[i]]=+document.getElementById(ids[i]).value;}
+  var periodA=document.getElementById("periodA").value;
+  var periodB=document.getElementById("periodB").value;
+  var valid=v.minA>0&&v.minA<=1440&&v.minB>0&&v.minB<=1440&&
+    v.freqA>0&&v.freqA<=1000&&v.freqB>0&&v.freqB<=1000&&
+    v.costA>=0&&v.costA<=1000000&&v.costB>=0&&v.costB<=1000000&&
+    v.daysYear>=1&&v.daysYear<=366&&v.weeksYear>=1&&v.weeksYear<=53&&
+    v.monthsYear>=1&&v.monthsYear<=12&&v.hourly>=0&&v.hourly<=10000;
+  if(!valid){
+    out.innerHTML="<div class='warn'>Enter minutes saved above 0 and up to 1,440, times done above 0, tool costs of $0 or more, active days between 1 and 366, active weeks between 1 and 53, active months between 1 and 12, and an hourly value of $0 or more.</div>";
+    return;
+  }
+  var a=analyzeShortcut(v.minA,v.freqA,periodA,v.daysYear,v.weeksYear,v.monthsYear,v.hourly,v.costA);
+  var b=analyzeShortcut(v.minB,v.freqB,periodB,v.daysYear,v.weeksYear,v.monthsYear,v.hourly,v.costB);
+  var winner=a.netYear===b.netYear?"Both shortcuts come out equal on net value per year.":
+    (a.netYear>b.netYear?"Shortcut A wins on net value per year, by "+fmt(a.netYear-b.netYear)+".":
+    "Shortcut B wins on net value per year, by "+fmt(b.netYear-a.netYear)+".");
+  var rows=[
+    ["Uses per year",fmt0(a.usesYear),fmt0(b.usesYear)],
+    ["Hours saved per year",fmt2(a.hoursYear),fmt2(b.hoursYear)],
+    ["Value of time per year",fmt(a.valueYear),fmt(b.valueYear)],
+    ["Tool cost per year",fmt(v.costA),fmt(v.costB)],
+    ["Net value per year",fmt(a.netYear),fmt(b.netYear)],
+    ["Break-even uses",a.breakEvenUses===null?"Never":fmt0(a.breakEvenUses),b.breakEvenUses===null?"Never":fmt0(b.breakEvenUses)]
+  ];
+  var comp="";
+  rows.forEach(function(r){
+    comp+="<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>";
+  });
+  out.innerHTML="<div class='result'><div class='big'>Shortcut A saves "+fmt2(a.hoursYear)+" hours a year</div>"+
+  "That is "+fmt0(a.usesYear)+" uses a year ("+v.freqA+" per "+periodA+" over "+fmt0(a.periodsYear)+" active "+periodA+"s), worth "+fmt(a.valueYear)+" a year at "+fmt(v.hourly)+" an hour, or "+fmt(a.netYear)+" after the "+fmt(v.costA)+" yearly tool cost."+
+  "<table>"+
+  "<tr><td>Hours saved per week (over "+fmt0(v.weeksYear)+" active weeks)</td><td>"+fmt2(a.hoursWeek)+" h</td></tr>"+
+  "<tr><td>Hours saved per month (average calendar month)</td><td>"+fmt2(a.hoursMonth)+" h</td></tr>"+
+  "<tr><td>Hours saved per year</td><td>"+fmt2(a.hoursYear)+" h</td></tr>"+
+  "<tr><td>Same time as full 24-hour days</td><td>"+fmt2(a.fullDays)+" days</td></tr>"+
+  "<tr><td>Same time as 8-hour workdays</td><td>"+fmt2(a.workDays)+" workdays</td></tr>"+
+  "<tr><td>Value of time saved per use</td><td>"+fmt(a.valuePerUse)+"</td></tr>"+
+  "<tr><td>Value per year / net after tool cost</td><td>"+fmt(a.valueYear)+" / "+fmt(a.netYear)+"</td></tr>"+
+  "<tr><td>Over 5 years</td><td>"+fmt0(a.hours5)+" h, "+fmt(a.value5)+" ("+fmt(a.net5)+" net)</td></tr>"+
+  "<tr><td>Over 10 years</td><td>"+fmt0(a.hours10)+" h, "+fmt(a.value10)+" ("+fmt(a.net10)+" net)</td></tr>"+
+  "</table>"+
+  "<strong>Break-even:</strong> "+breakEvenText(a,v.freqA,periodA,v.costA)+
+  "<h3 class='sec'>Shortcut A vs Shortcut B</h3>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Measure</th><th>A: "+v.minA+" min, "+v.freqA+"x/"+periodA+"</th><th>B: "+v.minB+" min, "+v.freqB+"x/"+periodB+"</th></tr>"+comp+"</table></div>"+
+  "<strong>"+winner+"</strong> Frequency often beats size: a small saving repeated every day can return more time than a big saving you only use now and then."+
+  "</div>";
+}
+["minA","freqA","costA","minB","freqB","costB","daysYear","weeksYear","monthsYear","hourly","periodA","periodB"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">How the time saved formula works</h2>
+<p>The math is simple multiplication, which is exactly why small savings surprise people. First the calculator counts how many times you do the task in a year, then it multiplies by the minutes saved each time and converts minutes to hours. The dollar figures come from one extra step: multiplying those hours by the hourly value you entered. Nothing here guesses your wage or prices your free time for you.</p>
+<div class="formula">Uses per year = times done x active days, weeks or months per year
+Hours saved per year = minutes saved x uses per year / 60
+Hours per week = hours per year / active weeks per year
+Hours per month = hours per year / 12
+Full days back = hours per year / 24
+Workdays back = hours per year / 8
+Value per year = hours per year x your hourly value
+Net value per year = value per year - tool cost per year
+Value per use = minutes saved / 60 x your hourly value
+Break-even uses = tool cost per year / value per use (rounded up)</div>
+<p>Break-even uses are rounded up to a whole use, because you cannot do a fraction of a task to finish covering a subscription. Five and ten year figures simply multiply the yearly result, with the tool cost charged again each year in the net figure. They assume your routine, the saving and the price all stay the same, so treat them as a scale check rather than a promise about the future.</p>
+<h2 class="sec">Worked example: 15 minutes, twice a day</h2>
+<p>The default numbers describe a common office shortcut, such as a template, text expander or saved report that cuts 15 minutes from a task done twice every workday. With 250 active days a year, that is 2 x 250 = 500 uses. The time saved is 15 x 500 = 7,500 minutes, which is 125 hours a year. Spread over 50 active weeks that is 2.50 hours a week, and averaged over calendar months it is about 10.42 hours a month. In day terms, 125 hours is about 5.21 full 24-hour days, or 15.63 eight-hour workdays - roughly three working weeks handed back every year.</p>
+<p>At a value of $25 an hour, each use is worth 15 / 60 x $25 = $6.25, and the year is worth 125 x $25 = $3,125. If the tool behind the shortcut costs $120 a year, the net value is $3,125 - $120 = $3,005, and the break-even point is $120 / $6.25 = 19.2, rounded up to 20 uses. At twice a day, the subscription has covered itself after about ten active days, and every use after that is ahead. Over five years the same routine returns 625 hours worth $15,625 before tool costs, and over ten years 1,250 hours worth $31,250.</p>
+<p>Shortcut B in the defaults saves a bigger chunk, 30 minutes, but only three times a week. Over 50 weeks that is 150 uses and 75 hours a year, worth $1,875 at the same hourly value, or $1,815 after its $60 yearly cost. So the smaller, daily shortcut A returns 50 more hours a year than the larger, weekly one. That comparison is the main lesson of this page: when you are choosing where to spend effort or money, count how often the saving happens, not just how big it feels once.</p>
+<h2 class="sec">Measure the minutes honestly</h2>
+<p>The result is only as good as the minutes you type in, and it is easy to flatter a favourite tool. Time the old way and the new way two or three times each, including the fiddly parts: opening the app, logging in, fixing mistakes, checking the output and putting things away. A shortcut that saves ten minutes of typing but adds three minutes of corrections really saves seven. If the new way sometimes fails and you fall back to the old way, use an average saving rather than the best run.</p>
+<p>Also count only the times you will really use it. A meal-planning template used every Sunday is a weekly task, not a daily one, even if you wish you cooked from scratch every night. Being a little conservative with both minutes and frequency gives you a number you can defend when deciding whether to pay for a subscription, learn a new system, or spend a weekend setting something up. If a shortcut still looks good on cautious numbers, it is probably a genuine win.</p>
+<h2 class="sec">Choosing your value of one hour</h2>
+<p>There is no official price for your time, so this input is your own assumption and the calculator treats it that way. A practical starting point is your pay: take what you earn for an hour of work, or divide a salary by the hours you actually work. Freelancers can use the rate they charge clients, or the rate they would need to charge. For time outside work, ask what you would happily pay someone else to do the task, or what an extra free hour is worth to you on a busy week. That number can honestly be lower than your wage for relaxed weekend time and higher during a crunch.</p>
+<p>You can also set the hourly value to $0 and read the result in pure hours and days, which is often the clearest view for home and family tasks. The break-even line then says a paid tool never covers its cost in dollars, which is correct in money terms even though the hours back may still be worth it to you. Try two or three hourly values to see whether your decision changes; if a tool only makes sense at a very high value of time, that tells you something useful before you subscribe.</p>
+<h2 class="sec">When a shortcut is not worth it</h2>
+<p>Watch the setup cost, which this calculator does not include. Learning new software, building templates or reorganising files can take hours up front, and those hours should be earned back before you are truly ahead. A rough check: divide your setup hours by the hours saved per week to see how many weeks until you break even on effort. If that payback period is longer than you expect to keep doing the task, keep the old way.</p>
+<p>Also ask what the saved minutes become. Ten scattered minutes between meetings rarely turn into ten minutes of deep work, though they can still mean a calmer day, an earlier finish or one less small stress. Saved time is most valuable when it joins up into a block you can use, or when it removes a task you dislike. And if a tool saves time but adds a subscription you forget to cancel, the yearly cost line is where that shows up, so enter the real renewal price, not a first-year discount.</p>
+<div class="warn"><strong>Honest limits:</strong> the dollar value here is only as real as the hourly value you choose - it is your assumption, not money anyone pays you, and saved minutes do not automatically become income. The calculator assumes the saving, frequency, schedule and tool price stay the same every year, and it does not include setup or learning time, mistakes, or the quality of the finished work. Use it to compare options and size up a shortcut, not as a guarantee of earnings.</div>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much time does saving 15 minutes a day add up to?</strong><br>It depends on how many days you do it. At 250 active days a year, 15 minutes once a day is 62.5 hours a year, about 7.81 eight-hour workdays. Twice a day, as in the worked example, doubles that to 125 hours. Enter your own days per year to match your routine.</p>
+<p><strong>What should I enter for active days, weeks and months per year?</strong><br>Enter how often the task really happens across a year. A weekday work task might use 250 days and 50 weeks, allowing for holidays. A daily home task might use 365 days and 52 weeks. A monthly bill or report uses 12 months, or fewer if it skips some months. Only the line matching your per-day, per-week or per-month choice is used.</p>
+<p><strong>How do I know what my hour is worth?</strong><br>Start from your pay per hour, a freelancer rate, or what you would pay someone else to do the task. For free time, use what an extra hour is worth to you. There is no single correct figure, so try a low and a high value and see if your decision changes. You can also enter $0 and judge by hours and days alone.</p>
+<p><strong>What does break-even uses mean?</strong><br>It is how many times you must use the shortcut for the value of the time saved to cover the tool cost for one year. In the example, each use is worth $6.25 and the tool costs $120 a year, so break-even is 20 uses. If you will use it far more often than that, the cost is small compared with the time returned.</p>
+<p><strong>Why does the smaller shortcut sometimes win?</strong><br>Because frequency multiplies. Saving 15 minutes twice a day on 250 days returns 125 hours a year, while saving 30 minutes three times a week for 50 weeks returns 75 hours. The comparison table shows both so you can put effort and money where the repetitions are.</p>
+<p><strong>Does saved time really turn into money?</strong><br>Only if you use it for paid work, avoid paying someone else, or it lets you finish earlier in a way that matters to you. Otherwise the dollar figure is a way to compare options, not income. The hours and days back are real either way, which is why the calculator shows them first.</p>
+</div>
+<h2 class="sec">More money tools</h2>
+<p>Browse the <a href="/p/money-budget-tools.html">Money and Budget Tools</a> hub for related calculators. If you are pricing the hour itself, the <a href="/p/salary-calculator.html">Salary Calculator</a> helps you turn pay into an hourly figure. Weighing a paid tool against a business budget? Try the <a href="/p/break-even-calculator.html">Break-Even Calculator</a>, and check subscriptions you already pay for with the <a href="/p/subscription-audit-calculator.html">Subscription Audit Calculator</a>.</p>
+<p class="note">Last updated: December 15, 2026. Formula and worked example checked against the calculator defaults on that date.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Time Saved Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free time saved calculator: turn minutes saved per task into hours per year, days back, dollar value and break-even uses. No sign-up."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much time does saving 15 minutes a day add up to?","acceptedAnswer":{"@type":"Answer","text":"At 250 active days a year, 15 minutes once a day is 62.5 hours a year, about 7.81 eight-hour workdays. Twice a day doubles that to 125 hours."}},{"@type":"Question","name":"What should I enter for active days, weeks and months per year?","acceptedAnswer":{"@type":"Answer","text":"Enter how often the task really happens across a year: a weekday work task might use 250 days and 50 weeks, a daily home task 365 days and 52 weeks, and a monthly task 12 months. Only the line matching your per-day, per-week or per-month choice is used."}},{"@type":"Question","name":"How do I know what my hour is worth?","acceptedAnswer":{"@type":"Answer","text":"Start from your pay per hour, a freelancer rate, or what you would pay someone else to do the task. There is no single correct figure; you can also enter $0 and judge by hours and days alone."}},{"@type":"Question","name":"What does break-even uses mean?","acceptedAnswer":{"@type":"Answer","text":"It is how many times you must use the shortcut for the value of the time saved to cover the tool cost for one year. Each use worth $6.25 against a $120 yearly cost breaks even at 20 uses."}},{"@type":"Question","name":"Why does the smaller shortcut sometimes win?","acceptedAnswer":{"@type":"Answer","text":"Because frequency multiplies. Saving 15 minutes twice a day on 250 days returns 125 hours a year, while saving 30 minutes three times a week for 50 weeks returns 75 hours."}},{"@type":"Question","name":"Does saved time really turn into money?","acceptedAnswer":{"@type":"Answer","text":"Only if you use it for paid work, avoid paying someone else, or it lets you finish earlier in a way that matters to you. Otherwise the dollar figure is a way to compare options, not income."}}]}</script>

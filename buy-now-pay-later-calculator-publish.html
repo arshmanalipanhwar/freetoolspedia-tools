@@ -1,0 +1,151 @@
+<!-- Suggested title: Buy Now Pay Later Calculator - BNPL Cost | FreeToolsPedia -->
+<!-- Search description: Free BNPL calculator: Pay in 4 or monthly plan, payment dates, late-fee cost, and credit card comparison. No sign-up. -->
+<!-- Slug: buy-now-pay-later-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c;font-size:15px}.result td,.result th{padding:6px 4px;border-bottom:1px solid #cfe3d2;text-align:left}.result td:last-child,.result th:last-child{text-align:right;font-weight:700;white-space:nowrap}.scroll{overflow-x:auto}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:21px}.result table{font-size:14px}}</style>
+<p class="sub"><strong>What will buy now, pay later really cost you?</strong> Enter the purchase price and your plan, and see each payment amount, every payment date, the total cost, what late fees would add, and how the same purchase compares on a credit card.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Buy Now Pay Later Calculator</h2><div class="controls">
+<div><label for="amount">Purchase amount ($)</label><input id="amount" type="number" min="0" step="0.01" value="400"></div>
+<div><label for="plan">Plan type</label><select id="plan"><option value="pay4" selected>Pay in 4 (every 2 weeks)</option><option value="monthly">Monthly installments</option></select></div>
+<div><label for="down">Down payment today ($)</label><input id="down" type="number" min="0" step="0.01" value="100"></div>
+<div><label for="payments">Installment payments after today</label><input id="payments" type="number" min="1" max="60" step="1" value="3"></div>
+<div><label for="apr">BNPL APR (%) - often 0 for Pay in 4</label><input id="apr" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="start">Start date (down payment date)</label><input id="start" type="date" value="2026-12-15"></div>
+<div><label for="latefee">Late fee per missed payment ($)</label><input id="latefee" type="number" min="0" step="0.01" value="8"></div>
+<div><label for="missed">Missed payments in late scenario</label><input id="missed" type="number" min="0" step="1" value="1"></div>
+<div><label for="cardapr">Credit card APR for comparison (%)</label><input id="cardapr" type="number" min="0" step="0.01" value="24"></div>
+</div><div class="result" id="out" aria-live="polite"></div><p class="note">Pay in 4 usually means a payment today plus 3 payments every 2 weeks at 0% APR if you pay on time. Monthly plans often run 6 to 24 payments and may charge interest. Late fees vary by provider and by state, so edit the late fee to match your own offer. Always check the provider terms before you buy.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method: a $400 Pay in 4 plan is $100 today plus three payments of $100, for a $400 total, or $408 with one $8 late fee.</div></noscript>
+<script>
+//PURE START
+function pmtCalc(principal,periodicRate,k){
+  if(k<=0)return 0;
+  if(periodicRate===0)return principal/k;
+  return principal*periodicRate/(1-Math.pow(1+periodicRate,-k));
+}
+function bnplCalc(amount,down,k,apr,plan,lateFee,missed,cardApr){
+  var financed=amount-down;
+  var periodsPerYear=(plan==="pay4")?26:12;
+  var r=apr/100/periodsPerYear;
+  var pmt=pmtCalc(financed,r,k);
+  var total=down+pmt*k;
+  var interest=total-amount;
+  var lateFees=lateFee*missed;
+  var lateTotal=total+lateFees;
+  var cardPmt=pmtCalc(amount,cardApr/100/12,k);
+  var cardTotal=cardPmt*k;
+  return{financed:financed,periodicRate:r,pmt:pmt,total:total,interest:interest,lateFees:lateFees,lateTotal:lateTotal,cardPmt:cardPmt,cardTotal:cardTotal,cardInterest:cardTotal-amount};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function parseDate(v){
+  var p=v.split("-");
+  if(p.length!==3)return null;
+  var d=new Date(+p[0],+p[1]-1,+p[2]);
+  if(isNaN(d.getTime())||d.getFullYear()!==+p[0]||d.getMonth()!==+p[1]-1||d.getDate()!==+p[2])return null;
+  return d;
+}
+function addMonthsClamped(d,months){
+  var day=d.getDate();
+  var x=new Date(d.getFullYear(),d.getMonth()+months,1);
+  var last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();
+  x.setDate(Math.min(day,last));
+  return x;
+}
+function dateStr(d){return d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});}
+function calc(){
+  var amount=+document.getElementById("amount").value,
+  plan=document.getElementById("plan").value,
+  down=+document.getElementById("down").value,
+  k=+document.getElementById("payments").value,
+  apr=+document.getElementById("apr").value,
+  startV=document.getElementById("start").value,
+  lateFee=+document.getElementById("latefee").value,
+  missed=+document.getElementById("missed").value,
+  cardApr=+document.getElementById("cardapr").value,
+  out=document.getElementById("out");
+  var start=parseDate(startV);
+  if(!(amount>0)){out.innerHTML="Enter a purchase amount above $0.";return;}
+  if(!(down>=0)||down>=amount){out.innerHTML="Down payment must be $0 or more and less than the purchase amount.";return;}
+  if(!Number.isInteger(k)||k<1||k>60){out.innerHTML="Installment payments after today must be a whole number from 1 to 60.";return;}
+  if(!(apr>=0)||apr>100||!(cardApr>=0)||cardApr>100){out.innerHTML="APR values must be between 0% and 100%.";return;}
+  if(!(lateFee>=0)){out.innerHTML="Late fee cannot be negative. Edit it to match your provider.";return;}
+  if(!Number.isInteger(missed)||missed<0||missed>k){out.innerHTML="Missed payments must be a whole number from 0 up to the number of installment payments.";return;}
+  if(!start){out.innerHTML="Enter a valid start date.";return;}
+  var res=bnplCalc(amount,down,k,apr,plan,lateFee,missed,cardApr);
+  var rows="<tr><th>Payment</th><th>Date</th><th>Amount</th><th>Balance after</th></tr>";
+  rows+="<tr><td>Today (down)</td><td>"+dateStr(start)+"</td><td>"+fmt(down)+"</td><td>"+fmt(res.financed)+"</td></tr>";
+  var bal=res.financed;
+  for(var i=1;i<=k;i++){
+    var interestPart=bal*res.periodicRate;
+    bal=bal+interestPart-res.pmt;
+    if(i===k&&Math.abs(bal)<0.01)bal=0;
+    var d;
+    if(plan==="pay4"){d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+14*i);}
+    else{d=addMonthsClamped(start,i);}
+    rows+="<tr><td>Installment "+i+"</td><td>"+dateStr(d)+"</td><td>"+fmt(res.pmt)+"</td><td>"+fmt(Math.max(0,bal))+"</td></tr>";
+  }
+  var planLabel=(plan==="pay4")?"every 2 weeks":"each month";
+  var diff=res.cardTotal-res.total;
+  var diffText=(diff>=0)?"BNPL costs "+fmt(diff)+" less than the card in this comparison.":"BNPL costs "+fmt(-diff)+" more than the card in this comparison.";
+  var lateDiff=res.lateTotal-res.cardTotal;
+  var lateText=(missed===0)?"No missed payments in your late scenario.":("True cost if late: "+fmt(res.lateTotal)+" with "+missed+" missed payment"+(missed===1?"":"s")+" ("+fmt(res.lateFees)+" in late fees). That is "+fmt(Math.abs(lateDiff))+(lateDiff>=0?" more":" less")+" than the credit card comparison.");
+  out.innerHTML="<div class='big'>"+fmt(res.pmt)+" "+planLabel+" x "+k+"</div>"+
+  "Plus "+fmt(down)+" today. Total BNPL cost <strong>"+fmt(res.total)+"</strong>"+
+  (res.interest>0.005?" including "+fmt(res.interest)+" interest.":" with no interest.")+
+  "<table>"+
+  "<tr><td>Purchase amount</td><td>"+fmt(amount)+"</td></tr>"+
+  "<tr><td>Down payment today</td><td>"+fmt(down)+"</td></tr>"+
+  "<tr><td>Amount financed after today</td><td>"+fmt(res.financed)+"</td></tr>"+
+  "<tr><td>Each installment</td><td>"+fmt(res.pmt)+"</td></tr>"+
+  "<tr><td>Total cost on time</td><td>"+fmt(res.total)+"</td></tr>"+
+  "<tr><td>Late fees in your scenario</td><td>"+fmt(res.lateFees)+"</td></tr>"+
+  "<tr><td>True cost if late</td><td>"+fmt(res.lateTotal)+"</td></tr>"+
+  "<tr><td>Credit card comparison</td><td>"+fmt(res.cardPmt)+" x "+k+" monthly = "+fmt(res.cardTotal)+"</td></tr>"+
+  "</table><p>"+diffText+" "+lateText+"</p>"+
+  "<p><strong>Payment schedule</strong></p><div class='scroll'><table>"+rows+"</table></div>"+
+  "<p class='note'>Credit card comparison assumes the full purchase goes on a card at the APR you entered, with no down payment, paid off in the same number of equal monthly payments. Amounts are rounded to cents, so a displayed payment times the number of payments may differ from the total by a cent.</p>";
+}
+["amount","plan","down","payments","apr","start","latefee","missed","cardapr"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});calc();
+</script>
+<h2 class="sec">How buy now, pay later works</h2>
+<p>Buy now, pay later, often shortened to BNPL, lets you take a purchase home today and split the price into smaller payments. The most common plan is Pay in 4: one payment at checkout, then three more payments every two weeks. If you pay on time, that plan usually charges no interest, so a $400 item costs $400 in total. The second common plan is monthly installments over a longer period, such as 6, 12 or 24 months. Monthly plans may be interest-free for a promotion period, or they may charge an APR like a small loan. The offer on the checkout screen, not the advertising headline, decides which one you are getting, so read the payment count, the APR, the late fee and the total of payments before you confirm.</p>
+<p>The Consumer Financial Protection Bureau (CFPB) has warned shoppers to watch for late fees, for several BNPL loans stacking up at the same time, and for autopay pulling money from a bank account when the balance is low. Small payments can feel harmless one by one, yet three or four plans together can take a large share of a paycheck. This calculator puts one plan in plain dollars and dates, and the late scenario shows how fast a free plan stops being free.</p>
+<h2 class="sec">How to use this calculator</h2>
+<p>Enter the purchase amount, then choose Pay in 4 or monthly installments. Enter the down payment you would pay today, and the number of installment payments after today. For a standard Pay in 4 plan that number is 3, because the payment today is the first of the four. For a monthly plan, enter the number of monthly payments in the offer, such as 12. Enter the APR from the offer, using 0 for an interest-free plan. Pick the start date, then enter the late fee from your provider terms and how many payments you want to test missing. Finally, enter a credit card APR to compare. The schedule updates as you type, with the date and amount of every payment.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Amount financed = purchase amount - down payment today
+Periodic rate = APR / 26 for Pay in 4 (every 2 weeks), or APR / 12 for monthly
+Installment = financed x periodic rate / (1 - (1 + periodic rate) ^ -payments)
+If APR is 0: installment = amount financed / payments
+Total cost = down payment + installment x payments
+True cost if late = total cost + late fee x missed payments</div>
+<p>The credit card comparison uses the same installment formula on the full purchase amount, at the card APR you enter, paid in the same number of equal monthly payments with no down payment. It is a simple comparison, not a card statement: real cards charge interest on a daily balance, may have a grace period if you pay in full, and may add fees this tool does not model.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults on this page are the example. A <strong>$400</strong> purchase on Pay in 4, starting December 15, 2026, means <strong>$100 today</strong>, then three payments of <strong>$100</strong> on December 29, 2026, January 12, 2027 and January 26, 2027. The total cost on time is <strong>$400</strong>, with no interest. Miss one payment with an <strong>$8</strong> late fee and the true cost becomes <strong>$408</strong>. Late fees vary by provider, so change the $8 to your provider fee and test two or three missed payments to see the worst case.</p>
+<p>For a monthly example, switch the plan to monthly installments and enter a $1,200 purchase, $200 down today, 12 payments and 15% APR. The amount financed is $1,000, each monthly payment is about $90.26, and the total cost is about $1,283.10, which means about $83.10 of interest. The same item at 0% APR would cost exactly $1,200, so the APR is worth checking before you choose a longer plan.</p>
+<h2 class="sec">Pay in 4 versus monthly installments</h2>
+<div class="scroll"><table class="plain"><tr><th>Feature</th><th>Pay in 4</th><th>Monthly installments</th></tr><tr><td>Payment rhythm</td><td>Today, then every 2 weeks</td><td>Once a month</td></tr><tr><td>Typical length</td><td>About 6 weeks in total</td><td>Often 6 to 24 months</td></tr><tr><td>Interest</td><td>Usually 0% if on time</td><td>0% promotion or an APR</td></tr><tr><td>Main risk</td><td>Late fees and stacking several plans</td><td>Interest over a long period</td></tr><tr><td>Best for</td><td>Small purchases you can clear fast</td><td>Larger purchases with a clear payoff date</td></tr></table></div>
+<p>Neither plan is automatically better. Pay in 4 is cheap when every payment lands on time, but the two-week rhythm can clash with a monthly paycheck. A monthly plan is easier to line up with payday, yet interest can quietly add more than a late fee would. Run both versions of your real purchase here and compare the total cost and the finish date, not just the size of one payment.</p>
+<h2 class="sec">The true cost if you pay late</h2>
+<p>A missed BNPL payment can bring a late fee, a paused account, and in some cases a report to credit bureaus, depending on the provider. The fee itself is often a flat amount, which hurts most on small payments: an $8 fee on a $25 installment is a large percentage of that payment. Autopay reduces missed payments, but the CFPB notes that autopay from a bank account can also cause overdraft problems if the money is not there. A safer setup is autopay from an account you check often, a calendar reminder two days before each date in the schedule above, and a small buffer in the account until the plan ends. If you already know a payment will be late, contact the provider before the due date and ask about options; do not simply skip it.</p>
+<h2 class="sec">BNPL versus a credit card</h2>
+<p>In the default example, putting the same $400 on a credit card at 24% APR and paying it off in 3 equal monthly payments costs about $138.70 a month, about $416.11 in total, or about $16.11 of interest. The on-time Pay in 4 plan at $400 total is cheaper, and even with one $8 late fee at $408 it stays below that card total. Two late fees would erase the advantage. The comparison flips in other cases: a card paid in full inside its grace period can cost no interest at all, while a monthly BNPL plan at a high APR can cost more than a low-APR card. That is why this tool lets you edit both APRs instead of declaring a winner for you.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Judging by one payment only.</strong> A $25 payment sounds small until you multiply by the payment count and add fees. <strong>Stacking plans.</strong> Several BNPL plans from different stores can all come due in the same week. <strong>Assuming 0% forever.</strong> Monthly plans may charge interest from the start or after a promotion ends. <strong>Ignoring returns.</strong> If you return an item, keep paying until the provider confirms the refund and adjusts the plan, or you may collect a late fee on a purchase you no longer have. <strong>Using BNPL for everyday spending you cannot cover.</strong> Splitting groceries or bills into installments can hide a budget gap that grows each month. <strong>Forgetting the down payment.</strong> The first payment leaves your account today, so check your balance before checkout, not after.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is an estimate for planning, not financial advice. It assumes equal installments, a fixed APR, on-time payments apart from the late scenario you set, and no other fees. Real providers may round payments differently, charge different late fees, limit fees by state law, or report payments to credit bureaus in different ways. The late fee field is user-editable because fees vary by provider; the $8 default is only an example. Your provider agreement controls your actual amounts and dates, so compare this schedule with the official schedule in your account before you rely on it.</p>
+<p>Sources: Consumer Financial Protection Bureau guidance and research on buy now, pay later loans, late fees and autopay risks (consumerfinance.gov). Provider terms and your own agreement are the final source for your plan.</p>
+<p>Related tools: <a href="/p/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>, <a href="/p/debt-snowball-avalanche-calculator.html">Debt Snowball vs Avalanche Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How does Pay in 4 work?</strong><br>You pay one quarter of the price today, then three more payments every two weeks. A $400 purchase is $100 today plus three payments of $100, for a $400 total if you pay on time.</p>
+<p><strong>Does buy now, pay later charge interest?</strong><br>Pay in 4 plans usually charge no interest if you pay on time. Monthly installment plans may charge an APR, so enter the APR from your offer to see the interest cost.</p>
+<p><strong>What happens if I miss a BNPL payment?</strong><br>The provider may charge a late fee, pause your account, and in some cases report the missed payment. In the example, one $8 late fee raises a $400 plan to $408. Fees vary by provider.</p>
+<p><strong>Is BNPL cheaper than a credit card?</strong><br>It depends on both APRs and on late fees. In the default example, $400 on a card at 24% APR paid over 3 monthly payments costs about $416.11, more than the on-time BNPL total of $400.</p>
+<p><strong>Can I pay a BNPL plan off early?</strong><br>Many providers allow early payment without a penalty, which can reduce interest on APR plans. Check your provider terms, then use a shorter payment count here to estimate the saving.</p>
+<p><strong>Is this financial advice?</strong><br>No. It is an educational estimate with equal payments and a fixed APR. Check your provider agreement for exact amounts, dates and fees.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial advice. Late fees vary by provider - edit the fee to match your offer and check your agreement for exact figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Buy Now Pay Later Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Pay in 4 work?", "acceptedAnswer": {"@type": "Answer", "text": "You pay one quarter of the price today, then three more payments every two weeks. A $400 purchase is $100 today plus three payments of $100, for a $400 total if you pay on time."}}, {"@type": "Question", "name": "Does buy now, pay later charge interest?", "acceptedAnswer": {"@type": "Answer", "text": "Pay in 4 plans usually charge no interest if you pay on time. Monthly installment plans may charge an APR, so enter the APR from your offer to see the interest cost."}}, {"@type": "Question", "name": "What happens if I miss a BNPL payment?", "acceptedAnswer": {"@type": "Answer", "text": "The provider may charge a late fee, pause your account, and in some cases report the missed payment. In the example, one $8 late fee raises a $400 plan to $408. Fees vary by provider."}}, {"@type": "Question", "name": "Is BNPL cheaper than a credit card?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on both APRs and on late fees. In the default example, $400 on a card at 24% APR paid over 3 monthly payments costs about $416.11, more than the on-time BNPL total of $400."}}, {"@type": "Question", "name": "Can I pay a BNPL plan off early?", "acceptedAnswer": {"@type": "Answer", "text": "Many providers allow early payment without a penalty, which can reduce interest on APR plans. Check your provider terms, then use a shorter payment count here to estimate the saving."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate with equal payments and a fixed APR. Check your provider agreement for exact amounts, dates and fees."}}]}</script>

@@ -1,0 +1,146 @@
+<!-- Suggested title: Roth IRA Calculator - 2026 Limits & Growth | FreeToolsPedia -->
+<!-- Search description: Roth IRA calculator: 2026 IRS limit and income phase-out check, tax-free growth, year-by-year table and taxable account comparison. -->
+<!-- Slug: roth-ira-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): age 35, balance $10,000, contribution $7,500/yr, 30 years, 7% return, MAGI $90,000 single, 2026 limit $7,500, final $784,578.45, contributions $225,000, earnings $549,578.45, taxable after 15% on earnings $702,141.68. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;overflow-y:auto;max-height:460px;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.bar-lab{width:64px;text-align:right;color:#4b5b4b}.bar-track{flex:1;background:#eef3ee;border-radius:6px;height:18px;overflow:hidden}.bar-fill{background:#14532d;height:18px;border-radius:6px}.bar-val{width:110px;font-weight:700;color:#14532d}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.bar-val{width:88px}}</style>
+<p class="sub"><strong>A Roth IRA is simple to describe and powerful over time: you contribute money you have already paid tax on, it grows inside the account, and qualified withdrawals in retirement are federal income tax free.</strong> This Roth IRA calculator estimates what your account could grow to, checks your planned yearly contribution against the official IRS limit for your age, income and filing status, splits the final balance into money you put in versus investment earnings, and compares the result with a taxable account where the earnings are taxed at the end. It also shows a year-by-year table so you can see exactly when compounding starts to do the heavy lifting.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser and your numbers are not uploaded. Last updated December 15, 2026.</div>
+<div class="card"><h2>Roth IRA Calculator</h2>
+<h3>Your account and contribution</h3>
+<div class="controls">
+<div><label for="age">Your current age</label><input id="age" type="number" min="0" max="100" step="1" value="35"></div>
+<div><label for="balance">Current Roth IRA balance ($)</label><input id="balance" type="number" min="0" step="100" value="10000"></div>
+<div><label for="contrib">Annual contribution ($)</label><input id="contrib" type="number" min="0" step="100" value="7500"></div>
+<div><label for="years">Years of contributions and growth</label><input id="years" type="number" min="1" max="60" step="1" value="30"></div>
+<div><label for="ret">Expected annual return (%)</label><input id="ret" type="number" min="-20" max="30" step="0.1" value="7"></div>
+<div><label for="increase">Yearly contribution increase (%)</label><input id="increase" type="number" min="0" max="20" step="0.5" value="0"></div>
+</div>
+<h3>IRS limit check</h3>
+<div class="controls">
+<div><label for="taxYear">Tax year for the limit check</label><select id="taxYear"><option value="2026" selected>2026</option><option value="2025">2025</option></select></div>
+<div><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="hoh">Head of household</option><option value="joint">Married filing jointly</option><option value="separate">Married filing separately</option></select></div>
+<div><label for="magi">Modified adjusted gross income, MAGI ($)</label><input id="magi" type="number" min="0" step="1000" value="90000"></div>
+<div><label for="taxRate">Taxable account tax on earnings (%)</label><input id="taxRate" type="number" min="0" max="60" step="1" value="15"></div>
+</div>
+<p class="note">The contribution is added at the end of each year, after that year's growth. MAGI is not always the same as salary; see the limit section below. The taxable comparison applies your tax rate once, at the end, to the earnings only.</p>
+<div id="out" class="result" aria-live="polite"></div>
+<div id="limitOut"></div>
+<h3>Growth chart</h3>
+<div id="chart"></div>
+<h3>Year-by-year table</h3>
+<div class="tblwrap"><table class="sched"><thead><tr><th>Year</th><th>Age at year end</th><th>Start balance</th><th>Earnings</th><th>Contribution</th><th>End balance</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<noscript><p class="warn">This calculator needs JavaScript to run. The worked example below uses the default numbers, so you can still check the method by hand.</p></noscript>
+</div>
+
+<h2 class="sec">How to use this calculator</h2>
+<p>Start with what you already have. If you are opening your first Roth IRA, leave the current balance at zero. Next, enter the amount you realistically plan to contribute each year. Choose the number of years until you expect to start withdrawing, not necessarily until you stop working, because money left invested keeps compounding.</p>
+<p>The expected return is an assumption, not a promise. A long-term stock-heavy portfolio has historically returned more than cash or bonds, but any single decade can be much better or worse, and inflation reduces what the final balance will buy. Try three versions: a cautious return, a middle return and an optimistic return. If your plan only works at the optimistic number, the plan needs a higher contribution, more years, or lower spending in retirement. The yearly increase field models raises, but future IRS limits are not predicted.</p>
+<p>Finally, complete the limit check. Select the tax year, your filing status and your modified adjusted gross income. The tool compares your planned contribution with the amount the IRS allows for someone in that position and warns you if the plan is over the limit. Contributing more than allowed can trigger a 6% excise tax for each year the excess stays in the account, so this check matters before you deposit, not after.</p>
+
+<h2 class="sec">2026 and 2025 Roth IRA limits (IRS)</h2>
+<p>For tax year <strong>2026</strong>, the IRS IRA contribution limit is <strong>$7,500</strong> if you are under age 50, or <strong>$8,600</strong> if you are age 50 or older by the end of the year. That higher amount includes a $1,100 catch-up contribution. For tax year <strong>2025</strong>, the limit was <strong>$7,000</strong> under age 50 and <strong>$8,000</strong> at age 50 or older, including a $1,000 catch-up. These are combined limits: contributions to all of your traditional and Roth IRAs together cannot exceed the cap, and you also cannot contribute more than your taxable compensation for the year. A non-working spouse may be able to contribute based on the working spouse's compensation when filing jointly, which this calculator does not model separately.</p>
+<p>Income also matters. For 2026, direct Roth IRA contributions phase out between modified AGI of <strong>$153,000 and $168,000</strong> for single and head of household filers, and between <strong>$242,000 and $252,000</strong> for married filing jointly. For married filing separately, the range is <strong>$0 to $10,000</strong> if you lived with your spouse at any time during the year. For 2025, the ranges were $150,000 to $165,000 for single and head of household, $236,000 to $246,000 for married filing jointly, and $0 to $10,000 for married filing separately. Below the range you can generally contribute the full amount, inside the range the allowed amount shrinks in proportion to your income, and at or above the top you cannot contribute directly. Inside the range, a reduced limit is rounded up to the next $10 and is not less than $200, which is the method this calculator uses.</p>
+<p>Sources: Internal Revenue Service (IRS), Notice 2025-67 and News Release IR-2025-111 for the 2026 limits and phase-out ranges; IRS Notice 2024-80 for the 2025 limits; and IRS Publication 590-A, <em>Contributions to Individual Retirement Arrangements</em>, for the phase-out worksheet, compensation rules and deadlines. Always confirm your own situation against the current IRS guidance for the tax year in question, because Congress and the IRS can change these figures.</p>
+
+<h2 class="sec">Formula and method</h2>
+<p>The calculator repeats one simple step for each year: grow the starting balance by the expected return, then add that year's contribution. Repeating that step is the same as the standard future value formula when the contribution stays level.</p>
+<div class="formula">End balance = Start balance x (1 + return) + Annual contribution
+Future value = P x (1 + r)^n + C x [((1 + r)^n - 1) / r]
+P = current balance, C = yearly contribution, r = return, n = years
+Earnings = Future value - P - total contributions
+Taxable account = Future value - (Earnings x tax rate)</div>
+<p>Because contributions are added at the end of each year, a contribution made today in real life, at the start of the year, would grow slightly more than this model shows. Monthly contributions spread through the year would land between the two. The model also assumes the same return every year, which never happens in markets; it is a planning average, not a forecast of any particular year. Fees, fund expenses and taxes on dividends inside a taxable account are not included, so the taxable comparison is a simplified illustration.</p>
+
+<h2 class="sec">Worked example with the default numbers</h2>
+<p>The defaults describe a 35-year-old with a $10,000 Roth IRA balance who contributes $7,500 at the end of each year for 30 years and earns an assumed 7% a year. In the first year the $10,000 grows by $700 to $10,700, then the $7,500 contribution brings the balance to $18,200. After 10 years the balance is about $123,294.87, and after 20 years it is about $346,163.04. Notice that the second decade adds far more than the first, even though the contribution never changes. That is compounding: earnings begin earning their own returns.</p>
+<p>After 30 years the estimated balance is <strong>$784,578.45</strong>. Of that total, $225,000 is contributions made over the 30 years, $10,000 was the starting balance, and <strong>$549,578.45</strong> is investment earnings. In other words, well over half of the final balance came from growth rather than from money paid in. With a MAGI of $90,000 and single filing status, the 2026 IRS limit is the full $7,500, so the planned contribution is exactly at the limit and allowed in full, assuming enough taxable compensation and no other IRA contributions that year.</p>
+<p>The taxable comparison applies a 15% tax to the $549,578.45 of earnings at the end, a tax of $82,436.77, leaving <strong>$702,141.68</strong>. The Roth IRA is ahead by that same $82,436.77 in this simplified comparison because qualified Roth withdrawals are tax free. It is not a guarantee: if your tax rate on the taxable account were 0%, the two accounts would finish equal in this model, and the Roth contribution itself was made with after-tax money, which the comparison assumes you had available either way.</p>
+
+<h2 class="sec">Catch-up contributions after age 50</h2>
+<p>From the year you turn 50, the IRS allows an extra catch-up contribution: $1,100 extra in 2026, for a total of $8,600, and $1,000 extra in 2025, for a total of $8,000. The calculator's limit check uses your current age, so if you are 49 today it shows this year's limit, not next year's. To model the catch-up years, raise the annual contribution to the higher amount and shorten the years to the period after age 50, or use the yearly increase field as a rough approximation.</p>
+
+<h2 class="sec">Withdrawals, the five-year rule and honest limits</h2>
+<p>Qualified Roth IRA withdrawals are federal income tax free. In general, earnings come out tax free and penalty free when you are at least age 59 and a half and the five-year rule is met, meaning at least five tax years have passed since your first Roth IRA contribution. Your own contributions, as opposed to earnings, can generally be withdrawn at any time without tax or penalty, but taking them out still costs you future tax-free growth, and converted amounts and earnings follow stricter rules. This calculator does not model withdrawals, required minimum distributions (Roth IRAs have none for the original owner under current law), state taxes, or estate rules.</p>
+<div class="warn"><strong>Estimate only, not tax or financial advice.</strong> Returns are assumed and not guaranteed; markets fall as well as rise, and past performance does not guarantee future results. Tax law, limits and phase-out ranges change. Your allowed contribution also depends on taxable compensation, other IRA contributions, and your exact modified AGI calculation in IRS Publication 590-A. Check your situation with the IRS guidance or a qualified tax or financial professional before contributing, converting or withdrawing.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is the Roth IRA contribution limit for 2026?</strong><br>For 2026 the IRS limit is $7,500 if you are under age 50, or $8,600 if you are age 50 or older by the end of the year, including the $1,100 catch-up contribution. The limit is combined across all your traditional and Roth IRAs and cannot exceed your taxable compensation.</p>
+<p><strong>What was the Roth IRA limit for 2025?</strong><br>For 2025 the limit was $7,000 under age 50 and $8,000 at age 50 or older, including a $1,000 catch-up contribution, according to IRS Notice 2024-80.</p>
+<p><strong>How much income is too much for a Roth IRA in 2026?</strong><br>Direct contributions phase out between modified AGI of $153,000 and $168,000 for single and head of household filers, and between $242,000 and $252,000 for married filing jointly, for 2026. At or above the top of your range you cannot contribute directly.</p>
+<p><strong>Are Roth IRA withdrawals really tax free?</strong><br>Qualified withdrawals are federal income tax free. In general, earnings are tax free when you are at least 59 and a half and the five-year rule is met. Your own contributions can generally be withdrawn without tax or penalty, but earnings withdrawn early may be taxed and penalized.</p>
+<p><strong>What return should I assume?</strong><br>Use a cautious, middle and optimistic assumption and compare. This calculator defaults to 7% a year as an illustration only. It is not a prediction or a guarantee, and actual returns vary year by year.</p>
+<p><strong>What happens if I contribute more than the limit?</strong><br>Excess contributions can be subject to a 6% excise tax for each year they remain in the account. Use the limit check before depositing, and see IRS Publication 590-A for how to correct an excess contribution.</p>
+</div>
+<p class="note">Sources: IRS Notice 2025-67 and News Release IR-2025-111 (2026 limits and phase-outs); IRS Notice 2024-80 (2025 limits); IRS Publication 590-A (contribution rules, phase-out worksheet and deadlines). Last updated December 15, 2026.</p>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Roth IRA Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Roth IRA calculator with 2026 IRS limit and income phase-out check, tax-free growth estimate, year-by-year table and taxable account comparison."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Roth IRA contribution limit for 2026?","acceptedAnswer":{"@type":"Answer","text":"For 2026 the IRS limit is $7,500 if you are under age 50, or $8,600 if you are age 50 or older by the end of the year, including the $1,100 catch-up contribution. The limit is combined across all your traditional and Roth IRAs and cannot exceed your taxable compensation."}},{"@type":"Question","name":"What was the Roth IRA limit for 2025?","acceptedAnswer":{"@type":"Answer","text":"For 2025 the limit was $7,000 under age 50 and $8,000 at age 50 or older, including a $1,000 catch-up contribution, according to IRS Notice 2024-80."}},{"@type":"Question","name":"How much income is too much for a Roth IRA in 2026?","acceptedAnswer":{"@type":"Answer","text":"Direct contributions phase out between modified AGI of $153,000 and $168,000 for single and head of household filers, and between $242,000 and $252,000 for married filing jointly, for 2026. At or above the top of your range you cannot contribute directly."}},{"@type":"Question","name":"Are Roth IRA withdrawals really tax free?","acceptedAnswer":{"@type":"Answer","text":"Qualified withdrawals are federal income tax free. In general, earnings are tax free when you are at least 59 and a half and the five-year rule is met. Your own contributions can generally be withdrawn without tax or penalty, but earnings withdrawn early may be taxed and penalized."}},{"@type":"Question","name":"What return should I assume?","acceptedAnswer":{"@type":"Answer","text":"Use a cautious, middle and optimistic assumption and compare. This calculator defaults to 7% a year as an illustration only. It is not a prediction or a guarantee, and actual returns vary year by year."}},{"@type":"Question","name":"What happens if I contribute more than the limit?","acceptedAnswer":{"@type":"Answer","text":"Excess contributions can be subject to a 6% excise tax for each year they remain in the account. Use the limit check before depositing, and see IRS Publication 590-A for how to correct an excess contribution."}}]}
+</script>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function limitFor(year,age,magi,status){
+ var base,catchUp,ranges;
+ if(year===2026){base=7500;catchUp=1100;ranges={single:[153000,168000],hoh:[153000,168000],joint:[242000,252000],separate:[0,10000]};}
+ else{base=7000;catchUp=1000;ranges={single:[150000,165000],hoh:[150000,165000],joint:[236000,246000],separate:[0,10000]};}
+ var cap=base+(age>=50?catchUp:0);
+ var r=ranges[status];
+ var allowed;
+ if(magi<r[0]){allowed=cap;}
+ else if(magi>=r[1]){allowed=0;}
+ else{allowed=cap*(r[1]-magi)/(r[1]-r[0]);allowed=Math.ceil(allowed/10)*10;if(allowed>0&&allowed<200){allowed=200;}if(allowed>cap){allowed=cap;}}
+ return {cap:cap,allowed:allowed,low:r[0],high:r[1],catchUp:catchUp};
+}
+function calc(){
+ var age=parseFloat($("age").value),bal=parseFloat($("balance").value),contrib=parseFloat($("contrib").value),
+ years=parseInt($("years").value,10),ret=parseFloat($("ret").value),inc=parseFloat($("increase").value),
+ year=parseInt($("taxYear").value,10),status=$("status").value,magi=parseFloat($("magi").value),taxRate=parseFloat($("taxRate").value);
+ if(isNaN(age)||age<0||age>100||isNaN(bal)||bal<0||isNaN(contrib)||contrib<0||isNaN(years)||years<1||years>60||isNaN(ret)||ret<-20||ret>30||isNaN(inc)||inc<0||inc>20||isNaN(magi)||magi<0||isNaN(taxRate)||taxRate<0||taxRate>60){
+  $("out").innerHTML="Please enter valid numbers: age 0 to 100, balance and contribution at least 0, years 1 to 60, return -20% to 30%, increase 0% to 20%, MAGI at least 0, tax rate 0% to 60%.";
+  $("limitOut").innerHTML="";$("chart").innerHTML="";$("tbody").innerHTML="";return;
+ }
+ var r=ret/100,b=bal,c=contrib,totalContrib=0,rows=[],i;
+ for(i=1;i<=years;i++){
+  var start=b,earn=start*r;b=start+earn+c;totalContrib+=c;
+  rows.push({y:i,age:age+i,start:start,earn:earn,contrib:c,end:b});
+  c=c*(1+inc/100);
+ }
+ var earnings=b-bal-totalContrib;
+ var tax=Math.max(0,earnings)*taxRate/100;
+ var taxable=b-tax;
+ $("out").innerHTML="<span class=\"big\">Estimated Roth IRA balance: "+money(b)+"</span><br>"+
+ "Starting balance: "+money(bal)+" | Total contributions: "+money(totalContrib)+" | Investment earnings: "+money(earnings)+"<br>"+
+ "Taxable account after "+taxRate+"% tax on earnings: "+money(taxable)+" (tax "+money(tax)+")<br>"+
+ "Roth advantage in this comparison: "+money(b-taxable)+"<br>"+
+ "<span class=\"note\">Estimate only, based on a steady "+ret+"% yearly return. Not a guarantee and not tax or financial advice.</span>";
+ var L=limitFor(year,age,magi,status);
+ var msg;
+ if(contrib<=L.allowed){msg="Your planned contribution of "+money(contrib)+" is within your "+year+" allowed amount of "+money(L.allowed)+".";}
+ else{msg="Warning: your planned contribution of "+money(contrib)+" is above your "+year+" allowed amount of "+money(L.allowed)+" by "+money(contrib-L.allowed)+". Excess contributions can face a 6% excise tax for each year they stay in the account.";}
+ var catchNote=age<50?(" At age 50 the "+year+" cap rises to "+money(L.cap+L.catchUp)+" with the catch-up contribution."):" Your cap already includes the age 50 catch-up contribution.";
+ $("limitOut").innerHTML="<div class=\""+(contrib<=L.allowed?"privacy":"warn")+"\"><strong>"+year+" IRS limit check:</strong> cap at your age "+money(L.cap)+", phase-out range "+money(L.low)+" to "+money(L.high)+" MAGI for your filing status, allowed amount "+money(L.allowed)+". "+msg+catchNote+" The cap is combined across traditional and Roth IRAs and cannot exceed your taxable compensation.</div>";
+ var maxB=0;rows.forEach(function(x){if(x.end>maxB){maxB=x.end;}});
+ var chart="";
+ rows.forEach(function(x){
+  if(x.y%5===0||x.y===years){
+   var pct=maxB>0?Math.max(1,Math.round(x.end/maxB*100)):1;
+   chart+="<div class=\"bar-row\"><div class=\"bar-lab\">Year "+x.y+"</div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:"+pct+"%\"></div></div><div class=\"bar-val\">"+money(x.end)+"</div></div>";
+  }
+ });
+ $("chart").innerHTML=chart;
+ var html="";
+ rows.forEach(function(x){
+  html+="<tr><td>"+x.y+"</td><td>"+x.age+"</td><td>"+money(x.start)+"</td><td>"+money(x.earn)+"</td><td>"+money(x.contrib)+"</td><td>"+money(x.end)+"</td></tr>";
+ });
+ $("tbody").innerHTML=html;
+}
+["age","balance","contrib","years","ret","increase","taxYear","status","magi","taxRate"].forEach(function(id){
+ $(id).addEventListener("input",calc);$(id).addEventListener("change",calc);
+});
+calc();
+})();
+</script>

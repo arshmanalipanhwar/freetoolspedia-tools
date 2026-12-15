@@ -1,0 +1,413 @@
+<!-- Suggested title: Debt-Free Date Calculator - Snowball vs Avalanche -->
+<!-- Search description: Debt-free date calculator: compare snowball vs avalanche payoff, total interest, payoff order and the month you become debt free. -->
+<!-- Slug: debt-free-date-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): Store Card $1,200 at 24% APR, $35 minimum; Credit Card $4,500 at 19% APR, $95 minimum; Personal Loan $3,000 at 11% APR, $70 minimum; extra $200/month; first payment January 2027; total monthly budget $400. Snowball: debt free March 2029, 27 months, total interest $1,791.43, total paid $10,491.43. Avalanche: debt free February 2029, 26 months, total interest $1,573.05, total paid $10,273.05. Use exact input values in this file. -->
+<style>
+.dfd-wrap{box-sizing:border-box;font-family:inherit;color:#1c2b1c;line-height:1.6}
+.dfd-wrap *{box-sizing:border-box}
+.dfd-sub{color:#4b5b4b;font-size:16px;line-height:1.6}
+.dfd-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.dfd-card h2,.dfd-sec{font-size:21px;margin:0 0 8px;color:#14532d;line-height:1.3}
+.dfd-sec{margin:34px 0 8px}
+.dfd-card h3{font-size:17px;margin:20px 0 8px;color:#14532d}
+.dfd-wrap p{margin:8px 0}
+.dfd-wrap ul,.dfd-wrap ol{margin:8px 0 8px 20px;padding:0}
+.dfd-wrap li{margin:5px 0}
+.dfd-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.dfd-top label,.dfd-row label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.dfd-top input,.dfd-row input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+.dfd-top input:focus,.dfd-row input:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.dfd-head,.dfd-row{display:grid;grid-template-columns:1.4fr 1fr .8fr 1fr;gap:10px;align-items:end}
+.dfd-head{font-weight:700;font-size:13px;color:#14532d;margin:16px 0 6px}
+.dfd-row{margin:0 0 10px}
+.dfd-row label{display:none}
+.dfd-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin:8px 8px 0 0}
+.dfd-btn:hover{background:#1b6b3a}
+.dfd-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.dfd-note{font-size:13px;color:#6b7a6b}
+.dfd-error{display:none;background:#fdecec;border:1px solid #f2b8b8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#7a1f1f}
+.dfd-warn{display:none;background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;color:#5c4a12}
+.dfd-results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.dfd-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;color:#14532d}
+.dfd-result h3{margin:0 0 4px;font-size:17px;color:#14532d}
+.dfd-big{font-size:26px;font-weight:800;line-height:1.25;margin:4px 0}
+.dfd-result table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+.dfd-result td{padding:5px 0;border-bottom:1px solid #cfe3d2}
+.dfd-result td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.dfd-verdict{background:#14532d;color:#fff;border-radius:12px;padding:16px 18px;margin:14px 0;font-size:16px}
+.dfd-formula{background:#f2f7f2;border:1px solid #dce5dc;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px;overflow-x:auto}
+.dfd-faq p{margin:4px 0 14px}
+.dfd-faq strong{color:#14532d}
+.dfd-source{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}
+.dfd-source strong{color:#14532d}
+@media(max-width:640px){
+.dfd-top,.dfd-results{grid-template-columns:1fr}
+.dfd-head{display:none}
+.dfd-row{grid-template-columns:1fr 1fr;border:1px solid #dce5dc;border-radius:12px;padding:12px}
+.dfd-row label{display:block}
+.dfd-card{padding:16px}
+.dfd-big{font-size:23px}
+}
+</style>
+<div class="dfd-wrap">
+<p class="dfd-sub">Find the month you could become debt free, and see whether the snowball or avalanche payoff strategy saves you more money. Enter up to five debts, add any extra amount you can pay each month, and this calculator simulates every month of payments for both strategies side by side: your debt-free date, total interest, total amount paid, and the order in which each debt disappears.</p>
+
+<div class="dfd-card">
+<h2>Debt-Free Date Calculator</h2>
+<p>Enter each debt with its current balance, APR (annual percentage rate) and minimum monthly payment. Leave rows 4 and 5 blank if you have fewer debts. The example below is already filled in, so you can see how the results work before changing anything.</p>
+<div class="dfd-top">
+<div><label for="dfd-start">First payment month</label><input type="month" id="dfd-start" value="2027-01"></div>
+<div><label for="dfd-extra">Extra amount per month ($)</label><input type="number" id="dfd-extra" value="200" min="0" step="1" inputmode="decimal"></div>
+</div>
+<div class="dfd-head"><span>Debt name</span><span>Balance ($)</span><span>APR (%)</span><span>Minimum payment ($/month)</span></div>
+<div class="dfd-row">
+<div><label for="dfd-name-1">Debt 1 name</label><input type="text" id="dfd-name-1" value="Store Card" maxlength="40"></div>
+<div><label for="dfd-bal-1">Debt 1 balance ($)</label><input type="number" id="dfd-bal-1" value="1200" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="dfd-apr-1">Debt 1 APR (%)</label><input type="number" id="dfd-apr-1" value="24" min="0" max="100" step="0.01" inputmode="decimal"></div>
+<div><label for="dfd-min-1">Debt 1 minimum payment ($)</label><input type="number" id="dfd-min-1" value="35" min="0" step="0.01" inputmode="decimal"></div>
+</div>
+<div class="dfd-row">
+<div><label for="dfd-name-2">Debt 2 name</label><input type="text" id="dfd-name-2" value="Credit Card" maxlength="40"></div>
+<div><label for="dfd-bal-2">Debt 2 balance ($)</label><input type="number" id="dfd-bal-2" value="4500" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="dfd-apr-2">Debt 2 APR (%)</label><input type="number" id="dfd-apr-2" value="19" min="0" max="100" step="0.01" inputmode="decimal"></div>
+<div><label for="dfd-min-2">Debt 2 minimum payment ($)</label><input type="number" id="dfd-min-2" value="95" min="0" step="0.01" inputmode="decimal"></div>
+</div>
+<div class="dfd-row">
+<div><label for="dfd-name-3">Debt 3 name</label><input type="text" id="dfd-name-3" value="Personal Loan" maxlength="40"></div>
+<div><label for="dfd-bal-3">Debt 3 balance ($)</label><input type="number" id="dfd-bal-3" value="3000" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="dfd-apr-3">Debt 3 APR (%)</label><input type="number" id="dfd-apr-3" value="11" min="0" max="100" step="0.01" inputmode="decimal"></div>
+<div><label for="dfd-min-3">Debt 3 minimum payment ($)</label><input type="number" id="dfd-min-3" value="70" min="0" step="0.01" inputmode="decimal"></div>
+</div>
+<div class="dfd-row">
+<div><label for="dfd-name-4">Debt 4 name</label><input type="text" id="dfd-name-4" value="" maxlength="40" placeholder="Optional"></div>
+<div><label for="dfd-bal-4">Debt 4 balance ($)</label><input type="number" id="dfd-bal-4" value="" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+<div><label for="dfd-apr-4">Debt 4 APR (%)</label><input type="number" id="dfd-apr-4" value="" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0"></div>
+<div><label for="dfd-min-4">Debt 4 minimum payment ($)</label><input type="number" id="dfd-min-4" value="" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+</div>
+<div class="dfd-row">
+<div><label for="dfd-name-5">Debt 5 name</label><input type="text" id="dfd-name-5" value="" maxlength="40" placeholder="Optional"></div>
+<div><label for="dfd-bal-5">Debt 5 balance ($)</label><input type="number" id="dfd-bal-5" value="" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+<div><label for="dfd-apr-5">Debt 5 APR (%)</label><input type="number" id="dfd-apr-5" value="" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0"></div>
+<div><label for="dfd-min-5">Debt 5 minimum payment ($)</label><input type="number" id="dfd-min-5" value="" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+</div>
+<button type="button" class="dfd-btn" id="dfd-calc">Calculate debt-free date</button>
+<button type="button" class="dfd-btn dfd-btn2" id="dfd-reset">Reset to example</button>
+<div class="dfd-error" id="dfd-error" role="alert"></div>
+<div class="dfd-warn" id="dfd-warning" role="alert"></div>
+<div class="dfd-results">
+<div class="dfd-result" id="dfd-snowball"></div>
+<div class="dfd-result" id="dfd-avalanche"></div>
+</div>
+<div class="dfd-verdict" id="dfd-verdict"></div>
+<p class="dfd-note">Your total monthly budget stays the same every month: all minimum payments plus your extra amount. When a debt is paid off, its freed minimum payment rolls into the extra amount aimed at the next target debt, so the payoff speeds up over time. The final month usually costs less than the full budget because only the last remaining balance is paid.</p>
+<noscript><p class="dfd-warn" style="display:block">This calculator needs JavaScript to run the month-by-month simulation. Please enable JavaScript, or read the worked example below, which uses the same numbers shown in the form.</p></noscript>
+</div>
+
+<h2 class="dfd-sec">How to use this calculator</h2>
+<p>Start with your most recent statements. For each debt, copy the current balance, the APR and the minimum payment due. Credit cards, store cards, personal loans, medical bills on a payment plan and buy-now-pay-later balances can all be entered, as long as each one has a balance, an interest rate and a minimum you must pay every month. If a debt charges no interest, enter 0 as its APR. Then choose the month of your first payment under this plan and add any extra amount you can realistically pay above the minimums. Even a small extra amount matters, because every extra dollar aimed at one target debt reduces the balance that interest is charged on in the following months.</p>
+<p>The results update as you type, and both strategies always use exactly the same debts, the same start month and the same total monthly budget. That makes the comparison fair: the only difference between the two columns is the order in which the extra money attacks your debts. Look at three things in each column. First, the debt-free date tells you when the last payment happens. Second, total interest tells you what the debt costs you on top of the amount you borrowed. Third, the payoff order shows when each individual debt disappears, which matters if you need a particular account closed early or if an early win would help you stay motivated.</p>
+
+<h2 class="dfd-sec">Formula: how the simulation works</h2>
+<p>There is no single shortcut formula for several debts at different rates, so the calculator repeats the same monthly steps a lender effectively applies, up to a maximum of 600 months (50 years). Each month, interest is added to every remaining balance first, then payments are made.</p>
+<div class="dfd-formula">
+Monthly interest for one debt = balance x APR / 12<br>
+Total monthly budget = sum of all minimum payments + extra amount<br>
+Snowball target = debt with the smallest remaining balance<br>
+Avalanche target = debt with the highest APR
+</div>
+<p>In detail, each simulated month works like this. First, monthly interest (balance x APR / 12, with the APR entered as a percentage) is added to each debt that still has a balance. Second, every debt receives its minimum payment, or its full remaining balance if that is smaller. Third, whatever is left of the monthly budget goes to the target debt: the smallest balance under the snowball method, or the highest APR under the avalanche method. If the target debt is cleared and money is still left that month, the remainder moves straight to the next target. When a debt reaches zero, its minimum payment is freed and joins the extra amount in every later month. That rollover is the engine of both strategies: your payment stays the same, but more and more of it hits a single balance.</p>
+<p>If a minimum payment does not even cover the monthly interest on a debt, the calculator shows a warning, because that balance grows instead of shrinking until extra money reaches it. If the debts are still not cleared after 600 months, the result says so plainly instead of inventing a date, and shows the balance still remaining. That usually means the monthly budget is too close to, or below, the interest being added each month, and the plan needs a larger payment or a different approach such as negotiating with the lender.</p>
+
+<h2 class="dfd-sec">Worked example</h2>
+<p>The example loaded in the calculator has three debts. A Store Card with a $1,200 balance at 24% APR and a $35 minimum payment, a Credit Card with a $4,500 balance at 19% APR and a $95 minimum payment, and a Personal Loan with a $3,000 balance at 11% APR and a $70 minimum payment. Together the balances total $8,700 and the minimums total $200 per month. Adding an extra $200 per month gives a fixed monthly budget of $400, with the first payment in January 2027.</p>
+<p>Using the <strong>snowball strategy</strong>, the extra money attacks the smallest balance first. The Store Card is paid off in June 2027, then the Personal Loan in March 2028, and finally the Credit Card in <strong>March 2029</strong>. That is 27 monthly payments, with <strong>total interest of $1,791.43</strong> and a total paid of $10,491.43. Using the <strong>avalanche strategy</strong>, the extra money attacks the highest APR first. The Store Card is still cleared first, in June 2027, because it has both the smallest balance and the highest rate. The Credit Card is next, in September 2028, and the Personal Loan finishes last in <strong>February 2029</strong>. That is 26 monthly payments, with <strong>total interest of $1,573.05</strong> and a total paid of $10,273.05.</p>
+<p>So in this example the avalanche method saves $218.38 in interest and finishes one month sooner, using exactly the same $400 monthly budget. The snowball method still clears the first debt just as fast here, but it then spends months paying the 11% Personal Loan while the 19% Credit Card keeps generating expensive interest. Try changing the extra amount in the calculator to $0 and then to $400 to see how strongly the extra payment, not just the strategy, controls the debt-free date.</p>
+
+<h2 class="dfd-sec">Snowball vs avalanche: which should you choose?</h2>
+<p>The avalanche method is the cheapest on paper. Because it always targets the highest APR, it minimises the interest added each month, so it normally produces the lowest total interest and the earliest or equal debt-free date. If your highest-rate debt is also large, avalanche can save a meaningful amount compared with any other order, and the gap grows the longer the payoff takes and the wider the difference between your interest rates.</p>
+<p>The snowball method is built for motivation. Clearing a small balance completely gives a visible win, removes one monthly bill, and frees its minimum payment sooner. Many people find that early progress makes it easier to keep paying extra month after month, and a plan you actually finish beats a mathematically perfect plan you abandon. If the two columns above show only a small interest difference for your debts, choosing the order you are most likely to stick with is reasonable. If the difference is hundreds of dollars, avalanche deserves serious consideration.</p>
+<p>Either way, three habits matter more than the label. Keep the total monthly budget fixed even after a debt disappears, instead of spending the freed minimum. Avoid adding new charges to cards you are paying off, because new spending can quietly undo months of extra payments. And if your income rises or an expense ends, raise the extra amount and rerun the numbers: the debt-free date often moves closer by several months at once.</p>
+
+<h2 class="dfd-sec">Assumptions and limits</h2>
+<p>This calculator assumes each minimum payment stays at the amount you entered until that debt is gone. In real life, credit card minimums are often a percentage of the balance, so the required minimum falls as the balance falls; keeping the original minimum, as this tool does, is a good habit and usually pays the debt off faster than the statement requires. The simulation also assumes APRs stay fixed, payments are made on time every month, no new charges, fees, penalty rates or promotional-rate expirations occur, and interest is charged monthly at APR / 12 rather than daily. Real lenders may calculate interest daily and apply payments on specific dates, so your actual payoff month and interest can differ somewhat from this estimate.</p>
+<p>The tool covers up to five debts. If you have more, you can combine small debts with similar APRs into one row, or run the calculator twice with different groups to compare plans. Mortgages and other very long loans can be included to see the full picture, but because the simulation stops at 600 months, a fresh 30-year mortgage combined with slow extra payments may hit that limit. For secured debts such as a car loan, remember that missing payments has consequences beyond interest, so minimums on those should never be skipped to fund extra payments elsewhere.</p>
+
+<h2 class="dfd-sec">Frequently asked questions</h2>
+<div class="dfd-faq">
+<p><strong>What is the difference between snowball and avalanche?</strong><br>Both methods pay every minimum first and aim all extra money at one target debt. Snowball targets the smallest balance for quick wins, while avalanche targets the highest APR to save the most interest. When a debt is cleared, its freed minimum payment rolls into the attack on the next target.</p>
+<p><strong>Why does my debt-free date move when I change the extra amount?</strong><br>Extra money reduces the target balance directly, so less interest is added in later months and each debt clears sooner. Because freed minimum payments then roll over earlier, a modest increase in the extra amount can pull the final payoff date forward by several months.</p>
+<p><strong>What if a minimum payment does not cover the interest?</strong><br>The balance grows even though you are paying, which is why the calculator warns you. That debt needs extra money aimed at it, a higher payment, or a conversation with the lender about hardship options or a lower rate. Paying only that minimum will never clear it.</p>
+<p><strong>Does the calculator include fees or new purchases?</strong><br>No. It assumes no new charges, late fees, annual fees or rate changes. If you keep spending on a card while paying it off, or a promotional APR expires, enter the new balance or rate and run the calculation again for an updated estimate.</p>
+<p><strong>Should I save an emergency fund before paying extra on debt?</strong><br>Many advisers suggest keeping a small starter emergency cushion first, so an unexpected bill does not go straight back onto a credit card. After that, extra payments usually go furthest against high-APR debt. Your situation may differ, especially if your income is unstable.</p>
+<p><strong>Why is my result different from my lender statement?</strong><br>Lenders may charge interest daily, apply payments on different dates, and set minimums as a percentage of the balance. This tool uses a simple monthly model (balance x APR / 12) with fixed minimums, so treat the date and interest as a close estimate for planning, not an exact quote.</p>
+</div>
+
+<div class="dfd-source">
+<p><strong>Source:</strong> Consumer Financial Protection Bureau (CFPB) debt payoff guidance, including its explanations of minimum payments, interest charges and paying more than the minimum to reduce total cost.</p>
+<p><strong>Last updated December 15, 2026.</strong></p>
+<p><strong>Estimate disclaimer:</strong> This calculator provides an educational estimate based on the balances, APRs, minimum payments and extra amount you enter. It is not financial advice, and actual payoff dates and interest depend on your lender agreements, payment dates, fees and any new charges. Consider speaking with a qualified financial adviser or a nonprofit credit counsellor for advice about your own situation.</p>
+</div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Debt-Free Date Calculator","url":"https://www.freetoolspedia.com/p/debt-free-date-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Debt-free date calculator: compare snowball vs avalanche payoff, total interest, payoff order and the month you become debt free."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between snowball and avalanche?","acceptedAnswer":{"@type":"Answer","text":"Both methods pay every minimum first and aim all extra money at one target debt. Snowball targets the smallest balance for quick wins, while avalanche targets the highest APR to save the most interest. When a debt is cleared, its freed minimum payment rolls into the attack on the next target."}},{"@type":"Question","name":"Why does my debt-free date move when I change the extra amount?","acceptedAnswer":{"@type":"Answer","text":"Extra money reduces the target balance directly, so less interest is added in later months and each debt clears sooner. Because freed minimum payments then roll over earlier, a modest increase in the extra amount can pull the final payoff date forward by several months."}},{"@type":"Question","name":"What if a minimum payment does not cover the interest?","acceptedAnswer":{"@type":"Answer","text":"The balance grows even though you are paying, which is why the calculator warns you. That debt needs extra money aimed at it, a higher payment, or a conversation with the lender about hardship options or a lower rate. Paying only that minimum will never clear it."}},{"@type":"Question","name":"Does the calculator include fees or new purchases?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes no new charges, late fees, annual fees or rate changes. If you keep spending on a card while paying it off, or a promotional APR expires, enter the new balance or rate and run the calculation again for an updated estimate."}},{"@type":"Question","name":"Should I save an emergency fund before paying extra on debt?","acceptedAnswer":{"@type":"Answer","text":"Many advisers suggest keeping a small starter emergency cushion first, so an unexpected bill does not go straight back onto a credit card. After that, extra payments usually go furthest against high-APR debt. Your situation may differ, especially if your income is unstable."}},{"@type":"Question","name":"Why is my result different from my lender statement?","acceptedAnswer":{"@type":"Answer","text":"Lenders may charge interest daily, apply payments on different dates, and set minimums as a percentage of the balance. This tool uses a simple monthly model (balance x APR / 12) with fixed minimums, so treat the date and interest as a close estimate for planning, not an exact quote."}}]}
+</script>
+<script>
+(function(){
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DEFAULTS={start:"2027-01",extra:"200",rows:[["Store Card","1200","24","35"],["Credit Card","4500","19","95"],["Personal Loan","3000","11","70"],["","","",""],["","","",""]]};
+function el(id){return document.getElementById(id);}
+function money(n){
+  if(!isFinite(n)){return "$0.00";}
+  var sign=n<0?"-":"";
+  var parts=Math.abs(n).toFixed(2).split(".");
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return sign+"$"+parts.join(".");
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function dateLabel(startYear,startMonth,monthNumber){
+  var total=(startMonth-1)+(monthNumber-1);
+  var year=startYear+Math.floor(total/12);
+  var month=total%12;
+  return MONTHS[month]+" "+year;
+}
+function simulate(debtsIn,extra,strategy,startYear,startMonth){
+  var debts=[];
+  var i;
+  for(i=0;i<debtsIn.length;i++){
+    debts.push({name:debtsIn[i].name,balance:debtsIn[i].balance,apr:debtsIn[i].apr,min:debtsIn[i].min,idx:i,payoffMonth:0,payoffOrder:0});
+  }
+  var budget=extra;
+  for(i=0;i<debts.length;i++){budget+=debts[i].min;}
+  var orderCounter=0;
+  var totalInterest=0;
+  var totalPaid=0;
+  var month=0;
+  function anyLeft(){
+    for(var j=0;j<debts.length;j++){if(debts[j].balance>0.005){return true;}}
+    return false;
+  }
+  function totalBalance(){
+    var s=0;
+    for(var j=0;j<debts.length;j++){s+=debts[j].balance;}
+    return s;
+  }
+  while(anyLeft()&&month<600){
+    month++;
+    var d;
+    for(i=0;i<debts.length;i++){
+      d=debts[i];
+      if(d.balance>0.005){
+        var interest=d.balance*d.apr/100/12;
+        d.balance+=interest;
+        totalInterest+=interest;
+      }
+    }
+    var remaining=budget;
+    for(i=0;i<debts.length;i++){
+      d=debts[i];
+      if(d.balance>0.005&&remaining>0){
+        var pay=Math.min(d.min,d.balance,remaining);
+        d.balance-=pay;
+        remaining-=pay;
+        totalPaid+=pay;
+        if(d.balance<=0.005){
+          d.balance=0;
+          d.payoffMonth=month;
+          orderCounter++;
+          d.payoffOrder=orderCounter;
+        }
+      }
+    }
+    while(remaining>0.005&&anyLeft()){
+      var active=[];
+      for(i=0;i<debts.length;i++){if(debts[i].balance>0.005){active.push(debts[i]);}}
+      active.sort(function(a,b){
+        if(strategy==="snowball"){
+          if(a.balance!==b.balance){return a.balance-b.balance;}
+          if(a.apr!==b.apr){return b.apr-a.apr;}
+          return a.idx-b.idx;
+        }
+        if(a.apr!==b.apr){return b.apr-a.apr;}
+        if(a.balance!==b.balance){return a.balance-b.balance;}
+        return a.idx-b.idx;
+      });
+      var target=active[0];
+      var extraPay=Math.min(remaining,target.balance);
+      target.balance-=extraPay;
+      remaining-=extraPay;
+      totalPaid+=extraPay;
+      if(target.balance<=0.005){
+        target.balance=0;
+        target.payoffMonth=month;
+        orderCounter++;
+        target.payoffOrder=orderCounter;
+      }
+    }
+    if(totalBalance()>1000000000000){break;}
+  }
+  var done=!anyLeft();
+  var order=debts.slice().sort(function(a,b){
+    var ao=a.payoffOrder===0?9999:a.payoffOrder;
+    var bo=b.payoffOrder===0?9999:b.payoffOrder;
+    return ao-bo;
+  });
+  return {strategy:strategy,budget:budget,months:month,done:done,
+    debtFree:done?dateLabel(startYear,startMonth,month):"",
+    totalInterest:totalInterest,totalPaid:totalPaid,remaining:totalBalance(),
+    order:order,startYear:startYear,startMonth:startMonth};
+}
+function renderResult(boxId,title,tagline,r){
+  var html="<h3>"+title+"</h3><p class=\"dfd-note\">"+tagline+"</p>";
+  if(r.done){
+    html+="<div class=\"dfd-big\">Debt free: "+r.debtFree+"</div>";
+  }else{
+    html+="<div class=\"dfd-big\">Not debt free within 600 months</div>";
+    html+="<p>At this monthly budget the debts never fully clear. Increase the extra amount or lower the interest rates.</p>";
+  }
+  html+="<table>";
+  html+="<tr><td>Monthly budget</td><td>"+money(r.budget)+"</td></tr>";
+  html+="<tr><td>"+(r.done?"Months to debt free":"Months simulated")+"</td><td>"+r.months+"</td></tr>";
+  html+="<tr><td>Total interest"+(r.done?"":" (600 months)")+"</td><td>"+money(r.totalInterest)+"</td></tr>";
+  html+="<tr><td>Total paid"+(r.done?"":" (600 months)")+"</td><td>"+money(r.totalPaid)+"</td></tr>";
+  if(!r.done){
+    html+="<tr><td>Balance still remaining</td><td>"+money(r.remaining)+"</td></tr>";
+  }
+  html+="</table><p><strong>Payoff order</strong></p><ol>";
+  for(var i=0;i<r.order.length;i++){
+    var d=r.order[i];
+    if(d.payoffMonth>0){
+      html+="<li>"+escapeHtml(d.name)+" - "+dateLabel(r.startYear,r.startMonth,d.payoffMonth)+" (month "+d.payoffMonth+")</li>";
+    }else{
+      html+="<li>"+escapeHtml(d.name)+" - not paid off within 600 months</li>";
+    }
+  }
+  html+="</ol>";
+  el(boxId).innerHTML=html;
+}
+function showError(msg){
+  var box=el("dfd-error");
+  if(msg){box.textContent=msg;box.style.display="block";}
+  else{box.textContent="";box.style.display="none";}
+}
+function calculate(){
+  var startVal=el("dfd-start").value;
+  var parts=startVal.split("-");
+  var startYear=parseInt(parts[0],10);
+  var startMonth=parseInt(parts[1],10);
+  if(!startVal||isNaN(startYear)||isNaN(startMonth)||startMonth<1||startMonth>12||startYear<2000||startYear>2100){
+    showError("Please choose a valid first payment month.");
+    return;
+  }
+  var extraRaw=el("dfd-extra").value.trim();
+  var extra=extraRaw===""?0:parseFloat(extraRaw);
+  if(isNaN(extra)||extra<0||extra>1000000){
+    showError("Extra amount must be between $0 and $1,000,000 per month.");
+    return;
+  }
+  var debts=[];
+  var warnings=[];
+  for(var i=1;i<=5;i++){
+    var name=el("dfd-name-"+i).value.trim();
+    var balRaw=el("dfd-bal-"+i).value.trim();
+    var aprRaw=el("dfd-apr-"+i).value.trim();
+    var minRaw=el("dfd-min-"+i).value.trim();
+    var bal=balRaw===""?0:parseFloat(balRaw);
+    var apr=aprRaw===""?0:parseFloat(aprRaw);
+    var min=minRaw===""?0:parseFloat(minRaw);
+    if(bal===0&&apr===0&&min===0){continue;}
+    if(isNaN(bal)||isNaN(apr)||isNaN(min)){
+      showError("Debt "+i+": please enter numbers only for balance, APR and minimum payment.");
+      return;
+    }
+    if(bal<=0){
+      showError("Debt "+i+": enter a balance above $0, or clear the whole row if you do not have this debt.");
+      return;
+    }
+    if(bal>10000000){
+      showError("Debt "+i+": balance must be $10,000,000 or less.");
+      return;
+    }
+    if(apr<0||apr>100){
+      showError("Debt "+i+": APR must be between 0% and 100%.");
+      return;
+    }
+    if(min<=0){
+      showError("Debt "+i+": minimum payment must be above $0 so the debt can be paid off.");
+      return;
+    }
+    if(min>1000000){
+      showError("Debt "+i+": minimum payment must be $1,000,000 or less.");
+      return;
+    }
+    if(name===""){name="Debt "+i;}
+    debts.push({name:name,balance:bal,apr:apr,min:min});
+    var firstInterest=bal*apr/100/12;
+    if(min<=firstInterest){
+      warnings.push(name+": the "+money(min)+" minimum does not cover the first month of interest ("+money(firstInterest)+"), so this balance will grow until extra money reaches it.");
+    }
+  }
+  if(debts.length===0){
+    showError("Please enter at least one debt with a balance, APR and minimum payment.");
+    return;
+  }
+  showError("");
+  var warnBox=el("dfd-warning");
+  if(warnings.length>0){
+    warnBox.innerHTML="<strong>Warning:</strong> "+warnings.map(escapeHtml).join("<br>");
+    warnBox.style.display="block";
+  }else{
+    warnBox.innerHTML="";
+    warnBox.style.display="none";
+  }
+  var snow=simulate(debts,extra,"snowball",startYear,startMonth);
+  var aval=simulate(debts,extra,"avalanche",startYear,startMonth);
+  renderResult("dfd-snowball","Snowball strategy","Smallest balance first, for quick wins.",snow);
+  renderResult("dfd-avalanche","Avalanche strategy","Highest APR first, to save interest.",aval);
+  var verdict=el("dfd-verdict");
+  if(snow.done&&aval.done){
+    var diff=Math.round(snow.totalInterest*100)/100-Math.round(aval.totalInterest*100)/100;
+    var monthDiff=snow.months-aval.months;
+    if(Math.abs(diff)<0.005&&monthDiff===0){
+      verdict.textContent="Both strategies finish in "+aval.debtFree+" with the same total interest of "+money(aval.totalInterest)+". Choose the order you are most likely to stick with.";
+    }else if(diff>0){
+      verdict.textContent="Avalanche saves "+money(diff)+" in interest"+(monthDiff>0?" and finishes "+monthDiff+(monthDiff===1?" month":" months")+" sooner":"")+" than snowball on the same monthly budget.";
+    }else{
+      verdict.textContent="Snowball saves "+money(-diff)+" in interest"+(monthDiff<0?" and finishes "+(-monthDiff)+((-monthDiff)===1?" month":" months")+" sooner":"")+" than avalanche on the same monthly budget.";
+    }
+  }else if(!snow.done&&!aval.done){
+    verdict.textContent="Neither strategy clears these debts within 600 months at this budget. The monthly payment is too close to the interest being added - increase the extra amount and try again.";
+  }else if(aval.done){
+    verdict.textContent="Only the avalanche strategy clears these debts within 600 months, finishing in "+aval.debtFree+" with "+money(aval.totalInterest)+" of interest.";
+  }else{
+    verdict.textContent="Only the snowball strategy clears these debts within 600 months, finishing in "+snow.debtFree+" with "+money(snow.totalInterest)+" of interest.";
+  }
+}
+function resetExample(){
+  el("dfd-start").value=DEFAULTS.start;
+  el("dfd-extra").value=DEFAULTS.extra;
+  for(var i=1;i<=5;i++){
+    var row=DEFAULTS.rows[i-1];
+    el("dfd-name-"+i).value=row[0];
+    el("dfd-bal-"+i).value=row[1];
+    el("dfd-apr-"+i).value=row[2];
+    el("dfd-min-"+i).value=row[3];
+  }
+  calculate();
+}
+var ids=["dfd-start","dfd-extra"];
+for(var r=1;r<=5;r++){ids.push("dfd-name-"+r,"dfd-bal-"+r,"dfd-apr-"+r,"dfd-min-"+r);}
+for(var k=0;k<ids.length;k++){
+  el(ids[k]).addEventListener("input",calculate);
+  el(ids[k]).addEventListener("change",calculate);
+}
+el("dfd-calc").addEventListener("click",calculate);
+el("dfd-reset").addEventListener("click",resetExample);
+calculate();
+})();
+</script>

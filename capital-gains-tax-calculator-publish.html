@@ -1,0 +1,270 @@
+<!-- Suggested title: Capital Gains Tax Calculator - 2026 Rates | FreeToolsPedia -->
+<!-- Search description: Free capital gains tax calculator 2026: short vs long term, 0/15/20% stacking, 3.8% NIIT and state tax on stocks. No sign-up. -->
+<!-- Slug: capital-gains-tax-calculator | data-cat: tax -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600}.check input{width:auto;margin-top:3px}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>How much tax will you owe when you sell stock, crypto or another asset for a profit?</strong> Enter what you paid, what you sold for, the buy and sell dates, your filing status and your other taxable income. This calculator works out whether the gain is short term or long term, stacks a long-term gain through the 0%, 15% and 20% federal rates for tax year 2026, adds the possible 3.8% net investment income tax (NIIT) and your state tax percent, and shows your net proceeds after tax.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Capital Gains Tax Calculator (2026)</h2><div class="controls">
+<div><label for="buyPrice">Buy price per share / unit ($)</label><input id="buyPrice" type="number" min="0" step="0.01" value="50"></div>
+<div><label for="sellPrice">Sell price per share / unit ($)</label><input id="sellPrice" type="number" min="0" step="0.01" value="80"></div>
+<div><label for="shares">Number of shares / units</label><input id="shares" type="number" min="0" step="any" value="200"></div>
+<div><label for="fees">Fees and commissions, total ($)</label><input id="fees" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="buyDate">Buy date</label><input id="buyDate" type="date" value="2024-03-15"></div>
+<div><label for="sellDate">Sell date</label><input id="sellDate" type="date" value="2026-06-15"></div>
+<div><label for="status">Filing status</label><select id="status">
+<option value="single" selected>Single</option>
+<option value="mfj">Married filing jointly</option>
+<option value="hoh">Head of household</option>
+<option value="mfs">Married filing separately</option>
+</select></div>
+<div><label for="otherIncome">Other taxable income, before this gain ($)</label><input id="otherIncome" type="number" min="0" step="0.01" value="45000"></div>
+<div><label for="zeroLimit">2026 0% rate limit, taxable income ($) - editable</label><input id="zeroLimit" type="number" min="0" step="1" value="49450"></div>
+<div><label for="fifteenLimit">2026 15% rate limit, taxable income ($) - editable</label><input id="fifteenLimit" type="number" min="0" step="1" value="545500"></div>
+<div><label for="magi">Modified adjusted gross income, approx. ($)</label><input id="magi" type="number" min="0" step="0.01" value="70000"></div>
+<div><label for="statePct">State tax on the gain (%) - editable</label><input id="statePct" type="number" min="0" max="100" step="0.1" value="5"></div>
+<div class="check"><input id="niitOn" type="checkbox" checked><label for="niitOn">Include 3.8% NIIT if modified AGI is over the threshold</label></div>
+</div><div id="out"></div>
+<p class="note">Other taxable income means your taxable income without this sale - after the standard deduction or itemized deductions, not your gross pay. The 0% and 15% limits fill in from your filing status using the 2026 IRS amounts below, and you can edit them for another tax year. Modified AGI is used only for the NIIT test; if you are unsure, use your adjusted gross income including this gain as a rough guide. State tax is a simple flat percent of the gain that you choose, because states tax capital gains very differently and some states have no income tax at all.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand, so you can still follow every step.</div></noscript>
+
+<h2 class="sec">Short term or long term: the one-year rule</h2>
+<p>The holding period decides which tax rates apply. The IRS explains in Topic No. 409, Capital gains and losses, that an asset held more than one year produces a long-term gain or loss, while an asset held one year or less produces a short-term gain or loss. The count starts the day after you buy the asset and includes the day you sell it. This calculator compares your buy and sell dates for you: if the sell date is more than one year after the buy date, the gain is long term; otherwise it is short term. Selling even one day too early can move a gain from the lower long-term rates to your normal income tax rates, so check the dates before you sell, not after.</p>
+<p>A short-term gain is taxed like wages, at the regular federal income tax rates of 10%, 12%, 22%, 24%, 32%, 35% and 37%. The calculator adds the gain on top of your other taxable income and measures the extra tax using the 2026 ordinary brackets for your filing status, so a gain that crosses into a higher bracket is split correctly between the two rates. A long-term gain is usually taxed at 0%, 15% or 20%, depending on your total taxable income. Special higher maximum rates can apply to collectibles (28%) and unrecaptured section 1250 gain on real estate (25%); this tool does not cover those, and it does not cover the home sale exclusion, wash sales, or gains inside a retirement account, where no capital gains tax is due at sale.</p>
+
+<h2 class="sec">The 2026 long-term thresholds and how stacking works</h2>
+<p>Long-term gains do not get their own separate income. They stack on top of your other taxable income, and each slice of the gain takes the rate for the income level where it lands. That is why the same $6,000 gain can be partly tax free for one person and fully taxed at 15% for another. For tax year 2026, IRS Revenue Procedure 2025-32, section 4.03, sets the maximum zero-rate amount and the maximum 15% rate amount by filing status:</p>
+<div class="tblwrap"><table class="sched">
+<tr><th>Filing status (2026)</th><th>0% rate up to taxable income</th><th>15% rate up to taxable income</th><th>20% rate above</th></tr>
+<tr><td>Single</td><td>$49,450</td><td>$545,500</td><td>$545,500</td></tr>
+<tr><td>Married filing jointly</td><td>$98,900</td><td>$613,700</td><td>$613,700</td></tr>
+<tr><td>Head of household</td><td>$66,200</td><td>$579,600</td><td>$579,600</td></tr>
+<tr><td>Married filing separately</td><td>$49,450</td><td>$306,850</td><td>$306,850</td></tr>
+</table></div>
+<p>These limits are amounts of taxable income, not amounts of gain. If your other taxable income already fills the 0% band, none of your gain gets the 0% rate. If your other income sits just below the limit, only the part of the gain that fits under the limit is taxed at 0%, and the rest moves up to 15%. The calculator shows each slice separately so you can see exactly how much of your gain falls in each band. The two limit boxes in the form are editable, so you can test another year or check a figure from your own tax software; always verify the current amounts on irs.gov before you file.</p>
+
+<h2 class="sec">The 3.8% net investment income tax and state tax</h2>
+<p>Higher-income investors may also owe the 3.8% net investment income tax, called NIIT, on top of the regular capital gains tax. It applies to the smaller of your net investment income or the amount your modified adjusted gross income goes over a threshold: $200,000 for single and head of household filers, $250,000 for married filing jointly, and $125,000 for married filing separately. Those thresholds are not adjusted for inflation. With the toggle on, the calculator applies 3.8% to the smaller of your gain or your modified AGI over the threshold, which is how the IRS formula works in simplified form. Turn the toggle off if you know the NIIT does not apply to you, for example if the gain is from an active business rather than an investment. At the top end, a 20% long-term rate plus the 3.8% NIIT gives a combined federal rate of 23.8% before state tax.</p>
+<p>State tax is separate. Many states tax capital gains as ordinary income, a few give a lower rate or an exclusion, and states with no income tax charge nothing. Because there is no single national rule, the state box is a flat percent that you set yourself. The default 5% is only an example; replace it with your own state's effective rate on gains, or enter 0 if your state does not tax them.</p>
+
+<h2 class="sec">Formula</h2>
+<div class="formula">Cost basis = buy price x shares
+Sale proceeds = sell price x shares
+Gain or loss = sale proceeds - cost basis - fees
+Long term if sell date is more than 1 year after buy date
+
+Long-term federal tax (stacking):
+  0% slice  = part of gain that keeps taxable income at or below the 0% limit
+  15% slice = part of gain between the 0% limit and the 15% limit
+  20% slice = part of gain above the 15% limit
+  tax = 0% x 0% slice + 15% x 15% slice + 20% x 20% slice
+
+Short-term federal tax:
+  tax = ordinary tax on (other taxable income + gain)
+        - ordinary tax on (other taxable income)
+
+NIIT = 3.8% x smaller of (gain, modified AGI - NIIT threshold), if positive
+State tax = gain x state percent (gain only, never on a loss)
+Net proceeds = sale proceeds - fees - federal tax - NIIT - state tax
+Effective rate = total tax / gain x 100</div>
+
+<h2 class="sec">Worked example (the calculator defaults)</h2>
+<p>The form starts with this example, so the result you see first matches these numbers exactly. You buy 200 shares at $50 on March 15, 2024, and sell all 200 shares at $80 on June 15, 2026, with no fees. The cost basis is 200 x $50 = $10,000. The sale proceeds are 200 x $80 = $16,000. The gain is $16,000 - $10,000 = $6,000. Because you held the shares for more than one year (822 days), the gain is long term.</p>
+<p>You file as single and your other taxable income is $45,000. For 2026 the single 0% limit is $49,450 of taxable income, so $49,450 - $45,000 = $4,450 of the gain fits in the 0% band and is taxed at $0. The remaining $6,000 - $4,450 = $1,550 sits in the 15% band, so the federal tax is $1,550 x 15% = $232.50. Your modified AGI of $70,000 is below the $200,000 single NIIT threshold, so the NIIT is $0. State tax at the example rate of 5% is $6,000 x 5% = $300. Total tax is $232.50 + $0 + $300 = $532.50. Net proceeds are $16,000 - $532.50 = $15,467.50, and the effective tax rate on the gain is $532.50 / $6,000 = 8.88%. Notice how the effective rate is far below 15%: most of this gain landed in the 0% band. If your other taxable income had been $60,000 instead, the whole gain would sit above the 0% limit and the federal tax alone would be $6,000 x 15% = $900.</p>
+
+<h2 class="sec">What if you sell at a loss?</h2>
+<p>If the sell price is below your cost, the result is a capital loss and no capital gains tax is due on that sale. Losses first offset capital gains in the same year. If your losses still exceed your gains, IRS Topic No. 409 says you can deduct up to $3,000 of the net loss against other income each year, or $1,500 if you are married filing separately, and carry the unused part forward to later years. The calculator shows that deductible amount and the carryforward for a single sale. It does not net several sales together, apply the wash sale rule (which can disallow a loss if you buy the same security again within 30 days), or track carryforwards from earlier years, so enter one sale at a time and treat a loss result as a starting point, not a full Schedule D.</p>
+<p>Planning matters as much as arithmetic. Holding an asset just past the one-year mark, splitting a large sale across two tax years, harvesting losses to offset gains, or selling in a lower-income year can each change the bill a lot. Try those what-if cases here by changing the dates, the share count and your other taxable income, and watch which slice of the gain moves between the 0%, 15% and 20% bands. Then confirm the plan against your full tax picture, because credits, deductions, qualified dividends and other gains in the same year all share the same thresholds.</p>
+
+<div class="warn"><strong>Estimate only - not tax advice.</strong> This calculator gives a simplified estimate for one sale using 2026 federal thresholds from IRS Revenue Procedure 2025-32 and the holding-period and loss rules in IRS Topic No. 409, Capital gains and losses. It does not cover collectibles, real estate depreciation recapture, qualified small business stock, the home sale exclusion, wash sales, multiple sales netted together, credits, or your state's exact rules. Verify the current figures on irs.gov and talk to a qualified tax professional before you sell or file. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How long do I have to hold an asset for long-term rates?</strong><br>More than one year. The IRS counts from the day after you buy through the day you sell. One year or less is short term and is taxed at your regular income tax rates; more than one year is long term and usually qualifies for the 0%, 15% or 20% rates.</p>
+<p><strong>What are the 2026 capital gains thresholds?</strong><br>For tax year 2026, the 0% rate covers taxable income up to $49,450 single, $98,900 married filing jointly, $66,200 head of household and $49,450 married filing separately. The 15% rate runs up to $545,500 single, $613,700 joint, $579,600 head of household and $306,850 separate, with 20% above that, per IRS Revenue Procedure 2025-32, section 4.03.</p>
+<p><strong>Why is only part of my gain taxed at 0%?</strong><br>Because the gain stacks on top of your other taxable income. Only the slice that keeps your total taxable income at or below the 0% limit gets the 0% rate. The slice above the limit is taxed at 15%, and any slice above the 15% limit is taxed at 20%.</p>
+<p><strong>What is the 3.8% NIIT and who pays it?</strong><br>It is an extra 3.8% tax on investment income for higher-income filers. It applies to the smaller of your net investment income or your modified AGI over $200,000 single, $250,000 married filing jointly, or $125,000 married filing separately. Use the toggle and the modified AGI box to include or exclude it.</p>
+<p><strong>How much capital loss can I deduct in one year?</strong><br>Losses offset gains first. After that, you can deduct up to $3,000 of net capital loss against other income per year, or $1,500 if married filing separately, and carry the rest forward to future years, per IRS Topic No. 409.</p>
+<p><strong>Does my state tax capital gains?</strong><br>It depends on the state. Many states tax gains as ordinary income, some tax them at a lower rate, and states with no income tax charge nothing. Enter your state's effective percent in the state box, or 0 if it does not apply.</p>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Capital Gains Tax Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free capital gains tax calculator for 2026: short-term vs long-term holding period, 0/15/20 percent bracket stacking, 3.8 percent NIIT, state tax, net proceeds and effective rate."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long do I have to hold an asset for long-term rates?","acceptedAnswer":{"@type":"Answer","text":"More than one year. The IRS counts from the day after you buy through the day you sell. One year or less is short term and is taxed at your regular income tax rates; more than one year is long term and usually qualifies for the 0%, 15% or 20% rates."}},
+{"@type":"Question","name":"What are the 2026 capital gains thresholds?","acceptedAnswer":{"@type":"Answer","text":"For tax year 2026, the 0% rate covers taxable income up to $49,450 single, $98,900 married filing jointly, $66,200 head of household and $49,450 married filing separately. The 15% rate runs up to $545,500 single, $613,700 joint, $579,600 head of household and $306,850 separate, with 20% above that, per IRS Revenue Procedure 2025-32, section 4.03."}},
+{"@type":"Question","name":"Why is only part of my gain taxed at 0%?","acceptedAnswer":{"@type":"Answer","text":"Because the gain stacks on top of your other taxable income. Only the slice that keeps your total taxable income at or below the 0% limit gets the 0% rate. The slice above the limit is taxed at 15%, and any slice above the 15% limit is taxed at 20%."}},
+{"@type":"Question","name":"What is the 3.8% NIIT and who pays it?","acceptedAnswer":{"@type":"Answer","text":"It is an extra 3.8% tax on investment income for higher-income filers. It applies to the smaller of your net investment income or your modified AGI over $200,000 single, $250,000 married filing jointly, or $125,000 married filing separately."}},
+{"@type":"Question","name":"How much capital loss can I deduct in one year?","acceptedAnswer":{"@type":"Answer","text":"Losses offset gains first. After that, you can deduct up to $3,000 of net capital loss against other income per year, or $1,500 if married filing separately, and carry the rest forward to future years, per IRS Topic No. 409."}},
+{"@type":"Question","name":"Does my state tax capital gains?","acceptedAnswer":{"@type":"Answer","text":"It depends on the state. Many states tax gains as ordinary income, some tax them at a lower rate, and states with no income tax charge nothing. Enter your state's effective percent in the state box, or 0 if it does not apply."}}
+]}
+</script>
+<script>
+//PURE START
+var CG_LIMITS={
+  single:{zero:49450,fifteen:545500,niit:200000,lossLimit:3000},
+  mfj:{zero:98900,fifteen:613700,niit:250000,lossLimit:3000},
+  hoh:{zero:66200,fifteen:579600,niit:200000,lossLimit:3000},
+  mfs:{zero:49450,fifteen:306850,niit:125000,lossLimit:1500}
+};
+var CG_BRACKETS={
+  single:[[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],
+  mfj:[[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]],
+  hoh:[[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]],
+  mfs:[[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[384350,0.35],[Infinity,0.37]]
+};
+function cgParseDate(s){
+  if(!s){return null;}
+  var p=String(s).split("-");
+  if(p.length!==3){return null;}
+  var y=+p[0],m=+p[1],d=+p[2];
+  var dt=new Date(Date.UTC(y,m-1,d));
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d){return null;}
+  return dt;
+}
+function cgIsLongTerm(buy,sell){
+  var oneYear=new Date(Date.UTC(buy.getUTCFullYear()+1,buy.getUTCMonth(),buy.getUTCDate()));
+  return sell.getTime()>oneYear.getTime();
+}
+function cgOrdinaryTax(status,income){
+  if(income<=0){return 0;}
+  var brackets=CG_BRACKETS[status]||CG_BRACKETS.single;
+  var tax=0,prev=0;
+  for(var i=0;i<brackets.length;i++){
+    var top=brackets[i][0],rate=brackets[i][1];
+    if(income>prev){tax+=(Math.min(income,top)-prev)*rate;}
+    prev=top;
+    if(income<=top){break;}
+  }
+  return tax;
+}
+function cgCalc(o){
+  var basis=o.buyPrice*o.shares;
+  var proceeds=o.sellPrice*o.shares;
+  var gain=proceeds-basis-o.fees;
+  var days=Math.round((o.sellDate.getTime()-o.buyDate.getTime())/86400000);
+  var longTerm=cgIsLongTerm(o.buyDate,o.sellDate);
+  var lim=CG_LIMITS[o.status]||CG_LIMITS.single;
+  var r={basis:basis,proceeds:proceeds,gain:gain,days:days,longTerm:longTerm,
+    slice0:0,slice15:0,slice20:0,federal:0,niit:0,niitBase:0,state:0,total:0,
+    netProceeds:proceeds-o.fees,effectiveRate:null,lossDeductible:0,lossCarryforward:0,
+    niitThreshold:lim.niit};
+  if(gain<=0){
+    var loss=-gain;
+    r.lossDeductible=Math.min(loss,lim.lossLimit);
+    r.lossCarryforward=loss-r.lossDeductible;
+    return r;
+  }
+  if(longTerm){
+    var start=o.otherIncome,end=o.otherIncome+gain;
+    r.slice0=Math.max(0,Math.min(end,o.zeroLimit)-start);
+    if(r.slice0>gain){r.slice0=gain;}
+    var after0=start+r.slice0;
+    r.slice15=Math.max(0,Math.min(end,o.fifteenLimit)-Math.max(after0,o.zeroLimit));
+    if(r.slice15>gain-r.slice0){r.slice15=gain-r.slice0;}
+    r.slice20=gain-r.slice0-r.slice15;
+    if(r.slice20<0){r.slice20=0;}
+    r.federal=r.slice15*0.15+r.slice20*0.20;
+  }else{
+    r.federal=cgOrdinaryTax(o.status,o.otherIncome+gain)-cgOrdinaryTax(o.status,o.otherIncome);
+  }
+  if(o.niitOn){
+    r.niitBase=Math.min(gain,Math.max(0,o.magi-lim.niit));
+    r.niit=r.niitBase*0.038;
+  }
+  r.state=gain*o.statePct/100;
+  r.total=r.federal+r.niit+r.state;
+  r.netProceeds=proceeds-o.fees-r.total;
+  r.effectiveRate=r.total/gain*100;
+  return r;
+}
+//PURE END
+function cgMoney(n){
+  var neg=n<0;var v=Math.abs(n);
+  var s=v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return (neg?"-$":"$")+s;
+}
+function cgNum(id){return parseFloat(document.getElementById(id).value);}
+function cgRender(){
+  var out=document.getElementById("out");
+  var status=document.getElementById("status").value;
+  var o={
+    buyPrice:cgNum("buyPrice"),sellPrice:cgNum("sellPrice"),shares:cgNum("shares"),
+    fees:cgNum("fees"),otherIncome:cgNum("otherIncome"),zeroLimit:cgNum("zeroLimit"),
+    fifteenLimit:cgNum("fifteenLimit"),magi:cgNum("magi"),statePct:cgNum("statePct"),
+    status:status,niitOn:document.getElementById("niitOn").checked,
+    buyDate:cgParseDate(document.getElementById("buyDate").value),
+    sellDate:cgParseDate(document.getElementById("sellDate").value)
+  };
+  var err="";
+  if(isNaN(o.buyPrice)||o.buyPrice<0){err="Enter a buy price of $0 or more.";}
+  else if(isNaN(o.sellPrice)||o.sellPrice<0){err="Enter a sell price of $0 or more.";}
+  else if(isNaN(o.shares)||o.shares<=0){err="Enter a number of shares or units above 0.";}
+  else if(isNaN(o.fees)||o.fees<0){err="Fees cannot be negative. Enter 0 if there were no fees.";}
+  else if(!o.buyDate||!o.sellDate){err="Enter both a buy date and a sell date.";}
+  else if(o.sellDate.getTime()<o.buyDate.getTime()){err="The sell date cannot be before the buy date.";}
+  else if(isNaN(o.otherIncome)||o.otherIncome<0){err="Other taxable income cannot be negative. Enter 0 if you have none.";}
+  else if(isNaN(o.zeroLimit)||o.zeroLimit<0||isNaN(o.fifteenLimit)||o.fifteenLimit<o.zeroLimit){err="Check the rate limits: the 15% limit must be at or above the 0% limit.";}
+  else if(isNaN(o.magi)||o.magi<0){err="Modified AGI cannot be negative. Enter 0 if you are unsure and NIIT does not apply.";}
+  else if(isNaN(o.statePct)||o.statePct<0||o.statePct>100){err="Enter a state tax percent between 0 and 100.";}
+  if(err){out.innerHTML='<div class="warn">'+err+"</div>";return;}
+  var r=cgCalc(o);
+  var kind=r.longTerm?"Long term (held more than 1 year)":"Short term (held 1 year or less)";
+  var html='<div class="result">';
+  if(r.gain>0){
+    html+='<div class="big">Total tax: '+cgMoney(r.total)+"</div>";
+    html+="<p>"+kind+" - held "+r.days+" days. Gain of "+cgMoney(r.gain)+
+      ", effective tax rate "+r.effectiveRate.toFixed(2)+"% of the gain.</p>";
+  }else if(r.gain<0){
+    html+='<div class="big">Capital loss: '+cgMoney(-r.gain)+"</div>";
+    html+="<p>"+kind+" - held "+r.days+" days. No capital gains tax is due on this sale.</p>";
+  }else{
+    html+='<div class="big">No gain or loss</div>';
+    html+="<p>"+kind+" - held "+r.days+" days. Sale proceeds match your cost, so no tax is due.</p>";
+  }
+  html+="<table>";
+  html+="<tr><td>Cost basis</td><td>"+cgMoney(r.basis)+"</td></tr>";
+  html+="<tr><td>Sale proceeds</td><td>"+cgMoney(r.proceeds)+"</td></tr>";
+  html+="<tr><td>Fees</td><td>"+cgMoney(o.fees)+"</td></tr>";
+  html+="<tr><td>"+(r.gain>=0?"Capital gain":"Capital loss")+"</td><td>"+cgMoney(Math.abs(r.gain))+"</td></tr>";
+  if(r.gain>0&&r.longTerm){
+    html+="<tr><td>Gain taxed at 0%</td><td>"+cgMoney(r.slice0)+"</td></tr>";
+    html+="<tr><td>Gain taxed at 15%</td><td>"+cgMoney(r.slice15)+"</td></tr>";
+    html+="<tr><td>Gain taxed at 20%</td><td>"+cgMoney(r.slice20)+"</td></tr>";
+  }
+  if(r.gain>0){
+    html+="<tr><td>Federal capital gains tax</td><td>"+cgMoney(r.federal)+"</td></tr>";
+    html+="<tr><td>NIIT 3.8%"+(o.niitOn?" (on "+cgMoney(r.niitBase)+" over the "+cgMoney(r.niitThreshold)+" threshold)":" (turned off)")+"</td><td>"+cgMoney(r.niit)+"</td></tr>";
+    html+="<tr><td>State tax at "+o.statePct+"%</td><td>"+cgMoney(r.state)+"</td></tr>";
+    html+="<tr><td>Total tax</td><td>"+cgMoney(r.total)+"</td></tr>";
+    html+="<tr><td>Effective rate on the gain</td><td>"+r.effectiveRate.toFixed(2)+"%</td></tr>";
+  }
+  if(r.gain<0){
+    html+="<tr><td>Loss deductible against other income this year (after offsetting gains)</td><td>"+cgMoney(r.lossDeductible)+"</td></tr>";
+    html+="<tr><td>Loss carried forward to later years</td><td>"+cgMoney(r.lossCarryforward)+"</td></tr>";
+  }
+  html+="<tr><td>Net proceeds after fees and tax</td><td>"+cgMoney(r.netProceeds)+"</td></tr>";
+  html+="</table>";
+  if(r.gain>0&&!r.longTerm){
+    html+="<p>Short-term gains are taxed at regular income tax rates. Holding past one year could move this gain to the 0%, 15% or 20% long-term rates - try a later sell date to compare.</p>";
+  }
+  html+="</div>";
+  out.innerHTML=html;
+}
+function cgStatusChanged(){
+  var lim=CG_LIMITS[document.getElementById("status").value];
+  if(lim){
+    document.getElementById("zeroLimit").value=lim.zero;
+    document.getElementById("fifteenLimit").value=lim.fifteen;
+  }
+  cgRender();
+}
+var cgIds=["buyPrice","sellPrice","shares","fees","buyDate","sellDate","otherIncome","zeroLimit","fifteenLimit","magi","statePct","niitOn"];
+for(var i=0;i<cgIds.length;i++){
+  document.getElementById(cgIds[i]).addEventListener("input",cgRender);
+  document.getElementById(cgIds[i]).addEventListener("change",cgRender);
+}
+document.getElementById("status").addEventListener("change",cgStatusChanged);
+cgRender();
+</script>

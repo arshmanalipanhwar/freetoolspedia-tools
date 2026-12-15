@@ -1,0 +1,362 @@
+<!-- Suggested title: Pet Cost Calculator - First Year, Annual and Lifetime Cost -->
+<!-- Search description: Pet cost calculator: estimate first-year, annual, monthly and lifetime dog or cat costs, plus insurance vs emergency fund saving. -->
+<!-- Slug: pet-cost-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): Medium dog, 13-year lifespan, 0% annual increase. One-time $350 + $300 + $250 = $900. Base annual $2,025 (food $720 + other $240 + grooming $360 + vet visits $150 + vaccines/preventives $240 + boarding $315). With insurance: premium $540/yr, expected unexpected vet $400, deductible $250, 80% reimbursement, insurer pays $120, owner uncovered $280, annual ongoing $2,845, monthly $237.08, first year $3,745, lifetime $37,885, $7.98/day. Without insurance: annual $2,425, monthly $202.08, first year $3,325, lifetime $32,425, $6.83/day. Large $3,000 bill with insurance: owner pays $800 plus that year premium $540 = $1,340 vs $3,000 self-pay. Emergency fund: target $3,000, saved $500, 12 months = $208.33/month; saving the $45 premium instead takes 56 months. Use exact input values in this file. -->
+<style>
+.pet-wrap{box-sizing:border-box;font-family:inherit;color:#1c2b1c;line-height:1.6}
+.pet-wrap *{box-sizing:border-box}
+.pet-sub{color:#4b5b4b;font-size:16px;line-height:1.6}
+.pet-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.pet-card h2,.pet-sec{font-size:21px;margin:0 0 8px;color:#14532d;line-height:1.3}
+.pet-sec{margin:34px 0 8px}
+.pet-card h3{font-size:17px;margin:20px 0 8px;color:#14532d}
+.pet-wrap p{margin:8px 0}
+.pet-wrap ul,.pet-wrap ol{margin:8px 0 8px 20px;padding:0}
+.pet-wrap li{margin:5px 0}
+.pet-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.pet-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0}
+.pet-grid label,.pet-grid3 label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.pet-grid input,.pet-grid select,.pet-grid3 input,.pet-grid3 select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+.pet-grid input:focus,.pet-grid select:focus,.pet-grid3 input:focus,.pet-grid3 select:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.pet-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin:8px 8px 0 0}
+.pet-btn:hover{background:#1b6b3a}
+.pet-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.pet-note{font-size:13px;color:#6b7a6b}
+.pet-error{display:none;background:#fdecec;border:1px solid #f2b8b8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#7a1f1f}
+.pet-results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pet-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;color:#14532d}
+.pet-result h3{margin:0 0 4px;font-size:17px;color:#14532d}
+.pet-big{font-size:26px;font-weight:800;line-height:1.25;margin:4px 0}
+.pet-result table,.pet-table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+.pet-result td,.pet-table td,.pet-table th{padding:6px 4px;border-bottom:1px solid #cfe3d2;text-align:left;vertical-align:top}
+.pet-result td:last-child,.pet-table td:last-child,.pet-table th:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.pet-verdict{background:#14532d;color:#fff;border-radius:12px;padding:16px 18px;margin:14px 0;font-size:16px}
+.pet-formula{background:#f2f7f2;border:1px solid #dce5dc;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px;overflow-x:auto}
+.pet-faq p{margin:4px 0 14px}
+.pet-faq strong{color:#14532d}
+.pet-source{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}
+.pet-source strong{color:#14532d}
+@media(max-width:640px){
+.pet-grid,.pet-grid3,.pet-results{grid-template-columns:1fr}
+.pet-card{padding:16px}
+.pet-big{font-size:23px}
+.pet-result td:last-child,.pet-table td:last-child{white-space:normal}
+}
+</style>
+<div class="pet-wrap">
+<p class="pet-sub">Estimate what a dog, cat or other pet may cost in the first year, each year after that, and over the pet's whole life. Add one-time costs, food, vet visits, vaccines and preventives, grooming, boarding or pet-sitting, and then compare two ways to handle surprise vet bills: paying pet insurance premiums, or self-saving into an emergency fund. The calculator also works out how much to save each month to reach your emergency fund target.</p>
+
+<div class="pet-card">
+<h2>Pet Cost Calculator</h2>
+<p>The example is a medium dog with a 13-year lifespan. Every amount is an editable example, not a quote. Change any number to match your pet, area and vet, or choose a type and size and press the starter example button.</p>
+<div class="pet-grid3">
+<div><label for="pet-type">Pet type</label><select id="pet-type"><option value="dog" selected>Dog</option><option value="cat">Cat</option><option value="other">Other pet</option></select></div>
+<div><label for="pet-size">Size (mainly for dogs)</label><select id="pet-size"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+<div><label for="pet-lifespan">Expected lifespan (years)</label><input type="number" id="pet-lifespan" value="13" min="1" max="40" step="0.5" inputmode="decimal"></div>
+</div>
+<button type="button" class="pet-btn pet-btn2" id="pet-preset">Use starter example for this pet</button>
+<p class="pet-note">Pet type and size do not secretly change the maths. They only choose the starter example when you press that button. The results always come from the money amounts shown in the boxes.</p>
+
+<h3>One-time costs</h3>
+<div class="pet-grid3">
+<div><label for="pet-adoption">Adoption or purchase ($)</label><input type="number" id="pet-adoption" value="350" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-spay">Spay or neuter ($)</label><input type="number" id="pet-spay" value="300" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-supplies">First supplies: bed, crate, bowls, leash, litter box etc. ($)</label><input type="number" id="pet-supplies" value="250" min="0" step="1" inputmode="decimal"></div>
+</div>
+
+<h3>Regular yearly care</h3>
+<div class="pet-grid3">
+<div><label for="pet-food">Food ($ per month)</label><input type="number" id="pet-food" value="60" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-other">Toys, treats, litter, waste bags and other ($ per month)</label><input type="number" id="pet-other" value="20" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-grooming">Grooming ($ per month, averaged)</label><input type="number" id="pet-grooming" value="30" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-vet-visits">Routine vet visits (per year)</label><input type="number" id="pet-vet-visits" value="2" min="0" max="52" step="1" inputmode="decimal"></div>
+<div><label for="pet-vet-cost">Cost per routine vet visit ($)</label><input type="number" id="pet-vet-cost" value="75" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-preventives">Vaccines and preventives ($ per year)</label><input type="number" id="pet-preventives" value="240" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-boarding-days">Boarding or pet-sitting (days per year)</label><input type="number" id="pet-boarding-days" value="7" min="0" max="365" step="1" inputmode="decimal"></div>
+<div><label for="pet-boarding-cost">Boarding or pet-sitting ($ per day)</label><input type="number" id="pet-boarding-cost" value="45" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-increase">Yearly cost increase for lifetime total (%)</label><input type="number" id="pet-increase" value="0" min="0" max="20" step="0.1" inputmode="decimal"></div>
+</div>
+<p class="pet-note">Enter 0 for anything that does not apply. The yearly cost increase is 0% in the example; try 3% to see rising prices in the lifetime total.</p>
+
+<h3>Insurance vs self-saving</h3>
+<div class="pet-grid3">
+<div><label for="pet-plan">Main result plan</label><select id="pet-plan"><option value="insurance" selected>With pet insurance</option><option value="self">Without insurance (self-save)</option></select></div>
+<div><label for="pet-premium">Insurance premium ($ per month)</label><input type="number" id="pet-premium" value="45" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-deductible">Insurance deductible ($ per year)</label><input type="number" id="pet-deductible" value="250" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-reimburse">Insurance reimbursement after deductible (%)</label><input type="number" id="pet-reimburse" value="80" min="0" max="100" step="1" inputmode="decimal"></div>
+<div><label for="pet-unexpected">Expected unexpected eligible vet cost ($ per year)</label><input type="number" id="pet-unexpected" value="400" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-emergency-bill">One large emergency vet bill to test ($)</label><input type="number" id="pet-emergency-bill" value="3000" min="0" step="1" inputmode="decimal"></div>
+</div>
+<p class="pet-note">This is a simple model, not an insurance quote. Real policies differ on waiting periods, exclusions, limits and claim rules. Read the policy wording before buying.</p>
+
+<h3>Emergency fund target solver</h3>
+<div class="pet-grid3">
+<div><label for="pet-fund-target">Emergency fund target ($)</label><input type="number" id="pet-fund-target" value="3000" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-fund-saved">Already saved ($)</label><input type="number" id="pet-fund-saved" value="500" min="0" step="1" inputmode="decimal"></div>
+<div><label for="pet-fund-months">Months to reach the target</label><input type="number" id="pet-fund-months" value="12" min="1" max="600" step="1" inputmode="decimal"></div>
+</div>
+
+<button type="button" class="pet-btn" id="pet-calc">Calculate pet cost</button>
+<button type="button" class="pet-btn pet-btn2" id="pet-reset">Reset to example</button>
+<div class="pet-error" id="pet-error" role="alert"></div>
+<div class="pet-results">
+<div class="pet-result" id="pet-main"></div>
+<div class="pet-result" id="pet-compare"></div>
+</div>
+<div class="pet-verdict" id="pet-verdict"></div>
+<div id="pet-breakdown"></div>
+<noscript><p class="pet-error" style="display:block">This calculator needs JavaScript to update the results. Please enable JavaScript, or read the worked example below, which uses the same numbers shown in the form.</p></noscript>
+</div>
+
+<h2 class="pet-sec">How to use this calculator</h2>
+<p>Start with costs you can check. Adoption or purchase, spay or neuter, and first supplies are one-time costs, counted once in the first year and once in the lifetime total. Food, grooming and everyday items are entered per month. Routine vet care is visits per year multiplied by cost per visit, vaccines and preventives are one yearly amount, and boarding or pet-sitting is days per year multiplied by the daily rate.</p>
+<p>Then choose how to handle surprise vet bills. The main result can show the plan with or without insurance, but the comparison box always shows both using the same regular care costs. The expected unexpected vet cost is your own estimate for a typical year, not a prediction. Some years may cost nothing extra and one bad year may cost far more, which is why one large emergency bill is also tested separately.</p>
+<p>Use the emergency fund solver even if you buy insurance. A deductible, your share of a bill, excluded items, or paying the vet before a claim is repaid can still need cash up front.</p>
+<h2 class="pet-sec">Formula</h2>
+<div class="pet-formula">
+One-time costs = adoption or purchase + spay or neuter + first supplies<br>
+Base annual care = 12 x (food + other + grooming) + vet visits x cost per visit + vaccines/preventives + boarding days x cost per day<br>
+Insurer pays in a typical year = max(0, expected unexpected vet cost - deductible) x reimbursement %<br>
+Annual cost with insurance = base annual care + 12 x premium + (expected unexpected vet cost - insurer pays)<br>
+Annual cost without insurance = base annual care + expected unexpected vet cost<br>
+First-year cost = one-time costs + annual cost<br>
+Lifetime cost = one-time costs + annual cost x lifespan years (at 0% yearly increase)<br>
+Monthly average = annual cost / 12<br>
+Cost per day = lifetime cost / (lifespan years x 365)<br>
+Emergency fund monthly saving = max(0, target - already saved) / months
+</div>
+<p>If the yearly cost increase is above 0%, the lifetime total grows the annual cost each year before adding it up. First-year, annual and monthly results still show today's prices. A cost increase is also a rough way to allow for more expensive senior years, although it cannot predict your pet's health.</p>
+
+<h2 class="pet-sec">Worked example</h2>
+<p>The example is a medium dog expected to live 13 years, with no yearly cost increase. One-time costs are $350 for adoption, $300 for spay or neuter, and $250 for first supplies, which total <strong>$900</strong>. Regular care is $60 per month for food ($720 per year), $20 per month for other everyday items ($240), and $30 per month for grooming ($360). Routine vet care is 2 visits at $75, which is $150, vaccines and preventives are $240 per year, and boarding is 7 days at $45, which is $315. Added together, base annual care is <strong>$2,025 per year</strong> before surprise vet bills or insurance.</p>
+<p>With insurance, the premium is $45 per month, or $540 per year. The expected unexpected eligible vet cost is $400, the deductible is $250, and reimbursement after the deductible is 80%, so the insurer would pay ($400 - $250) x 80% = $120 and the owner would still pay $280 of that bill. Annual ongoing cost with insurance is therefore $2,025 + $540 + $280 = <strong>$2,845 per year</strong>, or <strong>$237.08 per month</strong>. The first year is $900 + $2,845 = <strong>$3,745</strong>. Over 13 years, the lifetime total is $900 + ($2,845 x 13) = <strong>$37,885</strong>, which is about <strong>$7.98 per day</strong>.</p>
+<p>Without insurance, the owner pays the full expected $400 unexpected vet cost, so annual ongoing cost is $2,025 + $400 = <strong>$2,425 per year</strong>, or $202.08 per month. The first year is $3,325 and the 13-year lifetime total is $32,425, about $6.83 per day. In this typical-year example, insurance costs $420 more per year, because the premium is larger than the $120 the insurer pays back. That does not automatically make insurance a bad choice. If one large emergency bill of $3,000 arrived, the insured owner in this model would pay the $250 deductible plus 20% of the remaining $2,750, which is $800, plus that year's $540 premium, for $1,340 in total. Self-paying the same bill would cost the full $3,000 at once. Insurance is mainly protection against a large, badly timed bill, not a promise to save money in a normal year.</p>
+<p>The emergency fund example has a $3,000 target, $500 already saved, and 12 months to reach it. The amount still needed is $2,500, so the monthly saving is $2,500 / 12 = <strong>$208.33 per month</strong>. If instead you saved only the $45 insurance premium each month, reaching the same target would take 56 monthly deposits. That gap is the honest trade-off: self-saving can work well once the fund is built, but the fund is thin in the early months, while insurance cover usually starts after its waiting period, subject to the policy terms.</p>
+
+<h2 class="pet-sec">What pet owners often forget</h2>
+<ul>
+<li><strong>The first month is not the normal month.</strong> Adoption, spay or neuter, supplies, first vaccines and a first vet check can bunch together.</li>
+<li><strong>Size changes several costs at once.</strong> A large dog usually eats more, may need bigger supplies and boarding space, and some medicines are priced by weight.</li>
+<li><strong>Preventives are regular.</strong> Ask your vet which vaccines and parasite preventives fit your pet and area, then enter the real yearly price.</li>
+<li><strong>Travel care adds up.</strong> A week of boarding can cost as much as several months of food. If family helps for free, enter 0.</li>
+<li><strong>Older pets can cost more.</strong> Dental work, blood tests, prescription food and more check-ups often make later years pricier. The yearly increase box tests that pressure.</li>
+<li><strong>Insurance does not remove the need for cash.</strong> Deductibles, co-pay shares, exclusions and paying before reimbursement can all require money up front.</li>
+</ul>
+<h2 class="pet-sec">Assumptions and limits</h2>
+<p>All defaults are editable examples, not price quotes, national averages, or a promise of what your pet will cost. Vet costs vary widely by city, clinic, size, breed, age and health, and emergency or specialist care can cost far more than routine care. Some pets need prescription diets, training, dental treatment or long-term medicine that this model does not list separately; add those to the monthly other box, preventives box, or expected unexpected vet cost.</p>
+<p>The insurance comparison is deliberately simple. It assumes the unexpected cost is eligible, the deductible is paid once in the year, reimbursement applies above the deductible, and there is no annual limit or excluded condition. Real policies may use per-condition deductibles, waiting periods, age or breed exclusions, and premium increases as a pet ages. This page is a budgeting tool only and is not veterinary advice. For health, vaccine, prevention, diet or treatment questions, ask your own veterinarian.</p>
+<p>Lifespan is also an estimate, and costs are rarely flat across a whole life. Treat the lifetime total as a planning number showing the size of the commitment, not an exact bill. If the monthly average already feels tight, that is useful information before adopting.</p>
+<h2 class="pet-sec">Frequently asked questions</h2>
+<div class="pet-faq">
+<p><strong>How much does a pet cost in the first year?</strong><br>It depends on the pet and your local prices. In the worked example, a medium dog costs $3,745 in the first year with insurance, including $900 of one-time costs. Enter your own adoption, spay or neuter, supplies, food and vet prices for an estimate that fits your situation.</p>
+<p><strong>Why is the first year more expensive than later years?</strong><br>One-time costs such as adoption or purchase, spay or neuter, and first supplies are counted in the first year only. Later years mainly include food, routine vet care, preventives, grooming, boarding and surprise vet bills or insurance.</p>
+<p><strong>Is pet insurance cheaper than self-saving?</strong><br>Not always. In the example, insurance costs $420 more in a typical year, but it reduces one $3,000 emergency bill to $800 plus that year's premium. Self-saving can be cheaper once a fund is built, but the fund takes time to grow and one early emergency can empty it.</p>
+<p><strong>How big should a pet emergency fund be?</strong><br>There is no single right amount. Many owners aim for at least one large vet bill they could realistically face, then adjust for their pet's age, health, insurance deductible and local emergency prices. Use the solver to test a target and see the monthly saving needed.</p>
+<p><strong>Does pet size change the calculation automatically?</strong><br>No. Size only chooses a starter example when you press that button. The results always use the money amounts in the boxes, so you can replace every example price with your own quotes.</p>
+<p><strong>Are the default prices official averages?</strong><br>No. The defaults are editable examples chosen to make the maths clear. Vet, food, grooming and boarding costs vary by place and pet, so check local prices and ask your vet what routine care your pet needs.</p>
+</div>
+
+<div class="pet-source">
+<p><strong>Sources:</strong> American Society for the Prevention of Cruelty to Animals (ASPCA) pet care and pet ownership cost guidance; American Veterinary Medical Association (AVMA) pet owner guidance on routine veterinary care, preventive care and responsible pet ownership. Use these for care categories and questions to ask your vet, then enter prices from your own area.</p>
+<p><strong>Last updated December 15, 2026.</strong></p>
+<p><strong>Estimate disclaimer:</strong> This calculator gives a budgeting estimate from the amounts you enter. It is not veterinary advice, not an insurance quote, and not a guarantee of future costs. Vet costs vary, policies have exclusions and limits, and your pet's health needs may differ. Talk to your veterinarian about care, and read any insurance policy wording carefully before buying.</p>
+</div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pet Cost Calculator","url":"https://www.freetoolspedia.com/p/pet-cost-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Pet cost calculator: estimate first-year, annual, monthly and lifetime dog or cat costs, plus insurance vs emergency fund saving."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a pet cost in the first year?","acceptedAnswer":{"@type":"Answer","text":"It depends on the pet and your local prices. In the worked example, a medium dog costs $3,745 in the first year with insurance, including $900 of one-time costs. Enter your own adoption, spay or neuter, supplies, food and vet prices for an estimate that fits your situation."}},{"@type":"Question","name":"Why is the first year more expensive than later years?","acceptedAnswer":{"@type":"Answer","text":"One-time costs such as adoption or purchase, spay or neuter, and first supplies are counted in the first year only. Later years mainly include food, routine vet care, preventives, grooming, boarding and surprise vet bills or insurance."}},{"@type":"Question","name":"Is pet insurance cheaper than self-saving?","acceptedAnswer":{"@type":"Answer","text":"Not always. In the example, insurance costs $420 more in a typical year, but it reduces one $3,000 emergency bill to $800 plus that year's premium. Self-saving can be cheaper once a fund is built, but the fund takes time to grow and one early emergency can empty it."}},{"@type":"Question","name":"How big should a pet emergency fund be?","acceptedAnswer":{"@type":"Answer","text":"There is no single right amount. Many owners aim for at least one large vet bill they could realistically face, then adjust for their pet's age, health, insurance deductible and local emergency prices. Use the solver to test a target and see the monthly saving needed."}},{"@type":"Question","name":"Does pet size change the calculation automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Size only chooses a starter example when you press that button. The results always use the money amounts in the boxes, so you can replace every example price with your own quotes."}},{"@type":"Question","name":"Are the default prices official averages?","acceptedAnswer":{"@type":"Answer","text":"No. The defaults are editable examples chosen to make the maths clear. Vet, food, grooming and boarding costs vary by place and pet, so check local prices and ask your vet what routine care your pet needs."}}]}
+</script>
+<script>
+(function(){
+var PRESETS={
+"dog-small":{lifespan:15,adoption:350,spay:250,supplies:200,food:40,other:15,grooming:35,vetVisits:2,vetCost:70,preventives:220,boardingDays:7,boardingCost:40,premium:35,unexpected:350,emergencyBill:2500,fundTarget:2500},
+"dog-medium":{lifespan:13,adoption:350,spay:300,supplies:250,food:60,other:20,grooming:30,vetVisits:2,vetCost:75,preventives:240,boardingDays:7,boardingCost:45,premium:45,unexpected:400,emergencyBill:3000,fundTarget:3000},
+"dog-large":{lifespan:11,adoption:400,spay:400,supplies:350,food:90,other:25,grooming:45,vetVisits:2,vetCost:85,preventives:260,boardingDays:7,boardingCost:55,premium:60,unexpected:500,emergencyBill:3500,fundTarget:3500},
+"cat":{lifespan:15,adoption:150,spay:200,supplies:180,food:35,other:15,grooming:10,vetVisits:1,vetCost:70,preventives:180,boardingDays:5,boardingCost:30,premium:30,unexpected:300,emergencyBill:2500,fundTarget:2500},
+"other":{lifespan:10,adoption:100,spay:0,supplies:150,food:25,other:10,grooming:5,vetVisits:1,vetCost:80,preventives:100,boardingDays:3,boardingCost:25,premium:20,unexpected:250,emergencyBill:1500,fundTarget:1500}
+};
+var FIELDS=[
+["lifespan","pet-lifespan","Expected lifespan",0.1,40],
+["adoption","pet-adoption","Adoption or purchase",0,1000000],
+["spay","pet-spay","Spay or neuter",0,1000000],
+["supplies","pet-supplies","First supplies",0,1000000],
+["food","pet-food","Food per month",0,100000],
+["other","pet-other","Other monthly costs",0,100000],
+["grooming","pet-grooming","Grooming per month",0,100000],
+["vetVisits","pet-vet-visits","Routine vet visits per year",0,52],
+["vetCost","pet-vet-cost","Cost per routine vet visit",0,100000],
+["preventives","pet-preventives","Vaccines and preventives per year",0,1000000],
+["boardingDays","pet-boarding-days","Boarding or pet-sitting days per year",0,365],
+["boardingCost","pet-boarding-cost","Boarding or pet-sitting cost per day",0,100000],
+["increase","pet-increase","Yearly cost increase",0,20],
+["premium","pet-premium","Insurance premium per month",0,100000],
+["deductible","pet-deductible","Insurance deductible",0,1000000],
+["reimburse","pet-reimburse","Insurance reimbursement",0,100],
+["unexpected","pet-unexpected","Expected unexpected vet cost per year",0,1000000],
+["emergencyBill","pet-emergency-bill","Large emergency vet bill",0,1000000],
+["fundTarget","pet-fund-target","Emergency fund target",0,1000000],
+["fundSaved","pet-fund-saved","Already saved",0,1000000],
+["fundMonths","pet-fund-months","Months to reach the target",1,600]
+];
+function el(id){return document.getElementById(id);}
+function money(n){
+  if(!isFinite(n)){return "$0.00";}
+  var sign=n<0?"-":"";
+  var parts=Math.abs(n).toFixed(2).split(".");
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return sign+"$"+parts.join(".");
+}
+function lifetimeAnnualSum(annual,years,increasePct){
+  var r=increasePct/100;
+  if(r===0){return annual*years;}
+  return annual*((Math.pow(1+r,years)-1)/r);
+}
+function compute(v){
+  var oneTime=v.adoption+v.spay+v.supplies;
+  var baseAnnual=12*(v.food+v.other+v.grooming)+v.vetVisits*v.vetCost+v.preventives+v.boardingDays*v.boardingCost;
+  var insurerPays=Math.max(0,v.unexpected-v.deductible)*v.reimburse/100;
+  var uncovered=v.unexpected-insurerPays;
+  var annualWith=baseAnnual+12*v.premium+uncovered;
+  var annualWithout=baseAnnual+v.unexpected;
+  function plan(annual){
+    var lifetime=oneTime+lifetimeAnnualSum(annual,v.lifespan,v.increase);
+    return {annual:annual,monthly:annual/12,firstYear:oneTime+annual,lifetime:lifetime,perDay:lifetime/(v.lifespan*365)};
+  }
+  var withIns=plan(annualWith);
+  var withoutIns=plan(annualWithout);
+  var largeInsurerPays=Math.max(0,v.emergencyBill-v.deductible)*v.reimburse/100;
+  var largeOwnerPays=v.emergencyBill-largeInsurerPays;
+  var fundNeeded=Math.max(0,v.fundTarget-v.fundSaved);
+  var fundMonthly=fundNeeded/v.fundMonths;
+  var monthsAtPremium=null;
+  if(fundNeeded===0){monthsAtPremium=0;}
+  else if(v.premium>0){monthsAtPremium=Math.ceil(fundNeeded/v.premium);}
+  return {oneTime:oneTime,baseAnnual:baseAnnual,insurerPays:insurerPays,uncovered:uncovered,
+    withIns:withIns,withoutIns:withoutIns,largeInsurerPays:largeInsurerPays,
+    largeOwnerPays:largeOwnerPays,largeWithPremium:largeOwnerPays+12*v.premium,
+    fundNeeded:fundNeeded,fundMonthly:fundMonthly,monthsAtPremium:monthsAtPremium};
+}
+function showError(msg){
+  var box=el("pet-error");
+  if(msg){box.textContent=msg;box.style.display="block";}
+  else{box.textContent="";box.style.display="none";}
+}
+function readValues(){
+  var v={};
+  for(var i=0;i<FIELDS.length;i++){
+    var f=FIELDS[i];
+    var raw=el(f[1]).value.trim();
+    if(raw===""){return {error:f[2]+" is empty. Please enter a number, or 0 if it does not apply."};}
+    var n=parseFloat(raw);
+    if(isNaN(n)||!isFinite(n)){return {error:f[2]+" must be a number."};}
+    if(n<f[3]||n>f[4]){return {error:f[2]+" must be between "+f[3]+" and "+f[4]+"."};}
+    v[f[0]]=n;
+  }
+  if(v.fundMonths!==Math.floor(v.fundMonths)){
+    return {error:"Months to reach the target must be a whole number."};
+  }
+  return {values:v};
+}
+function calculate(){
+  var read=readValues();
+  if(read.error){showError(read.error);return;}
+  showError("");
+  var v=read.values;
+  var r=compute(v);
+  var useInsurance=el("pet-plan").value==="insurance";
+  var main=useInsurance?r.withIns:r.withoutIns;
+  var typeLabel=el("pet-type").options[el("pet-type").selectedIndex].text;
+  var sizeLabel=el("pet-size").options[el("pet-size").selectedIndex].text;
+  var petLabel=(el("pet-type").value==="dog"?sizeLabel+" dog":typeLabel.toLowerCase());
+  var html="<h3>Main result: "+petLabel+", "+(useInsurance?"with insurance":"without insurance")+"</h3>";
+  html+="<div class=\"pet-big\">"+money(main.firstYear)+" first year</div>";
+  html+="<table>";
+  html+="<tr><td>One-time costs</td><td>"+money(r.oneTime)+"</td></tr>";
+  html+="<tr><td>Annual ongoing cost</td><td>"+money(main.annual)+"</td></tr>";
+  html+="<tr><td>Monthly average</td><td>"+money(main.monthly)+"</td></tr>";
+  html+="<tr><td>Lifetime total ("+v.lifespan+" years)</td><td>"+money(main.lifetime)+"</td></tr>";
+  html+="<tr><td>Cost per day</td><td>"+money(main.perDay)+"</td></tr>";
+  html+="</table>";
+  html+="<p class=\"pet-note\">Lifetime uses your "+v.increase+"% yearly cost increase. Annual and monthly show today's prices.</p>";
+  el("pet-main").innerHTML=html;
+
+  var diffAnnual=r.withIns.annual-r.withoutIns.annual;
+  var cmp="<h3>Insurance vs self-saving</h3>";
+  cmp+="<table>";
+  cmp+="<tr><td>Annual cost with insurance</td><td>"+money(r.withIns.annual)+"</td></tr>";
+  cmp+="<tr><td>Annual cost without insurance</td><td>"+money(r.withoutIns.annual)+"</td></tr>";
+  cmp+="<tr><td>Difference per year</td><td>"+(diffAnnual>=0?money(diffAnnual)+" more with insurance":money(-diffAnnual)+" less with insurance")+"</td></tr>";
+  cmp+="<tr><td>Lifetime with insurance</td><td>"+money(r.withIns.lifetime)+"</td></tr>";
+  cmp+="<tr><td>Lifetime without insurance</td><td>"+money(r.withoutIns.lifetime)+"</td></tr>";
+  cmp+="<tr><td>Insurer pays in typical year</td><td>"+money(r.insurerPays)+"</td></tr>";
+  cmp+="<tr><td>Owner still pays of that bill</td><td>"+money(r.uncovered)+"</td></tr>";
+  cmp+="</table>";
+  cmp+="<p><strong>One large bill test:</strong> on a "+money(v.emergencyBill)+" eligible bill, insurance would pay "+money(r.largeInsurerPays)+" in this model. You would pay "+money(r.largeOwnerPays)+", plus that year's premium of "+money(12*v.premium)+", for "+money(r.largeWithPremium)+" total. Self-paying would cost "+money(v.emergencyBill)+" at once.</p>";
+  el("pet-compare").innerHTML=cmp;
+
+  var verdict=el("pet-verdict");
+  if(r.fundNeeded===0){
+    verdict.textContent="Emergency fund: you have already reached your "+money(v.fundTarget)+" target. Keep it separate for vet surprises, and top it up again after any use.";
+  }else{
+    var premiumText="";
+    if(r.monthsAtPremium!==null){
+      premiumText=" Saving the "+money(v.premium)+" monthly premium instead would take "+r.monthsAtPremium+(r.monthsAtPremium===1?" month":" months")+" to reach the same target.";
+    }else{
+      premiumText=" The premium is $0, so saving the premium instead would never reach the target.";
+    }
+    verdict.textContent="Emergency fund solver: save "+money(r.fundMonthly)+" per month for "+v.fundMonths+" months to add "+money(r.fundNeeded)+" and reach your "+money(v.fundTarget)+" target."+premiumText;
+  }
+
+  var b="<h3>Yearly care breakdown</h3><table class=\"pet-table\">";
+  b+="<tr><th>Item</th><th>Per year</th></tr>";
+  b+="<tr><td>Food</td><td>"+money(12*v.food)+"</td></tr>";
+  b+="<tr><td>Toys, treats, litter and other</td><td>"+money(12*v.other)+"</td></tr>";
+  b+="<tr><td>Grooming</td><td>"+money(12*v.grooming)+"</td></tr>";
+  b+="<tr><td>Routine vet visits ("+v.vetVisits+" x "+money(v.vetCost)+")</td><td>"+money(v.vetVisits*v.vetCost)+"</td></tr>";
+  b+="<tr><td>Vaccines and preventives</td><td>"+money(v.preventives)+"</td></tr>";
+  b+="<tr><td>Boarding or pet-sitting ("+v.boardingDays+" days x "+money(v.boardingCost)+")</td><td>"+money(v.boardingDays*v.boardingCost)+"</td></tr>";
+  b+="<tr><td><strong>Base annual care before surprise bills</strong></td><td>"+money(r.baseAnnual)+"</td></tr>";
+  b+="</table>";
+  el("pet-breakdown").innerHTML=b;
+}
+function applyPreset(){
+  var type=el("pet-type").value;
+  var key=type==="dog"?"dog-"+el("pet-size").value:type;
+  var p=PRESETS[key];
+  if(!p){return;}
+  var map={lifespan:"pet-lifespan",adoption:"pet-adoption",spay:"pet-spay",supplies:"pet-supplies",
+    food:"pet-food",other:"pet-other",grooming:"pet-grooming",vetVisits:"pet-vet-visits",
+    vetCost:"pet-vet-cost",preventives:"pet-preventives",boardingDays:"pet-boarding-days",
+    boardingCost:"pet-boarding-cost",premium:"pet-premium",unexpected:"pet-unexpected",
+    emergencyBill:"pet-emergency-bill",fundTarget:"pet-fund-target"};
+  for(var k in map){
+    if(Object.prototype.hasOwnProperty.call(p,k)){el(map[k]).value=p[k];}
+  }
+  calculate();
+}
+function resetExample(){
+  el("pet-type").value="dog";
+  el("pet-size").value="medium";
+  el("pet-plan").value="insurance";
+  el("pet-increase").value="0";
+  el("pet-deductible").value="250";
+  el("pet-reimburse").value="80";
+  el("pet-fund-saved").value="500";
+  el("pet-fund-months").value="12";
+  applyPreset();
+}
+var ids=["pet-type","pet-size","pet-plan"];
+for(var i=0;i<FIELDS.length;i++){ids.push(FIELDS[i][1]);}
+for(var j=0;j<ids.length;j++){
+  el(ids[j]).addEventListener("input",calculate);
+  el(ids[j]).addEventListener("change",calculate);
+}
+el("pet-calc").addEventListener("click",calculate);
+el("pet-reset").addEventListener("click",resetExample);
+el("pet-preset").addEventListener("click",applyPreset);
+calculate();
+})();
+</script>

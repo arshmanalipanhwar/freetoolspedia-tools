@@ -1,0 +1,305 @@
+<!-- Suggested title: Privacy Risk Checker - Free Online Privacy Checklist -->
+<!-- Search description: Free privacy risk checklist: answer 15 questions, get a 0-100 risk score and priority fixes. No scan, no sign-up, nothing uploaded. -->
+<!-- Slug: privacy-risk-checker | data-cat: everyday -->
+<style>
+.prc{font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.65;max-width:860px;margin:0 auto;padding:8px}
+.prc *{box-sizing:border-box}
+.prc h2{color:#14532d;font-size:26px;line-height:1.25;margin:26px 0 10px}
+.prc h3{color:#14532d;font-size:20px;line-height:1.3;margin:22px 0 8px}
+.prc p{margin:0 0 12px}
+.prc ul,.prc ol{margin:0 0 14px;padding-left:22px}
+.prc li{margin:0 0 7px}
+.prc a{color:#14532d;font-weight:bold}
+.prc .prc-hero{background:#14532d;color:#fff;border-radius:14px;padding:22px;margin:0 0 18px}
+.prc .prc-hero h2{color:#fff;margin-top:0}
+.prc .prc-hero p{color:#fff}
+.prc .prc-honest{background:#fff7ed;border:2px solid #c2410c;border-radius:12px;padding:16px 18px;margin:0 0 18px}
+.prc .prc-honest strong{color:#9a3412}
+.prc .prc-card{background:#fff;border:1px solid #d1d5db;border-radius:14px;padding:18px;margin:0 0 18px}
+.prc .prc-note{background:#f0fdf4;border:1px solid #14532d;border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.prc fieldset{border:1px solid #bbf7d0;border-radius:12px;padding:14px 16px;margin:0 0 16px;background:#fff}
+.prc legend{color:#14532d;font-weight:bold;font-size:18px;padding:0 6px}
+.prc .prc-q{border-top:1px solid #e5e7eb;padding:13px 0}
+.prc .prc-q:first-of-type{border-top:0}
+.prc .prc-q p{font-weight:bold;margin-bottom:8px}
+.prc .prc-q .prc-why{font-weight:normal;color:#4b5563;font-size:14px}
+.prc .prc-opts{display:flex;gap:10px;flex-wrap:wrap}
+.prc .prc-opts label{border:1px solid #14532d;border-radius:999px;padding:7px 16px;cursor:pointer;background:#fff;color:#14532d;font-weight:bold}
+.prc .prc-opts input{accent-color:#14532d;margin-right:6px}
+.prc .prc-btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.prc button{background:#14532d;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:bold;cursor:pointer}
+.prc button.prc-secondary{background:#fff;color:#14532d;border:2px solid #14532d}
+.prc .prc-result{background:#14532d;color:#fff;border-radius:14px;padding:20px;margin:0 0 18px;text-align:center}
+.prc .prc-result h3{color:#fff;margin-top:0}
+.prc .prc-score{font-size:56px;font-weight:bold;line-height:1.1}
+.prc .prc-band{font-size:21px;font-weight:bold}
+.prc .prc-bar{background:#fff;border-radius:999px;height:16px;overflow:hidden;margin:14px auto;max-width:520px}
+.prc .prc-fill{background:#f59e0b;height:16px;width:26%}
+.prc .prc-error{color:#b91c1c;font-weight:bold;min-height:24px}
+.prc table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+.prc th{background:#14532d;color:#fff;text-align:left;padding:10px}
+.prc td{border:1px solid #d1d5db;padding:9px 10px;vertical-align:top}
+.prc .prc-faq{border-top:1px solid #d1d5db;padding:12px 0}
+.prc .prc-small{font-size:14px;color:#4b5563}
+@media(max-width:600px){.prc h2{font-size:23px}.prc .prc-score{font-size:44px}.prc button{width:100%}.prc .prc-opts label{flex:1;text-align:center}}
+@media print{.prc button,.prc .prc-btns{display:none}.prc .prc-card,.prc fieldset{break-inside:avoid}}
+</style>
+<div class="prc">
+<div class="prc-hero">
+<h2>Privacy Risk Checker: A Simple Self-Assessment Checklist</h2>
+<p>Answer 15 yes-or-no questions about your passwords, email, phone, social media, home Wi-Fi, and money accounts. You will get a weighted risk score from 0 to 100, a plain-English grade band, and a short list of priority fixes you can do first. There is no sign-up, no payment, and nothing to install.</p>
+<p class="prc-small" style="color:#fff">Last updated December 15, 2026</p>
+</div>
+
+<div class="prc-honest">
+<p><strong>Please read this first - what this tool does and does not do.</strong> This is a self-assessment checklist only. It does <strong>not</strong> scan your accounts, your email, data breaches, your phone or computer, your home network, or any website. It cannot tell you whether your email address appeared in a breach, whether someone is logged in to your account, or whether a device has malware. It only adds up the answers you choose on this page, using the weights explained below. Nothing you select is uploaded or sent anywhere; the score is calculated in your browser on this page.</p>
+</div>
+
+<h2>How to Use This Privacy Checklist</h2>
+<p>Work through the six groups below and answer honestly for your real habits, not for what you plan to do one day. Every question is written so that <strong>Yes</strong> means the safer habit is already in place and <strong>No</strong> means there is a gap to fix. If you are not sure about an answer, choose No for now and check that item later; treating an unknown as a gap is the safer approach, because privacy settings are easy to forget and accounts you created years ago may still be active.</p>
+<p>The page opens with sample answers already selected so you can see exactly how the score and the priority list work. Those sample answers are labelled clearly above the questions. Change every answer to match your own situation before you rely on the result. Your score updates as you change answers. When you finish, use the print button to keep a paper copy of your checklist and your priority fixes, then work through the fixes one at a time, starting with the highest-weighted items at the top of the list.</p>
+<p>A good way to use this checker is once now, then again after you have made your fixes, and then every few months or whenever you get a new phone, open an important new account, or hear about a breach at a company you use. Privacy is not a one-time setting. Apps change their permissions, family members add new devices to your Wi-Fi, and old accounts quietly keep recovery email addresses and phone numbers that may no longer belong to you.</p>
+
+<div class="prc-note"><strong>Sample answers are pre-selected below - change them to your own answers.</strong> The sample set matches the worked example further down this page and produces a risk score of 26 out of 100, in the Moderate band.</div>
+
+<form id="prc-form">
+<fieldset>
+<legend>1. Passwords and Multi-Factor Authentication</legend>
+<div class="prc-q"><p>1. Do you use a different password for every important account, especially email, banking, and shopping? <span class="prc-why">Reused passwords let one breach unlock many accounts. (Risk weight: 10)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q1" value="yes" checked>Yes</label><label><input type="radio" name="q1" value="no">No</label></div></div>
+<div class="prc-q"><p>2. Is multi-factor authentication (MFA or two-step verification) turned on for your email, bank, and main social accounts? <span class="prc-why">A second step can stop a stolen password from being enough. (Risk weight: 10)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q2" value="yes" checked>Yes</label><label><input type="radio" name="q2" value="no">No</label></div></div>
+<div class="prc-q"><p>3. Do you store passwords in a password manager instead of reusing, writing down, or saving them in notes and messages? <span class="prc-why">A manager makes long, unique passwords practical. (Risk weight: 6)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q3" value="yes">Yes</label><label><input type="radio" name="q3" value="no" checked>No</label></div></div>
+</fieldset>
+
+<fieldset>
+<legend>2. Email and Online Accounts</legend>
+<div class="prc-q"><p>4. Are the recovery email address and phone number on your main accounts current and controlled by you? <span class="prc-why">Old recovery details can lock you out or let someone else in. (Risk weight: 6)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q4" value="yes" checked>Yes</label><label><input type="radio" name="q4" value="no">No</label></div></div>
+<div class="prc-q"><p>5. Have you reviewed signed-in devices and closed or secured old accounts you no longer use in the past year? <span class="prc-why">Forgotten accounts still hold personal data. (Risk weight: 5)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q5" value="yes">Yes</label><label><input type="radio" name="q5" value="no" checked>No</label></div></div>
+<div class="prc-q"><p>6. Do you check the real sender and destination before clicking links or opening attachments in unexpected messages? <span class="prc-why">Phishing messages imitate banks, deliveries, and employers. (Risk weight: 7)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q6" value="yes" checked>Yes</label><label><input type="radio" name="q6" value="no">No</label></div></div>
+</fieldset>
+
+<fieldset>
+<legend>3. Phone and Apps</legend>
+<div class="prc-q"><p>7. Is your phone protected by a strong screen lock, and are automatic system and app updates turned on? <span class="prc-why">Updates close known security holes. (Risk weight: 7)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q7" value="yes" checked>Yes</label><label><input type="radio" name="q7" value="no">No</label></div></div>
+<div class="prc-q"><p>8. Have you reviewed app permissions, such as location, contacts, microphone, and photos, and removed access apps do not need? <span class="prc-why">Extra permissions collect more data than necessary. (Risk weight: 5)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q8" value="yes">Yes</label><label><input type="radio" name="q8" value="no" checked>No</label></div></div>
+<div class="prc-q"><p>9. Do you install apps only from official app stores and delete apps you no longer use? <span class="prc-why">Unused and unofficial apps add risk without benefit. (Risk weight: 5)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q9" value="yes" checked>Yes</label><label><input type="radio" name="q9" value="no">No</label></div></div>
+</fieldset>
+
+<fieldset>
+<legend>4. Social Media and Sharing</legend>
+<div class="prc-q"><p>10. Are your social media profiles set so only people you choose can see your posts and personal details? <span class="prc-why">Public profiles are easy for strangers to study. (Risk weight: 5)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q10" value="yes">Yes</label><label><input type="radio" name="q10" value="no" checked>No</label></div></div>
+<div class="prc-q"><p>11. Do you avoid publicly posting your exact location, full birth date, school or workplace routine, and travel dates while away? <span class="prc-why">These details help impersonation and account guessing. (Risk weight: 6)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q11" value="yes" checked>Yes</label><label><input type="radio" name="q11" value="no">No</label></div></div>
+</fieldset>
+
+<fieldset>
+<legend>5. Home Wi-Fi and Devices</legend>
+<div class="prc-q"><p>12. Have you changed your router admin and Wi-Fi passwords from the defaults, using WPA2 or WPA3 security? <span class="prc-why">Default router passwords are widely known. (Risk weight: 7)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q12" value="yes" checked>Yes</label><label><input type="radio" name="q12" value="no">No</label></div></div>
+<div class="prc-q"><p>13. Are smart TVs, cameras, speakers, and other connected devices updated, with default passwords changed where possible? <span class="prc-why">Connected devices are often forgotten after setup. (Risk weight: 5)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q13" value="yes">Yes</label><label><input type="radio" name="q13" value="no" checked>No</label></div></div>
+</fieldset>
+
+<fieldset>
+<legend>6. Money and Identity</legend>
+<div class="prc-q"><p>14. Are bank and card transaction alerts turned on, and do you review statements for charges you do not recognize? <span class="prc-why">Early alerts limit fraud losses. (Risk weight: 8)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q14" value="yes" checked>Yes</label><label><input type="radio" name="q14" value="no">No</label></div></div>
+<div class="prc-q"><p>15. Have you protected your identity with steps such as a credit freeze where available, secure storage of ID documents, and shredding sensitive paper? <span class="prc-why">Identity documents can be misused long after theft. (Risk weight: 8)</span></p>
+<div class="prc-opts"><label><input type="radio" name="q15" value="yes" checked>Yes</label><label><input type="radio" name="q15" value="no">No</label></div></div>
+</fieldset>
+
+<div class="prc-btns">
+<button type="button" id="prc-calc">Calculate My Risk Score</button>
+<button type="button" id="prc-print" class="prc-secondary">Print Checklist</button>
+<button type="button" id="prc-reset" class="prc-secondary">Reset Answers</button>
+</div>
+<p class="prc-error" id="prc-error" role="alert"></p>
+</form>
+<noscript><div class="prc-note"><strong>JavaScript is off.</strong> You can still read and print the 15 questions above as a paper checklist. Add the risk weights shown beside every question you answer No; the total is your score out of 100. Bands: 0-15 Low, 16-35 Moderate, 36-60 High, 61-100 Very High.</div></noscript>
+
+<div class="prc-result" aria-live="polite">
+<h3>Your Privacy Risk Score</h3>
+<div class="prc-score"><span id="prc-score">26</span> / 100</div>
+<div class="prc-band" id="prc-band">Moderate risk</div>
+<div class="prc-bar"><div class="prc-fill" id="prc-fill"></div></div>
+<p id="prc-summary">Sample answers: 15 of 15 questions answered, 5 gaps found. Lower is safer. Change the answers above to see your own result.</p>
+</div>
+
+<div class="prc-card">
+<h3>Your Priority Fixes</h3>
+<p>These fixes are generated from your No answers and sorted with the highest risk weight first. Start at the top; even fixing one or two heavy items can lower your score and, more importantly, close a real gap.</p>
+<ol id="prc-fixes"></ol>
+<h3>Printable Checklist Summary</h3>
+<p>Use the Print Checklist button above to print this page. The summary below lists every item as Done or To fix based on your current answers, so the printed copy works as a to-do list.</p>
+<ul id="prc-checklist"></ul>
+</div>
+
+<h2>How the Score Is Calculated: Method</h2>
+<p>Each question carries a risk weight. The weights add up to exactly 100. If you answer Yes, that question adds 0 points. If you answer No, it adds its full weight. Your risk score is simply the sum of the weights of your No answers, so the score always falls between 0 and 100 and a lower score means fewer and less serious gaps. There is no hidden formula, no comparison with other users, and no data leaving this page.</p>
+<table>
+<tr><th>Group</th><th>Questions</th><th>Total possible risk points</th></tr>
+<tr><td>Passwords and multi-factor authentication</td><td>1-3</td><td>26</td></tr>
+<tr><td>Email and online accounts</td><td>4-6</td><td>18</td></tr>
+<tr><td>Phone and apps</td><td>7-9</td><td>17</td></tr>
+<tr><td>Social media and sharing</td><td>10-11</td><td>11</td></tr>
+<tr><td>Home Wi-Fi and devices</td><td>12-13</td><td>12</td></tr>
+<tr><td>Money and identity</td><td>14-15</td><td>16</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>15</strong></td><td><strong>100</strong></td></tr>
+</table>
+<p>Passwords and MFA carry the largest share because account takeover is one of the most common ways people lose access to email, money, and social accounts. Money and identity protection comes next because fraud and identity theft can take months to undo. The other groups matter too, but a single gap there usually causes less immediate damage than a reused email password with no second factor. The weights are a practical ranking to help you decide what to fix first; they are not a scientific measurement of your personal chance of being attacked.</p>
+<p>The grade bands are: <strong>0-15 Low</strong>, meaning your basic protections look strong and you should maintain them; <strong>16-35 Moderate</strong>, meaning a few worthwhile fixes remain; <strong>36-60 High</strong>, meaning several important gaps should be closed soon; and <strong>61-100 Very High</strong>, meaning you should start with passwords, MFA, and bank alerts today. A low score is not a guarantee of safety, and a high score does not mean you have already been hacked. It only summarizes the habits you reported.</p>
+
+<h2>Worked Example</h2>
+<p>The sample answers loaded on this page say Yes to 10 questions and No to five: question 3, using a password manager, weight 6; question 5, reviewing signed-in devices and old accounts, weight 5; question 8, reviewing app permissions, weight 5; question 10, limiting who can see social profiles, weight 5; and question 13, updating smart devices and changing their default passwords, weight 5.</p>
+<p>Add the No weights together: 6 + 5 + 5 + 5 + 5 = <strong>26</strong>. The Yes answers add 0. So the sample risk score is <strong>26 out of 100</strong>, which falls in the <strong>Moderate</strong> band (16-35). The priority list puts the password manager first because it has the highest weight among the gaps, followed by the four 5-point fixes. If this person set up a password manager and tightened social profile privacy, the score would fall by 6 + 5 = 11 points, from 26 to 15, moving into the Low band.</p>
+
+<h2>Practical Guidance Behind the Questions</h2>
+<h3>Start with email, then money</h3>
+<p>Your email account is usually the master key, because password reset links for other services arrive there. Protect it first with a long, unique password and MFA, then do the same for banking, payment, and shopping accounts. An authenticator app or a hardware security key is generally stronger than text-message codes, but any second factor is better than none. Keep backup codes somewhere safe and offline, because losing your phone should not mean losing your accounts.</p>
+<h3>Reduce what strangers can learn</h3>
+<p>Public posts, profile details, and app permissions quietly build a picture of your life. Limiting your audience, removing location access from apps that do not need it, and deleting unused apps and accounts all shrink the amount of data that can be copied, sold, or leaked. Review these settings after major app updates too, since new features sometimes ask for new permissions.</p>
+<h3>Keep home devices maintained</h3>
+<p>Routers, cameras, smart TVs, and speakers are small computers. Change default passwords, turn on automatic updates where available, and restart or replace devices that no longer receive security updates. If your router offers a guest network, putting visitors and smart-home gadgets on it can keep them separate from your main computer and phone.</p>
+<h3>Watch for fraud early</h3>
+<p>Transaction alerts, regular statement checks, and a credit freeze where available will not prevent every problem, but they help you notice and limit damage quickly. Store identity documents securely, share copies only when truly necessary, and shred paper that contains account numbers or other sensitive details instead of throwing it away whole.</p>
+
+<h2>Frequently Asked Questions</h2>
+<div class="prc-faq"><h3>Does this checker scan my email, accounts, or devices?</h3>
+<p>No. This is a self-assessment checklist only. It does not scan accounts, email, breaches, devices, networks, or websites, and it cannot detect malware or tell you if your data was leaked. It only adds up the answers you select on this page.</p></div>
+<div class="prc-faq"><h3>Is my information uploaded or stored?</h3>
+<p>No. Your answers stay in your browser on this page and are used only to calculate the score and build your fix list. There is no sign-up and no account. If you print the checklist, the paper copy is yours to keep somewhere safe.</p></div>
+<div class="prc-faq"><h3>What does my score mean?</h3>
+<p>Your score is the sum of the risk weights for every question you answered No, out of 100. Lower is safer: 0-15 is Low, 16-35 Moderate, 36-60 High, and 61-100 Very High. It is a guide to what to fix first, not a guarantee or a diagnosis.</p></div>
+<div class="prc-faq"><h3>What should I fix first?</h3>
+<p>Start with the top of your priority list. In general, unique passwords, MFA on email and banking, and bank transaction alerts give the biggest protection for the effort. Then work through app permissions, social privacy, router settings, and old accounts.</p></div>
+<div class="prc-faq"><h3>What if I am not sure how to answer?</h3>
+<p>Choose No until you have checked. For example, if you do not know whether MFA is on for your email, open the account security settings and look. Treating unknowns as gaps keeps the result honest and gives you a concrete item to verify.</p></div>
+<div class="prc-faq"><h3>How often should I repeat this checklist?</h3>
+<p>Repeat it after you complete your fixes to see your new score, then every few months, and whenever you get a new phone or router, open an important account, or hear that a company you use had a data breach.</p></div>
+
+<h2>Sources and Further Reading</h2>
+<p>The habits in this checklist follow public consumer guidance from the U.S. Federal Trade Commission (FTC) on identity theft and online security, and the Cybersecurity and Infrastructure Security Agency (CISA) Secure Our World guidance on passwords, MFA, updates, and phishing. For step-by-step official advice, see <a href="https://consumer.ftc.gov/identity-theft-and-online-security" rel="noopener">FTC: Identity Theft and Online Security</a> and <a href="https://www.cisa.gov/secure-our-world" rel="noopener">CISA: Secure Our World</a>.</p>
+<p class="prc-small">Last updated December 15, 2026. This page is general educational information, not professional security, legal, or financial advice. If you believe an account has been taken over or money has been stolen, contact the company and your bank directly using contact details from their official website or your card, and follow FTC identity theft guidance.</p>
+</div>
+<script>
+(function(){
+var weights=[10,10,6,6,5,7,7,5,5,5,6,7,5,8,8];
+var labels=[
+"Use a unique password for every important account",
+"Turn on multi-factor authentication for email, bank, and social accounts",
+"Use a password manager",
+"Update recovery email and phone number on main accounts",
+"Review signed-in devices and close old unused accounts",
+"Check sender and link destination before clicking",
+"Use a strong phone screen lock and automatic updates",
+"Review and reduce app permissions",
+"Use official app stores and delete unused apps",
+"Limit who can see social media profiles and posts",
+"Avoid publicly posting location, birth date, routine, and travel dates",
+"Change router passwords and use WPA2 or WPA3",
+"Update smart devices and change default passwords",
+"Turn on bank and card alerts and review statements",
+"Protect identity documents and consider a credit freeze"
+];
+var fixes=[
+"Start with email and banking: set a long, unique password for each, then change any other account that reused an old password.",
+"Open security settings for email, bank, and main social accounts and turn on MFA, preferably with an authenticator app; save backup codes offline.",
+"Install a reputable password manager, move your important passwords into it, and let it generate long unique passwords as you sign in.",
+"Open account recovery settings for email and banking and confirm the recovery email and phone number are current and controlled by you.",
+"Check the signed-in devices list in your main accounts, sign out anything you do not recognize, and close or secure accounts you no longer use.",
+"Pause before clicking: check the sender address, hover or long-press to see the real link, and go to the official app or website yourself for bank or delivery messages.",
+"Set a strong PIN, password, or biometric screen lock and turn on automatic operating system and app updates in phone settings.",
+"Open app permission settings and remove location, contacts, microphone, and photo access from apps that do not truly need it.",
+"Delete apps you no longer use and install new apps only from the official store for your phone or computer.",
+"Set social profiles to private or friends-only and review who can see your posts, friends list, and personal details.",
+"Remove or hide public posts showing exact location, full birth date, daily routine, or travel dates, and share holiday photos after you return.",
+"Sign in to your router, change the admin and Wi-Fi passwords from the defaults, and select WPA3 or WPA2 security.",
+"Update smart TVs, cameras, speakers, and other connected devices, and change any default passwords in their apps or settings.",
+"Turn on transaction alerts in your banking and card apps and review statements monthly for charges you do not recognize.",
+"Store ID documents securely, shred sensitive paper, share copies only when necessary, and consider a credit freeze where available."
+];
+function bandFor(score){
+if(score<=15){return "Low risk";}
+if(score<=35){return "Moderate risk";}
+if(score<=60){return "High risk";}
+return "Very High risk";
+}
+function calculate(showError){
+var score=0,answered=0,gaps=[];
+for(var i=1;i<=15;i++){
+var chosen=document.querySelector('input[name="q'+i+'"]:checked');
+if(chosen){
+answered++;
+if(chosen.value==="no"){score+=weights[i-1];gaps.push(i-1);}
+}
+}
+var error=document.getElementById("prc-error");
+if(showError&&answered<15){
+error.textContent="Please answer all 15 questions. You have answered "+answered+" of 15; the score below only counts answers given so far.";
+}else{
+error.textContent="";
+}
+document.getElementById("prc-score").textContent=score;
+document.getElementById("prc-band").textContent=bandFor(score);
+document.getElementById("prc-fill").style.width=score+"%";
+document.getElementById("prc-summary").textContent=answered+" of 15 questions answered, "+gaps.length+" gap"+(gaps.length===1?"":"s")+" found. Lower is safer. This score is based only on your answers; nothing was scanned.";
+gaps.sort(function(a,b){return weights[b]-weights[a]||a-b;});
+var fixList=document.getElementById("prc-fixes");
+fixList.innerHTML="";
+if(gaps.length===0&&answered===15){
+var done=document.createElement("li");
+done.textContent="No gaps found in your answers. Keep these habits in place and repeat the checklist every few months.";
+fixList.appendChild(done);
+}else if(gaps.length===0){
+var none=document.createElement("li");
+none.textContent="Answer the questions above and your priority fixes will appear here.";
+fixList.appendChild(none);
+}else{
+for(var j=0;j<gaps.length;j++){
+var idx=gaps[j];
+var li=document.createElement("li");
+li.textContent=labels[idx]+" (risk weight "+weights[idx]+"): "+fixes[idx];
+fixList.appendChild(li);
+}
+}
+var checklist=document.getElementById("prc-checklist");
+checklist.innerHTML="";
+for(var k=1;k<=15;k++){
+var item=document.createElement("li");
+var c=document.querySelector('input[name="q'+k+'"]:checked');
+var status=c?(c.value==="yes"?"Done":"To fix"):"Not answered";
+item.textContent=status+" - "+labels[k-1];
+checklist.appendChild(item);
+}
+return score;
+}
+document.getElementById("prc-calc").addEventListener("click",function(){calculate(true);});
+document.getElementById("prc-print").addEventListener("click",function(){calculate(true);window.print();});
+document.getElementById("prc-reset").addEventListener("click",function(){
+var inputs=document.querySelectorAll('#prc-form input[type="radio"]');
+for(var i=0;i<inputs.length;i++){inputs[i].checked=false;}
+calculate(false);
+document.getElementById("prc-error").textContent="Answers cleared. Choose Yes or No for each of the 15 questions.";
+});
+var radios=document.querySelectorAll('#prc-form input[type="radio"]');
+for(var r=0;r<radios.length;r++){
+radios[r].addEventListener("change",function(){calculate(false);});
+}
+calculate(false);
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Privacy Risk Checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free privacy risk checklist: answer 15 questions, get a 0-100 risk score and priority fixes. No scan, no sign-up, nothing uploaded."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this checker scan my email, accounts, or devices?","acceptedAnswer":{"@type":"Answer","text":"No. This is a self-assessment checklist only. It does not scan accounts, email, breaches, devices, networks, or websites. It only adds up the answers you select on this page."}},{"@type":"Question","name":"Is my information uploaded or stored?","acceptedAnswer":{"@type":"Answer","text":"No. Your answers stay in your browser on this page and are used only to calculate the score and build your fix list."}},{"@type":"Question","name":"What does my score mean?","acceptedAnswer":{"@type":"Answer","text":"Your score is the sum of the risk weights for every question you answered No, out of 100. Lower is safer: 0-15 is Low, 16-35 Moderate, 36-60 High, and 61-100 Very High."}},{"@type":"Question","name":"What should I fix first?","acceptedAnswer":{"@type":"Answer","text":"Start with the top of your priority list. In general, unique passwords, MFA on email and banking, and bank transaction alerts give the biggest protection for the effort."}},{"@type":"Question","name":"What if I am not sure how to answer?","acceptedAnswer":{"@type":"Answer","text":"Choose No until you have checked. Treating unknowns as gaps keeps the result honest and gives you a concrete item to verify."}},{"@type":"Question","name":"How often should I repeat this checklist?","acceptedAnswer":{"@type":"Answer","text":"Repeat it after you complete your fixes, then every few months, and whenever you get a new phone or router or open an important account."}}]}
+</script>

@@ -1,0 +1,260 @@
+<!-- Suggested title: Immigration Fee Estimator: Family Cost & Savings Planner -->
+<!-- Search description: Estimate immigration costs with editable example fees, family totals, attorney costs, and a monthly savings plan. Verify current fees officially. -->
+<!-- Slug: immigration-fee-estimator | data-cat: money -->
+<style>
+.im-wrap{max-width:860px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.65;padding:8px}
+.im-wrap *{box-sizing:border-box}
+.im-hero{background:#14532d;color:#fff;border-radius:14px;padding:22px;margin-bottom:18px}
+.im-hero p{margin:0;color:#dcfce7}
+.im-card{background:#fff;border:1px solid #d1d5db;border-top:5px solid #14532d;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.im-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.im-field label{display:block;font-weight:bold;margin-bottom:5px;color:#14532d}
+.im-field input,.im-field select,.im-field textarea{width:100%;padding:11px;border:1px solid #9ca3af;border-radius:8px;font-size:16px;background:#fff;color:#111827}
+.im-field small{display:block;color:#4b5563;margin-top:4px}
+.im-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:13px 18px;font-size:16px;font-weight:bold;cursor:pointer;width:100%;margin-top:14px}
+.im-btn:hover{background:#166534}
+.im-btn2{background:#fff;color:#14532d;border:2px solid #14532d;border-radius:9px;padding:11px 16px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:12px}
+.im-row{display:grid;grid-template-columns:2.2fr .8fr 1fr .9fr auto;gap:8px;align-items:end;margin:10px 0;padding:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px}
+.im-row label{display:block;font-weight:bold;font-size:13px;color:#14532d;margin-bottom:4px}
+.im-row input{width:100%;padding:10px;border:1px solid #9ca3af;border-radius:8px;font-size:15px;background:#fff;color:#111827}
+.im-line-total{font-weight:bold;color:#14532d;padding-bottom:10px;white-space:nowrap}
+.im-remove{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;border-radius:8px;padding:10px 12px;cursor:pointer;font-weight:bold}
+.im-error{display:none;background:#fef2f2;border:1px solid #dc2626;color:#991b1b;border-radius:8px;padding:12px;margin-top:14px}
+.im-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.im-result{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px}
+.im-result span{display:block;color:#374151;font-size:14px}
+.im-result strong{display:block;color:#14532d;font-size:24px;margin-top:3px;word-break:break-word}
+.im-total{background:#14532d;border-color:#14532d}
+.im-total span,.im-total strong{color:#fff}
+.im-table{width:100%;border-collapse:collapse;margin:12px 0}
+.im-table th,.im-table td{border:1px solid #d1d5db;padding:10px;text-align:left;vertical-align:top}
+.im-table th{background:#14532d;color:#fff}
+.im-note{background:#fffbeb;border-left:5px solid #d97706;padding:13px 15px;border-radius:6px}
+.im-warn{background:#fef2f2;border:2px solid #dc2626;border-radius:10px;padding:14px 16px;margin:14px 0}
+.im-wrap h2{color:#14532d;line-height:1.3;margin-top:28px}
+.im-wrap h3{color:#14532d}
+.im-faq{border-top:1px solid #d1d5db;padding:12px 0}
+.im-wrap a{color:#14532d;font-weight:bold}
+@media(max-width:640px){.im-grid,.im-results{grid-template-columns:1fr}.im-card{padding:15px}.im-row{grid-template-columns:1fr 1fr}.im-table th,.im-table td{padding:8px;font-size:14px}}
+@media print{.im-btn,.im-btn2,.im-remove{display:none}}
+</style>
+<div class="im-wrap">
+<div class="im-hero">
+<p><strong>Plan the full cost before you file.</strong> Add up petition, visa, medical, document, and travel costs for your whole family, then turn the total into a monthly savings goal. Every amount is editable, because only the official fee pages can tell you the current fee for your exact case.</p>
+</div>
+
+<div class="im-warn">
+<p style="margin:0"><strong>Fees change - verify current fees at the official links before you pay.</strong> The starting amounts in this tool are clearly labelled <strong>example amounts only</strong>. They are round numbers for learning the math. They are <strong>not</strong> current USCIS or State Department fees, and they must not be used as the amount you send with a form. Check the <a href="https://www.uscis.gov/fees" target="_blank" rel="noopener">USCIS Filing Fees page and USCIS Fee Schedule</a>, use the <a href="https://www.uscis.gov/fees" target="_blank" rel="noopener">USCIS Fee Calculator linked from that official page</a>, and check <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html" target="_blank" rel="noopener">U.S. Department of State Fees for Visa Services</a> for visa application fees. Then type the real current amounts into the boxes below.</p>
+</div>
+
+<div class="im-card">
+<h2>Immigration Fee Estimator</h2>
+<p>Start with a pathway template, or keep the family example already loaded. A template only pre-fills editable lines. It does not say which forms you need or whether you qualify. Delete lines that do not apply, change every amount to the current official fee or your quote, and add custom lines as needed.</p>
+<div class="im-grid">
+<div class="im-field"><label for="im-preset">Pathway template (example amounts)</label>
+<select id="im-preset">
+<option value="family" selected>Family sponsorship - example</option>
+<option value="employment">Employment - example</option>
+<option value="student">Student F-1 - example</option>
+<option value="visitor">Visitor B1/B2 - example</option>
+<option value="naturalization">Naturalization - example</option>
+</select><small>Loading a template replaces the line items below. Your edits after loading are what count.</small></div>
+<div class="im-field"><label for="im-people">People in the family plan</label><input id="im-people" type="number" min="1" step="1" value="3"><small>Used for the cost-per-person result. Line quantities below can be different.</small></div>
+</div>
+<button class="im-btn2" id="im-load" type="button">Load Selected Template</button>
+
+<h3>Cost lines - quantity x editable amount</h3>
+<p>Quantity is how many times a cost is paid: family members for a per-person cost, or 1 for a single petition or trip. Set non-applicable costs to 0 or remove them.</p>
+<div id="im-lines"></div>
+<button class="im-btn2" id="im-add" type="button">Add Custom Line</button>
+
+<h3>Attorney, buffer, and savings plan</h3>
+<div class="im-grid">
+<div class="im-field"><label for="im-attorney">Optional attorney or representative fee ($)</label><input id="im-attorney" type="number" min="0" step="0.01" value="1000"><small>Example amount. Enter 0 if you will not use one, or enter a written quote you received.</small></div>
+<div class="im-field"><label for="im-buffer">Safety buffer (%)</label><input id="im-buffer" type="number" min="0" max="100" step="0.1" value="10"><small>Extra room for fee changes, copies, travel, or a repeat visit. This is your choice, not a government charge.</small></div>
+<div class="im-field"><label for="im-saved">Already saved ($)</label><input id="im-saved" type="number" min="0" step="0.01" value="600"><small>Money already set aside for this plan.</small></div>
+<div class="im-field"><label for="im-months">Months to save</label><input id="im-months" type="number" min="1" step="1" value="6"><small>How many monthly deposits you want to spread the rest over.</small></div>
+</div>
+<button class="im-btn" id="im-calc" type="button">Calculate Family Total and Savings</button>
+<div class="im-error" id="im-error" role="alert" aria-live="polite"></div>
+<div class="im-results" aria-live="polite">
+<div class="im-result"><span>Cost lines subtotal</span><strong id="im-subtotal">$2,600.00</strong></div>
+<div class="im-result"><span>Attorney fee entered</span><strong id="im-attorney-out">$1,000.00</strong></div>
+<div class="im-result"><span>Safety buffer amount</span><strong id="im-buffer-out">$360.00</strong></div>
+<div class="im-result"><span>Cost per person</span><strong id="im-perperson">$1,320.00</strong></div>
+<div class="im-result im-total"><span>Estimated family total</span><strong id="im-total">$3,960.00</strong></div>
+<div class="im-result"><span>Still to save</span><strong id="im-remaining">$3,360.00</strong></div>
+<div class="im-result"><span>Save per month</span><strong id="im-monthly">$560.00</strong></div>
+<div class="im-result"><span>Save per week (approx.)</span><strong id="im-weekly">$129.23</strong></div>
+</div>
+<p id="im-summary">Example: $2,600.00 in cost lines plus a $1,000.00 example attorney fee is $3,600.00. A 10% buffer adds $360.00, for a $3,960.00 family total. After $600.00 already saved, saving for 6 months means $560.00 per month.</p>
+
+<h3>Copy or print your checklist</h3>
+<p>This summary updates with your numbers and keeps the official links with it. Copy it, or print this page.</p>
+<div class="im-field"><label for="im-checklist">Summary checklist</label><textarea id="im-checklist" rows="12" readonly></textarea></div>
+<button class="im-btn2" id="im-copy" type="button">Copy Summary Checklist</button>
+<button class="im-btn2" id="im-print" type="button">Print This Page</button>
+<p id="im-copy-status" aria-live="polite"></p>
+</div>
+<noscript><p class="im-note">JavaScript is off, so the calculator and templates cannot update. You can still use the method and worked example below with a hand calculator, and check current fees at the official USCIS and State Department links above.</p></noscript>
+
+<h2>Why Immigration Costs Are More Than One Fee</h2>
+<p>Many people budget for one government fee, then feel surprised by the rest. A petition may go to U.S. Citizenship and Immigration Services (USCIS), while a visa application at an embassy is handled by the U.S. Department of State. A medical exam is paid to an approved clinic. Translations, copies, photos, travel, and an attorney can add up too.</p>
+<p>That is why this estimator uses line items. A cost paid once for the family stays at quantity 1. A cost paid for each applicant uses the number of people who pay it. This prevents counting a per-person fee only once, or multiplying a one-time fee by every family member. If you are unsure, check the official fee page for that form or category.</p>
+
+<h2>Method: How the Math Works</h2>
+<p>For each line, the tool multiplies quantity by the amount you entered. It then adds all line totals to get the cost-lines subtotal. Next it adds the optional attorney fee you entered. The safety buffer is a percentage of that combined amount, so a 10% buffer on $3,600 is $360. The estimated family total is the subtotal plus the attorney fee plus the buffer. Cost per person is the family total divided by the number of people in your plan. That per-person number is only an average for budgeting; it does not mean each person is charged the same fee.</p>
+<p>The savings planner subtracts money already saved from the family total (never below zero), then divides the rest by your number of months. The weekly figure is monthly savings x 12 / 52, for people paid weekly. It is not an agency payment schedule; fees are due as the official instructions require.</p>
+<p>No interest is added to savings here. Fees can change before you file, which is why the buffer exists: it is money you keep ready, not a charge anyone collects.</p>
+
+<h2>Worked Example With Example Amounts</h2>
+<p>The loaded example is a family of three. Remember, every amount in this table is an example amount chosen to make the math easy to follow. None of these amounts should be sent to USCIS, an embassy, a doctor, or anyone else. Replace each one with the current official fee or your own real quote.</p>
+<table class="im-table">
+<tr><th>Example line</th><th>Quantity</th><th>Example amount</th><th>Line total</th></tr>
+<tr><td>Petition filing</td><td>1</td><td>$600</td><td>$600</td></tr>
+<tr><td>Visa or application processing</td><td>3</td><td>$300</td><td>$900</td></tr>
+<tr><td>Medical exam</td><td>3</td><td>$200</td><td>$600</td></tr>
+<tr><td>Biometrics, if it applies</td><td>3</td><td>$50</td><td>$150</td></tr>
+<tr><td>Affidavit or support document costs</td><td>1</td><td>$50</td><td>$50</td></tr>
+<tr><td>Translation and copies</td><td>1</td><td>$120</td><td>$120</td></tr>
+<tr><td>Travel to appointments</td><td>1</td><td>$180</td><td>$180</td></tr>
+<tr><td><strong>Cost lines subtotal</strong></td><td></td><td></td><td><strong>$2,600</strong></td></tr>
+</table>
+<p>Add the example attorney fee of $1,000 and the amount before buffer is $3,600. A 10% safety buffer adds $360, so the estimated family total is $3,960. Divided by three people, the average is $1,320 per person. If the family has already saved $600, they still need $3,360. Spread over six months, that is $560 per month. If they had no attorney fee and no buffer, the same example lines would total only $2,600, which shows why it helps to see each part separately instead of looking at one final number.</p>
+
+<h2>How to Find the Real Current Fees</h2>
+<p>For USCIS forms, start at the official <a href="https://www.uscis.gov/fees" target="_blank" rel="noopener">USCIS Filing Fees page</a>. USCIS says that if you do not submit the correct fee, your form will be rejected, and that fees are adjusted from time to time. That page points to the complete USCIS Fee Schedule and to the USCIS Fee Calculator, which helps you work out the exact filing fee for a form. Use the calculator for your exact form and filing category, then type that amount into this estimator. Filing online and filing by mail can sometimes have different fees, and some categories have a reduced fee or a fee waiver, so the category matters as much as the form name.</p>
+<p>For a visa at an embassy or consulate, use the official <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html" target="_blank" rel="noopener">Department of State Fees for Visa Services page</a>. It lists fees by category and notes that many forms go to USCIS instead, so check which agency collects each charge. Confirm whether the fee is per applicant, and whether a separate issuance or reciprocity fee could apply for your nationality.</p>
+<p>For non-government costs, get the price from the source: ask the clinic what the exam includes, ask a translator if the price is per page or per document, and get any attorney agreement in writing. Then enter those real quotes here.</p>
+
+<h2>Common Budget Mistakes to Avoid</h2>
+<p>Do not use an old fee: schedules change, and last year's screenshot may be wrong. Do not forget family members, because a per-person fee grows fast for three or four people. And do not assume fees are refundable. Some pay for processing and are not returned if the answer is no, so read the official page before paying.</p>
+<p>Also count the small costs: photos, copies, postage, courier fees, parking, and a second trip for a missing document. That is what custom lines and the buffer are for. Finally, never treat an estimator as legal advice. Adding up costs is not the same as knowing which pathway fits your facts. For advice about your own case, speak with a qualified immigration attorney or a Department of Justice accredited representative.</p>
+
+<h2>Important Limits of This Tool</h2>
+<p class="im-note"><strong>This tool is for budgeting only. It is not legal advice.</strong> It does not check eligibility, choose a pathway for you, fill in forms, or predict an outcome. Paying a fee does not guarantee approval, and this tool gives no guarantee of approval or of any timeline. Processing times, interview waits, and decisions depend on the agency, the category, and the facts of each case. Always follow the current official instructions for your form or visa category, and check the fee again close to the day you file or pay.</p>
+<p>Last updated December 15, 2026. Sources named for fee checking: U.S. Citizenship and Immigration Services (USCIS) Filing Fees page, USCIS Fee Schedule, and USCIS Fee Calculator at uscis.gov/fees; U.S. Department of State, Fees for Visa Services, at travel.state.gov. No specific government fee amount is stated as a current fact on this page, because fees change and the correct amount depends on your form, category, and filing method. All starting amounts are labelled example amounts for the worked example.</p>
+
+<h2>Frequently Asked Questions</h2>
+<div class="im-faq"><h3>Are the starting amounts the real current fees?</h3><p>No. Every starting amount is an example amount with round numbers, chosen so the worked example is easy to check. Fees change, and the right fee depends on your form, category, and filing method. Verify current fees at the official USCIS and State Department links on this page, then type the real amounts into the boxes.</p></div>
+<div class="im-faq"><h3>Where do I check USCIS filing fees?</h3><p>Use the official USCIS Filing Fees page at uscis.gov/fees. It links to the complete USCIS Fee Schedule and to the USCIS Fee Calculator. USCIS warns that a form sent with the wrong fee will be rejected, so check the exact fee for your form and category close to the day you file.</p></div>
+<div class="im-faq"><h3>Where do I check visa application fees?</h3><p>Use the U.S. Department of State Fees for Visa Services page at travel.state.gov. It lists visa application fees by category. Remember that many immigration petitions and applications are filed with USCIS instead of the State Department, so confirm which agency collects each charge in your plan.</p></div>
+<div class="im-faq"><h3>How do I count costs for my whole family?</h3><p>Use the quantity box on each line. For a cost paid by each applicant, set the quantity to the number of family members who pay it. For a cost paid once, such as one petition or one trip, set the quantity to 1. The cost-per-person result is the family total divided by the number of people in your plan.</p></div>
+<div class="im-faq"><h3>What should I include besides government fees?</h3><p>Consider the medical exam, biometrics if it applies, affidavit or support document costs, translations, copies, photos, travel to appointments, courier or postage, and an attorney fee if you hire one. Add custom lines for anything else in your own plan, and keep a safety buffer for small changes.</p></div>
+<div class="im-faq"><h3>Does paying the fee guarantee approval or a fast decision?</h3><p>No. A fee pays for filing or processing. It does not guarantee approval, and this tool does not guarantee any timeline. Decisions and processing times depend on the agency, the category, and the facts of the case. This page is a budgeting tool, not legal advice.</p></div>
+<div class="im-faq"><h3>How does the monthly savings goal work?</h3><p>The tool subtracts what you have already saved from the estimated family total, then divides the rest by the number of months you chose. In the example, $3,960 minus $600 saved is $3,360, and $3,360 divided by 6 months is $560 per month. No interest is added.</p></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Immigration Fee Estimator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate immigration costs with editable example fees, family totals, attorney costs, and a monthly savings plan. Verify current fees at official USCIS and State Department pages."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the starting amounts the real current fees?","acceptedAnswer":{"@type":"Answer","text":"No. Every starting amount is an example amount with round numbers, chosen so the worked example is easy to check. Fees change, and the right fee depends on your form, category, and filing method. Verify current fees at the official USCIS and State Department links on this page, then type the real amounts into the boxes."}},{"@type":"Question","name":"Where do I check USCIS filing fees?","acceptedAnswer":{"@type":"Answer","text":"Use the official USCIS Filing Fees page at uscis.gov/fees. It links to the complete USCIS Fee Schedule and to the USCIS Fee Calculator. USCIS warns that a form sent with the wrong fee will be rejected, so check the exact fee for your form and category close to the day you file."}},{"@type":"Question","name":"Where do I check visa application fees?","acceptedAnswer":{"@type":"Answer","text":"Use the U.S. Department of State Fees for Visa Services page at travel.state.gov. It lists visa application fees by category. Remember that many immigration petitions and applications are filed with USCIS instead of the State Department, so confirm which agency collects each charge in your plan."}},{"@type":"Question","name":"How do I count costs for my whole family?","acceptedAnswer":{"@type":"Answer","text":"Use the quantity box on each line. For a cost paid by each applicant, set the quantity to the number of family members who pay it. For a cost paid once, such as one petition or one trip, set the quantity to 1. The cost-per-person result is the family total divided by the number of people in your plan."}},{"@type":"Question","name":"What should I include besides government fees?","acceptedAnswer":{"@type":"Answer","text":"Consider the medical exam, biometrics if it applies, affidavit or support document costs, translations, copies, photos, travel to appointments, courier or postage, and an attorney fee if you hire one. Add custom lines for anything else in your own plan, and keep a safety buffer for small changes."}},{"@type":"Question","name":"Does paying the fee guarantee approval or a fast decision?","acceptedAnswer":{"@type":"Answer","text":"No. A fee pays for filing or processing. It does not guarantee approval, and this tool does not guarantee any timeline. Decisions and processing times depend on the agency, the category, and the facts of the case. This page is a budgeting tool, not legal advice."}},{"@type":"Question","name":"How does the monthly savings goal work?","acceptedAnswer":{"@type":"Answer","text":"The tool subtracts what you have already saved from the estimated family total, then divides the rest by the number of months you chose. In the example, $3,960 minus $600 saved is $3,360, and $3,360 divided by 6 months is $560 per month. No interest is added."}}]}
+</script>
+<script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+function money(v){return "$"+v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+var PRESETS={
+family:{people:3,lines:[["Petition filing (example amount)",1,600],["Visa or application processing (example amount)",3,300],["Medical exam (example amount)",3,200],["Biometrics, if it applies (example amount)",3,50],["Affidavit or support document costs (example amount)",1,50],["Translation and copies (example amount)",1,120],["Travel to appointments (example amount)",1,180]]},
+employment:{people:2,lines:[["Petition filing (example amount)",1,1500],["Visa or application processing (example amount)",2,250],["Medical exam (example amount)",2,200],["Biometrics, if it applies (example amount)",2,50],["Affidavit or support document costs (example amount)",1,0],["Translation and copies (example amount)",1,150],["Travel to appointments (example amount)",1,250]]},
+student:{people:1,lines:[["School or student system fee, if it applies (example amount)",1,300],["Visa application processing (example amount)",1,200],["Medical exam, if required (example amount)",1,0],["Biometrics, if it applies (example amount)",1,0],["Affidavit or support document costs (example amount)",1,0],["Translation and copies (example amount)",1,80],["Travel to appointments (example amount)",1,400]]},
+visitor:{people:2,lines:[["Petition filing, if it applies (example amount)",1,0],["Visa application processing (example amount)",2,200],["Medical exam, if required (example amount)",2,0],["Biometrics, if it applies (example amount)",2,0],["Affidavit or support document costs (example amount)",1,0],["Translation and copies (example amount)",1,50],["Travel to appointments (example amount)",1,300]]},
+naturalization:{people:1,lines:[["Naturalization application filing (example amount)",1,700],["Visa or application processing, if it applies (example amount)",1,0],["Medical exam, if required (example amount)",1,0],["Biometrics, if it applies (example amount)",1,50],["Affidavit or support document costs (example amount)",1,0],["Translation and copies (example amount)",1,60],["Travel to appointments (example amount)",1,80]]}
+};
+function addLine(name,qty,amount){
+var row=document.createElement("div");row.className="im-row";
+row.innerHTML="<div><label>Cost name</label><input class=\"im-name\" type=\"text\"></div>"+
+"<div><label>Quantity</label><input class=\"im-qty\" type=\"number\" min=\"0\" step=\"1\"></div>"+
+"<div><label>Amount each ($)</label><input class=\"im-amt\" type=\"number\" min=\"0\" step=\"0.01\"></div>"+
+"<div><label>Line total</label><div class=\"im-line-total\">$0.00</div></div>"+
+"<button class=\"im-remove\" type=\"button\">Remove</button>";
+row.querySelector(".im-name").value=name;
+row.querySelector(".im-qty").value=qty;
+row.querySelector(".im-amt").value=amount;
+var inputs=row.querySelectorAll("input");
+for(var i=0;i<inputs.length;i++){inputs[i].addEventListener("input",calc);}
+row.querySelector(".im-remove").addEventListener("click",function(){row.parentNode.removeChild(row);calc();});
+el("im-lines").appendChild(row);
+}
+function loadPreset(key){
+var p=PRESETS[key];if(!p){return;}
+el("im-lines").innerHTML="";
+el("im-people").value=p.people;
+for(var i=0;i<p.lines.length;i++){addLine(p.lines[i][0],p.lines[i][1],p.lines[i][2]);}
+calc();
+}
+function fail(msg){var e=el("im-error");e.textContent=msg;e.style.display="block";}
+function calc(){
+var people=parseFloat(el("im-people").value);
+var attorney=parseFloat(el("im-attorney").value);
+var bufferPct=parseFloat(el("im-buffer").value);
+var saved=parseFloat(el("im-saved").value);
+var months=parseFloat(el("im-months").value);
+var rows=el("im-lines").querySelectorAll(".im-row");
+if(rows.length===0){fail("Please keep at least one cost line, or load a template.");return;}
+var nums=[people,attorney,bufferPct,saved,months];
+for(var n=0;n<nums.length;n++){if(!isFinite(nums[n])){fail("Please fill every number field with a valid number.");return;}}
+if(people<1||Math.floor(people)!==people){fail("People in the family plan must be a whole number of at least 1.");return;}
+if(months<1||Math.floor(months)!==months){fail("Months to save must be a whole number of at least 1.");return;}
+if(attorney<0||saved<0){fail("Attorney fee and money already saved cannot be negative.");return;}
+if(bufferPct<0||bufferPct>100){fail("Safety buffer must be between 0 and 100 percent.");return;}
+var subtotal=0;var lines=[];
+for(var i=0;i<rows.length;i++){
+var name=rows[i].querySelector(".im-name").value.trim()||"Custom cost";
+var qty=parseFloat(rows[i].querySelector(".im-qty").value);
+var amt=parseFloat(rows[i].querySelector(".im-amt").value);
+if(!isFinite(qty)||!isFinite(amt)){fail("Please fill every quantity and amount with a valid number.");return;}
+if(qty<0||Math.floor(qty)!==qty){fail("Each quantity must be a whole number of 0 or more.");return;}
+if(amt<0){fail("Amounts cannot be negative. Use 0 for a cost that does not apply.");return;}
+var lineTotal=qty*amt;subtotal+=lineTotal;
+rows[i].querySelector(".im-line-total").textContent=money(lineTotal);
+lines.push("- "+name+": "+qty+" x "+money(amt)+" = "+money(lineTotal));
+}
+el("im-error").style.display="none";
+var beforeBuffer=subtotal+attorney;
+var bufferAmt=beforeBuffer*bufferPct/100;
+var total=beforeBuffer+bufferAmt;
+var perPerson=total/people;
+var remaining=Math.max(0,total-saved);
+var monthly=remaining/months;
+var weekly=monthly*12/52;
+el("im-subtotal").textContent=money(subtotal);
+el("im-attorney-out").textContent=money(attorney);
+el("im-buffer-out").textContent=money(bufferAmt);
+el("im-perperson").textContent=money(perPerson);
+el("im-total").textContent=money(total);
+el("im-remaining").textContent=money(remaining);
+el("im-monthly").textContent=money(monthly);
+el("im-weekly").textContent=money(weekly);
+el("im-summary").textContent="Your plan: "+money(subtotal)+" in cost lines plus "+money(attorney)+" attorney fee is "+money(beforeBuffer)+". A "+bufferPct+"% buffer adds "+money(bufferAmt)+", for a "+money(total)+" family total ("+money(perPerson)+" per person for "+people+" people). After "+money(saved)+" already saved, saving for "+months+" months means "+money(monthly)+" per month. Example amounts must be replaced with current official fees before you pay.";
+var check="Immigration cost checklist (budget only, not legal advice)\n"+
+"Fees change - verify current fees before you pay.\n"+
+lines.join("\n")+"\n"+
+"- Attorney fee entered: "+money(attorney)+"\n"+
+"- Safety buffer ("+bufferPct+"%): "+money(bufferAmt)+"\n"+
+"Estimated family total: "+money(total)+" ("+money(perPerson)+" per person, "+people+" people)\n"+
+"Already saved: "+money(saved)+" | Still to save: "+money(remaining)+"\n"+
+"Savings goal: "+money(monthly)+" per month for "+months+" months\n"+
+"Check official fees:\n"+
+"USCIS Filing Fees, Fee Schedule and Fee Calculator: https://www.uscis.gov/fees\n"+
+"State Department Fees for Visa Services: https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html\n"+
+"Paying a fee does not guarantee approval or any timeline.";
+el("im-checklist").value=check;
+}
+el("im-load").addEventListener("click",function(){loadPreset(el("im-preset").value);});
+el("im-add").addEventListener("click",function(){addLine("Custom cost (enter your amount)",1,0);calc();});
+el("im-calc").addEventListener("click",calc);
+el("im-print").addEventListener("click",function(){window.print();});
+el("im-copy").addEventListener("click",function(){
+var box=el("im-checklist");box.select();
+function done(){el("im-copy-status").textContent="Summary checklist copied.";}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.value).then(done,function(){document.execCommand("copy");done();});}
+else{document.execCommand("copy");done();}
+});
+var ids=["im-people","im-attorney","im-buffer","im-saved","im-months"];
+for(var k=0;k<ids.length;k++){el(ids[k]).addEventListener("input",calc);}
+loadPreset("family");
+})();
+</script>
+</div>

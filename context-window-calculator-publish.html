@@ -1,0 +1,233 @@
+<!-- Suggested title: Context Window Calculator - Tokens That Fit | FreeToolsPedia -->
+<!-- Search description: Free context window calculator: paste text to estimate tokens, space left, copies and pages that fit in 8k to 1M token windows. -->
+<!-- Slug: context-window-calculator | data-cat: ai -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}
+.controls input:focus,textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+textarea{width:100%;min-height:150px;padding:12px;font-size:16px;line-height:1.55;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;resize:vertical}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+button.cwcbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.cwcbtn:hover{background:#1d6b3c}button.cwcbtn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.good{color:#14532d;font-weight:700}.bad{color:#9b1c1c;font-weight:700}
+table.cwct{border-collapse:collapse;width:100%;margin:10px 0}table.cwct th,table.cwct td{border:1px solid #cfe3d2;padding:8px 10px;text-align:right;white-space:nowrap}table.cwct th{background:#14532d;color:#fff}table.cwct td:first-child,table.cwct th:first-child{text-align:left;white-space:normal}
+.scroll{overflow-x:auto}.big{font-size:24px;font-weight:800;color:#14532d}
+.barwrap{background:#e3eee3;border:1px solid #cfe3d2;border-radius:999px;height:22px;overflow:hidden;margin:10px 0 4px}.bar{height:100%;background:#14532d;border-radius:999px;transition:width .2s}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}table.cwct th,table.cwct td{padding:7px 6px;font-size:14px}}
+</style>
+<p class="sub"><strong>Will your text fit in an AI model's context window, with room left for the answer?</strong> Paste your prompt or document below. This calculator counts characters and words, estimates tokens, then adds your system prompt, history and a reserve for the reply, and shows percent used, tokens remaining, copies, pages and extra turns that fit.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit and no watermark. Your text stays in your browser and is never uploaded, so you can check a draft before pasting it into an AI tool. Token counts here are estimates, not exact counts from any provider's tokenizer. The window sizes below are editable examples only, not claims about the current limit of any named model - copy the real limit from your provider's documentation.</div>
+
+<div class="card">
+<h2>Context Window Calculator</h2>
+<label for="cwc-text" style="display:block;font-weight:600;font-size:14px;margin-bottom:5px">Paste your text</label>
+<textarea id="cwc-text">The quick brown fox jumps over the lazy dog. A context window is the amount of text an AI model can consider at one time, including the system prompt, earlier messages, documents you paste, and the reply it is about to write. When the total grows too large, older text may be cut off, so planning space for the answer matters as much as fitting the question.</textarea>
+<p class="note">Characters include spaces and line breaks. Words are counted by splitting on spaces and line breaks. Replace the sample text with your own prompt, document, code or chat history.</p>
+
+<h3 class="sec">Context window size (example sizes - edit to match your model)</h3>
+<p>
+<button class="cwcbtn alt" type="button" data-cwc-size="8000">8k example</button>
+<button class="cwcbtn alt" type="button" data-cwc-size="32000">32k example</button>
+<button class="cwcbtn alt" type="button" data-cwc-size="128000">128k example</button>
+<button class="cwcbtn alt" type="button" data-cwc-size="200000">200k example</button>
+<button class="cwcbtn alt" type="button" data-cwc-size="1000000">1M example</button>
+</p>
+<div class="controls">
+<div><label for="cwc-window">Context window size (tokens)</label><input id="cwc-window" type="number" min="1" max="100000000" step="1" value="8000"></div>
+<div><label for="cwc-cpt">Estimated characters per token</label><input id="cwc-cpt" type="number" min="0.5" max="20" step="0.1" value="4"></div>
+<div><label for="cwc-system">System prompt tokens</label><input id="cwc-system" type="number" min="0" max="100000000" step="1" value="500"></div>
+<div><label for="cwc-history">Conversation history tokens</label><input id="cwc-history" type="number" min="0" max="100000000" step="1" value="2000"></div>
+<div><label for="cwc-output">Output reserve tokens (room for the reply)</label><input id="cwc-output" type="number" min="0" max="100000000" step="1" value="2000"></div>
+<div><label for="cwc-turn">Average tokens per extra turn (question + answer)</label><input id="cwc-turn" type="number" min="1" max="100000000" step="1" value="600"></div>
+<div><label for="cwc-wpp">Words per page (for the pages estimate)</label><input id="cwc-wpp" type="number" min="1" max="100000" step="1" value="500"></div>
+</div>
+<p class="note">About 4 characters per token is a common English rule of thumb, labelled here as an estimate. Code, numbers, symbols and many non-English languages often use more tokens per character. Try 2.5 or 3 as a safety check for such text.</p>
+<div id="cwc-output-box" aria-live="polite"></div>
+<p><button class="cwcbtn" type="button" id="cwc-copy">Copy summary</button>
+<button class="cwcbtn alt" type="button" id="cwc-clear">Clear text</button></p>
+<p class="note" id="cwc-copy-status" aria-live="polite"></p>
+</div>
+
+<h2 class="sec">What a context window really includes</h2>
+<p>A context window is the total amount of text a model can work with in one request, measured in <strong>tokens</strong>. A token is a chunk of text - sometimes a whole common word, sometimes part of a word, a number, punctuation or a piece of code. The window is not just for your newest message. In most chat and API setups it must also hold the <strong>system prompt</strong> and instructions, any tools or function definitions, documents or search results you add, and the <strong>earlier turns</strong> of the conversation that your app sends again with each new request. The model's reply needs room too, which is why this calculator asks for an <strong>output reserve</strong> instead of letting your input fill every last token.</p>
+<p>When the total is too large, a request may be rejected, the oldest messages may be dropped or summarized, or a document may be cut off. Even when text fits, a very full window can be slower and more expensive, because input tokens are usually billed on every request. The better question is whether the model has the right text, clearly ordered, with space left to answer well.</p>
+<p>Window sizes change as providers release and update models. That is why the 8k, 32k, 128k, 200k and 1M buttons are labelled examples for planning, not a promise that a particular model today offers that size. Copy the current limit, and any separate output limit, from the official documentation for your exact model and plan.</p>
+
+<h2 class="sec">Method and formula</h2>
+<p><strong>Estimated tokens in your text</strong> = characters / characters per token, rounded up. With the default estimate, that is characters / 4. <strong>Usable space for pasted text</strong> = context window - system prompt tokens - history tokens - output reserve. <strong>Remaining tokens</strong> = usable space - estimated tokens in your text. <strong>Planned total</strong> = system prompt + history + your text + output reserve, and <strong>percent used</strong> = planned total / context window x 100.</p>
+<p><strong>Copies that fit</strong> = usable space / estimated tokens in your text, rounded down. Additional copies and turns use the remaining tokens the same way. The <strong>pages estimate</strong> divides words by your words-per-page setting (500 is a common single-spaced figure). Pages that could fit use your text's own words-per-token ratio applied to the usable space, so paste representative text.</p>
+
+<h2 class="sec">Worked example (the defaults on this page)</h2>
+<p>The sample text has <strong>358 characters</strong> and <strong>67 words</strong>. At the default estimate of 4 characters per token, its token estimate is 358 / 4 = 89.5, rounded up to <strong>90 tokens</strong>. The example window is <strong>8,000 tokens</strong>. After a 500-token system prompt, 2,000 tokens of history and a 2,000-token output reserve, the usable space for pasted text is 8,000 - 500 - 2,000 - 2,000 = <strong>3,500 tokens</strong>.</p>
+<p>The planned total is 500 + 2,000 + 90 + 2,000 = <strong>4,590 tokens</strong>, which is <strong>57.4%</strong> of the window, leaving <strong>3,410 tokens</strong> remaining. Copies of the sample that fit in the usable space are 3,500 / 90, rounded down to <strong>38 copies</strong> - that is the sample plus 37 additional copies. At 600 tokens per extra question-and-answer turn, the remaining space holds about <strong>5 more turns</strong>. The sample itself is 67 / 500 = about <strong>0.13 pages</strong>, and text like it could fill roughly <strong>5.2 pages</strong> of the usable space at 500 words per page. Try the 128k example button and the same text becomes a tiny share of the window, which shows why matching the window to the job matters more than the text alone.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Counting only the newest message.</strong> System prompts, instructions, retrieved documents, tool definitions and resent history all take space. In a long chat, history is often the largest part.</p>
+<p><strong>Forgetting the reply.</strong> If input fills the window, there is no room for a useful answer. Reserve output tokens, and check whether your provider also counts reasoning or thinking tokens toward output or the window.</p>
+<p><strong>Treating 4 characters per token as exact.</strong> It is an English estimate. Code with symbols and indentation, tables, URLs, numbers, emoji and many non-English scripts can tokenize very differently, and each provider's tokenizer is different. Lower the characters-per-token value to stress-test the result.</p>
+<p><strong>Trusting an old model limit.</strong> Context sizes, output limits and prices change. A screenshot, blog post or memory of a limit may be out of date. Edit the window size from current official documentation.</p>
+<p><strong>Stuffing everything in because it fits.</strong> Irrelevant pages can bury the key instruction, raise cost and slow replies. Send the sections the model needs and summarize old turns as the chat grows.</p>
+
+<div class="warn"><strong>Honest limits and sources.</strong> This tool estimates fit; it does not run any provider's real tokenizer and cannot guarantee that a request will be accepted, answered well or billed at a particular price. Tokenization varies by model and provider - see the official token and context documentation from OpenAI, Anthropic and Google for how each provider counts tokens and states its limits, and use the exact model documentation for your case. The example window sizes on this page are planning examples dated December 15, 2026, not current specifications for named models. Separate limits may apply to output length, file size, images, rate limits and cost, and none of those are checked here. For cost planning, pair this with our token cost tools below. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How many tokens is 1,000 words?</strong><br>For ordinary English, roughly 1,300 to 1,400 tokens is a common planning estimate, because 1 token is often about three quarters of a word. By characters, about 4 characters per token means 4,000 characters are roughly 1,000 tokens. Your actual count depends on the provider's tokenizer, the language and the formatting, so use this page for an estimate and the provider's own counter or usage report for an exact count.</p>
+<p><strong>What counts toward the context window?</strong><br>Usually everything in the request and the reply: system prompt, instructions, tool definitions, earlier conversation turns that are resent, documents or data you paste, your newest message, and the output the model generates. That is why the calculator subtracts system, history and output reserve before judging your pasted text.</p>
+<p><strong>Are the 8k to 1M sizes real model limits?</strong><br>They are example sizes for planning, labelled as examples on purpose. Real limits differ by provider, model, version and plan, and they change over time. Copy the current context limit and any separate output limit from the official documentation for your exact model, then type that number into the window size box.</p>
+<p><strong>Why is my code or non-English text using more tokens?</strong><br>Tokenizers are trained on patterns of text. Common English words often become one token, while symbols, indentation, rare words, numbers and scripts with fewer common patterns may split into more tokens. Lower the characters-per-token estimate, for example to 3 or 2.5, to see a more cautious fit before sending a large file.</p>
+<p><strong>How many pages fit in a context window?</strong><br>It depends on words per page and tokens per word. At 500 words per page and roughly 0.75 words per token, 8,000 tokens is very roughly 12 pages before subtracting system prompt, history and output reserve. This calculator gives a tighter estimate from your own pasted text and your chosen words per page, so paste a representative page for the best guide.</p>
+<p><strong>Is my pasted text uploaded anywhere?</strong><br>No. Counting, estimating and the copy summary all happen in your browser. Nothing is uploaded, no sign-up is needed and no API key is asked for. Still follow your workplace rules before pasting sensitive text into any AI service itself.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> estimated tokens = characters / characters per token, rounded up. Usable space = context window - system prompt - history - output reserve. Example: the 358-character sample at 4 characters per token is about 90 tokens; in an 8,000-token example window with 500 system, 2,000 history and 2,000 output reserve tokens, usable space is 3,500 tokens, the planned total is 4,590 tokens (57.4%), and 3,410 tokens remain. Enable JavaScript to paste your own text and use the example size buttons.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/ai-token-cost-calculator.html">AI Token Cost Calculator</a> - what those tokens may cost per request and per month.</p>
+<p><a href="https://www.freetoolspedia.com/p/ai-cost-calculator.html">AI Cost Calculator</a> - plan the wider cost of an AI feature.</p>
+<p><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - count words and characters in any text.</p>
+<p><a href="https://www.freetoolspedia.com/p/ai-roi-calculator.html">AI ROI Calculator</a> - check whether an AI tool is worth its cost.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+// pure-start
+function countText(text){
+  var chars=text.length;
+  var trimmed=text.replace(/^\s+|\s+$/g,'');
+  var words=trimmed?trimmed.split(/\s+/).length:0;
+  return {chars:chars,words:words};
+}
+function calcContext(o){
+  var errors=[];
+  var c=countText(o.text||'');
+  if(!o.text||!o.text.replace(/\s/g,''))errors.push('Paste some text first - the text box is empty.');
+  if(!(o.windowTokens>0))errors.push('Context window size must be more than 0 tokens.');
+  if(!(o.charsPerToken>0))errors.push('Characters per token must be more than 0.');
+  if(!(o.systemTokens>=0))errors.push('System prompt tokens cannot be negative.');
+  if(!(o.historyTokens>=0))errors.push('Conversation history tokens cannot be negative.');
+  if(!(o.outputTokens>=0))errors.push('Output reserve tokens cannot be negative.');
+  if(!(o.turnTokens>0))errors.push('Tokens per extra turn must be more than 0.');
+  if(!(o.wordsPerPage>0))errors.push('Words per page must be more than 0.');
+  if(errors.length)return {errors:errors,chars:c.chars,words:c.words};
+  var textTokens=Math.ceil(c.chars/o.charsPerToken);
+  var usable=o.windowTokens-o.systemTokens-o.historyTokens-o.outputTokens;
+  var planned=o.systemTokens+o.historyTokens+textTokens+o.outputTokens;
+  var remaining=o.windowTokens-planned;
+  var pct=planned/o.windowTokens*100;
+  var copiesFit=usable>0?Math.floor(usable/textTokens):0;
+  var extraCopies=remaining>0?Math.floor(remaining/textTokens):0;
+  var extraTurns=remaining>0?Math.floor(remaining/o.turnTokens):0;
+  var pagesText=c.words/o.wordsPerPage;
+  var wordsPerToken=textTokens>0?c.words/textTokens:0;
+  var pagesFit=usable>0?usable*wordsPerToken/o.wordsPerPage:0;
+  return {errors:[],chars:c.chars,words:c.words,textTokens:textTokens,usable:usable,
+    planned:planned,remaining:remaining,pct:pct,copiesFit:copiesFit,extraCopies:extraCopies,
+    extraTurns:extraTurns,pagesText:pagesText,pagesFit:pagesFit,
+    windowTokens:o.windowTokens,systemTokens:o.systemTokens,historyTokens:o.historyTokens,
+    outputTokens:o.outputTokens,charsPerToken:o.charsPerToken,turnTokens:o.turnTokens,
+    wordsPerPage:o.wordsPerPage,over:remaining<0};
+}
+// pure-end
+function $(id){return document.getElementById(id);}
+function num(id){return parseFloat($(id).value);}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function fmt1(n){return (Math.round(n*10)/10).toFixed(1);}
+function fmt2(n){return (Math.round(n*100)/100).toFixed(2);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var last=null;
+function readInputs(){
+  return {text:$('cwc-text').value,windowTokens:num('cwc-window'),charsPerToken:num('cwc-cpt'),
+    systemTokens:num('cwc-system'),historyTokens:num('cwc-history'),outputTokens:num('cwc-output'),
+    turnTokens:num('cwc-turn'),wordsPerPage:num('cwc-wpp')};
+}
+function summaryText(r){
+  return 'Context window check: '+fmt(r.chars)+' characters, '+fmt(r.words)+' words, about '+
+    fmt(r.textTokens)+' tokens at '+r.charsPerToken+' characters per token (estimate). '+
+    'Window '+fmt(r.windowTokens)+' tokens; system '+fmt(r.systemTokens)+', history '+
+    fmt(r.historyTokens)+', output reserve '+fmt(r.outputTokens)+'. Planned total '+
+    fmt(r.planned)+' tokens ('+fmt1(r.pct)+'% used), remaining '+fmt(r.remaining)+' tokens. '+
+    'Copies of this text that fit in usable space: '+fmt(r.copiesFit)+'. Extra turns at '+
+    fmt(r.turnTokens)+' tokens each: about '+fmt(r.extraTurns)+'.';
+}
+function render(){
+  var r=calcContext(readInputs());
+  last=r.errors.length?null:r;
+  if(r.errors.length){
+    $('cwc-output-box').innerHTML='<div class="err"><strong>Please fix:</strong><br>'+
+      r.errors.map(esc).join('<br>')+'</div>';
+    return;
+  }
+  var barPct=Math.max(0,Math.min(100,r.pct));
+  var barColor=r.over?'#b91c1c':(r.pct>=85?'#d97706':'#14532d');
+  var verdict=r.over?
+    '<span class="bad">Over the window by '+fmt(-r.remaining)+' tokens.</span> Shorten the text or history, reduce the output reserve, or use a larger window.':
+    '<span class="good">Fits, with '+fmt(r.remaining)+' tokens remaining</span> after the system prompt, history, this text and the output reserve.';
+  var h='<div class="result"><p>Your text: <span class="big">about '+fmt(r.textTokens)+' tokens</span> '+
+    '('+fmt(r.chars)+' characters, '+fmt(r.words)+' words, at '+r.charsPerToken+' characters per token - estimate).</p>'+
+    '<p>'+verdict+'</p>'+
+    '<div class="barwrap" role="img" aria-label="'+fmt1(r.pct)+' percent of the context window planned"><div class="bar" style="width:'+
+    barPct+'%;background:'+barColor+'"></div></div>'+
+    '<p class="note">'+fmt1(r.pct)+'% of the '+fmt(r.windowTokens)+'-token window is planned. '+
+    'Usable space for pasted text after reserves: '+fmt(r.usable)+' tokens.</p></div>';
+  h+='<div class="scroll"><table class="cwct"><tr><th>Part</th><th>Tokens</th><th>Share of window</th></tr>'+
+    '<tr><td>System prompt</td><td>'+fmt(r.systemTokens)+'</td><td>'+fmt1(r.systemTokens/r.windowTokens*100)+'%</td></tr>'+
+    '<tr><td>Conversation history</td><td>'+fmt(r.historyTokens)+'</td><td>'+fmt1(r.historyTokens/r.windowTokens*100)+'%</td></tr>'+
+    '<tr><td>Your pasted text (estimate)</td><td>'+fmt(r.textTokens)+'</td><td>'+fmt1(r.textTokens/r.windowTokens*100)+'%</td></tr>'+
+    '<tr><td>Output reserve for the reply</td><td>'+fmt(r.outputTokens)+'</td><td>'+fmt1(r.outputTokens/r.windowTokens*100)+'%</td></tr>'+
+    '<tr><td><strong>Planned total</strong></td><td><strong>'+fmt(r.planned)+'</strong></td><td><strong>'+fmt1(r.pct)+'%</strong></td></tr>'+
+    '<tr><td><strong>Remaining</strong></td><td><strong>'+fmt(r.remaining)+'</strong></td><td><strong>'+fmt1(r.remaining/r.windowTokens*100)+'%</strong></td></tr></table></div>';
+  h+='<div class="result"><p><strong>Copies that fit:</strong> '+fmt(r.copiesFit)+' copies of this text fit in the usable space ('+
+    fmt(r.extraCopies)+' additional copies beyond the one counted above).</p>'+
+    '<p><strong>Pages:</strong> this text is about '+fmt2(r.pagesText)+' pages at '+fmt(r.wordsPerPage)+
+    ' words per page. Text like this could fill about '+fmt1(r.pagesFit)+' pages of the usable space.</p>'+
+    '<p><strong>Conversation turns:</strong> about '+fmt(r.extraTurns)+' more turns fit in the remaining space at '+
+    fmt(r.turnTokens)+' tokens per turn (question + answer). Real turns vary, so treat this as planning room, not a promise.</p></div>';
+  $('cwc-output-box').innerHTML=h;
+}
+document.querySelectorAll('.card input, .card textarea').forEach(function(el){
+  el.addEventListener('input',render);el.addEventListener('change',render);
+});
+document.querySelectorAll('[data-cwc-size]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    $('cwc-window').value=btn.getAttribute('data-cwc-size');render();
+  });
+});
+$('cwc-clear').addEventListener('click',function(){
+  $('cwc-text').value='';$('cwc-copy-status').textContent='';render();$('cwc-text').focus();
+});
+$('cwc-copy').addEventListener('click',function(){
+  if(!last){$('cwc-copy-status').textContent='Fix the inputs above first, then copy the summary.';return;}
+  var text=summaryText(last);
+  function done(){$('cwc-copy-status').textContent='Summary copied. Your pasted text itself was not included.';}
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}
+    catch(e){$('cwc-copy-status').textContent='Copy did not work in this browser - read the results above instead.';}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+});
+render();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Context Window Calculator","url":"https://www.freetoolspedia.com/p/context-window-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free context window calculator: paste text to estimate tokens, add system prompt, history and output reserve, and see percent used, tokens remaining, copies, pages and conversation turns that fit in editable 8k to 1M example windows. No sign-up, text stays in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many tokens is 1,000 words?","acceptedAnswer":{"@type":"Answer","text":"For ordinary English, roughly 1,300 to 1,400 tokens is a common planning estimate, because 1 token is often about three quarters of a word. By characters, about 4 characters per token means 4,000 characters are roughly 1,000 tokens. Your actual count depends on the provider tokenizer, the language and the formatting, so use this page for an estimate and the provider own counter or usage report for an exact count."}},
+{"@type":"Question","name":"What counts toward the context window?","acceptedAnswer":{"@type":"Answer","text":"Usually everything in the request and the reply: system prompt, instructions, tool definitions, earlier conversation turns that are resent, documents or data you paste, your newest message, and the output the model generates. That is why the calculator subtracts system, history and output reserve before judging your pasted text."}},
+{"@type":"Question","name":"Are the 8k to 1M sizes real model limits?","acceptedAnswer":{"@type":"Answer","text":"They are example sizes for planning, labelled as examples on purpose. Real limits differ by provider, model, version and plan, and they change over time. Copy the current context limit and any separate output limit from the official documentation for your exact model, then type that number into the window size box."}},
+{"@type":"Question","name":"Why is my code or non-English text using more tokens?","acceptedAnswer":{"@type":"Answer","text":"Tokenizers are trained on patterns of text. Common English words often become one token, while symbols, indentation, rare words, numbers and scripts with fewer common patterns may split into more tokens. Lower the characters-per-token estimate, for example to 3 or 2.5, to see a more cautious fit before sending a large file."}},
+{"@type":"Question","name":"How many pages fit in a context window?","acceptedAnswer":{"@type":"Answer","text":"It depends on words per page and tokens per word. At 500 words per page and roughly 0.75 words per token, 8,000 tokens is very roughly 12 pages before subtracting system prompt, history and output reserve. This calculator gives a tighter estimate from your own pasted text and your chosen words per page, so paste a representative page for the best guide."}},
+{"@type":"Question","name":"Is my pasted text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Counting, estimating and the copy summary all happen in your browser. Nothing is uploaded, no sign-up is needed and no API key is asked for. Still follow your workplace rules before pasting sensitive text into any AI service itself."}}
+]}
+</script>

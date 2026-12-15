@@ -1,0 +1,178 @@
+<!-- Suggested title: Financial Independence (FIRE) Calculator | FreeToolsPedia -->
+<!-- Search description: FIRE calculator: FI number at 25x spending, years to financial independence, savings rate, Coast FI and Lean/Fat FIRE targets from your inputs. -->
+<!-- Slug: financial-independence-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): age 30, retirement spending $40,000, withdrawal 4% = FI $1,000,000 (25x), current $50,000, $1,500/mo, 7% return, 0% inflation, monthly rate 7%/12: exact 242.30 months = 20.19 years, 243rd contribution balance $1,005,162.03, FI age 50.2, Coast FI for age 60 $123,205.85, savings rate $18,000/$72,000 = 25.00%, Lean $750,000 in 17.01 years, Fat $2,000,000 in 28.58 years. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}</style>
+<p class="sub"><strong>Financial independence means your invested savings can cover your spending, so work becomes a choice instead of a requirement.</strong> This Financial Independence (FIRE) calculator turns that idea into four numbers: your FI number (the portfolio size your spending and withdrawal rate imply), how many years your current savings and monthly contribution need to reach it, your savings rate, and your Coast FI number for a target age. It also compares Lean, regular and Fat FIRE targets side by side, so you can see what a smaller or larger retirement budget does to your timeline.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your income and savings numbers are not uploaded.</div>
+<div class="card"><h2>Financial Independence (FIRE) Calculator</h2>
+<h3>Your target</h3>
+<div class="controls">
+<div><label for="age">Your current age</label><input id="age" type="number" min="0" step="1" value="30"></div>
+<div><label for="coastAge">Coast FI target age</label><input id="coastAge" type="number" min="0" step="1" value="60"></div>
+<div><label for="spendRet">Target annual spending in retirement ($)</label><input id="spendRet" type="number" min="0" step="1000" value="40000"></div>
+<div><label for="withdraw">Withdrawal rate (%)</label><input id="withdraw" type="number" min="0" step="0.1" value="4"></div>
+</div>
+<h3>Your savings and growth assumptions</h3>
+<div class="controls">
+<div><label for="current">Current invested savings ($)</label><input id="current" type="number" min="0" step="1000" value="50000"></div>
+<div><label for="monthly">Monthly contribution ($)</label><input id="monthly" type="number" min="0" step="50" value="1500"></div>
+<div><label for="ret">Expected annual return (%)</label><input id="ret" type="number" step="0.5" value="7"></div>
+<div><label for="infl">Inflation, optional (% - 0 ignores it)</label><input id="infl" type="number" min="0" step="0.5" value="0"></div>
+</div>
+<h3>Your savings rate</h3>
+<div class="controls">
+<div><label for="income">Annual income after tax ($)</label><input id="income" type="number" min="0" step="1000" value="72000"></div>
+<div><label for="spendNow">Current annual spending ($)</label><input id="spendNow" type="number" min="0" step="1000" value="54000"></div>
+</div>
+<div id="out"></div>
+<p class="note">Count only money invested for the long term as current savings - not your emergency fund, your home, or money you will need soon. If you enter inflation above 0, the calculator converts your return to a real (after-inflation) return and the result is in today's dollars; your monthly contribution is then treated as keeping pace with inflation. Leave inflation at 0 for a simple nominal estimate, as in the worked example below. The return is an assumption you choose, not a promise: investments can lose value, and real returns arrive unevenly, not as a smooth line.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: $40,000 of yearly spending at a 4% withdrawal rate needs a $1,000,000 portfolio, and $50,000 already invested plus $1,500 a month at an assumed 7% yearly return reaches it in about 20.2 years.</div></noscript>
+<script>
+//PURE START
+function fireSolve(current,monthly,monthlyRate,target){
+  if(current>=target)return 0;
+  if(monthlyRate===0){
+    if(monthly<=0)return null;
+    return (target-current)/monthly;
+  }
+  var ratio=(target+monthly/monthlyRate)/(current+monthly/monthlyRate);
+  if(!(ratio>0))return null;
+  var n=Math.log(ratio)/Math.log(1+monthlyRate);
+  if(!(n>=0)||n>1200)return null;
+  return n;
+}
+function fireBalance(current,monthly,monthlyRate,months){
+  if(monthlyRate===0)return current+monthly*months;
+  var g=Math.pow(1+monthlyRate,months);
+  return current*g+monthly*((g-1)/monthlyRate);
+}
+function fireCalc(o){
+  var fi=o.spendRet/(o.withdraw/100);
+  var realReturn=(1+o.ret/100)/(1+o.infl/100)-1;
+  var r=realReturn/12;
+  var months=fireSolve(o.current,o.monthly,r,fi);
+  var monthsWhole=(months===null?null:Math.ceil(months));
+  var coastYears=Math.max(0,o.coastAge-o.age);
+  var coast=fi/Math.pow(1+r,coastYears*12);
+  var saved=o.income-o.spendNow;
+  function variant(factor){
+    var spend=o.spendRet*factor;
+    var target=spend/(o.withdraw/100);
+    var m=fireSolve(o.current,o.monthly,r,target);
+    return{spend:spend,target:target,months:m,years:(m===null?null:m/12)};
+  }
+  return{fi:fi,multiple:100/o.withdraw,realReturn:realReturn*100,monthlyRate:r,
+    months:months,monthsWhole:monthsWhole,years:(months===null?null:months/12),
+    fiAge:(months===null?null:o.age+months/12),
+    balanceAtFI:(monthsWhole===null?null:fireBalance(o.current,o.monthly,r,monthsWhole)),
+    contributed:(monthsWhole===null?null:o.current+o.monthly*monthsWhole),
+    progress:o.current/fi*100,
+    coast:coast,coastYears:coastYears,coastGap:Math.max(0,coast-o.current),
+    alreadyCoast:o.current>=coast,
+    saved:saved,savingsRate:saved/o.income*100,impliedMonthly:saved/12,
+    lean:variant(0.75),regular:variant(1),fat:variant(2)};
+}
+function validFire(o){
+  return o.age>=0&&o.age<=100&&o.coastAge>=o.age&&o.coastAge<=110&&
+    o.spendRet>0&&o.spendRet<=10000000&&o.withdraw>=0.1&&o.withdraw<=20&&
+    o.current>=0&&o.current<=100000000&&o.monthly>=0&&o.monthly<=1000000&&
+    o.ret>=-10&&o.ret<=30&&o.infl>=0&&o.infl<=20&&
+    o.income>0&&o.income<=10000000&&o.spendNow>=0&&o.spendNow<=10000000;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function yrs(y){return y===null?"not reached in 100 years":y.toFixed(1)+" years";}
+function calc(){
+  function v(id){return +document.getElementById(id).value;}
+  var o={age:v("age"),coastAge:v("coastAge"),spendRet:v("spendRet"),withdraw:v("withdraw"),
+    current:v("current"),monthly:v("monthly"),ret:v("ret"),infl:v("infl"),
+    income:v("income"),spendNow:v("spendNow")};
+  var out=document.getElementById("out");
+  if(!validFire(o)){
+    out.innerHTML="<div class='warn'>Check the inputs: age 0 to 100, Coast FI target age at or after your current age, retirement spending and income above $0, a withdrawal rate between 0.1% and 20%, a return between -10% and 30%, and inflation between 0% and 20%.</div>";return;
+  }
+  var r=fireCalc(o);
+  var dateText="";
+  if(r.monthsWhole!==null){
+    var d=new Date();d.setMonth(d.getMonth()+r.monthsWhole);
+    dateText=d.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+  }
+  var mainHtml;
+  if(r.months===0){
+    mainHtml="<p><strong>You have already reached your FI number</strong> on these inputs: "+fmt(o.current)+" invested against a target of "+fmt(r.fi)+".</p>";
+  }else if(r.months===null){
+    mainHtml="<p><strong>This plan does not reach the FI number within 100 years</strong> at the assumed return. Raise the monthly contribution, lower the target spending, or check the return assumption.</p>";
+  }else{
+    mainHtml="<p>At "+fmt(o.monthly)+" a month and an assumed "+r.realReturn.toFixed(2)+"% yearly "+(o.infl>0?"real (after-inflation) ":"")+"return, you reach it in <strong>"+r.years.toFixed(1)+" years</strong> ("+r.monthsWhole+" monthly contributions), at about <strong>age "+r.fiAge.toFixed(1)+"</strong>, around <strong>"+dateText+"</strong> if you start now. After the "+r.monthsWhole+"th contribution the balance would be "+fmt(r.balanceAtFI)+", of which "+fmt0(r.contributed)+" is money you put in (including today's "+fmt0(o.current)+") and the rest is assumed growth. You are currently <strong>"+r.progress.toFixed(1)+"%</strong> of the way there.</p>";
+  }
+  var coastHtml=r.alreadyCoast?
+    "<p><strong>Coast FI for age "+o.coastAge+": "+fmt(r.coast)+".</strong> Your current "+fmt(o.current)+" is already at or above that, so on these assumptions it could grow to your FI number by age "+o.coastAge+" with no further contributions.</p>":
+    "<p><strong>Coast FI for age "+o.coastAge+": "+fmt(r.coast)+".</strong> If you had that amount invested today, assumed growth alone - with no further contributions - would carry it to "+fmt(r.fi)+" by age "+o.coastAge+". You are "+fmt(r.coastGap)+" short of that point, so contributions still matter.</p>";
+  var saveHtml="<p><strong>Savings rate: "+r.savingsRate.toFixed(1)+"%.</strong> Income "+fmt0(o.income)+" minus spending "+fmt0(o.spendNow)+" leaves "+fmt0(r.saved)+" a year, about "+fmt(r.impliedMonthly)+" a month"+(Math.abs(r.impliedMonthly-o.monthly)>1?", which differs from the "+fmt(o.monthly)+" monthly contribution above - make the two match for a consistent plan.":", matching the monthly contribution above.")+"</p>";
+  if(r.saved<0)saveHtml="<div class='warn'>Your current spending is above your income, so the savings rate is negative ("+r.savingsRate.toFixed(1)+"%). A FIRE plan first needs spending below income.</div>"+saveHtml;
+  function vrow(name,x,best){
+    return "<tr><td>"+name+"</td><td>"+fmt0(x.spend)+"</td><td"+(best?" class='best'":"")+">"+fmt0(x.target)+"</td><td>"+yrs(x.years)+"</td></tr>";
+  }
+  var mileRows="";
+  var stop=(r.monthsWhole===null?360:r.monthsWhole);
+  for(var y=0;y*12<stop&&y<=30;y+=5){
+    mileRows+="<tr><td>Year "+y+" (age "+(o.age+y)+")</td><td>"+fmt(fireBalance(o.current,o.monthly,r.monthlyRate,y*12))+"</td><td>"+(fireBalance(o.current,o.monthly,r.monthlyRate,y*12)/r.fi*100).toFixed(1)+"%</td></tr>";
+  }
+  if(r.monthsWhole!==null){
+    mileRows+="<tr><td><strong>FI reached ("+r.monthsWhole+" months, age "+r.fiAge.toFixed(1)+")</strong></td><td class='best'>"+fmt(r.balanceAtFI)+"</td><td class='best'>"+(r.balanceAtFI/r.fi*100).toFixed(1)+"%</td></tr>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>Your FI number: "+fmt(r.fi)+" ("+r.multiple.toFixed(1)+"x spending)</div>"+
+  "<p>"+fmt0(o.spendRet)+" a year at a "+o.withdraw+"% withdrawal rate needs "+fmt(r.fi)+" invested. The withdrawal rate is a planning guideline, not a guarantee - see the 4% rule section below.</p>"+
+  mainHtml+coastHtml+saveHtml+
+  "<h3 style='color:#14532d'>Lean, regular and Fat FIRE</h3>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Variant</th><th>Spending / year</th><th>FI number</th><th>Time to reach</th></tr>"+
+  vrow("Lean FIRE (75% of your spending)",r.lean,false)+
+  vrow("Regular FIRE (your spending)",r.regular,true)+
+  vrow("Fat FIRE (double your spending)",r.fat,false)+
+  "</table></div>"+
+  "<h3 style='color:#14532d'>Milestones on the way</h3>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>When</th><th>Balance</th><th>Of FI number</th></tr>"+mileRows+"</table></div>"+
+  "<p class='note'>Assumes a steady "+o.ret+"% yearly return"+(o.infl>0?", "+o.infl+"% inflation (real return "+r.realReturn.toFixed(2)+"%)":" with inflation ignored")+", monthly compounding at one-twelfth of the yearly rate, and a contribution at the end of every month. Taxes, fees, Social Security, pensions and part-time work are not included.</p></div>";
+}
+["age","coastAge","spendRet","withdraw","current","monthly","ret","infl","income","spendNow"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">How to use it</h2>
+<p>Start with the spending number, because it drives everything else: what would a year of your life cost if work were optional, including housing, food, transport, insurance and healthcare? Enter that as target annual spending, keep the withdrawal rate at 4% for a first look, then add what you already have invested, what you can contribute monthly, and a return assumption you can defend. Add your income and current spending to see your savings rate, and set a Coast FI target age - often 60 or 65 - to see how much you would need invested today for growth alone to finish the job. Then experiment: the fastest way to shorten the timeline is usually raising the savings rate, because it both increases contributions and, if it comes from lower spending, shrinks the FI number itself.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">FI number = annual retirement spending / withdrawal rate
+  At 4%: spending / 0.04 = 25 x spending
+Real return = (1 + return) / (1 + inflation) - 1
+Monthly rate r = real return / 12
+Balance after n months =
+  current x (1 + r)^n + monthly x [((1 + r)^n - 1) / r]
+Months to FI solves that balance = FI number
+Coast FI = FI number / (1 + r)^(12 x years to target age)
+Savings rate = (income - spending) / income x 100</div>
+<p>Contributions are treated as arriving at the end of each month and compounding monthly at one-twelfth of the yearly real return. When inflation is 0, the real return equals the return you entered and the figures are nominal; when you enter inflation, the return is reduced to its after-inflation (real) value, so the FI number and balances are in today's purchasing power and your monthly contribution is assumed to rise with inflation. Coast FI uses the same monthly rate, discounted back from your target age.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The calculator opens at age 30 with $40,000 of target yearly spending and a 4% withdrawal rate, so the FI number is $40,000 / 0.04 = <strong>$1,000,000</strong>, exactly 25 times spending. With $50,000 already invested, $1,500 contributed monthly, an assumed 7% yearly return and inflation ignored, the monthly rate is 7% / 12. Solving the balance formula gives 242.3 months, so the target is crossed on the <strong>243rd monthly contribution</strong> - about <strong>20.2 years</strong>, at roughly <strong>age 50.2</strong>, around March 2047 if you start in December 2026. After that 243rd contribution the balance is <strong>$1,005,162.03</strong>; you will have put in $414,500 in total ($50,000 today plus 243 x $1,500), so about $590,662 of the result is assumed investment growth. The milestones show the slow-then-fast shape of compounding: $178,270.62 after 5 years, $360,110.28 after 10, $617,890.78 after 15 and $983,326.93 after 20. The savings rate behind the plan is ($72,000 - $54,000) / $72,000 = <strong>25.0%</strong>, and the $18,000 saved each year is exactly the $1,500 monthly contribution. Coast FI for age 60 is <strong>$123,205.85</strong>: that much invested today would, at the same assumed return, grow to $1,000,000 in 30 years with no further contributions, so this saver is $73,205.85 short of coasting. Lean FIRE at $30,000 a year of spending needs $750,000 and arrives in about 17.0 years; Fat FIRE at $80,000 a year needs $2,000,000 and takes about 28.6 years on the same contributions.</p>
+<h2 class="sec">The 4% rule and the Trinity study: a guideline, not a guarantee</h2>
+<p>The 4% withdrawal rate comes from research by financial planner William Bengen in 1994 and the Trinity study (Cooley, Hubbard and Walz, 1998, later updated), which tested how long a stock-and-bond portfolio would have lasted in past US market history while withdrawing an inflation-adjusted amount each year. In many historical periods a 4% starting withdrawal survived 30 years, which is why 25 times spending became the standard FIRE shorthand. Treat it as a planning guideline, not a guarantee: those studies looked backward at one country's market, assumed a roughly 30-year retirement rather than the 40 or 50 years an early retiree may need, and cannot promise future returns, inflation or tax rules. A lower withdrawal rate is more conservative but demands a bigger portfolio - at 3.5%, $40,000 of spending needs $1,142,857.14 instead of $1,000,000 - while a higher rate reaches FI sooner with more risk of running short. Flexibility matters too: people who can trim spending after a bad market year, earn some part-time income, or later add Social Security or a pension are not relying on the withdrawal rate alone. Try 3%, 3.5% and 4.5% in the calculator and look at how much the target and timeline move before choosing a number.</p>
+<h2 class="sec">Coast FI, Lean FIRE and Fat FIRE</h2>
+<p>Coast FI is the point where you could stop contributing and still reach your FI number by a chosen age on growth alone. It reframes the goal for people who like their work but want the pressure off: hit the Coast number early, then your income only has to cover current spending. Lean FIRE means covering a deliberately modest budget - here shown at 75% of your spending target - and Fat FIRE means funding a generous one, shown at double. Neither label has an official dollar definition; what matters is being honest about the spending your version of independence actually includes, especially healthcare before Medicare age, housing costs, and support for family. The variants table makes the trade-off concrete: on the default plan, halving the lifestyle target does not halve the wait, because compounding does more of the work in the later years.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using income instead of spending.</strong> The FI number replaces spending, not salary; a household earning $120,000 and spending $40,000 needs the same $1,000,000 at 4% as one earning $60,000 and spending $40,000 - it just gets there faster. <strong>Counting money you cannot invest for decades,</strong> such as an emergency fund or a house deposit, as current invested savings. <strong>Assuming a smooth return:</strong> a 7% average does not arrive as 7% every year, and poor returns early in retirement (sequence risk) hurt more than the same returns later. <strong>Ignoring inflation:</strong> leaving it at 0 is fine for a first estimate, but over 20 years prices can rise a lot; the U.S. Bureau of Labor Statistics (BLS) Consumer Price Index is the standard US inflation measure, and entering an inflation assumption shows your plan in today's dollars. <strong>Forgetting taxes and healthcare,</strong> which can be large costs for early retirees and are not in this model. <strong>Treating the date as a promise</strong> rather than a scenario that should be rechecked as income, spending and markets change; general budgeting guidance from the Consumer Financial Protection Bureau (CFPB) is a useful companion for the spending side of the plan.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is an educational estimate, not financial, tax or investment advice. It assumes a constant contribution, a constant return, no taxes, fees, employer match, Social Security, pension or part-time income, and a single withdrawal rate applied to a single spending figure. Real plans should also consider account types and withdrawal taxes, healthcare costs, insurance, estate and family needs, and how flexible your spending could be in a downturn. Sources named above: Bengen (1994) and the Trinity study by Cooley, Hubbard and Walz (1998, updated) for the 4% withdrawal guideline; the U.S. Bureau of Labor Statistics (BLS) Consumer Price Index for inflation measurement in general; and the Consumer Financial Protection Bureau (CFPB) for general budgeting guidance. No return, inflation or withdrawal figure here is guaranteed.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/401k-employer-match-calculator.html">401(k) Employer Match Calculator</a>, <a href="https://www.freetoolspedia.com/p/compound-interest-calculator-with-withdrawals.html">Compound Interest Calculator</a>, <a href="https://www.freetoolspedia.com/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much money do I need for financial independence?</strong><br>Divide your target annual spending by your withdrawal rate. At the common 4% guideline that is 25 times spending: $40,000 a year needs $1,000,000 invested, $30,000 needs $750,000, and $80,000 needs $2,000,000. It is your spending, not your income, that sets the target.</p>
+<p><strong>Is the 4% rule safe?</strong><br>It is a guideline from Bengen (1994) and the Trinity study of past US market history, not a guarantee. It was tested mainly over 30-year retirements; retiring much earlier, paying high fees or taxes, or facing poor future returns can require a lower rate such as 3.5%, which raises the target for $40,000 of spending to $1,142,857.14.</p>
+<p><strong>How long does it take to reach FIRE?</strong><br>It depends mostly on your savings rate. On the default plan - $50,000 invested, $1,500 a month, an assumed 7% return, inflation ignored - a $1,000,000 target takes about 20.2 years. Saving more each month, or needing less spending in retirement, shortens that; a lower return lengthens it.</p>
+<p><strong>What is Coast FI?</strong><br>Coast FI is the amount you need invested today so that growth alone, with no further contributions, reaches your FI number by a target age. For a $1,000,000 target at age 60 with an assumed 7% return, the Coast FI number at age 30 is $123,205.85 on this calculator's monthly-compounding method.</p>
+<p><strong>What savings rate do I need?</strong><br>There is no single required rate, but it is the strongest lever you control. The default plan saves $18,000 of a $72,000 income, a 25.0% savings rate. A higher rate helps twice if it comes from lower spending: contributions rise and the FI number falls.</p>
+<p><strong>Does this calculator include Social Security, taxes or healthcare?</strong><br>No. It models invested savings, contributions and an assumed return only. Social Security or a pension would reduce what the portfolio must cover, while taxes and healthcare - especially before Medicare age - can add costs, so treat the result as a starting estimate, not a complete retirement plan.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial, tax or investment advice. Sources named above: Bengen (1994), the Trinity study (Cooley, Hubbard and Walz, 1998, updated), the U.S. Bureau of Labor Statistics (BLS) and the Consumer Financial Protection Bureau (CFPB).</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Financial Independence (FIRE) Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much money do I need for financial independence?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your target annual spending by your withdrawal rate. At the common 4% guideline that is 25 times spending: $40,000 a year needs $1,000,000 invested, $30,000 needs $750,000, and $80,000 needs $2,000,000. It is your spending, not your income, that sets the target."}}, {"@type": "Question", "name": "Is the 4% rule safe?", "acceptedAnswer": {"@type": "Answer", "text": "It is a guideline from Bengen (1994) and the Trinity study of past US market history, not a guarantee. It was tested mainly over 30-year retirements; retiring much earlier, paying high fees or taxes, or facing poor future returns can require a lower rate such as 3.5%, which raises the target for $40,000 of spending to $1,142,857.14."}}, {"@type": "Question", "name": "How long does it take to reach FIRE?", "acceptedAnswer": {"@type": "Answer", "text": "It depends mostly on your savings rate. On the default plan - $50,000 invested, $1,500 a month, an assumed 7% return, inflation ignored - a $1,000,000 target takes about 20.2 years. Saving more each month, or needing less spending in retirement, shortens that; a lower return lengthens it."}}, {"@type": "Question", "name": "What is Coast FI?", "acceptedAnswer": {"@type": "Answer", "text": "Coast FI is the amount you need invested today so that growth alone, with no further contributions, reaches your FI number by a target age. For a $1,000,000 target at age 60 with an assumed 7% return, the Coast FI number at age 30 is $123,205.85 on this calculator's monthly-compounding method."}}, {"@type": "Question", "name": "What savings rate do I need?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single required rate, but it is the strongest lever you control. The default plan saves $18,000 of a $72,000 income, a 25.0% savings rate. A higher rate helps twice if it comes from lower spending: contributions rise and the FI number falls."}}, {"@type": "Question", "name": "Does this calculator include Social Security, taxes or healthcare?", "acceptedAnswer": {"@type": "Answer", "text": "No. It models invested savings, contributions and an assumed return only. Social Security or a pension would reduce what the portfolio must cover, while taxes and healthcare - especially before Medicare age - can add costs, so treat the result as a starting estimate, not a complete retirement plan."}}]}</script>

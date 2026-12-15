@@ -1,0 +1,354 @@
+<!-- Suggested title: GPU Cloud Cost Calculator: Compare Monthly Rental Costs -->
+<!-- Search description: Compare two GPU cloud setups by hourly price, hours, storage and data transfer. See monthly, yearly, training run and buy vs rent costs. -->
+<!-- Slug: gpu-cloud-cost-calculator | data-cat: ai -->
+<div class="gpu-tool">
+<style>
+.gpu-tool{font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:920px;margin:0 auto;line-height:1.65;font-size:16px}
+.gpu-tool *{box-sizing:border-box}
+.gpu-tool h2{color:#14532d;font-size:26px;line-height:1.3;margin:30px 0 10px}
+.gpu-tool h3{color:#14532d;font-size:20px;line-height:1.35;margin:22px 0 8px}
+.gpu-tool p{margin:0 0 13px}
+.gpu-tool ul,.gpu-tool ol{margin:0 0 14px;padding-left:22px}
+.gpu-tool li{margin:0 0 7px}
+.gpu-tool a{color:#14532d;font-weight:bold}
+.gpu-card{background:#f0fdf4;border:2px solid #14532d;border-radius:14px;padding:20px;margin:18px 0}
+.gpu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gpu-panel{background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:16px}
+.gpu-panel h3{margin-top:0}
+.gpu-field{margin:0 0 13px}
+.gpu-field label{display:block;font-weight:bold;margin:0 0 5px}
+.gpu-field small{display:block;color:#4b5563;margin-top:4px;line-height:1.45}
+.gpu-field input{width:100%;padding:11px;border:1px solid #9ca3af;border-radius:8px;font-size:16px;background:#fff;color:#111827}
+.gpu-field input:focus{outline:3px solid #86efac;border-color:#14532d}
+.gpu-results{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.gpu-result{background:#14532d;color:#fff;border-radius:12px;padding:18px}
+.gpu-result.alt{background:#166534}
+.gpu-result .gpu-label{font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.gpu-result .gpu-big{font-size:34px;font-weight:bold;line-height:1.2;margin:5px 0}
+.gpu-result p{margin:0 0 5px}
+.gpu-tablewrap{overflow-x:auto;margin:14px 0}
+.gpu-tool table{width:100%;border-collapse:collapse;background:#fff;min-width:560px}
+.gpu-tool th,.gpu-tool td{border:1px solid #d1d5db;padding:10px;text-align:left;vertical-align:top}
+.gpu-tool th{background:#14532d;color:#fff}
+.gpu-note{background:#fffbeb;border-left:5px solid #d97706;padding:13px 15px;margin:16px 0}
+.gpu-error{display:none;background:#fef2f2;border:1px solid #b91c1c;color:#991b1b;border-radius:8px;padding:12px;margin:14px 0;font-weight:bold}
+.gpu-btn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+.gpu-btn:hover{background:#166534}
+.gpu-formula{background:#f9fafb;border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.gpu-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.gpu-links a{display:block;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:13px;text-decoration:none}
+@media(max-width:680px){.gpu-grid,.gpu-results,.gpu-links{grid-template-columns:1fr}.gpu-card{padding:15px}.gpu-tool h2{font-size:23px}.gpu-result .gpu-big{font-size:30px}}
+</style>
+
+<p>Renting graphics processing units (GPUs) in the cloud can look cheap by the hour and still become a large monthly bill. The total depends on GPU count, hours on, spot discounts, storage, and data transfer. This calculator compares two setups side by side using prices you enter yourself.</p>
+<p>The pre-filled prices are examples only, not any named provider's current price. Cloud GPU prices change by region, model, availability, and commitment term, so replace every example rate with your own quote before deciding.</p>
+
+<div class="gpu-card">
+<h2 style="margin-top:0">Compare two GPU cloud setups</h2>
+<p><strong>How to use it:</strong> Fill in Setup A and Setup B. Utilization here means the share of your scheduled hours that you actually pay for, for example because you stop the instance when it is idle. If the instance stays on and billing for the full schedule, enter 100%.</p>
+<div class="gpu-grid">
+<section class="gpu-panel" aria-label="Setup A inputs">
+<h3>Setup A</h3>
+<div class="gpu-field"><label for="gpu-a-hourly">Hourly price per GPU ($)</label><input id="gpu-a-hourly" type="number" min="0" step="0.01" value="2.50"><small>Example rate only. Enter your quoted price.</small></div>
+<div class="gpu-field"><label for="gpu-a-count">Number of GPUs</label><input id="gpu-a-count" type="number" min="1" step="1" value="2"></div>
+<div class="gpu-field"><label for="gpu-a-hours">Scheduled hours per day</label><input id="gpu-a-hours" type="number" min="0" max="24" step="0.5" value="10"></div>
+<div class="gpu-field"><label for="gpu-a-days">Days per month</label><input id="gpu-a-days" type="number" min="0" max="31" step="1" value="22"></div>
+<div class="gpu-field"><label for="gpu-a-util">Paid utilization (%)</label><input id="gpu-a-util" type="number" min="0" max="100" step="1" value="75"><small>Share of scheduled hours actually billed after auto-stop or idle shutdown.</small></div>
+<div class="gpu-field"><label for="gpu-a-spot">Spot or discount (%)</label><input id="gpu-a-spot" type="number" min="0" max="100" step="1" value="20"><small>Discount off the hourly GPU price. Enter 0 for on-demand.</small></div>
+<div class="gpu-field"><label for="gpu-a-storage">Storage (GB)</label><input id="gpu-a-storage" type="number" min="0" step="1" value="500"></div>
+<div class="gpu-field"><label for="gpu-a-storage-rate">Storage rate ($ per GB-month)</label><input id="gpu-a-storage-rate" type="number" min="0" step="0.01" value="0.10"></div>
+<div class="gpu-field"><label for="gpu-a-egress">Data transfer out / egress (GB per month)</label><input id="gpu-a-egress" type="number" min="0" step="1" value="200"></div>
+<div class="gpu-field"><label for="gpu-a-egress-rate">Egress rate ($ per GB)</label><input id="gpu-a-egress-rate" type="number" min="0" step="0.01" value="0.09"></div>
+<div class="gpu-field"><label for="gpu-a-throughput">Throughput (images or requests per hour, per GPU)</label><input id="gpu-a-throughput" type="number" min="0" step="1" value="3000"><small>Use a measured rate from your own workload if you have one.</small></div>
+</section>
+
+<section class="gpu-panel" aria-label="Setup B inputs">
+<h3>Setup B</h3>
+<div class="gpu-field"><label for="gpu-b-hourly">Hourly price per GPU ($)</label><input id="gpu-b-hourly" type="number" min="0" step="0.01" value="4.50"><small>Example rate only. Enter your quoted price.</small></div>
+<div class="gpu-field"><label for="gpu-b-count">Number of GPUs</label><input id="gpu-b-count" type="number" min="1" step="1" value="1"></div>
+<div class="gpu-field"><label for="gpu-b-hours">Scheduled hours per day</label><input id="gpu-b-hours" type="number" min="0" max="24" step="0.5" value="10"></div>
+<div class="gpu-field"><label for="gpu-b-days">Days per month</label><input id="gpu-b-days" type="number" min="0" max="31" step="1" value="22"></div>
+<div class="gpu-field"><label for="gpu-b-util">Paid utilization (%)</label><input id="gpu-b-util" type="number" min="0" max="100" step="1" value="75"><small>Share of scheduled hours actually billed after auto-stop or idle shutdown.</small></div>
+<div class="gpu-field"><label for="gpu-b-spot">Spot or discount (%)</label><input id="gpu-b-spot" type="number" min="0" step="1" max="100" value="0"><small>Discount off the hourly GPU price. Enter 0 for on-demand.</small></div>
+<div class="gpu-field"><label for="gpu-b-storage">Storage (GB)</label><input id="gpu-b-storage" type="number" min="0" step="1" value="500"></div>
+<div class="gpu-field"><label for="gpu-b-storage-rate">Storage rate ($ per GB-month)</label><input id="gpu-b-storage-rate" type="number" min="0" step="0.01" value="0.10"></div>
+<div class="gpu-field"><label for="gpu-b-egress">Data transfer out / egress (GB per month)</label><input id="gpu-b-egress" type="number" min="0" step="1" value="200"></div>
+<div class="gpu-field"><label for="gpu-b-egress-rate">Egress rate ($ per GB)</label><input id="gpu-b-egress-rate" type="number" min="0" step="0.01" value="0.09"></div>
+<div class="gpu-field"><label for="gpu-b-throughput">Throughput (images or requests per hour, per GPU)</label><input id="gpu-b-throughput" type="number" min="0" step="1" value="6000"><small>A faster GPU only wins if it really finishes more work per hour.</small></div>
+</section>
+</div>
+
+<h3>Training run, batch size, and buying instead of renting</h3>
+<div class="gpu-grid">
+<div>
+<div class="gpu-field"><label for="gpu-run-hours">One training run (wall-clock hours)</label><input id="gpu-run-hours" type="number" min="0" step="0.5" value="24"><small>Uses each setup's GPU count and discounted hourly price. Storage and egress are not added to the run cost.</small></div>
+<div class="gpu-field"><label for="gpu-batch">Batch size to price (images or requests)</label><input id="gpu-batch" type="number" min="0" step="1" value="10000"></div>
+</div>
+<div>
+<div class="gpu-field"><label for="gpu-buy-price">GPU purchase price per GPU ($)</label><input id="gpu-buy-price" type="number" min="0" step="100" value="12000"><small>Example purchase price. Break-even uses Setup A's GPU count and schedule.</small></div>
+<div class="gpu-field"><label for="gpu-buy-watts">Power draw per GPU (watts)</label><input id="gpu-buy-watts" type="number" min="0" step="10" value="700"></div>
+<div class="gpu-field"><label for="gpu-buy-kwh">Electricity price ($ per kWh)</label><input id="gpu-buy-kwh" type="number" min="0" step="0.01" value="0.15"></div>
+</div>
+</div>
+
+<div id="gpu-error" class="gpu-error" role="alert"></div>
+<button type="button" class="gpu-btn" id="gpu-reset">Reset to worked example</button>
+
+<div class="gpu-results" aria-live="polite">
+<div class="gpu-result">
+<div class="gpu-label">Setup A monthly cost</div>
+<div class="gpu-big" id="gpu-a-monthly">$728.00</div>
+<p>Yearly: <strong id="gpu-a-yearly">$8,736.00</strong></p>
+<p>Billed GPU-hours: <strong id="gpu-a-billed">330.0</strong></p>
+<p>Effective hourly price: <strong id="gpu-a-effective">$2.00</strong> per GPU</p>
+</div>
+<div class="gpu-result alt">
+<div class="gpu-label">Setup B monthly cost</div>
+<div class="gpu-big" id="gpu-b-monthly">$810.50</div>
+<p>Yearly: <strong id="gpu-b-yearly">$9,726.00</strong></p>
+<p>Billed GPU-hours: <strong id="gpu-b-billed">165.0</strong></p>
+<p>Effective hourly price: <strong id="gpu-b-effective">$4.50</strong> per GPU</p>
+</div>
+</div>
+<p id="gpu-verdict"><strong>Setup A is cheaper by $82.50 per month ($990.00 per year)</strong> at the example rates.</p>
+
+<div class="gpu-tablewrap">
+<table>
+<thead><tr><th>Cost detail</th><th>Setup A</th><th>Setup B</th></tr></thead>
+<tbody>
+<tr><td>GPU compute per month</td><td id="gpu-a-compute">$660.00</td><td id="gpu-b-compute">$742.50</td></tr>
+<tr><td>Storage per month</td><td id="gpu-a-storage-cost">$50.00</td><td id="gpu-b-storage-cost">$50.00</td></tr>
+<tr><td>Egress per month</td><td id="gpu-a-egress-cost">$18.00</td><td id="gpu-b-egress-cost">$18.00</td></tr>
+<tr><td>Cost per training run</td><td id="gpu-a-run">$96.00</td><td id="gpu-b-run">$108.00</td></tr>
+<tr><td>Cost per 1,000 images or requests</td><td id="gpu-a-per1000">$0.6667</td><td id="gpu-b-per1000">$0.7500</td></tr>
+<tr><td>Cost for your batch size</td><td id="gpu-a-batch-cost">$6.67</td><td id="gpu-b-batch-cost">$7.50</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Buy vs rent break-even (based on Setup A)</h3>
+<div class="gpu-tablewrap">
+<table>
+<tbody>
+<tr><td>Total purchase price</td><td id="gpu-buy-total">$24,000.00</td></tr>
+<tr><td>Electricity use per month</td><td id="gpu-buy-energy">231.0 kWh</td></tr>
+<tr><td>Electricity cost per month</td><td id="gpu-buy-power-cost">$34.65</td></tr>
+<tr><td>Monthly saving vs renting compute</td><td id="gpu-buy-saving">$625.35</td></tr>
+<tr><td><strong>Break-even time</strong></td><td><strong id="gpu-buy-breakeven">38.4 months (about 3.2 years)</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Break-even compares the purchase price with Setup A's monthly compute rent minus electricity on the same schedule. Storage and egress are excluded from both sides. Server, cooling, repairs, downtime, staff time, financing, and resale value are not included.</p>
+</div>
+<noscript><div class="gpu-note"><strong>JavaScript is off.</strong> The calculator needs JavaScript to update. You can still read the worked example below: Setup A costs $728.00 per month and Setup B costs $810.50 per month at the example rates.</div></noscript>
+
+<h2>Method and formulas</h2>
+<p>The calculator separates compute from storage and egress, the two add-ons that most often surprise people. A spot discount applies only to the hourly GPU price, not to storage or egress, because providers commonly discount those differently.</p>
+<div class="gpu-formula">
+<p><strong>Effective hourly price</strong> = hourly price per GPU x (1 - spot discount % / 100)</p>
+<p><strong>Billed GPU-hours</strong> = GPU count x hours per day x days per month x paid utilization % / 100</p>
+<p><strong>Monthly compute</strong> = effective hourly price x billed GPU-hours</p>
+<p><strong>Monthly total</strong> = monthly compute + (storage GB x storage rate) + (egress GB x egress rate)</p>
+<p><strong>Yearly total</strong> = monthly total x 12</p>
+<p><strong>Training run cost</strong> = run hours x GPU count x effective hourly price</p>
+<p><strong>Cost per 1,000</strong> = (1,000 / throughput per GPU-hour) x effective hourly price</p>
+<p><strong>Break-even months</strong> = total purchase price / (monthly rent for compute - monthly electricity cost)</p>
+</div>
+<p>Throughput is the key to a fair comparison. A GPU that costs twice as much per hour but finishes three times as many images is cheaper per image. Measure throughput with your real model, batch size, and settings.</p>
+
+<h2>Worked example</h2>
+<p>The default values are the worked example, so the results above match this section exactly. Setup A uses 2 GPUs at an example price of $2.50 per GPU-hour with a 20% spot discount, which makes the effective price $2.00. It is scheduled for 10 hours a day on 22 days, but only 75% of that time is billed, so billed GPU-hours are 2 x 10 x 22 x 75% = 330. Compute is 330 x $2.00 = $660.00. Storage adds 500 GB x $0.10 = $50.00, and egress adds 200 GB x $0.09 = $18.00. The monthly total is $728.00 and the yearly total is $8,736.00.</p>
+<p>Setup B uses 1 faster GPU at an example price of $4.50 per hour with no discount. Billed GPU-hours are 1 x 10 x 22 x 75% = 165, so compute is $742.50. With the same $50.00 storage and $18.00 egress, the monthly total is $810.50 and the yearly total is $9,726.00. Setup A is therefore cheaper by $82.50 per month, or $990.00 per year, under these assumptions.</p>
+<p>A 24-hour training run costs 24 x 2 x $2.00 = $96.00 on A and 24 x 1 x $4.50 = $108.00 on B. At 3,000 images per GPU-hour, A costs (1,000 / 3,000) x $2.00 = $0.6667 per 1,000 images; B at 6,000 costs $0.7500. A batch of 10,000 costs about $6.67 on A and $7.50 on B.</p>
+<p>For buying, two GPUs at an example $12,000 each cost $24,000. At 700 watts each, the pair draws 1.4 kilowatts and uses 231 kWh over 165 paid hours, costing $34.65 at $0.15 per kWh. Against $660.00 of rent, owning saves $625.35 per month, so break-even is $24,000 / $625.35 = about 38.4 months. Lower usage pushes it further away.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing hourly prices only.</strong> A faster GPU can cost more per hour and less per finished job. Compare cost per training run and cost per 1,000 requests as well.</li>
+<li><strong>Forgetting idle time.</strong> A server left running overnight can cost more than the useful work. Use auto-stop rules.</li>
+<li><strong>Treating spot capacity as guaranteed.</strong> Spot instances can be reclaimed; they suit checkpointed training better than a live service.</li>
+<li><strong>Ignoring storage after the GPU stops.</strong> Disks, snapshots, and checkpoints often keep billing while compute is off.</li>
+<li><strong>Underestimating egress.</strong> Repeated downloads of weights, datasets, and media add up. Keep data near the GPU.</li>
+<li><strong>Using a benchmark you did not measure.</strong> Throughput changes with model, batch size, and settings. Small test runs beat guesses.</li>
+<li><strong>Buying on break-even alone.</strong> Ownership adds failure, cooling, maintenance, and upgrade risk.</li>
+</ul>
+
+<h2>Related AI cost tools</h2>
+<div class="gpu-links">
+<a href="/p/ai-cost-calculator.html">AI Cost Calculator</a>
+<a href="/p/ai-token-cost-calculator.html">AI Token Cost Calculator</a>
+<a href="/p/ai-roi-calculator.html">AI ROI Calculator</a>
+<a href="/p/automation-savings-calculator.html">Automation Savings Calculator</a>
+</div>
+<p>Use the token calculator for API pricing, the ROI calculator for payback, and the automation calculator when GPU work replaces manual tasks.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate monthly GPU cloud cost?</h3>
+<p>Multiply the effective hourly price per GPU by the number of GPUs, hours per day, days per month, and the share of scheduled time you actually pay for. Then add storage and data transfer out. This calculator does that for two setups at once.</p>
+<h3>Are the pre-filled GPU prices real provider prices?</h3>
+<p>No. They are clearly labelled example rates so you can see the math. Enter the hourly price, storage rate, and egress rate from the cloud provider pricing page or quote you are actually considering, for your region and GPU model.</p>
+<h3>What does paid utilization mean here?</h3>
+<p>It is the percentage of scheduled hours that are billed. Enter 100% if the instance stays on for the whole schedule. Enter a lower value only if auto-stop, scheduling, or manual shutdown really prevents billing during idle time.</p>
+<h3>Is spot GPU capacity always cheaper?</h3>
+<p>The hourly price is usually lower, but the instance can be interrupted and may not be available when you need it. Spot works best for checkpointed training and flexible batch work. For a customer-facing service, compare the saving with the cost of downtime and retries.</p>
+<h3>How is cost per 1,000 images or requests calculated?</h3>
+<p>Divide 1,000 by the throughput of one GPU in images or requests per hour, then multiply by the effective hourly price. You need a realistic throughput figure from your own workload for this number to mean anything.</p>
+<h3>When does buying a GPU beat renting?</h3>
+<p>Buying tends to win when usage is high and steady for long enough to pass the break-even point, and when you can handle power, cooling, repairs, and upgrades. Renting tends to win for short projects, spiky demand, experiments, and when you may need a different GPU soon.</p>
+
+<h2>Limits of this estimate</h2>
+<p>This is a planning estimate, not a quote. It excludes taxes, support plans, load balancers, backups, licenses, minimum billing increments, and price changes. It assumes rates, discount, and throughput stay constant and work scales evenly across GPUs. Real training loses efficiency to GPU communication, data loading, checkpoints, and restarts. Confirm price, region, availability, and interruption terms with the provider before you commit.</p>
+
+<h2>Sources</h2>
+<p>Rates in this tool are entered by you. For current figures, check the official cloud provider pricing pages for the GPU instances, storage, and data transfer you plan to use, plus your electricity bill or utility rate page for the buy-vs-rent power cost. No provider price is copied into the defaults; the pre-filled values are worked-example numbers only.</p>
+<p><strong>Last updated: December 15, 2026.</strong></p>
+
+<script>
+(function () {
+  "use strict";
+  function computeSetup(s) {
+    var effective = s.hourly * (1 - s.spot / 100);
+    var billed = s.count * s.hours * s.days * s.util / 100;
+    var compute = effective * billed;
+    var storageCost = s.storage * s.storageRate;
+    var egressCost = s.egress * s.egressRate;
+    var monthly = compute + storageCost + egressCost;
+    return {
+      effective: effective,
+      billed: billed,
+      compute: compute,
+      storageCost: storageCost,
+      egressCost: egressCost,
+      monthly: monthly,
+      yearly: monthly * 12,
+      runCost: s.runHours * s.count * effective,
+      per1000: s.throughput > 0 ? (1000 / s.throughput) * effective : NaN,
+      batchCost: s.throughput > 0 ? (s.batch / s.throughput) * effective : NaN
+    };
+  }
+  function computeBuy(buy, setupA, resultA) {
+    var total = buy.price * setupA.count;
+    var wallHours = setupA.hours * setupA.days * setupA.util / 100;
+    var kwh = buy.watts * setupA.count / 1000 * wallHours;
+    var powerCost = kwh * buy.kwhPrice;
+    var saving = resultA.compute - powerCost;
+    var months = saving > 0 ? total / saving : Infinity;
+    return { total: total, kwh: kwh, powerCost: powerCost, saving: saving, months: months };
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { computeSetup: computeSetup, computeBuy: computeBuy };
+  }
+  if (typeof document === "undefined") { return; }
+
+  var ids = ["a-hourly","a-count","a-hours","a-days","a-util","a-spot","a-storage","a-storage-rate","a-egress","a-egress-rate","a-throughput","b-hourly","b-count","b-hours","b-days","b-util","b-spot","b-storage","b-storage-rate","b-egress","b-egress-rate","b-throughput","run-hours","batch","buy-price","buy-watts","buy-kwh"];
+  var defaults = {"a-hourly":"2.50","a-count":"2","a-hours":"10","a-days":"22","a-util":"75","a-spot":"20","a-storage":"500","a-storage-rate":"0.10","a-egress":"200","a-egress-rate":"0.09","a-throughput":"3000","b-hourly":"4.50","b-count":"1","b-hours":"10","b-days":"22","b-util":"75","b-spot":"0","b-storage":"500","b-storage-rate":"0.10","b-egress":"200","b-egress-rate":"0.09","b-throughput":"6000","run-hours":"24","batch":"10000","buy-price":"12000","buy-watts":"700","buy-kwh":"0.15"};
+  function el(id) { return document.getElementById("gpu-" + id); }
+  function num(id) { return parseFloat(el(id).value); }
+  function money(v) {
+    if (!isFinite(v)) { return "Not available"; }
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function money4(v) {
+    if (!isFinite(v)) { return "Not available"; }
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  }
+  function readSetup(prefix, runHours, batch) {
+    return {
+      hourly: num(prefix + "-hourly"), count: num(prefix + "-count"),
+      hours: num(prefix + "-hours"), days: num(prefix + "-days"),
+      util: num(prefix + "-util"), spot: num(prefix + "-spot"),
+      storage: num(prefix + "-storage"), storageRate: num(prefix + "-storage-rate"),
+      egress: num(prefix + "-egress"), egressRate: num(prefix + "-egress-rate"),
+      throughput: num(prefix + "-throughput"), runHours: runHours, batch: batch
+    };
+  }
+  function validate(a, b, runHours, batch, buy) {
+    var setups = [["Setup A", a], ["Setup B", b]];
+    for (var i = 0; i < setups.length; i++) {
+      var name = setups[i][0], s = setups[i][1];
+      var fields = [s.hourly, s.count, s.hours, s.days, s.util, s.spot, s.storage, s.storageRate, s.egress, s.egressRate, s.throughput];
+      for (var j = 0; j < fields.length; j++) {
+        if (!isFinite(fields[j]) || fields[j] < 0) { return name + ": enter numbers of 0 or more in every field."; }
+      }
+      if (s.count < 1 || Math.floor(s.count) !== s.count) { return name + ": number of GPUs must be a whole number of 1 or more."; }
+      if (s.hours > 24) { return name + ": hours per day cannot be more than 24."; }
+      if (s.days > 31) { return name + ": days per month cannot be more than 31."; }
+      if (s.util > 100) { return name + ": paid utilization cannot be more than 100%."; }
+      if (s.spot > 100) { return name + ": spot discount cannot be more than 100%."; }
+      if (s.throughput <= 0) { return name + ": throughput must be more than 0 to price 1,000 images or requests."; }
+    }
+    if (!isFinite(runHours) || runHours < 0) { return "Training run hours must be 0 or more."; }
+    if (!isFinite(batch) || batch < 0) { return "Batch size must be 0 or more."; }
+    if (!isFinite(buy.price) || buy.price < 0 || !isFinite(buy.watts) || buy.watts < 0 || !isFinite(buy.kwhPrice) || buy.kwhPrice < 0) {
+      return "Purchase price, power draw, and electricity price must be numbers of 0 or more.";
+    }
+    return "";
+  }
+  function setText(id, text) { document.getElementById(id).textContent = text; }
+  function render(prefix, r) {
+    setText("gpu-" + prefix + "-monthly", money(r.monthly));
+    setText("gpu-" + prefix + "-yearly", money(r.yearly));
+    setText("gpu-" + prefix + "-billed", r.billed.toFixed(1));
+    setText("gpu-" + prefix + "-effective", money(r.effective));
+    setText("gpu-" + prefix + "-compute", money(r.compute));
+    setText("gpu-" + prefix + "-storage-cost", money(r.storageCost));
+    setText("gpu-" + prefix + "-egress-cost", money(r.egressCost));
+    setText("gpu-" + prefix + "-run", money(r.runCost));
+    setText("gpu-" + prefix + "-per1000", money4(r.per1000));
+    setText("gpu-" + prefix + "-batch-cost", money(r.batchCost));
+  }
+  function update() {
+    var runHours = num("run-hours"), batch = num("batch");
+    var a = readSetup("a", runHours, batch), b = readSetup("b", runHours, batch);
+    var buy = { price: num("buy-price"), watts: num("buy-watts"), kwhPrice: num("buy-kwh") };
+    var error = validate(a, b, runHours, batch, buy);
+    var errorBox = document.getElementById("gpu-error");
+    if (error) {
+      errorBox.textContent = error;
+      errorBox.style.display = "block";
+      return;
+    }
+    errorBox.textContent = "";
+    errorBox.style.display = "none";
+    var ra = computeSetup(a), rb = computeSetup(b);
+    render("a", ra);
+    render("b", rb);
+    var diff = Math.abs(ra.monthly - rb.monthly);
+    var verdict = document.getElementById("gpu-verdict");
+    if (diff < 0.005) {
+      verdict.innerHTML = "<strong>Both setups cost the same per month</strong> at these rates.";
+    } else if (ra.monthly < rb.monthly) {
+      verdict.innerHTML = "<strong>Setup A is cheaper by " + money(diff) + " per month (" + money(diff * 12) + " per year)</strong> at these rates.";
+    } else {
+      verdict.innerHTML = "<strong>Setup B is cheaper by " + money(diff) + " per month (" + money(diff * 12) + " per year)</strong> at these rates.";
+    }
+    var buyResult = computeBuy(buy, a, ra);
+    setText("gpu-buy-total", money(buyResult.total));
+    setText("gpu-buy-energy", buyResult.kwh.toFixed(1) + " kWh");
+    setText("gpu-buy-power-cost", money(buyResult.powerCost));
+    setText("gpu-buy-saving", money(buyResult.saving));
+    if (isFinite(buyResult.months)) {
+      setText("gpu-buy-breakeven", buyResult.months.toFixed(1) + " months (about " + (buyResult.months / 12).toFixed(1) + " years)");
+    } else {
+      setText("gpu-buy-breakeven", "Never at these rates - electricity costs as much as or more than renting compute.");
+    }
+  }
+  ids.forEach(function (id) {
+    el(id).addEventListener("input", update);
+    el(id).addEventListener("change", update);
+  });
+  document.getElementById("gpu-reset").addEventListener("click", function () {
+    ids.forEach(function (id) { el(id).value = defaults[id]; });
+    update();
+  });
+  update();
+})();
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"GPU Cloud Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Compare two GPU cloud setups by hourly price, hours, storage and data transfer. See monthly, yearly, training run and buy vs rent costs.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate monthly GPU cloud cost?","acceptedAnswer":{"@type":"Answer","text":"Multiply the effective hourly price per GPU by the number of GPUs, hours per day, days per month, and the share of scheduled time you actually pay for. Then add storage and data transfer out. This calculator does that for two setups at once."}},{"@type":"Question","name":"Are the pre-filled GPU prices real provider prices?","acceptedAnswer":{"@type":"Answer","text":"No. They are clearly labelled example rates so you can see the math. Enter the hourly price, storage rate, and egress rate from the cloud provider pricing page or quote you are actually considering, for your region and GPU model."}},{"@type":"Question","name":"What does paid utilization mean here?","acceptedAnswer":{"@type":"Answer","text":"It is the percentage of scheduled hours that are billed. Enter 100% if the instance stays on for the whole schedule. Enter a lower value only if auto-stop, scheduling, or manual shutdown really prevents billing during idle time."}},{"@type":"Question","name":"Is spot GPU capacity always cheaper?","acceptedAnswer":{"@type":"Answer","text":"The hourly price is usually lower, but the instance can be interrupted and may not be available when you need it. Spot works best for checkpointed training and flexible batch work. For a customer-facing service, compare the saving with the cost of downtime and retries."}},{"@type":"Question","name":"How is cost per 1,000 images or requests calculated?","acceptedAnswer":{"@type":"Answer","text":"Divide 1,000 by the throughput of one GPU in images or requests per hour, then multiply by the effective hourly price. You need a realistic throughput figure from your own workload for this number to mean anything."}},{"@type":"Question","name":"When does buying a GPU beat renting?","acceptedAnswer":{"@type":"Answer","text":"Buying tends to win when usage is high and steady for long enough to pass the break-even point, and when you can handle power, cooling, repairs, and upgrades. Renting tends to win for short projects, spiky demand, experiments, and when you may need a different GPU soon."}}]}
+</script>
+</div>

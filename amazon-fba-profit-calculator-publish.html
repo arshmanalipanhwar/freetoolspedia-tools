@@ -1,0 +1,200 @@
+<!-- Suggested title: Amazon FBA Profit Calculator | FreeToolsPedia -->
+<!-- Search description: Estimate Amazon FBA profit per unit, margin, ROI, break-even price and max PPC with editable referral, fulfillment, storage and return fees. -->
+<!-- Slug: amazon-fba-profit-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): price $30.00, product $8.00, inbound $1.50, referral 15% = $4.50, FBA $5.50, storage $0.30, returns 5% x $4.00 = $0.20, PPC $3.00/sale, other $0.50; total cost $23.50, profit $6.50/unit, margin 21.67%, ROI on landed cost ($9.50) 68.42%, break-even $22.36, max PPC $9.50 (31.67% ACOS), 300 units = $1,950.00/month. Sensitivity $24/$27/$30/$33/$36 profit $1.40/$3.95/$6.50/$9.05/$11.60. All fee defaults are editable examples only - check Amazon Seller Central for your category and size. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:480px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}table.sched th{background:#14532d;color:#fff}table.sched td.num{text-align:right;font-weight:700;white-space:nowrap}table.sched tr.sel td{background:#eaf7ee}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>At the example defaults below - a $30.00 selling price, $8.00 product cost and $1.50 shipping to Amazon per unit - this product makes $6.50 profit per unit, a 21.67% margin and 68.42% ROI on landed cost, with a break-even price of $22.36.</strong> This free Amazon FBA profit calculator works out profit per unit, margin, ROI, break-even price, the most you can spend on PPC ads per sale, and monthly profit at your sales volume. Every fee is editable, because your real referral fee, FBA fulfillment fee and storage cost depend on your category, size tier and account - check them in Amazon Seller Central and type your own numbers in. No sign-up and no upload: it runs in your browser.</p>
+
+<div class="card">
+<h2>Calculate your FBA profit per unit</h2>
+<div class="controls">
+<div><label for="price">Selling price ($)</label>
+<input id="price" type="number" min="0.01" step="0.01" value="30"></div>
+<div><label for="productCost">Product cost per unit ($)</label>
+<input id="productCost" type="number" min="0" step="0.01" value="8"></div>
+<div><label for="inbound">Shipping to Amazon per unit ($)</label>
+<input id="inbound" type="number" min="0" step="0.01" value="1.50"></div>
+<div><label for="referralPct">Referral fee (% of price) - example only, check Seller Central</label>
+<input id="referralPct" type="number" min="0" max="90" step="0.1" value="15"></div>
+<div><label for="fbaFee">FBA fulfillment fee per unit ($) - example only, check Seller Central</label>
+<input id="fbaFee" type="number" min="0" step="0.01" value="5.50"></div>
+<div><label for="storage">Storage cost per unit sold ($)</label>
+<input id="storage" type="number" min="0" step="0.01" value="0.30"></div>
+<div><label for="returnPct">Returns (% of units sold)</label>
+<input id="returnPct" type="number" min="0" max="100" step="0.1" value="5"></div>
+<div><label for="returnCost">Cost per return ($)</label>
+<input id="returnCost" type="number" min="0" step="0.01" value="4"></div>
+<div><label for="ppcMode">PPC / ad cost entered as</label>
+<select id="ppcMode">
+<option value="perSale" selected>Dollars per sale ($)</option>
+<option value="acos">ACOS (% of selling price)</option>
+</select></div>
+<div><label for="ppcValue" id="ppcLabel">PPC / ad cost per sale ($)</label>
+<input id="ppcValue" type="number" min="0" step="0.01" value="3"></div>
+<div><label for="otherFees">Other fees per unit ($)</label>
+<input id="otherFees" type="number" min="0" step="0.01" value="0.50"></div>
+<div><label for="units">Units sold per month</label>
+<input id="units" type="number" min="0" step="1" value="300"></div>
+</div>
+<div class="result" id="result" aria-live="polite"></div>
+<h3>Fee and cost breakdown per unit</h3>
+<div class="tblwrap"><table class="sched">
+<thead><tr><th>Line</th><th>Amount</th><th>% of price</th></tr></thead>
+<tbody id="breakdown"></tbody>
+</table></div>
+<h3>Price sensitivity: what if the price moves?</h3>
+<div class="tblwrap"><table class="sched">
+<thead><tr><th>Price</th><th>Profit per unit</th><th>Margin</th><th>Monthly profit</th></tr></thead>
+<tbody id="sensitivity"></tbody>
+</table></div>
+<p class="note">The sensitivity table holds every cost fixed except the percent-based ones: the referral fee, and PPC if you entered it as ACOS. At the defaults, dropping the price 10% to $27.00 cuts profit from $6.50 to $3.95 per unit, while raising it 10% to $33.00 lifts profit to $9.05. That is the leverage in FBA pricing: because most fees do not fall when your price falls, a small discount or a coupon can remove a large share of your profit, and a small price rise you can hold without losing many sales is worth more than it looks.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example still holds: at a $30.00 price with $8.00 product cost, $1.50 inbound shipping, a 15% referral fee ($4.50), a $5.50 FBA fee, $0.30 storage, $0.20 expected return cost, $3.00 PPC and $0.50 other fees, total cost is $23.50 and profit is $6.50 per unit, a 21.67% margin, with a $22.36 break-even price and $1,950.00 monthly profit at 300 units.</div></noscript>
+
+<h2 class="sec">How the FBA profit formula works</h2>
+<p>Profit per unit is what is left of the selling price after every cost that one sale creates. The calculator adds the costs in the order a seller actually meets them: what the product cost to make or buy, what it cost to ship into an Amazon fulfillment center, the referral fee Amazon takes as a percent of the price, the FBA fulfillment fee for picking, packing and delivering the order, a storage allowance, an expected return cost, your advertising cost per sale, and anything else you put in other fees.</p>
+<div class="formula">Referral fee = selling price x referral fee %
+Expected return cost = returns % x cost per return
+PPC per sale = dollars entered, or selling price x ACOS %
+Total cost = product + inbound shipping + referral + FBA fee
+           + storage + expected returns + PPC + other fees
+Profit per unit = selling price - total cost
+Margin % = profit per unit / selling price x 100
+ROI % = profit per unit / landed cost x 100
+        (landed cost = product cost + shipping to Amazon)
+Break-even price = fixed costs / (1 - referral % - ACOS % if used)
+Max PPC per sale = profit before PPC; max ACOS = that / price</div>
+<p>Two of the outputs answer different questions, and mixing them up is common. Margin compares profit with the selling price, so it tells you how much of each sales dollar you keep and lets you compare products at different prices. ROI here compares profit with your landed cost - product plus inbound shipping - so it tells you how hard the cash you tied up in inventory is working. A cheap product can show a very high ROI and a thin margin at the same time: the margin warns you that one fee rise or price cut wipes you out, while the ROI says the cash turns over well if sales hold. Look at both, not whichever is bigger.</p>
+
+<h2 class="sec">Worked example, line by line</h2>
+<p>Take the defaults. The product sells for $30.00. It cost $8.00 to buy and $1.50 per unit to ship to Amazon, so $9.50 of your own money is in each unit before Amazon charges anything. The referral fee is entered as 15% purely as an example - your category rate may be lower or higher, and some categories have minimum fees or tiered rates, so confirm yours on the Amazon Seller Central referral fees page. Fifteen percent of $30.00 is $4.50. The FBA fulfillment fee is entered as $5.50, again as an editable example: your real fee depends on the size tier and shipping weight of your packaged product, any peak-season or special handling charges, and the current fee schedule in Seller Central, so replace it with the fee Amazon shows for your ASIN.</p>
+<p>Storage is entered as $0.30 per unit sold. Amazon charges storage by volume and time, so the honest way to fill this in is to take a recent month's storage bill for the product and divide it by the units sold that month; slow sellers carry a much higher storage cost per sale than fast ones, and long-term or aged-inventory charges can add more if stock sits. Returns are 5% of units at $4.00 per return, an expected $0.20 on every unit sold. PPC is $3.00 per sale, and other fees are $0.50 - a place for prep, labeling, inbound placement, coupon redemption fees, or a share of your monthly seller plan, divided by units. Add them: $8.00 + $1.50 + $4.50 + $5.50 + $0.30 + $0.20 + $3.00 + $0.50 = $23.50. Profit is $30.00 - $23.50 = $6.50 per unit. Margin is $6.50 / $30.00 = 21.67%. ROI on the $9.50 landed cost is $6.50 / $9.50 = 68.42%. At 300 units a month that is $9,000 of revenue and $1,950.00 of profit before tax, software, salaries and any cost you did not enter.</p>
+<p>The break-even price solves the same equation backwards. Fixed costs per unit - everything except the percent-based referral fee - come to $19.00, and you keep 85 cents of each price dollar after the 15% referral fee, so break-even is $19.00 / 0.85 = $22.35, rounded up to $22.36 so the price truly covers costs. Below that price this product loses money on every sale at these costs, no matter how many units sell. The max PPC figure is profit before advertising: $6.50 + $3.00 = $9.50 per sale, which is a 31.67% ACOS at a $30.00 price. Spend more than $9.50 of ads to get one sale and the sale itself is unprofitable, even if it helps ranking - that may still be a deliberate launch choice, but it should be a choice with a budget and an end date, not a surprise at month end.</p>
+
+<h2 class="sec">Entering your real fees</h2>
+<p>The defaults are teaching numbers, not Amazon quotes. Amazon fees change - fee schedules are updated, seasonal fulfillment and storage rates apply in peak months, and new fee types appear - so a number that was right last year can be wrong now. Before you order inventory, open Amazon Seller Central and check the pricing and fees pages for your marketplace: the referral fee percent and any minimum for your category, the FBA fulfillment fee for your product's size tier and weight, current monthly storage rates, and any inbound placement, aged-inventory, returns-processing or low-inventory-level charges that apply to you. The revenue calculator and fee previews inside Seller Central, where available for your account, show the fee Amazon expects on a specific ASIN, which is more reliable than any third-party table, including this page.</p>
+<p>For PPC, use the mode that matches how you manage ads. If you know your ad spend divided by total units sold, enter dollars per sale; that spreads advertising over organic sales too and matches how profit actually lands. If you manage to an ACOS target in Amazon Ads, switch the mode to ACOS percent and the calculator converts it at your price - and the break-even solver then treats ads as a percent of price, which is the right behavior when you test new prices. Be careful with ACOS from the ads console alone: it usually divides ad spend by ad-attributed sales, not all sales, so entering it directly can overstate ad cost per total unit. Whichever mode you pick, sanity-check it against last month's real ad spend divided by real units.</p>
+<p>Returns need the same honesty. The model here treats returns as an expected cost per unit sold: return rate times cost per return. Put into cost per return everything a return really costs you - return shipping or processing charges, inspection and repackaging, and the product cost itself if returned units cannot be resold. It is a reserve-style estimate, not a full simulation of refund reversals, referral fee refunds or inventory write-offs, so for high-return categories like apparel, test a pessimistic rate as well as your average. The same goes for storage: run the calculator once with your normal storage per unit and once with a slow-month figure, and see whether the product still works.</p>
+
+<h2 class="sec">Common mistakes this calculator helps you avoid</h2>
+<p>The most common FBA mistake is pricing from the referral fee alone: seeing a 15% example fee and assuming the other 85% is mostly profit, while fulfillment, inbound shipping, storage, returns and ads quietly take half the price. The breakdown table exists to stop that - if the lines do not add up to a profit you would accept, the product or the price is wrong, and finding that out before ordering is the whole point. A second mistake is forgetting inbound shipping and prep because they are paid early and in bulk; divided per unit they are often $1 to $3, which on a $20 product is the entire margin. Third is using a fulfillment fee from a blog post instead of your size tier: a product that crosses a size or weight boundary can jump a fee tier, and packaging that is slightly smaller can move it back, so measure the packaged product, not the bare one.</p>
+<p>Fourth is ignoring returns and storage because they arrive later as separate charges; they are real per-unit costs and belong in the price. Fifth is judging ads by ACOS alone without comparing it with margin: a 25% ACOS sounds fine until your margin before ads is 20%, at which point every ad sale loses money. The max ACOS output makes that comparison for you. Sixth is treating a profitable unit as a profitable business: this calculator does not include your seller plan subscription unless you add it to other fees, nor software, bookkeeping, tax, loan interest, damaged or lost inventory, or your own time. Finally, remember that profit per unit times units is only as real as the units estimate - a great margin on a product that sells five units a month may earn less than a thinner margin on one that sells five hundred, which is why monthly profit sits next to the per-unit figures.</p>
+
+<div class="warn"><strong>Estimate only, no earnings guarantee:</strong> this calculator does arithmetic on the numbers you enter. It does not promise sales, ranking, profit or that any product will succeed on Amazon. Fees, policies and competition change, and your actual charges in Seller Central are the ones that count. Verify every fee for your category and size tier before you buy inventory or set a price.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="card faq">
+<p><strong>How much profit does the example product make?</strong><br>At a $30.00 price with $8.00 product cost, $1.50 inbound shipping, a 15% referral fee, a $5.50 FBA fee, $0.30 storage, $0.20 expected return cost, $3.00 PPC and $0.50 other fees, total cost is $23.50 and profit is $6.50 per unit - a 21.67% margin and 68.42% ROI on the $9.50 landed cost. At 300 units a month, monthly profit is $1,950.00 before costs you did not enter.</p>
+<p><strong>Are the 15% referral fee and $5.50 FBA fee the real Amazon fees?</strong><br>No. They are editable examples so the worked example adds up. Referral fees vary by category, and FBA fulfillment fees vary by size tier, weight and season. Check the current rates for your product on the Amazon Seller Central pricing and fees pages and replace both numbers with your own before making a decision.</p>
+<p><strong>What is the break-even price and how is it calculated?</strong><br>It is the lowest price at which profit per unit is zero. The calculator divides fixed per-unit costs by what you keep from each price dollar after percent fees. At the defaults that is $19.00 / (1 - 0.15) = $22.36, rounded up to the next cent. If you enter PPC as ACOS, that percent is subtracted too.</p>
+<p><strong>What does max PPC mean?</strong><br>It is the most ad spend per sale the product can carry before that sale stops being profitable: profit before PPC. At the defaults it is $9.50 per sale, equal to a 31.67% ACOS at $30.00. Spending above it can still be a deliberate launch or ranking investment, but each such sale loses money on its own.</p>
+<p><strong>What is the difference between margin and ROI here?</strong><br>Margin divides profit by selling price - $6.50 / $30.00 = 21.67% - and shows how much of each sales dollar you keep. ROI divides profit by landed cost, product plus inbound shipping - $6.50 / $9.50 = 68.42% - and shows the return on the cash tied up in each unit. A product can have high ROI and a dangerously thin margin, so check both.</p>
+<p><strong>Does this include storage, returns and other Amazon charges?</strong><br>Only the amounts you enter. Storage per unit, expected return cost and other fees are inputs precisely because they differ by product and month. Divide a real storage bill by units sold, set a realistic return rate and cost, and use other fees for prep, placement, coupons or a share of your seller plan. Charges you leave at zero are treated as zero.</p>
+</div>
+
+<div class="privacy"><strong>Private by design:</strong> every number is calculated in your browser. Your costs, prices and margins are not sent anywhere, and there is no sign-up, limit or watermark.</div>
+
+<p>Related free tools: check margin and markup on any product with the <a href="/p/profit-margin-calculator.html">Profit Margin Calculator</a>, compare selling fees across platforms with the <a href="/p/marketplace-fee-calculator.html">Marketplace Fee Calculator</a>, work out what to charge after payment fees with the <a href="/p/payment-fee-gross-up-calculator.html">Payment Fee Gross-Up Calculator</a>, find how many units cover fixed costs with the <a href="/p/break-even-calculator.html">Break-Even Calculator</a>, and run the same profit math for another marketplace with the <a href="/p/tiktok-shop-profit-calculator.html">TikTok Shop Profit Calculator</a>.</p>
+<p class="note">Sources: Amazon Seller Central pricing and fees pages for your marketplace - referral fees by category, Fulfillment by Amazon (FBA) fulfillment fees by size tier and weight, FBA monthly storage fees, and related charges such as inbound placement, aged inventory and returns processing where they apply. Amazon Ads reporting for ACOS definitions. Last updated: December 15, 2026. Fees and policies change and seasonal rates may apply, so verify your category referral percent and your product's FBA fee in Seller Central before ordering inventory or setting a price. Estimate only, not financial advice, and no guarantee of sales or earnings.</p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Amazon FBA Profit Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate Amazon FBA profit per unit, margin, ROI, break-even price and max PPC with editable referral, fulfillment, storage and return fees."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much profit does the example product make?","acceptedAnswer":{"@type":"Answer","text":"At a $30.00 price with $8.00 product cost, $1.50 inbound shipping, a 15% referral fee, a $5.50 FBA fee, $0.30 storage, $0.20 expected return cost, $3.00 PPC and $0.50 other fees, total cost is $23.50 and profit is $6.50 per unit - a 21.67% margin and 68.42% ROI on the $9.50 landed cost. At 300 units a month, monthly profit is $1,950.00 before costs you did not enter."}},
+{"@type":"Question","name":"Are the 15% referral fee and $5.50 FBA fee the real Amazon fees?","acceptedAnswer":{"@type":"Answer","text":"No. They are editable examples so the worked example adds up. Referral fees vary by category, and FBA fulfillment fees vary by size tier, weight and season. Check the current rates for your product on the Amazon Seller Central pricing and fees pages and replace both numbers with your own before making a decision."}},
+{"@type":"Question","name":"What is the break-even price and how is it calculated?","acceptedAnswer":{"@type":"Answer","text":"It is the lowest price at which profit per unit is zero. The calculator divides fixed per-unit costs by what you keep from each price dollar after percent fees. At the defaults that is $19.00 / (1 - 0.15) = $22.36, rounded up to the next cent. If you enter PPC as ACOS, that percent is subtracted too."}},
+{"@type":"Question","name":"What does max PPC mean?","acceptedAnswer":{"@type":"Answer","text":"It is the most ad spend per sale the product can carry before that sale stops being profitable: profit before PPC. At the defaults it is $9.50 per sale, equal to a 31.67% ACOS at $30.00. Spending above it can still be a deliberate launch or ranking investment, but each such sale loses money on its own."}},
+{"@type":"Question","name":"What is the difference between margin and ROI here?","acceptedAnswer":{"@type":"Answer","text":"Margin divides profit by selling price - $6.50 / $30.00 = 21.67% - and shows how much of each sales dollar you keep. ROI divides profit by landed cost, product plus inbound shipping - $6.50 / $9.50 = 68.42% - and shows the return on the cash tied up in each unit. A product can have high ROI and a dangerously thin margin, so check both."}},
+{"@type":"Question","name":"Does this include storage, returns and other Amazon charges?","acceptedAnswer":{"@type":"Answer","text":"Only the amounts you enter. Storage per unit, expected return cost and other fees are inputs precisely because they differ by product and month. Divide a real storage bill by units sold, set a realistic return rate and cost, and use other fees for prep, placement, coupons or a share of your seller plan. Charges you leave at zero are treated as zero."}}
+]}]}
+</script>
+<script>
+function money(x){return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(x){return x.toFixed(2)+"%";}
+function num(id){return parseFloat(document.getElementById(id).value);}
+function calc(){
+  var price=num("price"),product=num("productCost"),inbound=num("inbound");
+  var referralPct=num("referralPct"),fba=num("fbaFee"),storage=num("storage");
+  var returnPct=num("returnPct"),returnCost=num("returnCost");
+  var ppcMode=document.getElementById("ppcMode").value,ppcValue=num("ppcValue");
+  var other=num("otherFees"),units=num("units");
+  var result=document.getElementById("result");
+  document.getElementById("ppcLabel").textContent=(ppcMode==="acos"?"PPC / ad cost as ACOS (% of price)":"PPC / ad cost per sale ($)");
+  function fail(msg){result.innerHTML=msg;document.getElementById("breakdown").innerHTML="";document.getElementById("sensitivity").innerHTML="";}
+  if(!(price>0)||price>1000000){fail("Enter a selling price above $0.");return;}
+  var costs=[product,inbound,fba,storage,returnCost,other];
+  for(var i=0;i<costs.length;i++){if(!(costs[i]>=0)||costs[i]>1000000){fail("Costs and fees must be $0 or more. Use 0 for a fee that does not apply.");return;}}
+  if(!(referralPct>=0)||referralPct>90){fail("Enter a referral fee between 0% and 90%. Check your category rate in Seller Central.");return;}
+  if(!(returnPct>=0)||returnPct>100){fail("Enter returns between 0% and 100% of units sold.");return;}
+  if(!(ppcValue>=0)||(ppcMode==="acos"&&ppcValue>95)||(ppcMode==="perSale"&&ppcValue>1000000)){fail(ppcMode==="acos"?"Enter ACOS between 0% and 95%.":"Enter PPC per sale of $0 or more.");return;}
+  if(!(units>=0)||units>100000000){fail("Enter units per month of 0 or more.");return;}
+  units=Math.floor(units);
+  var acosPct=(ppcMode==="acos"?ppcValue:0);
+  var keep=1-referralPct/100-acosPct/100;
+  if(keep<=0){fail("Referral fee plus ACOS reaches 100% of the price, so no price can break even. Lower one of them.");return;}
+  var expectedReturn=returnPct/100*returnCost;
+  var fixedNoPpc=product+inbound+fba+storage+expectedReturn+other;
+  function profitAt(p){
+    var referral=p*referralPct/100;
+    var ppc=(ppcMode==="acos"?p*ppcValue/100:ppcValue);
+    return p-fixedNoPpc-referral-ppc;
+  }
+  var referral=price*referralPct/100;
+  var ppc=(ppcMode==="acos"?price*ppcValue/100:ppcValue);
+  var totalCost=fixedNoPpc+referral+ppc;
+  var profit=price-totalCost;
+  var margin=profit/price*100;
+  var landed=product+inbound;
+  var roi=(landed>0?profit/landed*100:null);
+  var fixedForBreakEven=fixedNoPpc+(ppcMode==="perSale"?ppcValue:0);
+  var breakEven=Math.ceil(fixedForBreakEven/keep*100-1e-9)/100;
+  var profitBeforePpc=profit+ppc;
+  var maxPpc=Math.max(0,profitBeforePpc);
+  var maxAcos=(price>0?maxPpc/price*100:0);
+  var monthlyProfit=profit*units;
+  var monthlyRevenue=price*units;
+  var html="<span class=\"big\">Profit "+money(profit)+" per unit</span><br>";
+  html+="Margin <strong>"+pct(margin)+"</strong> &middot; ROI on landed cost ("+money(landed)+") <strong>"+(roi===null?"n/a - landed cost is $0":pct(roi))+"</strong><br>";
+  html+="Break-even price <strong>"+money(breakEven)+"</strong> &middot; Max PPC <strong>"+money(maxPpc)+" per sale</strong> ("+pct(maxAcos)+" ACOS)";
+  if(profitBeforePpc<0){html+=" - this product loses money before ads at this price, so max PPC is $0.";}
+  html+="<br>At "+units.toLocaleString("en-US")+" units/month: revenue <strong>"+money(monthlyRevenue)+"</strong>, profit <strong>"+money(monthlyProfit)+"/month</strong> before costs you did not enter.";
+  if(profit<0){html+="<br><strong>Warning:</strong> profit is negative at this price. Raise the price toward the break-even figure or cut a cost line before ordering more stock.";}
+  result.innerHTML=html;
+  var lines=[
+    ["Selling price",price],
+    ["Product cost",-product],
+    ["Shipping to Amazon",-inbound],
+    ["Referral fee ("+referralPct+"% example - check Seller Central)",-referral],
+    ["FBA fulfillment fee (example - check Seller Central)",-fba],
+    ["Storage per unit sold",-storage],
+    ["Expected return cost ("+returnPct+"% x "+money(returnCost)+")",-expectedReturn],
+    ["PPC / ad cost"+(ppcMode==="acos"?" ("+ppcValue+"% ACOS)":" per sale"),-ppc],
+    ["Other fees",-other],
+    ["Total cost per unit",totalCost],
+    ["Profit per unit",profit]
+  ];
+  var rows="";
+  for(var j=0;j<lines.length;j++){
+    var sel=(j===lines.length-1)?" class=\"sel\"":"";
+    rows+="<tr"+sel+"><td>"+lines[j][0]+"</td><td class=\"num\">"+money(lines[j][1])+"</td><td class=\"num\">"+pct(lines[j][1]/price*100)+"</td></tr>";
+  }
+  document.getElementById("breakdown").innerHTML=rows;
+  var factors=[0.8,0.9,1,1.1,1.2];
+  var labels=["-20%","-10%","Your price","+10%","+20%"];
+  var srows="";
+  for(var k=0;k<factors.length;k++){
+    var p2=Math.round(price*factors[k]*100)/100;
+    var pr2=profitAt(p2);
+    var sel2=(factors[k]===1)?" class=\"sel\"":"";
+    srows+="<tr"+sel2+"><td>"+money(p2)+" ("+labels[k]+")</td><td class=\"num\">"+money(pr2)+"</td><td class=\"num\">"+(p2>0?pct(pr2/p2*100):"n/a")+"</td><td class=\"num\">"+money(pr2*units)+"</td></tr>";
+  }
+  document.getElementById("sensitivity").innerHTML=srows;
+}
+var ids=["price","productCost","inbound","referralPct","fbaFee","storage","returnPct","returnCost","ppcMode","ppcValue","otherFees","units"];
+for(var n=0;n<ids.length;n++){
+  document.getElementById(ids[n]).addEventListener("input",calc);
+  document.getElementById(ids[n]).addEventListener("change",calc);
+}
+calc();
+</script>

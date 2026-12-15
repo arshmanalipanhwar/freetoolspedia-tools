@@ -1,0 +1,222 @@
+<!-- Suggested title: AI Cost Calculator: Monthly & Per-User | FreeToolsPedia -->
+<!-- Search description: Free AI cost calculator: API, seats, setup, hosting and support. Monthly, yearly, per-user cost, plus build vs buy compare. -->
+<!-- Slug: ai-cost-calculator | data-cat: ai -->
+<!-- Defaults (worked example): Shared users 500, setup spread over 12 months, prices as of 2026-12-15. A Build: 10,000 requests/month, 2,000 input + 500 output tokens/request, $2.50 and $10.00 per 1M tokens = API $100/month; 5 seats x $20 = $100; hosting/tools $50; support 5h x $40 = $200; operating $450/month; setup 40h x $50 = $2,000 ($166.67/month over 12); monthly total $616.67; first month $2,450; first year $7,400; ongoing year $5,400; $0.0450/request operating, $0.0617 with setup; $0.90/user/month operating, $1.23 with setup. B Buy: 10,000 requests, token prices $0 (usage included in seats); 5 seats x $80 = $400; hosting/tools $20; support 2h x $40 = $80; operating $500/month; setup 8h x $50 = $400 ($33.33/month); monthly total $533.33; first month $900; first year $6,400; ongoing year $6,000; $0.0500/request operating, $0.0533 with setup; $1.00/user/month operating, $1.07 with setup. Crossover: A costs $1,600 more to set up but $50/month less to run, so A pulls ahead after 32 months if nothing changes. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td,.result th{padding:6px 4px;border-bottom:1px solid #cfe3d2;text-align:right}.result td:first-child,.result th:first-child{text-align:left}.result td:not(:first-child){font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>What will an AI project really cost each month - not just the API bill?</strong> Add up API or token usage, subscriptions and seats, one-time setup or development hours, hosting and tools, and monthly support. You get a monthly and yearly total, cost per user and per request or task, and a side-by-side compare of two scenarios, such as building with an API versus buying a ready-made AI product.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="warn"><strong>Estimate only, no guarantee.</strong> AI prices change often and differ by model, plan, region and contract. Every price below is editable: replace the example prices with the current prices from your provider, and note the date you checked them. Your real bill also depends on actual usage, retries, caching, discounts, taxes and vendor limits, so treat the result as a planning estimate, not a quote.</div>
+<div class="card"><h2>AI Cost Calculator</h2>
+<h3 class="sec">Shared planning numbers</h3>
+<div class="controls">
+<div><label for="users">Users per month (people who use it)</label><input id="users" type="number" min="1" step="1" value="500"></div>
+<div><label for="amortMonths">Spread one-time setup cost over (months)</label><input id="amortMonths" type="number" min="1" max="120" step="1" value="12"></div>
+<div><label for="priceDate">Prices checked on (date)</label><input id="priceDate" type="date" value="2026-12-15"></div>
+</div>
+<h3 class="sec">Scenario A - build with an API (example)</h3>
+<div class="controls">
+<div><label for="aRequests">Requests, conversations or tasks per month</label><input id="aRequests" type="number" min="1" step="1" value="10000"></div>
+<div><label for="aInputTokens">Input tokens per request (average)</label><input id="aInputTokens" type="number" min="0" step="1" value="2000"></div>
+<div><label for="aOutputTokens">Output tokens per request (average)</label><input id="aOutputTokens" type="number" min="0" step="1" value="500"></div>
+<div><label for="aInputPrice">Input price per 1M tokens ($, editable)</label><input id="aInputPrice" type="number" min="0" step="0.01" value="2.50"></div>
+<div><label for="aOutputPrice">Output price per 1M tokens ($, editable)</label><input id="aOutputPrice" type="number" min="0" step="0.01" value="10.00"></div>
+<div><label for="aSeats">Subscription seats</label><input id="aSeats" type="number" min="0" step="1" value="5"></div>
+<div><label for="aSeatPrice">Price per seat per month ($, editable)</label><input id="aSeatPrice" type="number" min="0" step="0.01" value="20"></div>
+<div><label for="aSetupHours">One-time setup / development hours</label><input id="aSetupHours" type="number" min="0" step="0.5" value="40"></div>
+<div><label for="aSetupRate">Setup hourly rate ($)</label><input id="aSetupRate" type="number" min="0" step="1" value="50"></div>
+<div><label for="aHosting">Hosting and tools per month ($)</label><input id="aHosting" type="number" min="0" step="1" value="50"></div>
+<div><label for="aSupportHours">Support / maintenance hours per month</label><input id="aSupportHours" type="number" min="0" step="0.5" value="5"></div>
+<div><label for="aSupportRate">Support hourly rate ($)</label><input id="aSupportRate" type="number" min="0" step="1" value="40"></div>
+<div><label for="aOther">Other monthly costs ($, optional)</label><input id="aOther" type="number" min="0" step="1" value="0"></div>
+<div><label for="aContingency">Contingency buffer on operating cost (%)</label><input id="aContingency" type="number" min="0" max="200" step="1" value="0"></div>
+</div>
+<h3 class="sec">Scenario B - buy a ready-made product (example)</h3>
+<p class="note">If the vendor includes usage in the seat price, leave the token prices at $0 and put the real cost in the seats. If the vendor charges overages, add your expected overage to other monthly costs.</p>
+<div class="controls">
+<div><label for="bRequests">Requests, conversations or tasks per month</label><input id="bRequests" type="number" min="1" step="1" value="10000"></div>
+<div><label for="bInputTokens">Input tokens per request (average)</label><input id="bInputTokens" type="number" min="0" step="1" value="2000"></div>
+<div><label for="bOutputTokens">Output tokens per request (average)</label><input id="bOutputTokens" type="number" min="0" step="1" value="500"></div>
+<div><label for="bInputPrice">Input price per 1M tokens ($, editable)</label><input id="bInputPrice" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="bOutputPrice">Output price per 1M tokens ($, editable)</label><input id="bOutputPrice" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="bSeats">Subscription seats</label><input id="bSeats" type="number" min="0" step="1" value="5"></div>
+<div><label for="bSeatPrice">Price per seat per month ($, editable)</label><input id="bSeatPrice" type="number" min="0" step="0.01" value="80"></div>
+<div><label for="bSetupHours">One-time setup / development hours</label><input id="bSetupHours" type="number" min="0" step="0.5" value="8"></div>
+<div><label for="bSetupRate">Setup hourly rate ($)</label><input id="bSetupRate" type="number" min="0" step="1" value="50"></div>
+<div><label for="bHosting">Hosting and tools per month ($)</label><input id="bHosting" type="number" min="0" step="1" value="20"></div>
+<div><label for="bSupportHours">Support / maintenance hours per month</label><input id="bSupportHours" type="number" min="0" step="0.5" value="2"></div>
+<div><label for="bSupportRate">Support hourly rate ($)</label><input id="bSupportRate" type="number" min="0" step="1" value="40"></div>
+<div><label for="bOther">Other monthly costs ($, optional)</label><input id="bOther" type="number" min="0" step="1" value="0"></div>
+<div><label for="bContingency">Contingency buffer on operating cost (%)</label><input id="bContingency" type="number" min="0" max="200" step="1" value="0"></div>
+</div>
+<div id="out"></div>
+<p class="note">Operating cost is what repeats every month. The monthly total also spreads the one-time setup cost over the months you chose, which is useful for pricing and budgeting, while first month and first year show the actual cash you would pay. If you only need the token math for one model, use our <a href="https://www.freetoolspedia.com/p/ai-token-cost-calculator.html">AI token cost calculator</a> instead - this page is for the total project cost around the tokens.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function scenarioCost(s,amortMonths,users){
+  var api=s.requests*(s.inputTokens*s.inputPrice+s.outputTokens*s.outputPrice)/1000000;
+  var subs=s.seats*s.seatPrice;
+  var support=s.supportHours*s.supportRate;
+  var subtotal=api+subs+s.hosting+support+s.other;
+  var contingency=subtotal*s.contingencyPct/100;
+  var operating=subtotal+contingency;
+  var setup=s.setupHours*s.setupRate;
+  var amortized=setup/amortMonths;
+  var monthlyTotal=operating+amortized;
+  return{api:api,subs:subs,support:support,hosting:s.hosting,other:s.other,
+    contingency:contingency,operating:operating,setup:setup,amortized:amortized,
+    monthlyTotal:monthlyTotal,firstMonth:setup+operating,
+    firstYear:setup+operating*12,ongoingYear:operating*12,
+    apiPerRequest:s.requests>0?api/s.requests:null,
+    perRequestOperating:s.requests>0?operating/s.requests:null,
+    perRequestTotal:s.requests>0?monthlyTotal/s.requests:null,
+    perUserOperating:users>0?operating/users:null,
+    perUserTotal:users>0?monthlyTotal/users:null};
+}
+function operatingAt(s,multiplier,amortMonths,users){
+  var copy={};for(var k in s){copy[k]=s[k];}
+  copy.requests=s.requests*multiplier;
+  return scenarioCost(copy,amortMonths,users).operating;
+}
+function compareScenarios(a,b){
+  var crossoverMonths=null,crossoverWinner=null;
+  if(a.setup>b.setup&&a.operating<b.operating){
+    crossoverMonths=(a.setup-b.setup)/(b.operating-a.operating);crossoverWinner="A";
+  }else if(b.setup>a.setup&&b.operating<a.operating){
+    crossoverMonths=(b.setup-a.setup)/(a.operating-b.operating);crossoverWinner="B";
+  }
+  return{firstYearDiff:a.firstYear-b.firstYear,
+    operatingDiff:a.operating-b.operating,
+    monthlyTotalDiff:a.monthlyTotal-b.monthlyTotal,
+    crossoverMonths:crossoverMonths,crossoverWinner:crossoverWinner};
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt4(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:4,maximumFractionDigits:4});}
+function num(id){return +document.getElementById(id).value;}
+function readScenario(p){
+  return{requests:num(p+"Requests"),inputTokens:num(p+"InputTokens"),
+    outputTokens:num(p+"OutputTokens"),inputPrice:num(p+"InputPrice"),
+    outputPrice:num(p+"OutputPrice"),seats:num(p+"Seats"),seatPrice:num(p+"SeatPrice"),
+    setupHours:num(p+"SetupHours"),setupRate:num(p+"SetupRate"),hosting:num(p+"Hosting"),
+    supportHours:num(p+"SupportHours"),supportRate:num(p+"SupportRate"),
+    other:num(p+"Other"),contingencyPct:num(p+"Contingency")};
+}
+function validScenario(s){
+  for(var k in s){if(!isFinite(s[k])||s[k]<0||s[k]>1000000000){return false;}}
+  if(s.requests<1||s.requests>100000000){return false;}
+  if(s.inputTokens>10000000||s.outputTokens>10000000){return false;}
+  if(s.contingencyPct>200){return false;}
+  return true;
+}
+function row(label,a,b){return "<tr><td>"+label+"</td><td>"+a+"</td><td>"+b+"</td></tr>";}
+function calc(){
+  var out=document.getElementById("out");
+  var users=num("users"),amort=num("amortMonths");
+  var priceDate=document.getElementById("priceDate").value;
+  var sa=readScenario("a"),sb=readScenario("b");
+  if(!isFinite(users)||users<1||users>100000000||!isFinite(amort)||amort<1||amort>120){
+    out.innerHTML="<div class='warn'>Enter users per month of 1 or more, and spread setup over 1 to 120 months.</div>";return;
+  }
+  if(!validScenario(sa)||!validScenario(sb)){
+    out.innerHTML="<div class='warn'>In both scenarios, enter requests of 1 or more and keep every price, hour and cost at $0 or more. Contingency can be 0% to 200%. Use $0 token prices only when usage is included in the seat price.</div>";return;
+  }
+  var a=scenarioCost(sa,amort,users),b=scenarioCost(sb,amort,users);
+  var c=compareScenarios(a,b);
+  var verdict="";
+  if(Math.abs(c.firstYearDiff)<0.005){
+    verdict="Both scenarios cost about the same in the first year ("+fmt(a.firstYear)+"). Decide on features, control, data handling and support quality, not cost alone.";
+  }else{
+    var cheaper=c.firstYearDiff<0?"Scenario A":"Scenario B";
+    verdict=cheaper+" is cheaper in the first year by "+fmt(Math.abs(c.firstYearDiff))+" ("+fmt(a.firstYear)+" vs "+fmt(b.firstYear)+"). ";
+    if(c.crossoverMonths!==null){
+      verdict+="But the other scenario is cheaper to run each month, so Scenario "+c.crossoverWinner+" pulls ahead on total cash paid after about "+c.crossoverMonths.toFixed(1)+" months, if usage and prices stay the same.";
+    }else if(Math.abs(c.operatingDiff)>=0.005){
+      verdict+="It is also cheaper to run each month ("+fmt(a.operating)+" vs "+fmt(b.operating)+" operating), so there is no later crossover on these numbers.";
+    }
+  }
+  var mults=[0.5,1,2,5,10],sens="";
+  for(var i=0;i<mults.length;i++){
+    var m=mults[i];
+    sens+="<tr><td>"+m+"x requests ("+Math.round(sa.requests*m).toLocaleString("en-US")+" A / "+Math.round(sb.requests*m).toLocaleString("en-US")+" B)</td><td>"+fmt(operatingAt(sa,m,amort,users))+"</td><td>"+fmt(operatingAt(sb,m,amort,users))+"</td></tr>";
+  }
+  out.innerHTML="<div class='result'>"+
+    "<div>Scenario A monthly total (operating + setup spread over "+amort+" months)</div><div class='big'>"+fmt(a.monthlyTotal)+" / month</div>"+
+    "<div>Scenario B monthly total: <strong>"+fmt(b.monthlyTotal)+" / month</strong> &middot; Prices as of: <strong>"+(priceDate?priceDate:"not set - recheck provider prices")+"</strong></div>"+
+    "<p>"+verdict+"</p>"+
+    "<div class='tblwrap'><table><tr><th>Cost</th><th>Scenario A</th><th>Scenario B</th></tr>"+
+    row("API / token cost per month",fmt(a.api),fmt(b.api))+
+    row("Subscriptions / seats per month",fmt(a.subs),fmt(b.subs))+
+    row("Hosting and tools per month",fmt(a.hosting),fmt(b.hosting))+
+    row("Support / maintenance per month",fmt(a.support),fmt(b.support))+
+    row("Other + contingency per month",fmt(a.other+a.contingency),fmt(b.other+b.contingency))+
+    row("Operating cost per month",fmt(a.operating),fmt(b.operating))+
+    row("One-time setup cost",fmt(a.setup),fmt(b.setup))+
+    row("Setup spread per month",fmt(a.amortized),fmt(b.amortized))+
+    row("Monthly total (operating + setup share)",fmt(a.monthlyTotal),fmt(b.monthlyTotal))+
+    row("First month cash (setup + operating)",fmt(a.firstMonth),fmt(b.firstMonth))+
+    row("First year cash",fmt(a.firstYear),fmt(b.firstYear))+
+    row("Ongoing year (after setup year)",fmt(a.ongoingYear),fmt(b.ongoingYear))+
+    row("Cost per request / task (operating)",fmt4(a.perRequestOperating),fmt4(b.perRequestOperating))+
+    row("Cost per request / task (with setup share)",fmt4(a.perRequestTotal),fmt4(b.perRequestTotal))+
+    row("Cost per user per month (operating)",fmt(a.perUserOperating),fmt(b.perUserOperating))+
+    row("Cost per user per month (with setup share)",fmt(a.perUserTotal),fmt(b.perUserTotal))+
+    "</table></div>"+
+    "<p><strong>What if usage grows?</strong> Operating cost per month if requests change and everything else stays fixed. Seat-based plans look flat until you hit a vendor limit or overage charge, so check the plan terms.</p>"+
+    "<div class='tblwrap'><table class='sched'><tr><th>Usage level</th><th>Scenario A</th><th>Scenario B</th></tr>"+sens+"</table></div>"+
+    "<p class='note'>Estimate only. Recheck current provider prices before you budget or sign anything, and add taxes, overages and discounts that apply to you.</p></div>";
+}
+var ids=["users","amortMonths","priceDate"];
+["a","b"].forEach(function(p){
+  ["Requests","InputTokens","OutputTokens","InputPrice","OutputPrice","Seats","SeatPrice","SetupHours","SetupRate","Hosting","SupportHours","SupportRate","Other","Contingency"].forEach(function(f){ids.push(p+f);});
+});
+ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+calc();
+</script>
+<h2 class="sec">How to use this AI cost calculator</h2>
+<p>Start with one real use case, such as a support chatbot, a document summarizer, or an internal writing assistant, and count the requests, conversations or tasks it will handle in a normal month. Then estimate the average tokens per request: the input is everything you send, including the system prompt, chat history and any documents you attach, and the output is what the model writes back. People often count only the user's short question and forget the long instructions and history sent with every request, which is why real bills surprise them. If you do not know your token counts yet, run a small test with your provider's usage dashboard, or start with the defaults here and use the growth table to see how sensitive the total is.</p>
+<p>Next, enter today's prices, not prices you remember from a launch post. Model prices, seat prices and plan limits change, and the same provider may charge different rates for different models, batch processing, cached input or longer context. That is why every price on this page is an editable field with a date next to it: open your provider's pricing page, copy the current per-million-token or per-seat price, and set the date. Finally, add the costs around the AI itself. Subscriptions and seats, hosting, a vector database or other tools, setup and development hours, and the support time to fix prompts, review bad answers and help users are all part of the true project cost. Use Scenario A and Scenario B to compare build versus buy, two vendors, or a small pilot against a full rollout.</p>
+<h2 class="sec">The formula</h2>
+<div class="formula">API cost/month = requests x (input tokens x input price + output tokens x output price) / 1,000,000
+Subscriptions/month = seats x price per seat
+Support/month = support hours x support rate
+Operating/month = API + subscriptions + hosting/tools + support + other, plus contingency %
+One-time setup = setup hours x setup rate
+Monthly total = operating + setup / months you spread it over
+First year cash = setup + operating x 12
+Ongoing year = operating x 12
+Cost per request = monthly cost / requests
+Cost per user = monthly cost / users</div>
+<p>Two views of the same money matter. Cash view answers "what leaves the bank account, and when": setup is paid once, so the first month and first year are higher. Spread view answers "what should each month of use carry": setup divided by the months you expect the project to run, added to operating cost. Use the cash view for budgeting and the spread view for pricing your product or comparing against a subscription. Cost per request or task tells you whether a single job is worth automating, and cost per user per month tells you what a seat or subscription price must cover. If cost per user is close to what users pay you, growth will not save the project; you need cheaper usage, fewer tokens per request, or a higher price.</p>
+<h2 class="sec">Worked example: build versus buy</h2>
+<p>The defaults compare building a tool on an API (Scenario A) with buying a ready-made product (Scenario B), for 500 users and 10,000 requests a month. In Scenario A, each request averages 2,000 input tokens and 500 output tokens. At example prices of $2.50 per million input tokens and $10.00 per million output tokens, one request costs (2,000 x $2.50 + 500 x $10.00) / 1,000,000 = $0.0100 in API fees, so 10,000 requests cost <strong>$100 a month</strong>. Add 5 seats at $20 ($100), hosting and tools ($50), and 5 support hours at $40 ($200), and operating cost is <strong>$450 a month</strong>. Setup takes 40 development hours at $50, a one-time <strong>$2,000</strong>, which spread over 12 months is $166.67 a month. So the monthly total is <strong>$616.67</strong>, the first month's cash is $2,450, the first year costs <strong>$7,400</strong>, and later years cost $5,400. That is $0.0450 per request in operating cost, or $0.90 per user per month.</p>
+<p>In Scenario B, usage is included in the seat price, so token prices are $0. Five seats at $80 cost $400, hosting and tools are $20, and support is only 2 hours at $40, or $80, giving operating cost of <strong>$500 a month</strong>. Setup is 8 hours at $50, just <strong>$400</strong> once, or $33.33 a month spread over a year. The monthly total is <strong>$533.33</strong>, the first year costs <strong>$6,400</strong>, and later years cost $6,000, which is $0.0500 per request or $1.00 per user per month. Buying wins the first year by $1,000 because setup is so much cheaper. But building is $50 a month cheaper to run, and it cost $1,600 more to set up, so $1,600 / $50 = <strong>32 months</strong> before building pulls ahead on total cash paid. That crossover point is the real build-versus-buy answer: buy for a short pilot, build only if you will run it for years and can maintain it. The growth table adds one more warning: at 10x requests, Scenario A's operating cost rises to $1,350 a month because API usage scales, while Scenario B stays at $500 only until the vendor's plan limit or overage pricing kicks in.</p>
+<h2 class="sec">Costs people forget</h2>
+<p>The API line is usually the smallest surprise. The bigger ones are retries and failed requests that still consume tokens, long chat histories resent on every turn, document chunks added for search, evaluation runs, and test traffic from your own team. Around the model, budget for data preparation, connecting your existing systems, security and privacy review, user training, and the human time to check quality and handle cases the AI gets wrong. Vendor plans can also hide seat minimums, annual-only billing, usage caps, overage rates and price rises at renewal. If you are unsure, set the contingency buffer to 10% or 20% and see whether the project still makes sense, instead of planning on the best case. To keep subscriptions honest, run them through our <a href="https://www.freetoolspedia.com/p/subscription-audit-calculator.html">subscription audit calculator</a>, and if support is staff time, price it properly with the <a href="https://www.freetoolspedia.com/p/employee-cost-calculator.html">employee cost calculator</a> or the <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">freelance rate calculator</a> for contractor hours.</p>
+<h2 class="sec">Common mistakes</h2>
+<p>Comparing only the token price is the most common mistake: a cheaper model that needs more retries, longer prompts or more human review can cost more overall. Comparing a build quote that excludes maintenance against a buy price that includes support is another. So is using launch-month usage for a tool that will grow, or spreading setup over five years for a pilot you may cancel in three months. Watch the units, too: provider prices are usually per million tokens, seat prices are per user per month, and some plans bill annually while advertising a monthly figure. Finally, do not treat any result here as a guaranteed bill. It is arithmetic on the numbers you entered, on the date you entered them. When you have the cost side, pair it with the benefit side using our <a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI calculator</a> and the <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">break-even calculator</a> before you commit.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much does an AI project cost per month?</strong><br>Add API or token usage, subscriptions and seats, hosting and tools, and support time to get operating cost per month, then add a monthly share of one-time setup. In the worked example, building costs $450 a month to run and $616.67 a month with setup spread over a year, while buying costs $500 to run and $533.33 with setup. Your numbers will differ, so enter your own current prices.</p>
+<p><strong>How is this different from an AI token cost calculator?</strong><br>A token calculator prices only the model usage: tokens in, tokens out, price per million. This calculator starts there and adds seats, setup and development hours, hosting, tools and support, then shows monthly, yearly, per-user and per-request totals and a build-versus-buy comparison. Use the token calculator for one model's usage, and this page for the whole project budget.</p>
+<p><strong>Why are the AI prices editable instead of fixed?</strong><br>Because AI prices change often and vary by model, plan, region and contract. Fixed prices on a web page go stale and mislead. Every price here is a field you can overwrite with your provider's current price, with a date field so you know how old your numbers are. The defaults are round example prices for the worked example, not a quote for any named model.</p>
+<p><strong>How do I estimate tokens per request?</strong><br>Count everything sent: system prompt, instructions, chat history, retrieved documents and the user's message are input tokens, and the model's reply is output tokens. The safest way is a small real test, then read the average from your provider's usage dashboard. If you cannot test yet, start with the defaults, then check the growth table to see what happens if usage is two or five times higher.</p>
+<p><strong>Is it cheaper to build with an API or buy an AI product?</strong><br>It depends on setup cost, monthly running cost and how long you will use it. In the example, buying is $1,000 cheaper in year one, but building is $50 a month cheaper to run, so building pulls ahead after about 32 months. Enter both options as Scenario A and Scenario B and read the first-year difference and crossover point for your own numbers.</p>
+<p><strong>What does cost per user and cost per request tell me?</strong><br>Cost per request or task shows whether one automated job is worth its price, and cost per user per month shows what a seat or subscription must cover. In the example, building costs $0.0450 per request and $0.90 per user per month in operating cost. If those figures are close to what customers pay you, the project needs cheaper usage or a higher price before it scales.</p>
+</div>
+<p class="note">Sources: OpenAI API pricing page (openai.com/api/pricing), Anthropic pricing page (anthropic.com/pricing) and Google AI pricing page (ai.google.dev/pricing) - the provider pages where current per-million-token input and output prices, seat prices and plan limits are published; check the page for your model and plan, because prices change. The formulas here are standard cost arithmetic: usage x unit price, seats x seat price, hours x rate, and one-time setup spread over the months chosen. Default prices are illustrative examples entered for the worked example, not current quotes for a named model. Last updated: December 15, 2026. Estimate only, not a price guarantee or financial advice.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/ai-token-cost-calculator.html">AI Token Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">Break-Even Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/subscription-audit-calculator.html">Subscription Audit Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/employee-cost-calculator.html">Employee Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Cost Calculator: Monthly, Yearly and Per-User Cost","url":"https://www.freetoolspedia.com/p/ai-cost-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI cost calculator: API, seats, setup, hosting and support. Monthly, yearly, per-user cost, plus build vs buy compare."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does an AI project cost per month?","acceptedAnswer":{"@type":"Answer","text":"Add API or token usage, subscriptions and seats, hosting and tools, and support time to get operating cost per month, then add a monthly share of one-time setup. In the worked example, building costs $450 a month to run and $616.67 a month with setup spread over a year, while buying costs $500 to run and $533.33 with setup. Your numbers will differ, so enter your own current prices."}},
+{"@type":"Question","name":"How is this different from an AI token cost calculator?","acceptedAnswer":{"@type":"Answer","text":"A token calculator prices only the model usage: tokens in, tokens out, price per million. This calculator starts there and adds seats, setup and development hours, hosting, tools and support, then shows monthly, yearly, per-user and per-request totals and a build-versus-buy comparison. Use the token calculator for one model's usage, and this page for the whole project budget."}},
+{"@type":"Question","name":"Why are the AI prices editable instead of fixed?","acceptedAnswer":{"@type":"Answer","text":"Because AI prices change often and vary by model, plan, region and contract. Fixed prices on a web page go stale and mislead. Every price here is a field you can overwrite with your provider's current price, with a date field so you know how old your numbers are. The defaults are round example prices for the worked example, not a quote for any named model."}},
+{"@type":"Question","name":"How do I estimate tokens per request?","acceptedAnswer":{"@type":"Answer","text":"Count everything sent: system prompt, instructions, chat history, retrieved documents and the user's message are input tokens, and the model's reply is output tokens. The safest way is a small real test, then read the average from your provider's usage dashboard. If you cannot test yet, start with the defaults, then check the growth table to see what happens if usage is two or five times higher."}},
+{"@type":"Question","name":"Is it cheaper to build with an API or buy an AI product?","acceptedAnswer":{"@type":"Answer","text":"It depends on setup cost, monthly running cost and how long you will use it. In the example, buying is $1,000 cheaper in year one, but building is $50 a month cheaper to run, so building pulls ahead after about 32 months. Enter both options as Scenario A and Scenario B and read the first-year difference and crossover point for your own numbers."}},
+{"@type":"Question","name":"What does cost per user and cost per request tell me?","acceptedAnswer":{"@type":"Answer","text":"Cost per request or task shows whether one automated job is worth its price, and cost per user per month shows what a seat or subscription must cover. In the example, building costs $0.0450 per request and $0.90 per user per month in operating cost. If those figures are close to what customers pay you, the project needs cheaper usage or a higher price before it scales."}}
+]}
+</script>

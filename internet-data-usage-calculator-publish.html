@@ -1,0 +1,163 @@
+<!-- Suggested title: Internet Data Usage Calculator | FreeToolsPedia -->
+<!-- Search description: Free internet data usage calculator: estimate GB per month for streaming, calls, gaming and downloads, compare with your data cap and overage. -->
+<!-- Slug: internet-data-usage-calculator | data-cat: everyday -->
+<style>*{box-sizing:border-box}.du-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.du-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.du-card h2{font-size:21px;margin:0 0 8px;color:#14532d}.du-card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.du-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.du-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.du-card p,p.du-p{margin:8px 0;line-height:1.6}.du-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.du-act{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid #eef3ee}.du-act strong{color:#14532d}.du-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.du-act label{margin:0 0 5px}.du-card input[type=number]{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.du-card input:focus{outline:2px solid #22a35a;border-color:#22a35a}.du-note{font-size:13px;color:#6b7a6b;line-height:1.55}.du-faq p{margin:4px 0 14px;line-height:1.6}.du-faq strong{color:#14532d}.du-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.du-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.du-privacy strong{color:#14532d}.du-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.7}.du-result b{color:#14532d}.du-big{font-size:24px;font-weight:800;color:#14532d}.du-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:13.5px;overflow-x:auto;white-space:pre-wrap;line-height:1.7}.du-tablewrap{overflow-x:auto;margin:12px 0}.du-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:460px}.du-table th,.du-table td{border:1px solid #dce5dc;padding:8px 10px;text-align:right;vertical-align:top}.du-table th{background:#14532d;color:#fff}.du-table th:first-child,.du-table td:first-child{text-align:left}.du-bar{height:14px;background:#e3eee3;border-radius:99px;overflow:hidden;margin:8px 0}.du-bar span{display:block;height:100%;background:#14532d}.du-card a,p.du-p a,.du-more a{color:#14532d}@media(max-width:640px){.du-card{padding:16px}.du-grid{grid-template-columns:1fr}.du-act{grid-template-columns:1fr 1fr}.du-act>div:first-child{grid-column:1/-1}.du-big{font-size:20px}}</style>
+<p class="du-sub"><strong>How many gigabytes does your home really use in a month?</strong> This internet data usage calculator estimates monthly GB from streaming in SD, HD and 4K, video calls, online gaming, music, browsing and downloads. It then compares the total with your plan data cap, shows how much is left or how far over you go, prices overage blocks, and splits the total per person.</p>
+<div class="du-privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser and your numbers are not uploaded. The GB-per-hour rates are editable starting estimates, not exact figures for every app, so change any rate to match your own service, quality setting or provider bill.</div>
+
+<div class="du-card"><h2>1. Your Daily Activities</h2>
+<p>Enter <strong>total household hours per day</strong> for each activity, adding all people and all screens together. For example, if two people each watch HD video for 2 hours, enter 4 HD hours, not 2. The people box in section 2 is only for the per-person average, so it does not multiply the hours again. This avoids the most common double-counting mistake in data calculators.</p>
+<div class="du-act"><div><strong>SD streaming</strong><div class="du-note">Standard definition video, about 480p</div></div><div><label for="duH0">Hours per day</label><input type="number" id="duH0" step="any" min="0" value="0.5"></div><div><label for="duR0">GB per hour (editable)</label><input type="number" id="duR0" step="any" min="0" value="0.7"></div></div>
+<div class="du-act"><div><strong>HD streaming</strong><div class="du-note">High definition video, about 720p to 1080p</div></div><div><label for="duH1">Hours per day</label><input type="number" id="duH1" step="any" min="0" value="2"></div><div><label for="duR1">GB per hour (editable)</label><input type="number" id="duR1" step="any" min="0" value="3"></div></div>
+<div class="du-act"><div><strong>4K streaming</strong><div class="du-note">Ultra HD video on a TV or monitor</div></div><div><label for="duH2">Hours per day</label><input type="number" id="duH2" step="any" min="0" value="0.5"></div><div><label for="duR2">GB per hour (editable)</label><input type="number" id="duR2" step="any" min="0" value="7"></div></div>
+<div class="du-act"><div><strong>Video calls</strong><div class="du-note">Zoom, Teams, Meet and similar HD calls</div></div><div><label for="duH3">Hours per day</label><input type="number" id="duH3" step="any" min="0" value="1"></div><div><label for="duR3">GB per hour (editable)</label><input type="number" id="duR3" step="any" min="0" value="1.5"></div></div>
+<div class="du-act"><div><strong>Online gaming</strong><div class="du-note">Playing online only; game downloads go below</div></div><div><label for="duH4">Hours per day</label><input type="number" id="duH4" step="any" min="0" value="1"></div><div><label for="duR4">GB per hour (editable)</label><input type="number" id="duR4" step="any" min="0" value="0.1"></div></div>
+<div class="du-act"><div><strong>Music streaming</strong><div class="du-note">Spotify, Apple Music, YouTube Music and radio</div></div><div><label for="duH5">Hours per day</label><input type="number" id="duH5" step="any" min="0" value="2"></div><div><label for="duR5">GB per hour (editable)</label><input type="number" id="duR5" step="any" min="0" value="0.15"></div></div>
+<div class="du-act"><div><strong>Browsing and social media</strong><div class="du-note">Web pages, email, photos and short clips</div></div><div><label for="duH6">Hours per day</label><input type="number" id="duH6" step="any" min="0" value="2"></div><div><label for="duR6">GB per hour (editable)</label><input type="number" id="duR6" step="any" min="0" value="0.1"></div></div>
+<div class="du-grid">
+<div><label for="duDownloads">Downloads, updates and cloud backup (GB per month)</label><input type="number" id="duDownloads" step="any" min="0" value="30"></div>
+<div><label for="duDays">Days in the billing month</label><input type="number" id="duDays" step="any" min="1" max="31" value="30"></div>
+</div>
+<p class="du-note">Downloads are entered as a monthly total because one game, phone update or backup can be many gigabytes at once. Add game installs, app and system updates, file downloads and cloud photo or computer backups together. If you do not know this number, check last month in your router app or provider account and use it as a starting point.</p>
+</div>
+
+<div class="du-card"><h2>2. Your Plan, Cap and Household</h2>
+<div class="du-grid">
+<div><label for="duPeople">People in the home</label><input type="number" id="duPeople" step="any" min="1" value="3"></div>
+<div><label for="duCap">Monthly data cap (GB, enter 0 for unlimited)</label><input type="number" id="duCap" step="any" min="0" value="500"></div>
+<div><label for="duPlanPrice">Plan price per month ($, example)</label><input type="number" id="duPlanPrice" step="any" min="0" value="70"></div>
+<div><label for="duBlockGB">Overage block size (GB)</label><input type="number" id="duBlockGB" step="any" min="0" value="50"></div>
+<div><label for="duBlockFee">Overage fee per block ($)</label><input type="number" id="duBlockFee" step="any" min="0" value="10"></div>
+</div>
+<div id="duOut" aria-live="polite"></div>
+<p class="du-note">Many capped plans sell extra data in blocks, for example a fee for each extra 50 GB or part of a block. The pre-filled $70 plan, 500 GB cap and $10 per 50 GB block are examples only, so replace them with the figures in your own plan. If your provider slows your speed instead of charging overage, set the block fee to 0 and read the over amount as data used past the cap.</p>
+</div>
+<noscript><div class="du-warn">This calculator needs JavaScript for the live answers. The formula and worked example below still work by hand: the pre-filled home uses 388.5 GB in 30 days, which is 129.5 GB per person for 3 people and 77.7 percent of a 500 GB cap.</div></noscript>
+
+<h2 class="du-sec">How Much Data Does Each Activity Use?</h2>
+<p class="du-p">Video is normally the biggest part of a home data bill because it sends a new picture many times every second. The Netflix Help Center gives a useful public starting point for streaming: about 0.7 GB per hour for SD, about 3 GB per hour for HD and about 7 GB per hour for Ultra HD, with a note that actual use varies. Those three figures are the editable defaults used above. Other services use different compression, frame rates and quality ladders, so a sports stream, a dark film and a cartoon at the same named resolution do not always use the same data. If your provider or streaming app reports real usage, trust that measured number and edit the rate.</p>
+<p class="du-p">Video calls sit below entertainment streaming for most homes, but they still add up when several people work or study from home. Zoom Support publishes bandwidth requirements for its meetings, and the data used depends on whether the call is one-to-one or a group call, the resolution, screen sharing and how many video tiles are shown. This calculator starts calls at 1.5 GB per hour as a simple HD planning estimate and lets you edit it. Turning a camera off, using gallery view less, or sharing a still document instead of full-motion video can reduce call data, although the exact saving depends on the app.</p>
+<p class="du-p">Online gaming surprises many people: playing the game itself often uses far less data than downloading it. Gameplay mainly exchanges position, action and voice information, while a new game, expansion or large patch can be tens of gigabytes in one download. That is why this tool separates gaming hours, started at 0.1 GB per hour, from downloads and updates entered as monthly GB. Music is also light compared with video because audio carries much less information than moving pictures; the 0.15 GB per hour starting rate is a planning figure for higher-quality music streaming. Browsing and social media are harder to pin down because one hour may be text email and another may be auto-playing video, so the 0.1 GB per hour default should be raised if your social feeds are mostly video.</p>
+
+<h2 class="du-sec">Formula and Method</h2>
+<div class="du-formula">GB per activity per month = hours per day x GB per hour x days
+Total GB per month = sum of activity GB + downloads GB per month
+GB per day = total GB per month / days
+GB per person = total GB per month / people
+Percent of cap used = total GB / cap GB x 100
+Data left = cap GB - total GB (if positive)
+Data over cap = total GB - cap GB (if positive)
+Overage blocks = round up (data over cap / block size GB)
+Overage cost = overage blocks x fee per block
+Estimated bill = plan price + overage cost
+Cost per GB used = estimated bill / total GB</div>
+<p class="du-p">The method is deliberately simple and transparent. It does not guess hidden activity, and every rate can be changed. A cap of 0 is treated as unlimited, so no percent, remaining amount or overage is shown for that plan. Overage blocks are rounded up because providers that sell blocks commonly charge for a part-used block as a whole block; if your provider charges per single GB instead, set the block size to 1 GB and enter the per-GB fee. Cost per GB used is only the estimated bill divided by estimated use. It is useful for comparing how fully you use a plan, but it is not a price your provider charges for each gigabyte unless your plan really works that way.</p>
+
+<h2 class="du-sec">Worked Example: The Pre-Filled Numbers</h2>
+<p class="du-p">The calculator opens with exactly this example. In a 30-day month, the home streams SD for 0.5 hours a day at 0.7 GB per hour, which is 0.5 x 0.7 x 30 = 10.5 GB. HD streaming is 2 hours a day at 3 GB per hour, which is 180 GB. 4K streaming is 0.5 hours a day at 7 GB per hour, which is 105 GB. Video calls are 1 hour a day at 1.5 GB per hour, which is 45 GB. Online gaming is 1 hour a day at 0.1 GB per hour, which is 3 GB. Music is 2 hours a day at 0.15 GB per hour, which is 9 GB. Browsing and social media are 2 hours a day at 0.1 GB per hour, which is 6 GB. Downloads, updates and cloud backup add 30 GB for the month.</p>
+<p class="du-p">Adding those parts gives 10.5 + 180 + 105 + 45 + 3 + 9 + 6 + 30 = <strong>388.5 GB per month</strong>. That is 12.95 GB per day. For 3 people, the average is 388.5 / 3 = <strong>129.5 GB per person</strong>. Against the example 500 GB cap, the home uses 388.5 / 500 x 100 = <strong>77.7 percent</strong> of the cap and has <strong>111.5 GB left</strong>, so there is no overage. At the example $70 plan price, the estimated bill stays $70 and the cost per GB used is $70 / 388.5 = about $0.18. HD streaming is the biggest single part at 180 GB, about 46.3 percent of the total, which shows why lowering video quality saves more than cutting music or browsing.</p>
+<p class="du-p">To see overage, keep the same home but imagine a 300 GB cap. The home would be 88.5 GB over. With 50 GB blocks, 88.5 / 50 = 1.77 blocks, rounded up to 2 blocks. At an example $10 per block, overage would be $20 and the estimated bill would be $90. Try that by changing only the cap box to 300. The same home fits a 500 GB and a 1,000 GB cap, but not a 100 GB or 300 GB cap, which is why the result includes a small plan comparison table.</p>
+
+<h2 class="du-sec">Choosing a Plan and Avoiding Overage</h2>
+<p class="du-p">Do not choose a cap from one quiet week. Look at the heaviest normal month you can find in your provider account, including school holidays, visitors, game downloads, device updates and cloud backups. Then leave headroom. A home that estimates 388.5 GB may be comfortable on a 500 GB cap in a normal month but can pass it when a new game, a phone backup and extra 4K films land together. If your estimate is already above 85 or 90 percent of the cap, small changes in habits can create overage fees, so either reduce the biggest activity or price a larger or unlimited plan.</p>
+<p class="du-p">The fastest savings usually come from video settings. Dropping a TV from 4K to HD can cut streaming data by more than half at the default rates, from 7 GB to 3 GB per hour. Dropping HD to SD cuts it much further, although picture quality falls too. Downloading films, music and game updates on an unlimited connection before travel, turning off auto-play, setting phones to back up on Wi-Fi only where appropriate, and scheduling large updates after the billing reset can also help. Be careful with backup advice: do not switch off an important backup just to save data without another safe copy. The US Federal Communications Commission (FCC) consumer guidance encourages people to understand their broadband plan terms, including data allowances and extra charges, before choosing a plan; your provider contract is the final source for your own cap and fees.</p>
+
+<h2 class="du-sec">Common Mistakes</h2>
+<p class="du-p"><strong>Entering per-person hours and multiplying by people again.</strong> This tool asks for household hours across all screens, then divides by people only for the average. <strong>Counting gaming downloads as gaming hours.</strong> Play time is light; installs and patches belong in downloads. <strong>Forgetting uploads.</strong> Cloud backup, sending large videos and some work tools upload data, and many caps count upload and download together, so include backup in the monthly downloads box or rename it in your own notes as downloads plus uploads. <strong>Using speed as data.</strong> A 300 Mbps plan describes how fast data can move, not how many GB you may use. <strong>Treating a rate as exact.</strong> Apps change quality when the connection, screen or content changes. <strong>Ignoring the billing period.</strong> A 31-day month uses more than a 28-day month at the same daily habit, so set the days box to your real cycle.</p>
+
+<h2 class="du-sec">Limits of This Estimate</h2>
+<p class="du-p">This is a planning estimate, not a meter reading and not a bill. Bitrates are estimates and are user-editable because real data use changes with the app, codec, resolution, frame rate, audio quality, screen size, network conditions and settings such as data saver or download quality. The calculator cannot see background updates, smart-home devices, security cameras, guests, or a device that is quietly uploading unless you include them in browsing, downloads or another activity. It also cannot know whether your provider counts uploads, rounds usage, offers a grace amount, slows speed after the cap, or charges in a different way. Always check your provider account for measured usage and read your plan terms before paying for a larger plan or disputing a charge.</p>
+
+<h2 class="du-sec">Frequently Asked Questions</h2>
+<div class="du-faq">
+<p><strong>How much data does streaming use per hour?</strong><br>As editable starting estimates, this calculator uses 0.7 GB per hour for SD, 3 GB per hour for HD and 7 GB per hour for 4K, based on the public Netflix Help Center streaming figures. Your service and settings can use more or less.</p>
+<p><strong>How many GB does a home use per month?</strong><br>It depends mainly on video hours and quality. The pre-filled example home uses 388.5 GB in 30 days. Add your household hours for each activity, multiply by the GB-per-hour rate and days, then add downloads to get your estimate.</p>
+<p><strong>Does online gaming use a lot of data?</strong><br>Playing online usually uses much less data than streaming video, so this tool starts gaming at 0.1 GB per hour. Downloading a game or a large update can use many gigabytes and should be entered in the downloads box.</p>
+<p><strong>How is overage cost calculated?</strong><br>Subtract the cap from total use to find GB over the cap, divide by the block size, round up to whole blocks, then multiply by the fee per block. For example, 88.5 GB over with 50 GB blocks at $10 is 2 blocks and $20.</p>
+<p><strong>What does GB per person mean here?</strong><br>It is the household total divided by the number of people. The example total of 388.5 GB divided by 3 people is 129.5 GB per person. It is an average for planning, not a measurement of each person.</p>
+<p><strong>What if my plan is unlimited?</strong><br>Enter 0 in the data cap box. The calculator will still show total GB, GB per day, GB per person and the activity breakdown, but it will not show percent of cap, data left or overage.</p>
+</div>
+<p class="du-note">Last updated: December 15, 2026. Sources: Netflix Help Center, "How much data does Netflix use?", for the SD, HD and Ultra HD streaming starting rates; Zoom Support bandwidth requirements for video meeting planning context; US Federal Communications Commission (FCC) consumer broadband guidance for checking plan terms, data allowances and extra charges. Rates are estimates and every GB-per-hour box is editable. Check your provider account and contract for measured use, cap rules and fees.</p>
+<h2 class="du-sec">More Free Tools</h2>
+<p class="du-p du-more"><a href="https://www.freetoolspedia.com/p/everyday-tools.html">Everyday Tools</a> &middot; <a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/subscription-audit-calculator.html">Subscription Audit Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/time-duration-calculator.html">Time Duration Calculator</a> &middot; <a href="https://www.freetoolspedia.com/">FreeToolsPedia Home</a></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Internet Data Usage Calculator","url":"https://www.freetoolspedia.com/p/internet-data-usage-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free internet data usage calculator: estimate GB per month for streaming, calls, gaming and downloads, compare with your data cap and overage."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much data does streaming use per hour?","acceptedAnswer":{"@type":"Answer","text":"As editable starting estimates, this calculator uses 0.7 GB per hour for SD, 3 GB per hour for HD and 7 GB per hour for 4K, based on the public Netflix Help Center streaming figures. Your service and settings can use more or less."}},{"@type":"Question","name":"How many GB does a home use per month?","acceptedAnswer":{"@type":"Answer","text":"It depends mainly on video hours and quality. The pre-filled example home uses 388.5 GB in 30 days. Add your household hours for each activity, multiply by the GB-per-hour rate and days, then add downloads to get your estimate."}},{"@type":"Question","name":"Does online gaming use a lot of data?","acceptedAnswer":{"@type":"Answer","text":"Playing online usually uses much less data than streaming video, so this tool starts gaming at 0.1 GB per hour. Downloading a game or a large update can use many gigabytes and should be entered in the downloads box."}},{"@type":"Question","name":"How is overage cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Subtract the cap from total use to find GB over the cap, divide by the block size, round up to whole blocks, then multiply by the fee per block. For example, 88.5 GB over with 50 GB blocks at $10 is 2 blocks and $20."}},{"@type":"Question","name":"What does GB per person mean here?","acceptedAnswer":{"@type":"Answer","text":"It is the household total divided by the number of people. The example total of 388.5 GB divided by 3 people is 129.5 GB per person. It is an average for planning, not a measurement of each person."}},{"@type":"Question","name":"What if my plan is unlimited?","acceptedAnswer":{"@type":"Answer","text":"Enter 0 in the data cap box. The calculator will still show total GB, GB per day, GB per person and the activity breakdown, but it will not show percent of cap, data left or overage."}}]}</script>
+<script>
+//PURE START
+var DU_NAMES=["SD streaming","HD streaming","4K streaming","Video calls","Online gaming","Music streaming","Browsing and social media","Downloads and updates"];
+function duCalc(x){
+  var i;
+  if(!x.activities||x.activities.length!==7){return{ok:false,error:"Activity data is missing. Reload the page and try again."};}
+  for(i=0;i<7;i++){
+    if(!isFinite(x.activities[i].hours)||x.activities[i].hours<0||x.activities[i].hours>200){return{ok:false,error:"Enter hours per day from 0 to 200 for "+DU_NAMES[i]+". Add all screens together, but check for a typing mistake."};}
+    if(!isFinite(x.activities[i].rate)||x.activities[i].rate<0||x.activities[i].rate>100){return{ok:false,error:"Enter a GB per hour rate from 0 to 100 for "+DU_NAMES[i]+"."};}
+  }
+  if(!isFinite(x.downloads)||x.downloads<0||x.downloads>100000){return{ok:false,error:"Enter downloads, updates and backup from 0 to 100,000 GB per month."};}
+  if(!isFinite(x.days)||x.days<1||x.days>31){return{ok:false,error:"Days in the billing month must be from 1 to 31."};}
+  if(!isFinite(x.people)||x.people<1||x.people>100){return{ok:false,error:"People in the home must be from 1 to 100."};}
+  if(!isFinite(x.cap)||x.cap<0||x.cap>1000000){return{ok:false,error:"Enter a data cap of 0 for unlimited, or a cap above zero in GB."};}
+  if(!isFinite(x.planPrice)||x.planPrice<0||x.planPrice>100000){return{ok:false,error:"Enter the plan price per month as zero or more."};}
+  if(!isFinite(x.blockGB)||x.blockGB<=0||x.blockGB>100000){return{ok:false,error:"Overage block size must be above zero GB. Use 1 if your provider charges per GB."};}
+  if(!isFinite(x.blockFee)||x.blockFee<0||x.blockFee>100000){return{ok:false,error:"Enter the overage fee per block as zero or more."};}
+  var parts=[],total=0;
+  for(i=0;i<7;i++){var gb=x.activities[i].hours*x.activities[i].rate*x.days;parts.push(gb);total+=gb;}
+  parts.push(x.downloads);total+=x.downloads;
+  var unlimited=(x.cap===0);
+  var over=unlimited?0:Math.max(0,total-x.cap);
+  var left=unlimited?null:Math.max(0,x.cap-total);
+  var blocks=over>0?Math.ceil(over/x.blockGB):0;
+  var overageCost=blocks*x.blockFee;
+  var bill=x.planPrice+overageCost;
+  var biggest=0;
+  for(i=1;i<parts.length;i++){if(parts[i]>parts[biggest]){biggest=i;}}
+  var caps=[100,300,500,1000];
+  var compare=[];
+  for(i=0;i<caps.length;i++){compare.push({cap:caps[i],fits:total<=caps[i],diff:Math.abs(caps[i]-total)});}
+  return{ok:true,parts:parts,total:total,perDay:total/x.days,perPerson:total/x.people,unlimited:unlimited,pctCap:unlimited?null:(total/x.cap*100),left:left,over:over,blocks:blocks,overageCost:overageCost,bill:bill,costPerGB:total>0?(bill/total):null,biggest:biggest,biggestGB:parts[biggest],biggestShare:total>0?(parts[biggest]/total*100):0,compare:compare};
+}
+//PURE END
+(function(){
+  function $(id){return document.getElementById(id);}
+  function v(id){return parseFloat($(id).value);}
+  function num(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function money(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function update(){
+    var acts=[],i;
+    for(i=0;i<7;i++){acts.push({hours:v("duH"+i),rate:v("duR"+i)});}
+    var x={activities:acts,downloads:v("duDownloads"),days:v("duDays"),people:v("duPeople"),cap:v("duCap"),planPrice:v("duPlanPrice"),blockGB:v("duBlockGB"),blockFee:v("duBlockFee")};
+    var r=duCalc(x);
+    if(!r.ok){$("duOut").innerHTML='<div class="du-warn">'+r.error+'</div>';return;}
+    var rows="";
+    for(i=0;i<8;i++){
+      var share=r.total>0?(r.parts[i]/r.total*100):0;
+      rows+='<tr><td>'+DU_NAMES[i]+'</td><td>'+num(r.parts[i],1)+' GB</td><td>'+num(share,1)+'%</td></tr>';
+    }
+    var capHtml="";
+    if(r.unlimited){
+      capHtml='<p>Your plan is set to <b>unlimited</b> (cap 0), so there is no percent of cap, data left or overage to show. Estimated bill: <b>'+money(r.bill)+'</b>.</p>';
+    }else if(r.over>0){
+      capHtml='<div class="du-bar"><span style="width:100%"></span></div><p>You are <b>'+num(r.over,1)+' GB over</b> your '+num(x.cap,0)+' GB cap ('+num(r.pctCap,1)+'% used). That is '+num(r.blocks,0)+' overage block(s) of '+num(x.blockGB,0)+' GB at '+money(x.blockFee)+', so overage is <b>'+money(r.overageCost)+'</b> and the estimated bill is <b>'+money(r.bill)+'</b>.</p>';
+    }else{
+      capHtml='<div class="du-bar"><span style="width:'+Math.min(100,r.pctCap)+'%"></span></div><p>You use <b>'+num(r.pctCap,1)+'%</b> of your '+num(x.cap,0)+' GB cap and have <b>'+num(r.left,1)+' GB left</b>. No overage at this level, so the estimated bill is <b>'+money(r.bill)+'</b>.</p>';
+    }
+    var comp="";
+    for(i=0;i<r.compare.length;i++){
+      var c=r.compare[i];
+      comp+='<tr><td>'+num(c.cap,0)+' GB cap</td><td>'+(c.fits?"Fits":"Over")+'</td><td>'+num(c.diff,1)+' GB '+(c.fits?"left":"over")+'</td></tr>';
+    }
+    comp+='<tr><td>Unlimited</td><td>Fits</td><td>No cap</td></tr>';
+    var costLine=r.costPerGB===null?"Cost per GB used cannot be shown when total use is zero.":"Cost per GB used is about <b>"+money(r.costPerGB)+"</b> (estimated bill divided by estimated GB).";
+    $("duOut").innerHTML='<div class="du-result"><div class="du-big">'+num(r.total,1)+' GB per month</div>'+
+    '<p>That is <b>'+num(r.perDay,2)+' GB per day</b> and <b>'+num(r.perPerson,1)+' GB per person</b> for '+num(x.people,0)+' people over '+num(x.days,0)+' days. Biggest part: <b>'+DU_NAMES[r.biggest]+'</b> at '+num(r.biggestGB,1)+' GB ('+num(r.biggestShare,1)+'% of the total). '+costLine+'</p>'+
+    capHtml+
+    '<h3>Breakdown by activity</h3><div class="du-tablewrap"><table class="du-table"><tr><th>Activity</th><th>GB per month</th><th>Share</th></tr>'+rows+'<tr><td><strong>Total</strong></td><td><strong>'+num(r.total,1)+' GB</strong></td><td><strong>100.0%</strong></td></tr></table></div>'+
+    '<h3>Compare common caps</h3><div class="du-tablewrap"><table class="du-table"><tr><th>Plan cap</th><th>Result</th><th>Difference</th></tr>'+comp+'</table></div>'+
+    '<p class="du-note">Rates are estimates. Edit any GB-per-hour box to match your app, quality setting or provider measurement.</p></div>';
+  }
+  var ids=["duDownloads","duDays","duPeople","duCap","duPlanPrice","duBlockGB","duBlockFee"];
+  var i;
+  for(i=0;i<7;i++){ids.push("duH"+i);ids.push("duR"+i);}
+  for(i=0;i<ids.length;i++){$(ids[i]).addEventListener("input",update);$(ids[i]).addEventListener("change",update);}
+  update();
+})();
+</script>

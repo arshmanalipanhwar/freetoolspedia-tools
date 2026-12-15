@@ -1,0 +1,183 @@
+<!-- Suggested title: AI ROI Calculator: Payback and Time Saved | FreeToolsPedia -->
+<!-- Search description: Free AI ROI calculator: setup and monthly costs vs hours saved, revenue and fewer errors. See net benefit, ROI, payback and break-even hours. -->
+<!-- Slug: ai-roi-calculator | data-cat: money -->
+<!-- Defaults (worked example): setup $2,400, monthly AI and tools $200, 20 hours saved/month, hourly cost $25, revenue gain $100/month, error-reduction savings $50/month = time value $500, total monthly benefit $650, monthly net benefit $450, monthly ROI 225.00%, benefit-cost ratio 3.25x, payback 5.33 months, 12-month net $3,000, 12-month ROI 62.50%, monthly break-even 2.00 hours saved, 12-month break-even including setup 10.00 hours saved/month. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched tr.base td{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>Will an AI tool actually pay for itself, or is it just another monthly bill?</strong> Enter what it costs to set up and run, the hours it saves each month, and what an hour of work costs you. Add any extra revenue and savings from fewer errors if you can estimate them. You get the monthly net benefit, ROI, payback period, 12-month result, the break-even hours you must save, and a sensitivity table for when the time saving is smaller or larger than hoped.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded. Every assumption below is editable: there are no preset AI prices, wages or savings claims built in.</div>
+<div class="card"><h2>AI ROI Calculator</h2>
+<h3 class="sec">What the AI costs</h3>
+<div class="controls">
+<div><label for="setup">One-time setup cost ($)</label><input id="setup" type="number" min="0" step="1" value="2400"></div>
+<div><label for="monthly">Monthly AI and tools cost ($)</label><input id="monthly" type="number" min="0" step="1" value="200"></div>
+</div>
+<p class="note">Setup can include implementation, integration, data preparation, training time and any one-time fees. Monthly cost can include subscriptions, API or token usage, extra seats and support. If you are unsure of the usage part, estimate it first with our <a href="https://www.freetoolspedia.com/p/ai-token-cost-calculator.html">AI token cost calculator</a> or <a href="https://www.freetoolspedia.com/p/ai-cost-calculator.html">AI cost calculator</a>, then enter the total here.</p>
+<h3 class="sec">What the AI gives back each month</h3>
+<div class="controls">
+<div><label for="hours">Hours saved per month</label><input id="hours" type="number" min="0" step="0.5" value="20"></div>
+<div><label for="hourly">Hourly cost of that work ($)</label><input id="hourly" type="number" min="0" step="0.5" value="25"></div>
+<div><label for="revenue">Extra revenue gain per month ($, optional)</label><input id="revenue" type="number" min="0" step="1" value="100"></div>
+<div><label for="errors">Error-reduction savings per month ($, optional)</label><input id="errors" type="number" min="0" step="1" value="50"></div>
+</div>
+<p class="note">Use a fully loaded hourly cost where you can: pay plus payroll taxes, benefits and overhead, not just the wage. For revenue, entering the profit on extra sales rather than the full sales amount gives a more honest result, because extra sales also carry product and delivery costs. Error-reduction savings might be fewer refunds, less rework, fewer missed appointments or less wasted material. Leave either optional field at $0 if you cannot estimate it - a result that works on time saved alone is stronger evidence than one that needs optimistic extras.</p>
+<div id="out"></div>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function analyzeAIROI(setup,monthly,hours,hourly,revenue,errors){
+  var timeValue=hours*hourly;
+  var benefit=timeValue+revenue+errors;
+  var monthlyNet=benefit-monthly;
+  var monthlyROI=monthly>0?monthlyNet/monthly*100:null;
+  var benefitCost=monthly>0?benefit/monthly:null;
+  var payback=null;
+  if(setup<=0){payback=0;}
+  else if(monthlyNet>0){payback=setup/monthlyNet;}
+  var totalCost12=setup+monthly*12;
+  var net12=benefit*12-totalCost12;
+  var roi12=totalCost12>0?net12/totalCost12*100:null;
+  var otherGains=revenue+errors;
+  var breakEvenHours=null;
+  if(hourly>0){breakEvenHours=Math.max(0,(monthly-otherGains)/hourly);}
+  var breakEvenHours12=null;
+  if(hourly>0){breakEvenHours12=Math.max(0,(setup/12+monthly-otherGains)/hourly);}
+  return{timeValue:timeValue,benefit:benefit,monthlyNet:monthlyNet,
+    monthlyROI:monthlyROI,benefitCost:benefitCost,payback:payback,
+    totalCost12:totalCost12,net12:net12,roi12:roi12,
+    breakEvenHours:breakEvenHours,breakEvenHours12:breakEvenHours12};
+}
+function sensitivityRows(setup,monthly,hours,hourly,revenue,errors){
+  var factors=[0.5,0.75,1,1.25,1.5];
+  var rows=[];
+  for(var i=0;i<factors.length;i++){
+    var h=hours*factors[i];
+    var r=analyzeAIROI(setup,monthly,h,hourly,revenue,errors);
+    rows.push({factor:factors[i],hours:h,benefit:r.benefit,
+      monthlyNet:r.monthlyNet,payback:r.payback,net12:r.net12});
+  }
+  return rows;
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(n){return n===null?"n/a (no cost entered)":((n>0?"+":"")+n.toFixed(2)+"%");}
+function num(id){return +document.getElementById(id).value;}
+function paybackText(p,setup){
+  if(p===null){return "Never at the current monthly benefit";}
+  if(setup<=0){return "Immediate (no setup cost)";}
+  return p.toFixed(2)+" months";
+}
+function calc(){
+  var out=document.getElementById("out");
+  var setup=num("setup"),monthly=num("monthly"),hours=num("hours"),
+      hourly=num("hourly"),revenue=num("revenue"),errors=num("errors");
+  var all=[setup,monthly,hours,hourly,revenue,errors];
+  var bad=false;
+  for(var i=0;i<all.length;i++){if(!isFinite(all[i])||all[i]<0){bad=true;}}
+  if(bad||setup>100000000||monthly>10000000||hours>10000||hourly>100000||revenue>10000000||errors>10000000){
+    out.innerHTML="<div class='warn'>Enter amounts of $0 or more. Hours saved can be 0 or more, up to 10,000 a month for a whole team. The hourly cost can be $0, but then time saved has no dollar value and the break-even hours solver cannot work.</div>";
+    return;
+  }
+  var r=analyzeAIROI(setup,monthly,hours,hourly,revenue,errors);
+  var verdict;
+  if(r.monthlyNet>0&&r.net12>0){
+    verdict="On these assumptions the AI pays for itself: it returns more each month than it costs, and it also recovers the setup cost within the first year.";
+  }else if(r.monthlyNet>0){
+    verdict="On these assumptions the AI covers its monthly cost, but it does not fully recover the setup cost within 12 months. A longer period, a lower setup cost or more hours saved would be needed.";
+  }else if(r.monthlyNet===0){
+    verdict="On these assumptions the AI exactly breaks even each month before setup, so the setup cost is never recovered. Any extra benefit would change the answer.";
+  }else{
+    verdict="On these assumptions the AI costs more each month than it returns, so it never pays back. Check the sensitivity table to see how much more time it would need to save.";
+  }
+  var rows=sensitivityRows(setup,monthly,hours,hourly,revenue,errors);
+  var sens="";
+  for(var j=0;j<rows.length;j++){
+    var row=rows[j];
+    var label=row.factor===1?"Your estimate (100%)":Math.round(row.factor*100)+"% of hours saved";
+    sens+="<tr"+(row.factor===1?" class='base'":"")+"><td>"+label+"</td><td>"+row.hours.toFixed(2)+"</td><td>"+fmt(row.benefit)+"</td><td>"+fmt(row.monthlyNet)+"</td><td>"+paybackText(row.payback,setup)+"</td><td>"+fmt(row.net12)+"</td></tr>";
+  }
+  var breakEvenText;
+  if(r.breakEvenHours===null){
+    breakEvenText="Enter an hourly cost above $0 to solve the break-even hours.";
+  }else if(r.breakEvenHours===0){
+    breakEvenText="Your revenue gain and error savings already cover the monthly cost, so the monthly break-even is <strong>0.00 hours saved</strong>. Including setup spread over 12 months, break-even is <strong>"+r.breakEvenHours12.toFixed(2)+" hours saved a month</strong>.";
+  }else{
+    breakEvenText="To cover the monthly cost alone you must save at least <strong>"+r.breakEvenHours.toFixed(2)+" hours a month</strong>. To also recover the setup cost within 12 months you must save at least <strong>"+r.breakEvenHours12.toFixed(2)+" hours a month</strong>. You currently estimate "+hours.toFixed(2)+" hours.";
+  }
+  out.innerHTML="<div class='result'><div class='big'>Monthly net benefit: "+fmt(r.monthlyNet)+" ("+pct(r.monthlyROI)+" monthly ROI)</div>"+
+  "<p>"+verdict+"</p>"+
+  "<table>"+
+  "<tr><td>Value of time saved ("+hours.toFixed(2)+" hours x "+fmt(hourly)+")</td><td>"+fmt(r.timeValue)+"</td></tr>"+
+  "<tr><td>Extra revenue gain</td><td>"+fmt(revenue)+"</td></tr>"+
+  "<tr><td>Error-reduction savings</td><td>"+fmt(errors)+"</td></tr>"+
+  "<tr><td>Total monthly benefit</td><td>"+fmt(r.benefit)+"</td></tr>"+
+  "<tr><td>Monthly AI and tools cost</td><td>"+fmt(monthly)+"</td></tr>"+
+  "<tr><td>Monthly net benefit</td><td>"+fmt(r.monthlyNet)+"</td></tr>"+
+  "<tr><td>Monthly ROI (net benefit / monthly cost)</td><td>"+pct(r.monthlyROI)+"</td></tr>"+
+  "<tr><td>Benefit-cost ratio</td><td>"+(r.benefitCost===null?"n/a":r.benefitCost.toFixed(2)+"x")+"</td></tr>"+
+  "<tr><td>Payback period for setup cost</td><td>"+paybackText(r.payback,setup)+"</td></tr>"+
+  "<tr><td>12-month total cost (setup + 12 x monthly)</td><td>"+fmt(r.totalCost12)+"</td></tr>"+
+  "<tr><td>12-month net benefit</td><td>"+fmt(r.net12)+"</td></tr>"+
+  "<tr><td>12-month ROI (12-month net / 12-month cost)</td><td>"+pct(r.roi12)+"</td></tr>"+
+  "</table>"+
+  "<strong>Break-even hours saved solver</strong><p>"+breakEvenText+"</p>"+
+  "<strong>Sensitivity: what if the hours saved are wrong?</strong>"+
+  "<p>Only the hours saved change in this table. Costs, hourly rate, revenue gain and error savings stay as entered, so you can see how much room for error the decision has.</p>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Scenario</th><th>Hours saved</th><th>Monthly benefit</th><th>Monthly net</th><th>Payback</th><th>12-month net</th></tr>"+sens+"</table></div>"+
+  "</div>";
+}
+["setup","monthly","hours","hourly","revenue","errors"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">Why AI ROI needs more than the subscription price</h2>
+<p>AI tools are usually sold on a simple promise: they save time. The hard part is turning that promise into money. An hour saved only has a dollar value if the person who used to spend it can do other useful work, serve more customers, avoid overtime, or if the business can avoid hiring for that task. If the saved hour simply becomes idle time, the benefit is comfort, not cash, and an honest ROI calculation should say so. The same care applies to the cost side. The subscription or API bill is only part of the cost: setup, integration, training, checking the output, fixing mistakes and managing the tool all take time or money. That is why this calculator separates a one-time setup cost from the monthly cost, and why every figure is yours to edit. AI prices, token prices and wages change, and they differ by country, industry and team size, so a calculator with fixed built-in prices would go stale quickly. Enter your own current numbers, then use the sensitivity table to test what happens if the real time saving turns out to be half or three quarters of the estimate. If the tool still pays back under a cautious scenario, the decision is much safer than one that only works at the most optimistic estimate.</p>
+<h2 class="sec">How to use it</h2>
+<p>Start with costs. Setup is everything you pay once: implementation help, connecting the tool to your systems, preparing data, and the staff time spent learning it. Monthly cost is everything that repeats: subscriptions, seats, API or token usage and support. If usage pricing is the uncertain part, work it out in the <a href="https://www.freetoolspedia.com/p/ai-token-cost-calculator.html">AI token cost calculator</a> first, and compare a chatbot or support use case in the <a href="https://www.freetoolspedia.com/p/ai-cost-calculator.html">AI cost calculator</a>. Next, estimate hours saved per month for the whole team, not per person, unless the cost you entered is also per person. Keeping the scope consistent is the most common fix for a wrong AI ROI result: team-wide benefits must be compared with team-wide costs. Then enter the hourly cost of the work being saved. A fully loaded cost, including payroll taxes and benefits, is usually fairer than the bare wage; our <a href="https://www.freetoolspedia.com/p/employee-cost-calculator.html">true employee cost calculator</a> can help you build that figure, and freelancers can use the <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">freelance rate calculator</a> to value their own hour. Finally, add extra revenue or error savings only if you can explain where they come from. If the result looks good without them, that is a strong case. If it only looks good with them, treat the decision as a bet and consider a small trial first, measuring actual hours and errors before and after.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Value of time saved = hours saved per month x hourly cost
+Total monthly benefit = time value + revenue gain + error-reduction savings
+Monthly net benefit = total monthly benefit - monthly AI and tools cost
+Monthly ROI % = monthly net benefit / monthly cost x 100
+Benefit-cost ratio = total monthly benefit / monthly cost
+Payback months = setup cost / monthly net benefit
+  (only if monthly net benefit is above $0; $0 setup pays back immediately)
+12-month net = 12 x total monthly benefit - setup cost - 12 x monthly cost
+12-month ROI % = 12-month net / (setup cost + 12 x monthly cost) x 100
+Break-even hours (monthly) = (monthly cost - revenue gain - error savings) / hourly cost
+Break-even hours (12 months, incl. setup) =
+  (setup cost / 12 + monthly cost - revenue gain - error savings) / hourly cost
+  (break-even hours are never below 0)</div>
+<p>Two ROI figures are shown because they answer different questions. Monthly ROI compares the monthly net benefit with the monthly running cost, so it shows whether the tool earns its keep once it is running. The 12-month ROI includes the setup cost, so it shows whether the whole first-year investment was worthwhile. A tool can have a high monthly ROI and still be a poor first-year investment if setup was expensive, which is exactly what the payback period reveals. This is the same return-on-investment arithmetic used in our general <a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI calculator</a>, adapted for a repeating monthly benefit, and the break-even solver follows the same break-even idea as our <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">break-even calculator</a>: find the level where benefit exactly covers cost.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults describe a small team adopting an AI tool that costs $2,400 to set up and $200 a month to run. It saves 20 hours a month of work that costs $25 an hour, so the time value is 20 x $25 = <strong>$500</strong> a month. The team also estimates $100 a month of extra revenue gain and $50 a month saved from fewer errors, giving a total monthly benefit of $500 + $100 + $50 = <strong>$650</strong>. Monthly net benefit is $650 - $200 = <strong>$450</strong>. Monthly ROI is $450 / $200 x 100 = <strong>225.00%</strong>, and the benefit-cost ratio is $650 / $200 = <strong>3.25x</strong>, meaning every $1 of monthly cost returns $3.25 of estimated benefit.</p>
+<p>Payback is the setup cost divided by the monthly net benefit: $2,400 / $450 = <strong>5.33 months</strong>. Over 12 months, benefits total $650 x 12 = $7,800 and costs total $2,400 + $200 x 12 = $4,800, so the 12-month net benefit is <strong>$3,000</strong> and the 12-month ROI is $3,000 / $4,800 x 100 = <strong>62.50%</strong>. The break-even solver works backwards: revenue and error savings already provide $150, so only $50 of the $200 monthly cost must come from time savings, which at $25 an hour is <strong>2.00 hours saved a month</strong>. To also recover setup within a year, the tool must cover another $2,400 / 12 = $200 a month, so break-even rises to <strong>10.00 hours saved a month</strong>. The team estimates 20 hours, double that level, which leaves room for the estimate to be wrong.</p>
+<p>The sensitivity table shows that room for error. If only half the hours are saved, 10 hours instead of 20, monthly benefit falls to $400, monthly net to $200, payback stretches to 12.00 months and the 12-month net is exactly $0. At 15 hours, monthly net is $325, payback is 7.38 months and the 12-month net is $1,500. At 25 and 30 hours, the 12-month net rises to $4,500 and $6,000. So this decision survives a fairly large overestimate of time saved, but it would not survive the time saving being worth nothing at all: with zero useful hours saved, benefit would be only the $150 of extras against a $200 monthly cost. That is the right question to ask before buying: will the saved hours genuinely be used for something valuable?</p>
+<h2 class="sec">Limits to keep in mind</h2>
+<p>This is an estimate, not a guarantee, and it is only as good as the assumptions you enter. It assumes the same benefit and cost every month, with no price rises, no growth in usage, no staff turnover and no discounting of future money. In reality, AI usage often grows as a team finds new uses, which can raise both benefit and cost, and token or subscription prices can change. Time saved is the easiest figure to overstate: measure a real task before and after a trial where you can, and count the time spent prompting, checking and correcting the AI as a cost of using it, either by reducing hours saved or by adding it to the monthly cost. Revenue gain is the second easiest to overstate, so prefer profit on extra sales over the full sales amount, and do not count the same benefit twice, for example as both hours saved and extra revenue from those same hours unless both genuinely happen. Quality, customer trust, data privacy, security review and the risk of wrong output are not in these formulas at all, yet they can matter more than a small positive ROI, especially in regulated or customer-facing work. Taxes are not included. Use the result to structure a decision and to set a measurable trial target, such as the break-even hours, rather than as proof that a tool will perform. General information only, not financial advice.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How is AI ROI calculated here?</strong><br>Monthly benefit is hours saved times hourly cost, plus optional revenue gain and error-reduction savings. Monthly net benefit subtracts the monthly AI cost. Monthly ROI is that net benefit divided by the monthly cost, and the 12-month ROI also includes the one-time setup cost.</p>
+<p><strong>What is a good payback period for an AI tool?</strong><br>There is no universal number. Many small businesses prefer payback within a few months because AI prices and tools change quickly, but a tool that is central to operations may justify a longer period. Compare the payback with how long you realistically expect to keep using the tool unchanged.</p>
+<p><strong>Should I include revenue gain and error savings?</strong><br>Only if you can explain and roughly measure them. Leaving them at $0 tests whether time saved alone justifies the tool. If you include revenue, entering the profit on extra sales rather than the full sales amount avoids overstating the benefit.</p>
+<p><strong>What hourly cost should I use?</strong><br>Use the fully loaded cost of the work being saved: pay plus payroll taxes, benefits and a share of overhead. For your own time as a freelancer or owner, use the rate that hour could earn or the cost of hiring someone to do the task.</p>
+<p><strong>What does break-even hours saved mean?</strong><br>It is the minimum hours the AI must save each month for benefit to cover cost, given your other gains. The calculator shows two versions: covering the monthly cost alone, and also recovering the setup cost within 12 months.</p>
+<p><strong>Why does the sensitivity table only change hours saved?</strong><br>Hours saved is usually the most uncertain assumption, so the table shows the result at 50%, 75%, 100%, 125% and 150% of your estimate. You can also edit any other input to test higher prices, a lower hourly cost or zero revenue gain.</p>
+</div>
+<p class="note">Sources: U.S. Bureau of Labor Statistics, Employer Costs for Employee Compensation, bls.gov, for the fully loaded hourly cost concept (wages plus benefits); U.S. Small Business Administration, break-even point guidance, sba.gov, for the break-even method; ROI and payback are standard arithmetic as shown in the formulas above. All prices, wages and savings are your own editable assumptions - no vendor prices are built in. Last updated: December 15, 2026. Estimates only, not financial advice, and no return is guaranteed.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/ai-cost-calculator.html">AI Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/ai-token-cost-calculator.html">AI Token Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">Break-Even Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/employee-cost-calculator.html">True Employee Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI ROI Calculator: Payback and Time Saved","url":"https://www.freetoolspedia.com/p/ai-roi-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI ROI calculator: setup and monthly costs vs hours saved, revenue and fewer errors. See net benefit, ROI, payback and break-even hours."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is AI ROI calculated here?","acceptedAnswer":{"@type":"Answer","text":"Monthly benefit is hours saved times hourly cost, plus optional revenue gain and error-reduction savings. Monthly net benefit subtracts the monthly AI cost. Monthly ROI is that net benefit divided by the monthly cost, and the 12-month ROI also includes the one-time setup cost."}},
+{"@type":"Question","name":"What is a good payback period for an AI tool?","acceptedAnswer":{"@type":"Answer","text":"There is no universal number. Many small businesses prefer payback within a few months because AI prices and tools change quickly, but a tool that is central to operations may justify a longer period. Compare the payback with how long you realistically expect to keep using the tool unchanged."}},
+{"@type":"Question","name":"Should I include revenue gain and error savings?","acceptedAnswer":{"@type":"Answer","text":"Only if you can explain and roughly measure them. Leaving them at $0 tests whether time saved alone justifies the tool. If you include revenue, entering the profit on extra sales rather than the full sales amount avoids overstating the benefit."}},
+{"@type":"Question","name":"What hourly cost should I use?","acceptedAnswer":{"@type":"Answer","text":"Use the fully loaded cost of the work being saved: pay plus payroll taxes, benefits and a share of overhead. For your own time as a freelancer or owner, use the rate that hour could earn or the cost of hiring someone to do the task."}},
+{"@type":"Question","name":"What does break-even hours saved mean?","acceptedAnswer":{"@type":"Answer","text":"It is the minimum hours the AI must save each month for benefit to cover cost, given your other gains. The calculator shows two versions: covering the monthly cost alone, and also recovering the setup cost within 12 months."}},
+{"@type":"Question","name":"Why does the sensitivity table only change hours saved?","acceptedAnswer":{"@type":"Answer","text":"Hours saved is usually the most uncertain assumption, so the table shows the result at 50%, 75%, 100%, 125% and 150% of your estimate. You can also edit any other input to test higher prices, a lower hourly cost or zero revenue gain."}}
+]}
+</script>

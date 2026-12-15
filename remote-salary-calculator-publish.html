@@ -1,0 +1,131 @@
+<!-- Suggested title: Remote Salary Calculator - Cost of Living | FreeToolsPedia -->
+<!-- Search description: Remote salary calculator: enter current pay and city cost indexes to find equivalent salary, full, partial and no-adjustment scenarios. -->
+<!-- Slug: remote-salary-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): salary $90,000, example indexes current 120, new 95, partial 50%, offered $80,000, deduction 22%: equivalent $71,250.00, difference -$18,750.00 / -20.83%, partial scenario $80,625.00, no adjustment $90,000.00, unchanged-salary buying power $113,684.21 (+26.32%), offered gap +$8,750.00 vs equivalent, monthly take-home full $4,631.25, partial $5,240.63, none $5,850.00. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:640px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.barrow{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin:5px 0;font-size:12px;color:#1c2b1c}.bartrack{background:#eef4ee;border-radius:6px;padding:2px}.bar{height:14px;border-radius:4px;background:#14532d;min-width:2px}.bar.light{background:#8fcea6}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.barrow{grid-template-columns:88px 1fr}}</style>
+<p class="sub"><strong>Moving to a cheaper city can make the same salary feel like a raise - and some employers answer by cutting the salary.</strong> This remote salary calculator shows the cost-of-living adjustment in plain numbers. Enter your current salary and a cost index for each city, and it works out the equivalent salary that buys about the same standard of living after the move, the difference in dollars and percent, and three employer scenarios: full adjustment, partial adjustment, and no adjustment. It also checks an offered salary against the equivalent figure and shows rough monthly take-home. The pre-filled indexes, 120 and 95, are examples only - this tool does not claim live city data.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your salary numbers are not uploaded.</div>
+<div class="card"><h2>Remote Salary Calculator</h2>
+<div class="controls">
+<div><label for="salary">Current annual salary ($)</label><input id="salary" type="number" min="0" step="500" value="90000"></div>
+<div><label for="currentIndex">Current city cost index (example: 120)</label><input id="currentIndex" type="number" min="0" step="1" value="120"></div>
+<div><label for="newIndex">New city cost index (example: 95)</label><input id="newIndex" type="number" min="0" step="1" value="95"></div>
+<div><label for="partial">Partial adjustment: employer applies (%)</label><input id="partial" type="number" min="0" max="100" step="5" value="50"></div>
+<div><label for="offered">Offered new salary, if any ($, 0 = none)</label><input id="offered" type="number" min="0" step="500" value="80000"></div>
+<div><label for="deduction">Rough taxes and deductions for take-home (%)</label><input id="deduction" type="number" min="0" max="70" step="1" value="22"></div>
+</div>
+<div id="out"></div>
+<p class="note">How to read the index: 100 is the reference average in many cost-of-living indexes. An index of 120 means prices about 20% above that reference, and 95 means about 5% below it, for the basket that source measures. The two indexes must come from the same source, same year and same method, or the comparison is meaningless. The 120 and 95 above are examples to show the maths, not data for any named city. The deduction percentage is your own rough combined figure for taxes and payroll deductions; set it to 0 to see gross pay only. It is not a tax calculation, and moving can change your state or local tax.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: a $90,000 salary with example indexes of 120 in the current city and 95 in the new city gives an equivalent salary of $90,000 x 95 / 120 = $71,250, which is $18,750 or 20.83% less. A 50% partial adjustment gives $80,625, and no adjustment keeps $90,000, which would buy what $113,684.21 buys in the current city.</div></noscript>
+<script>
+//PURE START
+function remoteCalc(o){
+  var equivalent=o.salary*o.newIndex/o.currentIndex;
+  var diff=equivalent-o.salary;
+  var partialSalary=o.salary+(o.partial/100)*diff;
+  function scenario(name,sal){
+    var buying=sal*o.currentIndex/o.newIndex;
+    return {name:name,salary:sal,monthlyGross:sal/12,
+      monthlyTakeHome:sal*(1-o.deduction/100)/12,
+      annualTakeHome:sal*(1-o.deduction/100),
+      buyingPower:buying,buyingDiff:buying-o.salary,
+      buyingPct:(buying/o.salary-1)*100};
+  }
+  var scenarios=[scenario("Full adjustment",equivalent),
+    scenario("Partial adjustment",partialSalary),
+    scenario("No adjustment",o.salary)];
+  if(o.offered>0){scenarios.push(scenario("Offer you entered",o.offered));}
+  return {equivalent:equivalent,diff:diff,diffPct:(equivalent/o.salary-1)*100,
+    indexPoints:o.newIndex-o.currentIndex,
+    indexPct:(o.newIndex/o.currentIndex-1)*100,
+    partialSalary:partialSalary,scenarios:scenarios,
+    unchangedBuying:o.salary*o.currentIndex/o.newIndex,
+    unchangedPct:(o.currentIndex/o.newIndex-1)*100,
+    offeredGap:o.offered>0?o.offered-equivalent:0,
+    offeredGapPct:o.offered>0?(o.offered/equivalent-1)*100:0};
+}
+function validRemote(o){
+  return o.salary>0&&o.salary<=10000000&&
+    o.currentIndex>=10&&o.currentIndex<=500&&
+    o.newIndex>=10&&o.newIndex<=500&&
+    o.partial>=0&&o.partial<=100&&
+    o.offered>=0&&o.offered<=10000000&&
+    o.deduction>=0&&o.deduction<=70;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function signed(n){return (n>0?"+":"")+n.toFixed(2)+"%";}
+function calc(){
+  function v(id){return +document.getElementById(id).value;}
+  var o={salary:v("salary"),currentIndex:v("currentIndex"),newIndex:v("newIndex"),
+    partial:v("partial"),offered:v("offered"),deduction:v("deduction")};
+  var out=document.getElementById("out");
+  if(!validRemote(o)){
+    out.innerHTML="<div class='warn'>Check the inputs: salary above $0, both cost indexes between 10 and 500 from the same source, partial adjustment between 0% and 100%, offered salary $0 or more, and rough deductions between 0% and 70%.</div>";return;
+  }
+  var r=remoteCalc(o);
+  var direction=o.newIndex<o.currentIndex?"cheaper":(o.newIndex>o.currentIndex?"more expensive":"the same cost");
+  var maxBar=0,i,s;
+  for(i=0;i<r.scenarios.length;i++){if(r.scenarios[i].salary>maxBar){maxBar=r.scenarios[i].salary;}}
+  var chart="<p><strong>Annual salary by scenario</strong></p>";
+  var rows="";
+  for(i=0;i<r.scenarios.length;i++){
+    s=r.scenarios[i];
+    var label=s.name==="Partial adjustment"?"Partial ("+o.partial+"%)":s.name;
+    chart+="<div class='barrow'><span>"+label+"</span><div class='bartrack'><div class='bar"+(i===0?" light":"")+"' style='width:"+Math.max(1,s.salary/maxBar*100)+"%'></div></div></div>";
+    rows+="<tr><td>"+label+"</td><td>"+fmt(s.salary)+"</td><td>"+fmt(s.monthlyGross)+"</td><td>"+fmt(s.monthlyTakeHome)+"</td><td>"+fmt(s.buyingPower)+"</td><td>"+(s.buyingDiff>=0?"+":"-")+fmt(Math.abs(s.buyingDiff)).slice(0)+" ("+signed(s.buyingPct)+")</td></tr>";
+  }
+  var offerText="";
+  if(o.offered>0){
+    offerText="<p><strong>Offer check:</strong> the "+fmt(o.offered)+" offer is <strong>"+fmt(Math.abs(r.offeredGap))+" "+(r.offeredGap>=0?"above":"below")+" the equivalent salary</strong> ("+signed(r.offeredGapPct)+" versus equivalent). In current-city buying power it is worth "+fmt(r.scenarios[3].buyingPower)+". "+(r.offeredGap>=0?"On index maths alone it keeps or improves your standard of living, before tax, housing and benefit differences.":"On index maths alone it does not fully keep your standard of living, before tax, housing and benefit differences.")+"</p>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>Equivalent salary in the new city: "+fmt(r.equivalent)+"</div>"+
+  "<p>Your new city index ("+o.newIndex+") is <strong>"+Math.abs(r.indexPoints)+" points "+(r.indexPoints<=0?"lower":"higher")+"</strong> than your current index ("+o.currentIndex+"), which is <strong>"+signed(r.indexPct)+" in relative terms</strong>, so the new city is "+direction+" on the indexes you entered. Keeping the same standard of living takes "+fmt(r.equivalent)+" instead of "+fmt(o.salary)+": a difference of <strong>"+(r.diff<0?"-":"+")+fmt(Math.abs(r.diff))+" ("+signed(r.diffPct)+")</strong>.</p>"+
+  "<p>If your salary did not change at all, "+fmt(o.salary)+" in the new city would buy about what <strong>"+fmt(r.unchangedBuying)+"</strong> buys in your current city ("+signed(r.unchangedPct)+" buying power). Notice the two percentages differ - that is normal, because each one divides by a different starting point.</p>"+
+  chart+
+  "<div class='tblwrap'><table class='sched'><tr><th>Scenario</th><th>Annual salary</th><th>Monthly gross</th><th>Rough monthly take-home</th><th>Buying power in current-city $</th><th>Versus today</th></tr>"+rows+"</table></div>"+
+  "<p class='note'>Rough take-home uses your "+o.deduction+"% deduction figure for every scenario. Real take-home can change with state and local tax, benefits and retirement contributions, so treat this column as a comparison aid, not a payslip.</p>"+
+  offerText+
+  "<p><strong>Negotiation note:</strong> there is no guarantee an employer will adjust pay up, down or at all when you move. Ask for the remote-pay policy and your salary band in writing, when any change would start, whether it is phased in, and when it is reviewed. The equivalent salary is your reference point for the conversation, not an amount the employer owes you.</p></div>";
+}
+["salary","currentIndex","newIndex","partial","offered","deduction"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">What a cost index is, and where to get one</h2>
+<p>A cost-of-living index compresses many prices - housing, food, transport, services and more - into one number for a place, against a reference average usually set at 100. The official concept is the regional price parity: the U.S. Bureau of Economic Analysis (BEA) publishes Regional Price Parities showing how price levels in each state and metropolitan area differ from the national average. A parity of 110 means prices about 10% above the national average; 90 means about 10% below. That place-to-place comparison is what this calculator needs, so you enter the indexes yourself: use BEA Regional Price Parities for both places, your employer's location bands, or another single trusted source - always the same source, year and method. One trap: the U.S. Bureau of Labor Statistics (BLS) Consumer Price Index measures price change over time, and BLS warns its area indexes do not compare price levels between cities. This tool has no built-in city table, because an out-of-date or invented index would give a confident answer built on sand.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter your current salary, then both cost indexes from the same source. The partial percentage tests a compromise: 50% means the employer applies half the full difference, whether that is a cut in a cheaper city or a raise in a dearer one. Enter an offered salary to see how far above or below the equivalent it sits, or leave it at 0. Enter a rough combined deduction percentage for the take-home column, or 0 for gross only. Read the scenarios together: full adjustment keeps buying power flat, no adjustment lets the move change it, and partial splits the difference.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Equivalent salary = current salary
+  x new city index / current city index
+Difference = equivalent salary - current salary
+Partial salary = current salary
+  + partial % x (equivalent - current salary)
+Buying power in current-city dollars
+  = new salary x current index / new index
+Rough monthly take-home = annual salary
+  x (1 - deduction %) / 12</div>
+<p>The ratio of the two indexes does all the work. If the new index is 95 and the current index is 120, the ratio is 95 / 120 = 0.7917, so about 79.17 cents in the new city buys what a dollar buys now, on the basket behind those indexes. Multiplying your salary by that ratio gives the pay that holds your standard of living steady. The buying-power column runs the ratio backwards, translating any new salary into the current-city dollars it feels like, which is the fairest way to compare scenarios with your life today.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The calculator opens with a $90,000 salary, an example current-city index of 120 and an example new-city index of 95. These are example indexes, not data for any named city. The new index is 25 points lower, which is 20.83% lower in relative terms (95 / 120 - 1). The equivalent salary is $90,000 x 95 / 120 = <strong>$71,250.00</strong>, a difference of <strong>-$18,750.00, or -20.83%</strong>. Under a full adjustment the employer would cut pay to $71,250 and your buying power would stay exactly where it is today. Under the pre-filled 50% partial adjustment, the salary becomes $90,000 + 50% x (-$18,750) = <strong>$80,625.00</strong>: you share the saving with the employer, and in current-city dollars that salary buys what <strong>$101,842.11</strong> buys today, a buying-power gain of $11,842.11 or 13.16%. With no adjustment you keep $90,000, which buys what <strong>$113,684.21</strong> buys in the current city - 26.32% more buying power. Note the asymmetry: prices 20.83% lower make an unchanged salary worth 26.32% more, because the percentages divide by different bases. Both numbers are correct; they answer different questions.</p>
+<p>The pre-filled offer of $80,000 sits <strong>$8,750.00 above the $71,250 equivalent salary</strong>, or 12.28% above it, and its buying power in current-city dollars is $101,052.63. At the rough 22% deduction figure, monthly take-home is about $4,631.25 under full adjustment, $5,240.63 under the partial scenario, $5,200.00 on the $80,000 offer and $5,850.00 with no adjustment. The move also works in reverse: swapping the example indexes, from 95 to 120, the equivalent salary would be $90,000 x 120 / 95 = $113,684.21, and an unchanged $90,000 would lose buying power instead of gaining it. That is the case to test before accepting a remote role that requires relocating somewhere dearer without a raise.</p>
+<h2 class="sec">Negotiating a remote move</h2>
+<p>Employers handle this very differently: one national salary regardless of location, location bands with a few tiers, or full adjustment to local costs. There is no guarantee your employer will adjust at all, in either direction, and a cheaper move can trigger a cut under a banded policy. Before you move, ask for the policy and your band in writing, the date any change takes effect, whether a cut is phased in, and when it is reviewed. If a cut is proposed, the equivalent and partial figures give concrete counter-offers: a phased reduction, a one-time moving payment, or a review after six months. Also check what an index cannot see: state and local tax, health premiums, retirement match, the rent you would actually pay, and childcare. A salary that looks equal on index maths can still leave you worse off if your rent does not fall by the average amount.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Subtracting index points as if they were percents:</strong> moving from index 120 to 95 is 25 points, but the relative change is -20.83%, and 20.83% is the figure that belongs in the salary maths. <strong>Mixing sources:</strong> two indexes from different websites, years or baskets cannot be divided by each other. <strong>Using CPI to compare cities:</strong> as noted above, BLS area CPI tracks change over time, not which city costs more. <strong>Treating the average as your life:</strong> if housing dominates your budget and your rent halves, your personal cost drop is bigger than the index says; if you keep an expensive habit or a long commute, it is smaller. <strong>Forgetting tax:</strong> a move across state lines can change take-home pay even at the same gross salary, which is why the take-home column here is only a rough comparison. <strong>Assuming the employer must match the equivalent salary:</strong> it is a reference point for negotiation, not an entitlement, and banded policies often round to tiers.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is an educational estimate, not financial, tax or career advice. It assumes one index ratio describes your whole cost of living, that your spending pattern stays the same after the move, and that the indexes you enter are accurate and comparable; it does not model your actual rent, taxes, benefits, bonuses, equity or job security. The index concept and the warning about comparing cities are based on the U.S. Bureau of Economic Analysis (BEA) Regional Price Parities, which express state and metropolitan price levels as a percentage of the national average, and on U.S. Bureau of Labor Statistics (BLS) guidance that Consumer Price Index area data measure price change over time rather than price-level differences between areas. The pre-filled indexes of 120 and 95, the 50% partial adjustment and the 22% deduction figure are labelled examples and assumptions for you to replace, not BEA or BLS data for any city.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a>, <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="https://www.freetoolspedia.com/p/job-worth-calculator.html">Job Worth Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How is an equivalent salary after moving calculated?</strong><br>Multiply your current salary by the new city index divided by the current city index. With a $90,000 salary and example indexes of 120 now and 95 after the move, the equivalent salary is $90,000 x 95 / 120 = $71,250, which should buy about the same standard of living in the cheaper city.</p>
+<p><strong>Where do I get cost indexes for two cities?</strong><br>Use one source for both places, such as the U.S. Bureau of Economic Analysis Regional Price Parities for states and metropolitan areas, or your employer's location bands. This calculator asks you to enter the indexes because it does not claim live city data; the pre-filled 120 and 95 are examples only.</p>
+<p><strong>Can my employer cut my pay if I move somewhere cheaper?</strong><br>Some employers with location-based pay bands do reduce salary after a move to a lower-cost area, while others pay one national rate. There is no guarantee either way, so ask for the remote-pay policy, your band and the effective date in writing before you move.</p>
+<p><strong>What is a partial cost-of-living adjustment?</strong><br>It applies only part of the full index difference. In the worked example the full difference is -$18,750, so a 50% partial adjustment gives a salary of $80,625 instead of $71,250, splitting the saving between you and the employer and leaving you with more buying power than today.</p>
+<p><strong>Why is the buying-power gain bigger than the price drop?</strong><br>Because the percentages use different starting points. Prices 20.83% lower (index 95 versus 120) mean an unchanged $90,000 salary buys what $113,684.21 buys in the current city, which is 26.32% more. Both figures are correct answers to different questions.</p>
+<p><strong>Does the monthly take-home figure include real taxes?</strong><br>No. It applies the single rough deduction percentage you enter - 22% in the example - to every scenario so you can compare them. Real take-home depends on federal, state and local tax, benefits and retirement contributions, and a move can change several of those at once.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial, tax or career advice. Sources named above: U.S. Bureau of Economic Analysis (BEA) Regional Price Parities concept and U.S. Bureau of Labor Statistics (BLS) Consumer Price Index area guidance. Example indexes and defaults are assumptions you replace with your own figures.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Remote Salary Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is an equivalent salary after moving calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply your current salary by the new city index divided by the current city index. With a $90,000 salary and example indexes of 120 now and 95 after the move, the equivalent salary is $90,000 x 95 / 120 = $71,250, which should buy about the same standard of living in the cheaper city."}}, {"@type": "Question", "name": "Where do I get cost indexes for two cities?", "acceptedAnswer": {"@type": "Answer", "text": "Use one source for both places, such as the U.S. Bureau of Economic Analysis Regional Price Parities for states and metropolitan areas, or your employer's location bands. This calculator asks you to enter the indexes because it does not claim live city data; the pre-filled 120 and 95 are examples only."}}, {"@type": "Question", "name": "Can my employer cut my pay if I move somewhere cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "Some employers with location-based pay bands do reduce salary after a move to a lower-cost area, while others pay one national rate. There is no guarantee either way, so ask for the remote-pay policy, your band and the effective date in writing before you move."}}, {"@type": "Question", "name": "What is a partial cost-of-living adjustment?", "acceptedAnswer": {"@type": "Answer", "text": "It applies only part of the full index difference. In the worked example the full difference is -$18,750, so a 50% partial adjustment gives a salary of $80,625 instead of $71,250, splitting the saving between you and the employer and leaving you with more buying power than today."}}, {"@type": "Question", "name": "Why is the buying-power gain bigger than the price drop?", "acceptedAnswer": {"@type": "Answer", "text": "Because the percentages use different starting points. Prices 20.83% lower (index 95 versus 120) mean an unchanged $90,000 salary buys what $113,684.21 buys in the current city, which is 26.32% more. Both figures are correct answers to different questions."}}, {"@type": "Question", "name": "Does the monthly take-home figure include real taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. It applies the single rough deduction percentage you enter - 22% in the example - to every scenario so you can compare them. Real take-home depends on federal, state and local tax, benefits and retirement contributions, and a move can change several of those at once."}}]}</script>

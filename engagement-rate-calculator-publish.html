@@ -1,0 +1,254 @@
+<!-- Suggested title: Engagement Rate Calculator by Reach | FreeToolsPedia -->
+<!-- Search description: Free engagement rate calculator by followers, reach or impressions. Average multiple posts and find engagements needed for your target. No sign-up. -->
+<!-- Slug: engagement-rate-calculator | data-cat: everyday -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:26px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:21px}.card{padding:16px}}</style>
+<p class="sub"><strong>What is your real engagement rate - and is it actually good for your platform?</strong> Enter likes, comments, shares and saves for a post, then see the rate by followers, by reach and by impressions side by side. Average up to five posts, compare with platform benchmarks, and work out exactly how many more engagements you need to hit a target rate.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark, no account connection. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Engagement Rate Calculator</h2>
+<div class="controls">
+<div><label for="platform">Platform</label><select id="platform"><option value="instagram" selected>Instagram</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option><option value="x">X (Twitter)</option><option value="linkedin">LinkedIn</option><option value="youtube">YouTube</option></select></div>
+<div><label for="method">Main rate to calculate by</label><select id="method"><option value="followers" selected>Followers (or subscribers)</option><option value="reach">Reach (unique people who saw it)</option><option value="impressions">Impressions (total views)</option></select></div>
+</div>
+<h3 class="sec">Audience size for this post</h3>
+<div class="controls">
+<div><label for="followers">Followers / subscribers</label><input id="followers" type="number" min="0" step="1" value="10000"></div>
+<div><label for="reach">Reach</label><input id="reach" type="number" min="0" step="1" value="6500"></div>
+<div><label for="impressions">Impressions / views</label><input id="impressions" type="number" min="0" step="1" value="8200"></div>
+<div><label for="target">Target engagement rate (%) - solver</label><input id="target" type="number" min="0" max="100" step="0.1" value="6"></div>
+</div>
+<h3 class="sec">Engagements on this post (post 1)</h3>
+<div class="controls">
+<div><label for="likes">Likes / reactions</label><input id="likes" type="number" min="0" step="1" value="420"></div>
+<div><label for="comments">Comments / replies</label><input id="comments" type="number" min="0" step="1" value="38"></div>
+<div><label for="shares">Shares / reposts</label><input id="shares" type="number" min="0" step="1" value="27"></div>
+<div><label for="saves">Saves / bookmarks</label><input id="saves" type="number" min="0" step="1" value="65"></div>
+</div>
+<p class="note">Platforms count different actions. If your platform does not show one of these, enter 0 for it. Use the same actions every time so your posts stay comparable.</p>
+<h3 class="sec">More posts for an average (optional)</h3>
+<p class="note">For posts 2 to 5, enter total engagements and the audience size using the same method chosen above (followers, reach or impressions). Leave a row at 0 to exclude it. Post 1 is added automatically.</p>
+<div class="controls">
+<div><label for="p2e">Post 2 - total engagements</label><input id="p2e" type="number" min="0" step="1" value="480"></div>
+<div><label for="p2a">Post 2 - audience size</label><input id="p2a" type="number" min="0" step="1" value="9800"></div>
+<div><label for="p3e">Post 3 - total engagements</label><input id="p3e" type="number" min="0" step="1" value="610"></div>
+<div><label for="p3a">Post 3 - audience size</label><input id="p3a" type="number" min="0" step="1" value="10200"></div>
+<div><label for="p4e">Post 4 - total engagements</label><input id="p4e" type="number" min="0" step="1" value="395"></div>
+<div><label for="p4a">Post 4 - audience size</label><input id="p4a" type="number" min="0" step="1" value="10100"></div>
+<div><label for="p5e">Post 5 - total engagements</label><input id="p5e" type="number" min="0" step="1" value="525"></div>
+<div><label for="p5a">Post 5 - audience size</label><input id="p5a" type="number" min="0" step="1" value="10300"></div>
+</div>
+<div id="out"></div>
+<button class="act" type="button" id="copyBtn">Copy result summary</button>
+<p class="note" id="copyMsg"></p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+var PLATFORMS={
+  instagram:{name:"Instagram",byFollowers:0.48,byReach:5.5},
+  tiktok:{name:"TikTok",byFollowers:3.70,byReach:4.6},
+  facebook:{name:"Facebook",byFollowers:0.15,byReach:5.6},
+  x:{name:"X (Twitter)",byFollowers:0.12,byReach:2.5},
+  linkedin:{name:"LinkedIn",byFollowers:null,byReach:6.2},
+  youtube:{name:"YouTube",byFollowers:0.21,byReach:null}
+};
+function ratePct(engagements,audience){
+  if(!(audience>0)) return null;
+  return engagements/audience*100;
+}
+function tierFor(rate,reference){
+  if(rate===null||reference===null||!(reference>0)) return null;
+  var ratio=rate/reference;
+  var label;
+  if(ratio<0.5) label="Below typical";
+  else if(ratio<1.5) label="Around typical";
+  else if(ratio<3) label="Strong";
+  else label="Excellent";
+  return {label:label,ratio:ratio,reference:reference};
+}
+function analyzeEngagement(input){
+  var total=input.likes+input.comments+input.shares+input.saves;
+  var audiences={followers:input.followers,reach:input.reach,impressions:input.impressions};
+  var rates={
+    followers:ratePct(total,input.followers),
+    reach:ratePct(total,input.reach),
+    impressions:ratePct(total,input.impressions)
+  };
+  var chosenAudience=audiences[input.method];
+  var chosenRate=rates[input.method];
+  var plat=PLATFORMS[input.platform]||PLATFORMS.instagram;
+  var reference=null,referenceNote="";
+  if(input.method==="followers"){reference=plat.byFollowers;referenceNote="by followers";}
+  else if(input.method==="reach"){reference=plat.byReach;referenceNote="by reach";}
+  else {reference=plat.byReach;referenceNote="by reach, used as a rough proxy for impressions";}
+  var neededTotal=null,additional=null;
+  if(chosenAudience>0&&input.target>0){
+    neededTotal=Math.ceil(input.target/100*chosenAudience);
+    additional=Math.max(0,neededTotal-total);
+  }
+  var posts=[{engagements:total,audience:chosenAudience}];
+  var i;
+  for(i=0;i<input.extraPosts.length;i++){
+    var p=input.extraPosts[i];
+    if(p.audience>0) posts.push({engagements:p.engagements,audience:p.audience});
+  }
+  var sumRates=0,totalEng=0,totalAud=0,validPosts=0;
+  for(i=0;i<posts.length;i++){
+    var r=ratePct(posts[i].engagements,posts[i].audience);
+    if(r!==null){sumRates+=r;totalEng+=posts[i].engagements;totalAud+=posts[i].audience;validPosts++;}
+  }
+  var meanRate=validPosts>0?sumRates/validPosts:null;
+  var pooledRate=ratePct(totalEng,totalAud);
+  var avgAdditional=null,avgNeededTotal=null;
+  if(totalAud>0&&input.target>0){
+    avgNeededTotal=Math.ceil(input.target/100*totalAud);
+    avgAdditional=Math.max(0,avgNeededTotal-totalEng);
+  }
+  return {
+    total:total,rates:rates,chosenRate:chosenRate,chosenAudience:chosenAudience,
+    platformName:plat.name,reference:reference,referenceNote:referenceNote,
+    tier:tierFor(chosenRate,reference),
+    neededTotal:neededTotal,additional:additional,
+    postCount:validPosts,meanRate:meanRate,pooledRate:pooledRate,
+    totalEngagementsAll:totalEng,totalAudienceAll:totalAud,
+    avgNeededTotal:avgNeededTotal,avgAdditional:avgAdditional
+  };
+}
+//PURE END
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function pct(n){return n===null?"-":n.toFixed(2)+"%";}
+function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+var lastSummary="";
+function calc(){
+  var ids=["followers","reach","impressions","likes","comments","shares","saves","p2e","p2a","p3e","p3a","p4e","p4a","p5e","p5a"];
+  var i,neg=false;
+  for(i=0;i<ids.length;i++){if(val(ids[i])<0)neg=true;}
+  var target=val("target");
+  var out=document.getElementById("out");
+  if(neg){out.innerHTML='<div class="warn">Counts cannot be negative. Check the numbers and try again.</div>';lastSummary="";return;}
+  if(!(target>0)||target>100){out.innerHTML='<div class="warn">Enter a target rate above 0% and up to 100% for the solver.</div>';lastSummary="";return;}
+  var method=document.getElementById("method").value;
+  var audience=val(method);
+  if(!(audience>0)){out.innerHTML='<div class="warn">Enter an audience size above 0 for the method you chose ('+method+'). A rate cannot be calculated by dividing by zero.</div>';lastSummary="";return;}
+  var input={
+    platform:document.getElementById("platform").value,method:method,target:target,
+    followers:val("followers"),reach:val("reach"),impressions:val("impressions"),
+    likes:val("likes"),comments:val("comments"),shares:val("shares"),saves:val("saves"),
+    extraPosts:[
+      {engagements:val("p2e"),audience:val("p2a")},
+      {engagements:val("p3e"),audience:val("p3a")},
+      {engagements:val("p4e"),audience:val("p4a")},
+      {engagements:val("p5e"),audience:val("p5a")}
+    ]
+  };
+  var r=analyzeEngagement(input);
+  var methodLabel=method==="followers"?"followers":method;
+  var html='<div class="result"><div class="big">'+pct(r.chosenRate)+' engagement rate by '+methodLabel+'</div>';
+  html+="<p>"+fmt(r.total)+" total engagements on "+r.platformName+" ("+fmt(input.likes)+" likes, "+fmt(input.comments)+" comments, "+fmt(input.shares)+" shares, "+fmt(input.saves)+" saves).</p>";
+  html+="<table>";
+  html+="<tr><td>Rate by followers ("+fmt(input.followers)+")</td><td>"+pct(r.rates.followers)+"</td></tr>";
+  html+="<tr><td>Rate by reach ("+fmt(input.reach)+")</td><td>"+pct(r.rates.reach)+"</td></tr>";
+  html+="<tr><td>Rate by impressions ("+fmt(input.impressions)+")</td><td>"+pct(r.rates.impressions)+"</td></tr>";
+  if(r.total>0){
+    html+="<tr><td>Likes share of engagements</td><td>"+(input.likes/r.total*100).toFixed(1)+"%</td></tr>";
+    html+="<tr><td>Comments + shares + saves share</td><td>"+((input.comments+input.shares+input.saves)/r.total*100).toFixed(1)+"%</td></tr>";
+  }
+  html+="</table>";
+  if(r.tier){
+    html+="<p><strong>Tier: "+r.tier.label+".</strong> That is about "+r.tier.ratio.toFixed(1)+"x the "+r.platformName+" reference of "+r.reference.toFixed(2)+"% "+r.referenceNote+". Benchmarks are rough estimates from brand-account studies, not guarantees - small and niche accounts often run far above brand averages.</p>";
+  }else{
+    html+="<p>No directly comparable benchmark is available in the cited studies for "+r.platformName+" by "+methodLabel+", so no tier is shown. Compare this rate with your own past posts using the same method instead.</p>";
+  }
+  html+="<p><strong>Target solver:</strong> to reach "+target+"% by "+methodLabel+" on an audience of "+fmt(r.chosenAudience)+", this post needs "+fmt(r.neededTotal)+" total engagements";
+  if(r.additional>0){html+=" - that is <strong>"+fmt(r.additional)+" more</strong> than it has now.</p>";}
+  else{html+=" - it already meets the target, with "+fmt(r.total-r.neededTotal)+" engagements to spare.</p>";}
+  if(r.postCount>1){
+    html+="<p><strong>Average of "+r.postCount+" posts:</strong> "+pct(r.meanRate)+" (mean of the individual post rates). Pooled rate: "+pct(r.pooledRate)+" ("+fmt(r.totalEngagementsAll)+" engagements across "+fmt(r.totalAudienceAll)+" total audience). To average "+target+"% across these "+r.postCount+" posts you would need "+fmt(r.avgNeededTotal)+" total engagements";
+    if(r.avgAdditional>0){html+=", or <strong>"+fmt(r.avgAdditional)+" more</strong> in total (about "+fmt(Math.ceil(r.avgAdditional/r.postCount))+" extra per post).</p>";}
+    else{html+=" - the average already meets the target.</p>";}
+  }
+  html+="</div>";
+  if(input.reach>0&&input.impressions>0&&input.reach>input.impressions){
+    html+='<div class="warn">Reach is higher than impressions, which is unusual because impressions count repeat views and are normally equal to or higher than reach. Check that the two numbers are not swapped.</div>';
+  }
+  if(r.total>r.chosenAudience){
+    html+='<div class="warn">Total engagements are higher than the audience size, so the rate is above 100%. This can happen when non-followers engage or one person takes several actions, but check the numbers first.</div>';
+  }
+  out.innerHTML=html;
+  lastSummary=r.platformName+" engagement rate: "+pct(r.chosenRate)+" by "+methodLabel+" ("+fmt(r.total)+" engagements). By followers "+pct(r.rates.followers)+", by reach "+pct(r.rates.reach)+", by impressions "+pct(r.rates.impressions)+". Average of "+r.postCount+" post(s): "+pct(r.meanRate)+". Engagements needed for "+target+"%: "+fmt(r.neededTotal)+" total, "+fmt(r.additional)+" more.";
+}
+var allIds=["platform","method","followers","reach","impressions","target","likes","comments","shares","saves","p2e","p2a","p3e","p3a","p4e","p4a","p5e","p5a"];
+for(var j=0;j<allIds.length;j++){
+  document.getElementById(allIds[j]).addEventListener("input",calc);
+  document.getElementById(allIds[j]).addEventListener("change",calc);
+}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var msg=document.getElementById("copyMsg");
+  if(!lastSummary){msg.textContent="Fix the numbers above first, then copy the summary.";return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummary).then(function(){msg.textContent="Copied.";},function(){msg.textContent=lastSummary;});
+  }else{msg.textContent=lastSummary;}
+});
+calc();
+</script>
+<h2 class="sec">The formula</h2>
+<div class="formula">Total engagements = likes + comments + shares + saves
+Engagement rate = total engagements / audience x 100
+
+By followers:   engagements / followers x 100
+By reach:       engagements / reach x 100
+By impressions: engagements / impressions x 100
+
+Engagements needed for a target = target rate / 100 x audience (rounded up)</div>
+<p>The audience in the denominator is the whole story. Followers measure how much of your total audience responded, including people who never saw the post. Reach measures only the unique people who actually saw it, so the rate is almost always higher. Impressions count repeat views as well, so that rate sits below the reach rate. None of the three is the one true number - they answer different questions, and mixing them up is the most common reason two tools or two reports disagree about the same post.</p>
+<h2 class="sec">Worked example</h2>
+<p>The calculator opens with this example already filled in. An Instagram account with 10,000 followers posts a photo that reaches 6,500 people and collects 8,200 impressions. It gets 420 likes, 38 comments, 27 shares and 65 saves.</p>
+<p>Total engagements = 420 + 38 + 27 + 65 = <strong>550</strong>. By followers: 550 / 10,000 x 100 = <strong>5.50%</strong>. By reach: 550 / 6,500 x 100 = <strong>8.46%</strong>. By impressions: 550 / 8,200 x 100 = <strong>6.71%</strong>. Same post, same 550 actions, three different rates - which is why you should always say which method a rate uses.</p>
+<p>For a 6% target by followers, the post needs 0.06 x 10,000 = 600 engagements, so 50 more than it has. Across the five example posts (550, 480, 610, 395 and 525 engagements on audiences of 10,000, 9,800, 10,200, 10,100 and 10,300), the mean of the individual rates is <strong>5.08%</strong> and the pooled rate is 2,560 / 50,400 x 100 = <strong>5.08%</strong>. To average 6% across those five posts would take 3,024 total engagements, or 464 more.</p>
+<h2 class="sec">Which denominator should you use?</h2>
+<p><strong>By followers</strong> is best for comparing accounts and for sponsor or brand-deal media kits, because follower count is public and stable. Its weakness is that it punishes accounts with many inactive followers and says nothing about how many people the platform actually showed the post to. <strong>By reach</strong> is best for judging the content itself: of the people who saw it, how many cared enough to act? It is the fairest way to compare your own posts against each other. <strong>By impressions</strong> is common on X and LinkedIn, where view counts are the headline metric, and it suits video and ads reporting. Pick one method, use it consistently, and label it every time you share a rate.</p>
+<h2 class="sec">Platform benchmarks (estimates, not guarantees)</h2>
+<p>Benchmark studies disagree because they divide by different things, so this tool keeps the two families separate. The by-followers figures are 2025 average engagement rates per post for brand accounts reported by Socialinsider, except YouTube, which is a median by subscribers from the Quid (formerly Rival IQ) 2026 Social Media Industry Benchmark Report. The by-reach figures are medians from Buffer's State of Social Media Engagement 2026 study of 2025 posts. LinkedIn has no directly comparable by-followers figure in these studies, and YouTube has no by-reach figure, so those cells are left blank rather than guessed.</p>
+<div class="tblwrap"><table class="sched">
+<tr><th>Platform</th><th>Reference by followers</th><th>Reference by reach</th></tr>
+<tr><td>Instagram</td><td>0.48%</td><td>5.5%</td></tr>
+<tr><td>TikTok</td><td>3.70%</td><td>4.6%</td></tr>
+<tr><td>Facebook</td><td>0.15%</td><td>5.6%</td></tr>
+<tr><td>X (Twitter)</td><td>0.12%</td><td>2.5%</td></tr>
+<tr><td>LinkedIn</td><td>-</td><td>6.2%</td></tr>
+<tr><td>YouTube</td><td>0.21%</td><td>-</td></tr>
+</table></div>
+<p>These are rough planning estimates, not guarantees and not pass-or-fail grades. They mostly describe brand accounts, which usually engage far less than personal creators, and rates vary a lot by niche, account size and post format. A small creator at 5.50% by followers on Instagram is more than eleven times the brand reference - that does not mean the number is wrong, it means the comparison group is different. Your own trend over time, measured the same way, matters more than any benchmark table.</p>
+<h3 class="sec">How the tier is worked out</h3>
+<p>The tier compares your rate with the reference for your platform and method: below half the reference is <em>Below typical</em>, from half to one and a half times is <em>Around typical</em>, one and a half to three times is <em>Strong</em>, and three times or more is <em>Excellent</em>. For impressions there is no separate benchmark in the cited studies, so the by-reach reference is used as a rough proxy and labelled as such; because impressions are normally larger than reach, an impressions rate will usually look a little weaker against that proxy. Treat the tier as a quick sense-check, then look at the trend across several posts.</p>
+<h2 class="sec">Averaging multiple posts</h2>
+<p>One post can be a fluke. Averaging five recent posts gives a steadier picture for a media kit or a monthly report. This tool shows two averages. The <strong>mean rate</strong> adds up each post's individual rate and divides by the number of posts, so every post counts equally. The <strong>pooled rate</strong> adds all engagements and all audiences first, so bigger posts carry more weight. When audiences are similar the two are nearly identical, as in the worked example. When one post reached far more people than the others, report the mean for typical performance and mention the outlier separately instead of letting it quietly lift or sink the average.</p>
+<h2 class="sec">Using the target solver</h2>
+<p>The solver turns a goal into a concrete number of actions. Set a target rate and it shows the total engagements needed on the chosen audience, how many more than the post has now, and how many more across all the posts you entered. Needed engagements are always rounded up, because you cannot earn a fraction of a like and rounding down would leave you just short of the target. A realistic target is a small step above your recent average - for example, from a 5.08% five-post average toward 6% - rather than a round number copied from another account in a different niche.</p>
+<h2 class="sec">Ways to lift engagement (no guarantees)</h2>
+<p>Comments, shares and saves usually signal stronger interest than likes alone, and this tool shows what share of your engagements they make up. Posts that ask a genuine question, teach something worth saving, or say something people want to pass on tend to earn more of those deeper actions. Posting when your audience is active, replying to comments, and using formats your platform is currently distributing, such as carousels or short video, can also help reach, which lifts the by-followers rate even if the by-reach rate stays flat. None of this guarantees a higher rate - algorithms, niche and timing all play a part - so change one thing at a time and measure with the same method before and after.</p>
+<h2 class="sec">Common mistakes</h2>
+<p>Comparing a by-reach rate with a by-followers benchmark is the biggest one; it can make an ordinary post look ten times better than it is. Others: counting different actions on different posts, using today's follower count for a post from months ago, including your own replies in the comment count, and judging an account on a single post. Also watch for bought or bot engagement, which inflates the rate while adding no real audience - brands increasingly check comment quality, not just the percentage.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What is a good engagement rate?</strong><br>It depends on the platform and the method. Brand accounts average about 0.48% by followers on Instagram and 3.70% on TikTok in Socialinsider's 2025 data, while median rates by reach are around 5.5% on Instagram and 4.6% on TikTok in Buffer's 2026 study. Small creators often run well above brand averages. These are estimates, not guarantees.</p>
+<p><strong>Should I calculate engagement rate by followers, reach or impressions?</strong><br>By followers for comparing accounts and media kits, by reach for judging how well a post performed with the people who saw it, and by impressions where views are the headline metric, such as X and LinkedIn. Whichever you choose, use it consistently and label it.</p>
+<p><strong>What counts as an engagement?</strong><br>Here it is likes or reactions, comments or replies, shares or reposts, and saves or bookmarks added together. Platforms report different actions, so enter 0 for anything your platform does not show, and count the same actions for every post.</p>
+<p><strong>How do I average engagement rate across multiple posts?</strong><br>Either average the individual post rates, which weights every post equally, or pool all engagements and audiences first, which weights bigger posts more. This calculator shows both for up to five posts so you can see whether they tell the same story.</p>
+<p><strong>How many engagements do I need for a target rate?</strong><br>Multiply the target rate by the audience and round up. For 6% on 10,000 followers that is 600 engagements. The solver does this for the single post and for your multi-post average, and shows how many more engagements you still need.</p>
+<p><strong>Can an engagement rate be above 100%?</strong><br>Yes, if total engagements exceed the audience size, for example when non-followers engage or one person likes, comments, shares and saves. It is uncommon by followers, so the calculator flags it as a prompt to check the numbers.</p>
+</div>
+<p class="note">Sources: Socialinsider, Social Media Benchmarks (2025 average engagement rate per post by followers for Instagram, TikTok, Facebook and X); Buffer, State of Social Media Engagement 2026 (median engagement rate by reach, 2025 posts, including LinkedIn); Quid (formerly Rival IQ), 2026 Social Media Industry Benchmark Report (YouTube median by subscribers). Benchmarks are estimates from brand-account studies, not guarantees. Last updated: December 15, 2026.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/ai-caption-generator.html">AI Caption Generator</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/ratio-calculator.html">Ratio Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Engagement Rate Calculator","url":"https://www.freetoolspedia.com/p/engagement-rate-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free engagement rate calculator by followers, reach or impressions. Average multiple posts and find engagements needed for your target. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a good engagement rate?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform and the method. Brand accounts average about 0.48% by followers on Instagram and 3.70% on TikTok in Socialinsider's 2025 data, while median rates by reach are around 5.5% on Instagram and 4.6% on TikTok in Buffer's 2026 study. Small creators often run well above brand averages. These are estimates, not guarantees."}},
+{"@type":"Question","name":"Should I calculate engagement rate by followers, reach or impressions?","acceptedAnswer":{"@type":"Answer","text":"By followers for comparing accounts and media kits, by reach for judging how well a post performed with the people who saw it, and by impressions where views are the headline metric, such as X and LinkedIn. Whichever you choose, use it consistently and label it."}},
+{"@type":"Question","name":"What counts as an engagement?","acceptedAnswer":{"@type":"Answer","text":"Here it is likes or reactions, comments or replies, shares or reposts, and saves or bookmarks added together. Platforms report different actions, so enter 0 for anything your platform does not show, and count the same actions for every post."}},
+{"@type":"Question","name":"How do I average engagement rate across multiple posts?","acceptedAnswer":{"@type":"Answer","text":"Either average the individual post rates, which weights every post equally, or pool all engagements and audiences first, which weights bigger posts more. This calculator shows both for up to five posts so you can see whether they tell the same story."}},
+{"@type":"Question","name":"How many engagements do I need for a target rate?","acceptedAnswer":{"@type":"Answer","text":"Multiply the target rate by the audience and round up. For 6% on 10,000 followers that is 600 engagements. The solver does this for the single post and for your multi-post average, and shows how many more engagements you still need."}},
+{"@type":"Question","name":"Can an engagement rate be above 100%?","acceptedAnswer":{"@type":"Answer","text":"Yes, if total engagements exceed the audience size, for example when non-followers engage or one person likes, comments, shares and saves. It is uncommon by followers, so the calculator flags it as a prompt to check the numbers."}}
+]}
+</script>

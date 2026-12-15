@@ -1,0 +1,240 @@
+<!-- Suggested title: Cost of Living Calculator: City vs City | FreeToolsPedia -->
+<!-- Search description: Compare two cities with your own cost index: salary needed, category budgets, monthly savings and break-even moving cost. Free, no sign-up. -->
+<!-- Slug: cost-of-living-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}ul,ol{line-height:1.65}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched tr.total td{background:#eaf7ee;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>Will a lower salary in a cheaper city leave you better off, or will a higher salary in an expensive city leave you worse off?</strong> This cost of living calculator compares your current city with a new city using cost indexes that you enter yourself. It works out the salary you need in the new city to keep the same lifestyle, what a new salary offer is worth in current-city prices, how each part of your monthly budget changes, how much you could save over one and five years, and the break-even moving cost that those savings can pay back.</p>
+<div class="privacy"><strong>User-index based estimate:</strong> this tool has no built-in city database and does not invent prices for any city. You enter both indexes, so the result is only as good as the index source you choose. It is free, with no sign-up, no limit and no watermark, and it runs in your browser - your salary and budget numbers are not uploaded.</div>
+<div class="card"><h2>Cost of Living Calculator: City vs City</h2>
+<p>An index of <strong>100 means the national average</strong>. An index of 130 means prices are about 30% above that average, and an index of 95 means about 5% below it. Enter the overall index for each city first. The category indexes further down are optional: leave a category index blank and the tool uses the overall city index for that category instead.</p>
+<h3>Your two cities and your pay</h3>
+<div class="controls">
+<div><label for="curIdx">Current city cost index (100 = average)</label><input id="curIdx" type="number" min="10" max="400" step="0.1" value="130"></div>
+<div><label for="newIdx">New city cost index (100 = average)</label><input id="newIdx" type="number" min="10" max="400" step="0.1" value="95"></div>
+<div><label for="salary">Your current salary ($ per year)</label><input id="salary" type="number" min="0" step="500" value="90000"></div>
+<div><label for="offer">New city salary offer ($ per year, 0 if none yet)</label><input id="offer" type="number" min="0" step="500" value="80000"></div>
+<div><label for="moving">One-time moving cost ($)</label><input id="moving" type="number" min="0" step="100" value="6000"></div>
+<div><label for="stay">Years you plan to stay in the new city</label><input id="stay" type="number" min="0.25" max="50" step="0.5" value="3"></div>
+</div>
+<h3>Your monthly spending now, by category</h3>
+<p class="note">Enter what you really spend each month in your current city. If you know a separate index for one category - housing is the big one in most moves - enter it for both cities. If you do not know it, leave both boxes blank and the overall city indexes are used. Do not mix sources: a housing index from one source and an overall index from another can still be compared as ratios, but only if both use 100 as the same national average.</p>
+<div class="controls">
+<div><label for="spHousing">Housing now ($ per month: rent or mortgage, utilities)</label><input id="spHousing" type="number" min="0" step="50" value="2200"></div>
+<div><label for="spFood">Food now ($ per month: groceries and eating out)</label><input id="spFood" type="number" min="0" step="25" value="700"></div>
+<div><label for="ciHousing">Housing index, current city (optional)</label><input id="ciHousing" type="number" min="10" max="400" step="0.1" value="150"></div>
+<div><label for="niHousing">Housing index, new city (optional)</label><input id="niHousing" type="number" min="10" max="400" step="0.1" value="95"></div>
+<div><label for="ciFood">Food index, current city (optional)</label><input id="ciFood" type="number" min="10" max="400" step="0.1" value="115"></div>
+<div><label for="niFood">Food index, new city (optional)</label><input id="niFood" type="number" min="10" max="400" step="0.1" value="98"></div>
+<div><label for="spTransport">Transport now ($ per month: car, fuel, transit, parking)</label><input id="spTransport" type="number" min="0" step="25" value="400"></div>
+<div><label for="spHealth">Healthcare now ($ per month: premiums you pay, care, medicine)</label><input id="spHealth" type="number" min="0" step="25" value="300"></div>
+<div><label for="ciTransport">Transport index, current city (optional)</label><input id="ciTransport" type="number" min="10" max="400" step="0.1" value="110"></div>
+<div><label for="niTransport">Transport index, new city (optional)</label><input id="niTransport" type="number" min="10" max="400" step="0.1" value="100"></div>
+<div><label for="ciHealth">Healthcare index, current city (optional)</label><input id="ciHealth" type="number" min="10" max="400" step="0.1" value="108"></div>
+<div><label for="niHealth">Healthcare index, new city (optional)</label><input id="niHealth" type="number" min="10" max="400" step="0.1" value="102"></div>
+<div><label for="spOther">Other spending now ($ per month: everything else)</label><input id="spOther" type="number" min="0" step="25" value="900"></div>
+<div><label for="ciOther">Other index, current city (optional, blank = overall)</label><input id="ciOther" type="number" min="10" max="400" step="0.1" value="" placeholder="Blank = 130"></div>
+<div><label for="niOther">Other index, new city (optional, blank = overall)</label><input id="niOther" type="number" min="10" max="400" step="0.1" value="" placeholder="Blank = 95"></div>
+</div>
+<div id="out"></div>
+<p class="note">Taxes are not included. State and local income tax, sales tax and property tax can change the answer, and so can a different health premium, childcare, or a longer commute. Use this result as the price-level part of the decision, then check the tax and benefits part separately before you accept an offer or sign a lease.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript to run. The worked example below uses the exact default numbers and shows every step by hand, so you can still follow the method and check your own move with a pocket calculator.</div></noscript>
+
+<h2 class="sec">Where to find a cost index you can trust</h2>
+<p>Because this tool does not carry its own city database, the quality of your answer depends on the index you bring to it. Two official United States sources are the right starting point, and they measure different things, so it is worth understanding which one fits this calculator.</p>
+<p><strong>BEA Regional Price Parities</strong> are the closest match. The Bureau of Economic Analysis publishes Regional Price Parities, often shortened to RPPs, for states and metropolitan areas. An RPP of 100 is the national average price level for that year, so a metro area at 130 has price levels about 30% above the national average and one at 95 is about 5% below it. The BEA also publishes separate parities for categories such as housing rents, goods and services, which is exactly what the optional category index boxes above are for. Use the same year for both cities, and use metro figures for both or state figures for both - do not compare one city's metro number with the other city's state number.</p>
+<p><strong>BLS Consumer Price Index</strong> data is useful, but for a different question. The Bureau of Labor Statistics CPI measures how prices <em>change over time</em> in a place, not whether one place is more expensive than another today. A city whose CPI rose faster last year is not automatically the more expensive city; it may simply have started cheaper. So do not take two cities' CPI values or inflation rates and enter them here as if they were price levels. Where BLS data does help is in checking how fast your current costs are rising, and in the Consumer Expenditure Survey, which shows how much a typical household spends in each category - a sanity check for the monthly spending boxes.</p>
+<p>You can also build a simple personal index from real quotes, and for housing this is often better than any published average. Find three homes you would actually rent in each city, with the same number of bedrooms and a similar commute, and compare the typical rent. If comparable rent is $2,200 where you live and $1,400 in the new city, your personal housing ratio is 1,400 divided by 2,200, about 0.64. You can enter that by setting the current housing index to 100 and the new housing index to 64, because this tool only ever uses the ratio between the two indexes. The same trick works for childcare quotes, insurance quotes and a weekly grocery basket priced at the same store chain in both cities.</p>
+<p>Whichever source you use, write down where each number came from and its year. If a website gives you a single cost of living score without saying what 100 means, which year it covers, or what is inside the basket, treat it as a rough guide only and try the calculation again with a second source. If both sources point the same way, you can trust the direction of the answer even if the exact dollars move a little.</p>
+
+<h2 class="sec">The formulas, in plain English</h2>
+<div class="formula">Price ratio = new city index / current city index
+Percent difference = (price ratio - 1) x 100
+
+Salary needed in new city = current salary x price ratio
+Equivalent salary of an offer = offer x current index / new index
+
+Needed spending per category = spending now x category new index / category current index
+  (blank category index = the overall city index)
+
+Monthly saving = total spending now - total needed spending in new city
+Saving over 1 year = monthly saving x 12
+Saving over 5 years = monthly saving x 60
+Break-even moving cost = monthly saving x months you stay
+Payback time in months = moving cost / monthly saving</div>
+<p>The salary needed is the headline number. It answers: "What would I have to earn in the new city so that my pay buys the same basket of goods and housing as it buys today?" If the new city is cheaper, the salary needed is lower than your current salary, which is why a pay cut on paper can still be a raise in real life. If the new city is more expensive, the salary needed is higher, and an offer below it means a real-terms pay cut even if the number on the offer letter looks bigger.</p>
+<p>The equivalent salary runs the same maths in reverse. It converts a new-city offer back into current-city prices, so you can compare it directly with the salary you have now. An $80,000 offer in a cheap city can be worth more than a $90,000 salary in an expensive one, and the equivalent salary is the number that proves it.</p>
+<p>The category table is where the move becomes real. Overall indexes hide the fact that housing usually moves the most between cities, while groceries and healthcare often move much less. A city can be 27% cheaper overall while its housing is 37% cheaper and its healthcare only 6% cheaper. If housing is your biggest cost, your personal saving will be bigger than the overall index suggests. If you spend little on housing because you live with family, but a lot on healthcare, your saving will be smaller. That is why the tool also shows a category-implied salary: your current salary scaled by your own category budget ratio instead of the overall index. When the two salary figures are close, the overall index describes your life well. When they are far apart, trust the category version more, because it is built from your spending.</p>
+<p>Move savings and the break-even moving cost answer the timing question. A cheaper city saves you money every month, but moving itself costs money once: deposits, movers, travel, new furniture, fees. The break-even moving cost is the most you could spend on the move and still come out ahead over the time you plan to stay, based on spending savings alone. If your real moving cost is below that figure, the move pays for itself; the payback time tells you how many months of savings it takes to cover it. If the new city is more expensive, monthly saving is negative, there is no payback from lower prices, and the move has to be justified by higher pay or other reasons instead.</p>
+
+<h2 class="sec">Worked example with the default numbers</h2>
+<p>The calculator opens with a move from a city at index 130 to a city at index 95, a current salary of $90,000, a new offer of $80,000, a $6,000 moving cost and a planned stay of three years. Monthly spending now is $2,200 on housing, $700 on food, $400 on transport, $300 on healthcare and $900 on everything else, a total of $4,500 a month. Housing, food, transport and healthcare have their own category indexes entered; the "other" category is left blank, so it uses the overall indexes of 130 and 95.</p>
+<p>The price ratio is 95 divided by 130, which is 0.7308. The percent difference is therefore about <strong>26.92% cheaper</strong> in the new city. The salary needed to keep the same lifestyle is $90,000 times 0.7308, which is <strong>$65,769 a year</strong>. The $80,000 offer is $14,231 above that needed salary, about 21.64% more than needed. Run in reverse, the $80,000 offer is worth $80,000 times 130 divided by 95, an equivalent salary of <strong>$109,474</strong> in current-city prices. So although the offer is $10,000 lower on paper, it buys about $19,474 more lifestyle than the current $90,000 salary does.</p>
+<p>Category by category, housing falls from $2,200 to $2,200 times 95 divided by 150, which is $1,393.33. Food falls from $700 to $596.52, transport from $400 to $363.64, healthcare from $300 to $283.33, and other spending from $900 to $657.69. The new monthly total is <strong>$3,294.52</strong>, a saving of <strong>$1,205.48 a month</strong> against the current $4,500. That is $14,465.80 over one year and $72,328.98 over five years, before the moving cost. After the $6,000 moving cost, the net saving is $8,465.80 in the first year and $66,328.98 over five years. Over the planned three-year stay the spending saving is $43,397.39, so the break-even moving cost for that stay is $43,397.39 - far above the $6,000 entered - and the move pays for itself in about 4.98 months, roughly five months of savings.</p>
+<p>The monthly budget comparison shows why the lower offer still leaves more room. Today, $90,000 a year is $7,500 a month before tax, and $4,500 of spending leaves $3,000. In the new city, $80,000 a year is $6,666.67 a month, and $3,294.52 of spending leaves $3,372.15 - about $372.15 a month more left over, despite earning less. The category-implied salary is $65,890, very close to the $65,769 from the overall index, which tells you this household's spending pattern is fairly typical for these two cities. If your own two figures differ by a lot, look at which category is pulling them apart; it is usually housing.</p>
+
+<h2 class="sec">How to use the result well</h2>
+<ul>
+<li><strong>Compare the offer with the salary needed, not with your current salary.</strong> Above the needed figure, the move raises your standard of living; below it, you are trading lifestyle for the move, which may still be right for family or career reasons, but should be a conscious trade.</li>
+<li><strong>Check the leftover money, not just the percentages.</strong> The monthly budget table shows income minus spending in both cities. A move that raises your leftover by $372 a month is worth about $4,466 a year of extra saving, debt payoff or breathing room.</li>
+<li><strong>Run a second version with real rent quotes.</strong> Replace the housing indexes with your own comparable-rent ratio, as described above. Housing is normally the largest and most variable cost, so this single change improves the estimate more than any other.</li>
+<li><strong>Then add what indexes cannot see.</strong> State and local taxes, health premiums and deductibles, childcare, car insurance, commute time, and whether you would need a car at all. A cheaper city where you must buy and insure a second car may not be cheaper for you.</li>
+<li><strong>Use the break-even moving cost as a budget cap.</strong> If movers, deposits and setup will cost more than the break-even figure for your planned stay, the price savings alone do not justify the move; you would need the pay rise or other benefits to carry it.</li>
+</ul>
+<p>Related free tools can fill in the pieces around this decision: check what rent your new income can carry with the <a href="/p/rent-affordability-calculator.html">rent affordability calculator</a>, turn a salary into take-home pay with the <a href="/p/salary-calculator.html">salary calculator</a>, compare two job offers including commute and benefits with the <a href="/p/job-worth-calculator.html">job worth calculator</a>, plan the food line of the new budget with the <a href="/p/grocery-budget-calculator.html">grocery budget calculator</a>, build a paycheck-by-paycheck plan with the <a href="/p/budget-by-paycheck-calculator.html">budget by paycheck calculator</a>, and size the truck for the move itself with the <a href="/p/moving-truck-size-calculator.html">moving truck size calculator</a>.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<ul>
+<li><strong>Using inflation as a price level.</strong> Entering two cities' CPI inflation rates, or CPI values from different base years, produces a meaningless ratio. You need price levels on the same 100-equals-average scale, such as BEA Regional Price Parities, or your own like-for-like quotes.</li>
+<li><strong>Comparing a metro with a state, or different years.</strong> A big city's prices are usually well above its state average. Both indexes must describe the same kind of area in the same year, or the comparison is rigged before you start.</li>
+<li><strong>Trusting the overall index when housing dominates your budget.</strong> If rent is half your spending, the housing ratio matters more than the overall ratio. Enter category indexes, or at least a housing index, whenever you can.</li>
+<li><strong>Assuming you will rent the same home.</strong> Indexes compare similar baskets. If the move also means a bigger home, a second car or private childcare you do not pay for today, add that spending honestly instead of blaming the index later.</li>
+<li><strong>Forgetting taxes and benefits.</strong> A state with no income tax, or an employer who pays the full health premium, can be worth thousands a year. This tool compares prices and gross salary only, so check net pay separately.</li>
+<li><strong>Ignoring the one-time cost and how long you will stay.</strong> A move that saves $300 a month but costs $9,000 and lasts one year loses money. The break-even moving cost and payback time exist to catch exactly this.</li>
+<li><strong>Using an old or unsourced score.</strong> Prices, especially rents, move quickly. An index from several years ago, or a score with no stated base, can flip the answer. Prefer the latest BEA release or fresh quotes.</li>
+<li><strong>Double counting.</strong> If your housing spending already includes utilities, do not add utilities again under "other". Each dollar of monthly spending should appear in exactly one category.</li>
+</ul>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What does a cost of living index of 130 mean?</strong><br>It means price levels are about 30% above the national average, which is set at 100. An index of 95 means about 5% below the average. This calculator only uses the ratio between your two indexes, so both must be on the same 100-equals-average scale.</p>
+<p><strong>Why does this tool not include city prices?</strong><br>Because published city scores vary by source, year and basket, and a built-in database would quietly go stale. You enter indexes from a source you can check - BEA Regional Price Parities are the official price-level source - or from your own rent and price quotes. The result is clearly a user-index based estimate.</p>
+<p><strong>Can I use BLS CPI numbers as the indexes?</strong><br>Not as price levels. The BLS Consumer Price Index measures how prices change over time in a place, not whether one place is more expensive than another. Use BEA Regional Price Parities for levels, and BLS data to check inflation or typical spending shares.</p>
+<p><strong>What salary do I need if I move from index 130 to index 95 on $90,000?</strong><br>The price ratio is 95 divided by 130, about 0.7308, so the salary needed for the same lifestyle is $90,000 times 0.7308, about $65,769 a year. An $80,000 offer there is worth about $109,474 in current-city prices.</p>
+<p><strong>What is the break-even moving cost?</strong><br>It is the most you could spend once on moving and still come out ahead from lower monthly spending over your stay. In the example, saving $1,205.48 a month over three years gives a break-even moving cost of $43,397.39, and a $6,000 move pays back in about five months.</p>
+<p><strong>Does the result include taxes?</strong><br>No. It compares gross salary with price levels. State and local income tax, sales tax, property tax, health premiums and childcare can all change the real answer, so check your estimated take-home pay in both places before deciding.</p>
+</div>
+
+<h2 class="sec">Sources and limits</h2>
+<p>Index definitions follow the U.S. Bureau of Economic Analysis, Regional Price Parities by state and metropolitan area, where 100 is the national average price level and separate parities are published for categories such as housing rents, goods and services: <a href="https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area">bea.gov - Regional Price Parities</a>. The distinction between price change and price level follows the U.S. Bureau of Labor Statistics, Consumer Price Index program: <a href="https://www.bls.gov/cpi/">bls.gov/cpi</a>. Typical spending shares can be checked against the BLS Consumer Expenditure Survey: <a href="https://www.bls.gov/cex/">bls.gov/cex</a>. No city prices are stored in this tool; every index and dollar figure in the result comes from what you type in.</p>
+<p class="note">Last updated: December 15, 2026. User-index based estimate only, not financial, tax or relocation advice. Confirm rents, taxes, benefits and moving quotes for your exact addresses before you commit.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cost of Living Calculator - City vs City","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a cost of living index of 130 mean?","acceptedAnswer":{"@type":"Answer","text":"It means price levels are about 30% above the national average, which is set at 100. An index of 95 means about 5% below the average. This calculator only uses the ratio between your two indexes, so both must be on the same 100-equals-average scale."}},{"@type":"Question","name":"Why does this tool not include city prices?","acceptedAnswer":{"@type":"Answer","text":"Because published city scores vary by source, year and basket, and a built-in database would quietly go stale. You enter indexes from a source you can check - BEA Regional Price Parities are the official price-level source - or from your own rent and price quotes. The result is clearly a user-index based estimate."}},{"@type":"Question","name":"Can I use BLS CPI numbers as the indexes?","acceptedAnswer":{"@type":"Answer","text":"Not as price levels. The BLS Consumer Price Index measures how prices change over time in a place, not whether one place is more expensive than another. Use BEA Regional Price Parities for levels, and BLS data to check inflation or typical spending shares."}},{"@type":"Question","name":"What salary do I need if I move from index 130 to index 95 on $90,000?","acceptedAnswer":{"@type":"Answer","text":"The price ratio is 95 divided by 130, about 0.7308, so the salary needed for the same lifestyle is $90,000 times 0.7308, about $65,769 a year. An $80,000 offer there is worth about $109,474 in current-city prices."}},{"@type":"Question","name":"What is the break-even moving cost?","acceptedAnswer":{"@type":"Answer","text":"It is the most you could spend once on moving and still come out ahead from lower monthly spending over your stay. In the example, saving $1,205.48 a month over three years gives a break-even moving cost of $43,397.39, and a $6,000 move pays back in about five months."}},{"@type":"Question","name":"Does the result include taxes?","acceptedAnswer":{"@type":"Answer","text":"No. It compares gross salary with price levels. State and local income tax, sales tax, property tax, health premiums and childcare can all change the real answer, so check your estimated take-home pay in both places before deciding."}}]}</script>
+<script>
+//PURE START
+function calcCOL(inp){
+  var ratio=inp.newIdx/inp.curIdx;
+  var needed=inp.salary*ratio;
+  var rows=[],totNow=0,totNew=0,i,c,ci,ni,need;
+  for(i=0;i<inp.cats.length;i++){
+    c=inp.cats[i];
+    ci=(c.curIdx===null||c.curIdx===undefined)?inp.curIdx:c.curIdx;
+    ni=(c.newIdx===null||c.newIdx===undefined)?inp.newIdx:c.newIdx;
+    need=c.spend*ni/ci;
+    rows.push({name:c.name,spend:c.spend,curIdx:ci,newIdx:ni,needed:need,
+      diff:need-c.spend,pct:(ni/ci-1)*100,usedOverall:(c.curIdx===null||c.newIdx===null)});
+    totNow+=c.spend;totNew+=need;
+  }
+  var monthlySaving=totNow-totNew;
+  var catRatio=totNow>0?totNew/totNow:ratio;
+  var newIncomeMonthly=(inp.offer>0?inp.offer:needed)/12;
+  return{ratio:ratio,pctDiff:(ratio-1)*100,needed:needed,
+    offerEquiv:inp.offer>0?inp.offer*inp.curIdx/inp.newIdx:null,
+    offerGap:inp.offer>0?inp.offer-needed:null,
+    offerGapPct:inp.offer>0&&needed>0?(inp.offer/needed-1)*100:null,
+    rows:rows,totNow:totNow,totNew:totNew,monthlySaving:monthlySaving,
+    annualSaving:monthlySaving*12,fiveYearSaving:monthlySaving*60,
+    staySaving:monthlySaving*12*inp.stayYears,
+    breakEven1:monthlySaving*12,breakEven5:monthlySaving*60,
+    breakEvenStay:monthlySaving*12*inp.stayYears,
+    net1:monthlySaving*12-inp.moving,net5:monthlySaving*60-inp.moving,
+    netStay:monthlySaving*12*inp.stayYears-inp.moving,
+    paybackMonths:monthlySaving>0?inp.moving/monthlySaving:null,
+    catRatio:catRatio,catPct:(catRatio-1)*100,catNeededSalary:inp.salary*catRatio,
+    curIncomeMonthly:inp.salary/12,curLeft:inp.salary/12-totNow,
+    newIncomeMonthly:newIncomeMonthly,newLeft:newIncomeMonthly-totNew,
+    leftDiff:(newIncomeMonthly-totNew)-(inp.salary/12-totNow)};
+}
+function validCOL(inp){
+  if(!(inp.curIdx>=10&&inp.curIdx<=400&&inp.newIdx>=10&&inp.newIdx<=400))return false;
+  if(!(inp.salary>0&&inp.salary<=10000000))return false;
+  if(!(inp.offer>=0&&inp.offer<=10000000))return false;
+  if(!(inp.moving>=0&&inp.moving<=500000))return false;
+  if(!(inp.stayYears>=0.25&&inp.stayYears<=50))return false;
+  var tot=0,i,c;
+  for(i=0;i<inp.cats.length;i++){
+    c=inp.cats[i];
+    if(!(c.spend>=0&&c.spend<=50000))return false;
+    if(c.curIdx!==null&&!(c.curIdx>=10&&c.curIdx<=400))return false;
+    if(c.newIdx!==null&&!(c.newIdx>=10&&c.newIdx<=400))return false;
+    tot+=c.spend;
+  }
+  return tot>0;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function pct(n){return (n>0?"+":"")+n.toFixed(2)+"%";}
+function val(id){var s=document.getElementById(id).value.trim();return s===""?null:+s;}
+function calc(){
+  var inp={curIdx:val("curIdx"),newIdx:val("newIdx"),salary:val("salary"),
+    offer:val("offer"),moving:val("moving"),stayYears:val("stay"),
+    cats:[
+      {name:"Housing",spend:val("spHousing"),curIdx:val("ciHousing"),newIdx:val("niHousing")},
+      {name:"Food",spend:val("spFood"),curIdx:val("ciFood"),newIdx:val("niFood")},
+      {name:"Transport",spend:val("spTransport"),curIdx:val("ciTransport"),newIdx:val("niTransport")},
+      {name:"Healthcare",spend:val("spHealth"),curIdx:val("ciHealth"),newIdx:val("niHealth")},
+      {name:"Other",spend:val("spOther"),curIdx:val("ciOther"),newIdx:val("niOther")}
+    ]};
+  var out=document.getElementById("out");
+  var core=[inp.curIdx,inp.newIdx,inp.salary,inp.offer,inp.moving,inp.stayYears];
+  var i;
+  for(i=0;i<core.length;i++){if(core[i]===null||isNaN(core[i]))core[i]=-1;}
+  inp.curIdx=core[0];inp.newIdx=core[1];inp.salary=core[2];inp.offer=core[3];inp.moving=core[4];inp.stayYears=core[5];
+  for(i=0;i<inp.cats.length;i++){if(inp.cats[i].spend===null||isNaN(inp.cats[i].spend))inp.cats[i].spend=-1;}
+  if(!validCOL(inp)){
+    out.innerHTML="<div class='warn'>Check the numbers: both city indexes between 10 and 400, current salary above $0, no negative amounts, at least one monthly spending category above $0, years to stay between 0.25 and 50, and any category index you enter between 10 and 400 (or leave it blank).</div>";
+    return;
+  }
+  var r=calcCOL(inp);
+  var cheaper=r.pctDiff<0,same=Math.abs(r.pctDiff)<0.005;
+  var big="Salary needed in the new city: "+fmt0(r.needed)+" a year";
+  var verdict=same?"Both indexes are the same, so prices are level and your current salary buys the same lifestyle in either city.":
+    "The new city is "+Math.abs(r.pctDiff).toFixed(2)+"% "+(cheaper?"cheaper":"more expensive")+
+    " than your current city on the indexes you entered (ratio "+r.ratio.toFixed(4)+"). Your "+fmt0(inp.salary)+
+    " salary buys the same lifestyle as "+fmt0(r.needed)+" there.";
+  var offerLine;
+  if(inp.offer>0){
+    offerLine="<p><strong>Your "+fmt0(inp.offer)+" offer</strong> is "+fmt0(Math.abs(r.offerGap))+" "+
+      (r.offerGap>=0?"above":"below")+" the salary needed ("+pct(r.offerGapPct)+"), and it is worth an equivalent salary of <strong>"+
+      fmt0(r.offerEquiv)+"</strong> in current-city prices, compared with your current "+fmt0(inp.salary)+".</p>";
+  }else{
+    offerLine="<p>Enter a new city salary offer above to see what it is worth in current-city prices. Until then, the monthly budget below uses the salary needed, "+fmt0(r.needed)+", as new-city income.</p>";
+  }
+  var rowsHtml="";
+  for(i=0;i<r.rows.length;i++){
+    var row=r.rows[i];
+    rowsHtml+="<tr><td>"+row.name+(row.usedOverall?" (overall index)":"")+"</td><td>"+row.curIdx+"</td><td>"+row.newIdx+"</td><td>"+
+      fmt(row.spend)+"</td><td>"+fmt(row.needed)+"</td><td>"+fmt(row.diff)+"</td><td>"+pct(row.pct)+"</td></tr>";
+  }
+  var catTable="<div class='tblwrap'><table class='sched'><tr><th>Category</th><th>Index now</th><th>Index new</th><th>Spending now / month</th><th>Needed / month</th><th>Change / month</th><th>Change %</th></tr>"+
+    rowsHtml+"<tr class='total'><td>Total</td><td></td><td></td><td>"+fmt(r.totNow)+"</td><td>"+fmt(r.totNew)+"</td><td>"+fmt(r.totNew-r.totNow)+"</td><td>"+pct(r.catPct)+"</td></tr></table></div>"+
+    "<p>Your own category budget implies a salary of "+fmt0(r.catNeededSalary)+" in the new city, versus "+fmt0(r.needed)+
+    " from the overall index. A big gap between those two means your spending pattern, usually housing, differs from the average basket.</p>";
+  var budgetTable="<div class='tblwrap'><table class='sched'><tr><th>Monthly budget</th><th>Current city</th><th>New city</th><th>Change</th></tr>"+
+    "<tr><td>Income before tax ("+(inp.offer>0?"offer":"salary needed")+" in new city)</td><td>"+fmt(r.curIncomeMonthly)+"</td><td>"+fmt(r.newIncomeMonthly)+"</td><td>"+fmt(r.newIncomeMonthly-r.curIncomeMonthly)+"</td></tr>"+
+    "<tr><td>Spending in the categories above</td><td>"+fmt(r.totNow)+"</td><td>"+fmt(r.totNew)+"</td><td>"+fmt(r.totNew-r.totNow)+"</td></tr>"+
+    "<tr class='total'><td>Left over each month</td><td>"+fmt(r.curLeft)+"</td><td>"+fmt(r.newLeft)+"</td><td>"+fmt(r.leftDiff)+"</td></tr></table></div>";
+  var moveLine;
+  if(r.monthlySaving>0){
+    moveLine="<p><strong>Move savings from lower spending:</strong> "+fmt(r.monthlySaving)+" a month, "+fmt(r.annualSaving)+
+      " over 1 year and "+fmt(r.fiveYearSaving)+" over 5 years, before moving costs. After your "+fmt0(inp.moving)+
+      " moving cost, the net saving is "+fmt(r.net1)+" in year one and "+fmt(r.net5)+" over five years.</p>"+
+      "<p><strong>Break-even moving cost:</strong> "+fmt(r.breakEven1)+" if you stay 1 year, "+fmt(r.breakEven5)+
+      " over 5 years, and "+fmt(r.breakEvenStay)+" over your planned "+inp.stayYears+"-year stay. Spend less than that on the move and lower prices alone put you ahead. Your entered moving cost pays back in about "+
+      r.paybackMonths.toFixed(2)+" months of savings.</p>";
+  }else if(r.monthlySaving<0){
+    moveLine="<p><strong>No spending saving:</strong> the categories above cost "+fmt(-r.monthlySaving)+
+      " a month more in the new city, which is "+fmt(-r.annualSaving)+" extra over 1 year and "+fmt(-r.fiveYearSaving)+
+      " extra over 5 years, before moving costs. There is no positive break-even moving cost from prices alone - even a $0 move costs more each month - so this move needs higher pay or non-money reasons to justify it.</p>";
+  }else{
+    moveLine="<p><strong>No spending change:</strong> the categories above cost the same in both cities, so there is no monthly saving to pay back a moving cost. The break-even moving cost from prices alone is $0.</p>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>"+big+"</div><p>"+verdict+"</p>"+offerLine+
+    "<h3 style='color:#14532d'>Category-by-category needed spending</h3>"+catTable+
+    "<h3 style='color:#14532d'>Monthly budget compare</h3>"+budgetTable+moveLine+
+    "<p class='note'>User-index based estimate. Taxes, benefits and childcare differences are not included.</p></div>";
+}
+var ids=["curIdx","newIdx","salary","offer","moving","stay","spHousing","spFood","spTransport","spHealth","spOther",
+"ciHousing","niHousing","ciFood","niFood","ciTransport","niTransport","ciHealth","niHealth","ciOther","niOther"];
+for(var k=0;k<ids.length;k++){document.getElementById(ids[k]).addEventListener("input",calc);}
+calc();
+</script>

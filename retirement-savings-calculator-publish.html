@@ -1,0 +1,157 @@
+<!-- Suggested title: Retirement Savings Calculator - Nest Egg | FreeToolsPedia -->
+<!-- Search description: Retirement savings calculator: projected balance, nest egg needed, shortfall, required monthly savings, Social Security offset, inflation. -->
+<!-- Slug: retirement-savings-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): age 35 to 67 = 32 years, savings $50,000, monthly $800, return 7%, inflation 2.5%, desired $60,000/yr today, Social Security/pension offset $24,000/yr today, net $36,000 today / $79,335 at retirement, nest egg needed $1,983,381, projected $1,527,390, shortfall $455,991, required monthly $1,134.17, projected in today's dollars $693,085, contributions $307,200, growth $1,170,190. Monthly rate is the effective rate (1+return)^(1/12)-1 so the year table final balance matches the projected balance exactly. Solver plug-back difference under $0.01. -->
+<style>
+*{box-sizing:border-box}.rsc-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.rsc-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.rsc-card h2{font-size:21px;margin:0 0 8px;color:#14532d}.rsc-card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.rsc-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}.rsc-card p,p.rsc-p{margin:8px 0;line-height:1.6}.rsc-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rsc-controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.rsc-controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.rsc-controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.rsc-note{font-size:13px;color:#6b7a6b}.rsc-faq p{margin:4px 0 14px}.rsc-faq strong{color:#14532d}.rsc-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.rsc-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.rsc-privacy strong{color:#14532d}.rsc-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.rsc-result .rsc-big{font-size:24px;font-weight:800}.rsc-tblwrap{overflow-x:auto;margin:10px 0}table.rsc-sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.rsc-sched th,table.rsc-sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.rsc-sched th{background:#14532d;color:#fff}table.rsc-sched th:first-child,table.rsc-sched td:first-child{text-align:left}.rsc-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}.rsc-btn:hover{background:#1b6b3a}.rsc-err{color:#b00020;font-weight:600}.rsc-bar-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}.rsc-bar-lab{width:64px;text-align:right;color:#4b5b4b}.rsc-bar-track{flex:1;background:#eef3ee;border-radius:6px;height:18px;overflow:hidden}.rsc-bar-fill{height:100%;background:#14532d;border-radius:6px}.rsc-bar-val{width:110px;color:#14532d;font-weight:600}
+@media(max-width:640px){.rsc-controls{grid-template-columns:1fr}.rsc-card{padding:16px}.rsc-bar-val{width:88px}}
+</style>
+<p class="rsc-sub">Enter your age, savings, monthly contribution and desired retirement spending to project your balance, estimate the nest egg you need, see any shortfall or surplus, and solve for the exact monthly savings required. Everything runs in your browser: no sign-up, no upload.</p>
+<div class="rsc-card">
+<h2>Retirement savings calculator</h2>
+<div class="rsc-controls">
+<div><label for="rsc-age">Current age (years)</label><input id="rsc-age" type="number" min="16" max="90" step="1" value="35" inputmode="numeric"></div>
+<div><label for="rsc-retire">Retirement age (years)</label><input id="rsc-retire" type="number" min="40" max="100" step="1" value="67" inputmode="numeric"></div>
+<div><label for="rsc-savings">Current retirement savings ($)</label><input id="rsc-savings" type="number" min="0" step="1000" value="50000" inputmode="decimal"></div>
+<div><label for="rsc-monthly">Monthly contribution ($)</label><input id="rsc-monthly" type="number" min="0" step="50" value="800" inputmode="decimal"></div>
+<div><label for="rsc-return">Expected annual return before retirement (%)</label><input id="rsc-return" type="number" min="-10" max="20" step="0.1" value="7" inputmode="decimal"></div>
+<div><label for="rsc-inflation">Expected annual inflation (%)</label><input id="rsc-inflation" type="number" min="0" max="15" step="0.1" value="2.5" inputmode="decimal"></div>
+<div><label for="rsc-desired">Desired retirement spending per year, in today's dollars ($)</label><input id="rsc-desired" type="number" min="0" step="1000" value="60000" inputmode="decimal"></div>
+<div><label for="rsc-offset">Social Security + pension per year, in today's dollars ($) - optional</label><input id="rsc-offset" type="number" min="0" step="1000" value="24000" inputmode="decimal"></div>
+</div>
+<p class="rsc-note">Desired spending and the Social Security/pension offset are entered in today's dollars, because that is how most people think about a budget. The calculator inflates them to retirement-age dollars for you. Leave the offset at 0 if you want your savings to cover everything. Results update as you type.</p>
+<p><button class="rsc-btn" id="rsc-calc" type="button">Calculate</button></p>
+<div class="rsc-result" id="rsc-out" aria-live="polite"></div>
+<h3>Balance growth by age</h3>
+<div id="rsc-chart"></div>
+<h3>Year-by-year projection</h3>
+<div class="rsc-tblwrap" id="rsc-table"></div>
+<p class="rsc-note">The table assumes your monthly contribution stays the same every month and your return is smooth. Real markets move up and down, so treat every figure as an estimate, not a promise.</p>
+</div>
+<noscript><div class="rsc-warn">This calculator needs JavaScript to run. The worked example below still shows the full method with real numbers: saving $800 a month from age 35 to 67, starting with $50,000 at a 7% return, projects to about $1,527,390, against a nest egg target of about $1,983,381 for $60,000 a year of spending partly covered by $24,000 of Social Security or pension income.</div></noscript>
+
+<h2 class="rsc-sec">What the results mean</h2>
+<p class="rsc-p"><strong>Projected balance</strong> is what your current savings plus your monthly contributions could grow to by your retirement age at the return you entered. <strong>Nest egg needed</strong> is the savings target at retirement: the yearly spending your portfolio must cover (desired spending minus Social Security and pension income), inflated to retirement-age dollars, divided by a 4% withdrawal guideline. <strong>Shortfall or surplus</strong> is simply projected balance minus nest egg needed. A negative number is the gap you still need to close; a positive number means you are ahead of this particular goal under these assumptions.</p>
+<p class="rsc-p"><strong>Required monthly savings</strong> is the solver result: the level monthly contribution, starting now, that would make your projected balance exactly equal the nest egg needed, given your current savings, return and time left. If your current savings alone already grow past the target, the required amount is $0 and the tool says so. <strong>Inflation-adjusted value</strong> restates the projected balance and the target in today's dollars, which is usually the easier pair of numbers to judge, because a million dollars in 32 years will not buy what a million dollars buys now.</p>
+<p class="rsc-p">Two levers matter most: time and the monthly amount. Each extra year adds contributions plus another year of compounding, and a modest contribution increase early closes a gap that would take a much larger increase later. Try raising the retirement age by two years, then raising the monthly amount instead, and compare.</p>
+
+<h2 class="rsc-sec">Formula used</h2>
+<p class="rsc-p">Years to retirement = retirement age - current age. Months = years x 12. Monthly rate = (1 + annual return)<sup>1/12</sup> - 1, the effective monthly rate, so twelve months of growth equal exactly one year at the annual return you entered.</p>
+<p class="rsc-p"><strong>Projected balance</strong> = current savings x (1 + return)<sup>years</sup> + monthly contribution x [((1 + monthly rate)<sup>months</sup> - 1) / monthly rate]. If the return is 0%, the second part is simply monthly contribution x months.</p>
+<p class="rsc-p"><strong>Nest egg needed</strong> = max(0, desired spending - Social Security/pension offset) x (1 + inflation)<sup>years</sup> / 0.04. The 0.04 is the 4% withdrawal guideline explained below. It is a planning guideline, not a guarantee that the money will last.</p>
+<p class="rsc-p"><strong>Required monthly savings</strong> = (nest egg needed - current savings x (1 + return)<sup>years</sup>) x monthly rate / ((1 + monthly rate)<sup>months</sup> - 1), floored at $0. <strong>Today's-dollar values</strong> = future value / (1 + inflation)<sup>years</sup>.</p>
+
+<h2 class="rsc-sec">Worked example (the default numbers)</h2>
+<p class="rsc-p">A 35-year-old plans to retire at 67, giving 32 years, or 384 monthly contributions. They already have $50,000 saved, contribute $800 a month, assume a 7% annual return and 2.5% inflation, want to spend $60,000 a year in today's dollars, and expect $24,000 a year from Social Security or a pension, also in today's dollars.</p>
+<p class="rsc-p">The portfolio only has to cover $60,000 - $24,000 = $36,000 a year in today's dollars. Inflated for 32 years at 2.5%, that is $36,000 x 1.025<sup>32</sup> = about $79,335 a year in retirement-age dollars. Divided by the 4% guideline, the nest egg needed at 67 is about <strong>$1,983,381</strong> (exactly $900,000 in today's dollars, since $36,000 / 0.04 = $900,000).</p>
+<p class="rsc-p">On the savings side, the starting $50,000 grows to $50,000 x 1.07<sup>32</sup> = about $435,764. The $800 monthly contributions total $307,200 paid in, and with growth they reach about $1,091,627. Together the projected balance at 67 is about <strong>$1,527,390</strong>, which is about $693,085 in today's dollars. That leaves a <strong>shortfall of about $455,991</strong> against the target.</p>
+<p class="rsc-p">The solver then asks what monthly amount closes that gap: about <strong>$1,134.17 a month</strong> instead of $800, an increase of roughly $334 a month starting now. The same gap could also be closed by retiring later, spending less, earning a higher return, or some mix of all four, which is exactly what the inputs above let you test. Note how much of the final balance is growth rather than deposits: of the $1,527,390 projected, only $357,200 is money paid in ($50,000 starting balance plus $307,200 of contributions), and about $1,170,190 is investment growth under the 7% assumption. That is compounding doing the heavy lifting, and it is why starting earlier matters so much.</p>
+
+<h2 class="rsc-sec">The 4% rule, honestly labelled</h2>
+<p class="rsc-p">The nest egg target uses the widely quoted 4% withdrawal guideline: withdraw 4% of the starting portfolio in the first year of retirement, then adjust that dollar amount for inflation each year. It comes from historical research on balanced portfolios over roughly 30-year retirements, and it is best treated as a rough planning yardstick. It is <strong>not a guarantee</strong>. Retiring earlier, living longer, poor market returns early in retirement, high fees, or higher-than-expected inflation can all make 4% too aggressive, while a shorter retirement, flexible spending, or other income can make it unnecessarily cautious. This calculator labels it a guideline everywhere for that reason. If you want a more cautious target, divide your yearly portfolio spending need by 0.035 or 0.03 instead and see how much larger the nest egg becomes; if you plan to spend flexibly, 4% may be reasonable as a starting point for a conversation with a qualified adviser.</p>
+
+<h2 class="rsc-sec">Social Security, pensions and account limits</h2>
+<p class="rsc-p">The offset field exists because most retirees do not fund all spending from savings. According to the Social Security Administration (SSA), full retirement age is 67 for people born in 1960 or later, benefits can start as early as 62 at a permanently reduced amount, and delaying past full retirement age earns delayed retirement credits up to age 70. The SSA estimated the average retired-worker benefit at about $2,071 a month for January 2026, after a 2.8% cost-of-living adjustment. Your own benefit depends on your earnings history and claiming age, so check your personal estimate in your my Social Security account at ssa.gov rather than relying on the average, and enter that figure (times 12) in the offset field, in today's dollars.</p>
+<p class="rsc-p">Where you save matters for taxes and limits. For 2026, the Internal Revenue Service (IRS, announcement IR-2025-111) set the employee deferral limit for 401(k), 403(b) and governmental 457 plans at $24,500, with an extra $8,000 catch-up at age 50 and older ($11,250 instead at ages 60 to 63), and the combined traditional and Roth IRA limit at $7,500, plus $1,100 at 50 and older. Those limits are per person per year and change over time. If the required monthly savings from this tool works out above what you can put into tax-advantaged accounts, the remainder can still be saved in a regular taxable brokerage account; the math here does not care which account holds the money, but your tax bill will. This page does not model taxes, required minimum distributions, or the order you withdraw from different accounts.</p>
+<p class="rsc-p">Inflation is the quiet input. The U.S. Bureau of Labor Statistics (BLS) publishes the Consumer Price Index (CPI), the standard U.S. inflation measure. Planning around 2% to 3% is common, hence the 2.5% default, but your personal rate may differ if housing is paid off or healthcare rises faster. Try 2% and 3.5% to see the sensitivity.</p>
+
+<h2 class="rsc-sec">Assumptions and limits of this estimate</h2>
+<p class="rsc-p">This is a deterministic projection: one return, one inflation rate, level contributions, no taxes or fees, and no employer match unless you include it in the monthly figure. Real life includes crashes, job changes and pay rises. Re-run it yearly with your actual balance, and treat a widening shortfall as a prompt to adjust early, when small changes still have decades to compound.</p>
+<div class="rsc-warn"><strong>Estimate, not advice.</strong> This calculator gives a general educational estimate based on the assumptions you enter. It is not financial, tax or investment advice, and no return, withdrawal rate or outcome is guaranteed. Past market performance does not guarantee future results. For decisions about your own retirement, consider speaking with a qualified financial adviser or tax professional.</div>
+<div class="rsc-privacy"><strong>Private by design:</strong> all calculations happen in your browser on this page. No account, no sign-up, no upload, and your numbers are not sent anywhere.</div>
+
+<h2 class="rsc-sec">Frequently asked questions</h2>
+<div class="rsc-faq">
+<p><strong>How much do I need to retire?</strong><br>It depends on your spending, not a universal number. A common guideline is 25 times the yearly spending your savings must cover (that is the 4% rule turned around). Want $36,000 a year from savings, in today's dollars? The guideline target is $900,000 in today's dollars. This calculator does that math with inflation and your Social Security or pension offset included.</p>
+<p><strong>Is the 4% rule guaranteed to make my money last?</strong><br>No. It is a historical planning guideline for roughly 30-year retirements, not a guarantee. Early retirement, poor early returns, high fees or high inflation can break it. Treat the nest egg figure as a target to plan around, and consider a lower withdrawal rate if you want more margin.</p>
+<p><strong>Should I enter Social Security in today's dollars or future dollars?</strong><br>Today's dollars. Enter your estimated yearly benefit as if you were receiving it now, and the calculator inflates it along with your spending need. Social Security benefits receive cost-of-living adjustments, so treating the offset as keeping pace with inflation is a reasonable simplification.</p>
+<p><strong>What return should I assume?</strong><br>Test a range, for example 5%, 7% and 9% before retirement, and check the plan still works at the lower end. Fees and taxes reduce what you keep. The 7% default is an assumption for illustration, not a prediction.</p>
+<p><strong>Does this include taxes or an employer 401(k) match?</strong><br>Taxes are not modelled. Include any employer match in your monthly contribution, since it is real money going into the account. For 2026 the IRS employee 401(k) deferral limit is $24,500 plus catch-ups, and the IRA limit is $7,500 plus a catch-up at 50 and older; saving beyond those limits usually means using a taxable account as well.</p>
+<p><strong>Why is my projected balance so much bigger than what I pay in?</strong><br>Compounding. In the default example you pay in $357,200 in total but the projected balance is about $1,527,390, because growth itself earns growth over 32 years at the assumed 7%. The longer the horizon, the larger the share that comes from growth rather than deposits.</p>
+</div>
+<p class="rsc-note">Sources: Internal Revenue Service (IRS) announcement IR-2025-111, 2026 retirement plan and IRA contribution limits; Social Security Administration (SSA), full retirement age 67 for those born in 1960 or later and January 2026 average retired-worker benefit of about $2,071 a month after a 2.8% COLA; U.S. Bureau of Labor Statistics (BLS), Consumer Price Index as the standard U.S. inflation measure. Last updated: December 15, 2026.</p>
+<p class="rsc-note">More tools: <a href="https://www.freetoolspedia.com/p/compound-interest-calculator.html">Compound Interest Calculator</a> | <a href="https://www.freetoolspedia.com/p/401k-employer-match-calculator.html">401(k) Employer Match Calculator</a> | <a href="https://www.freetoolspedia.com/p/inflation-calculator.html">Inflation Calculator</a></p>
+<script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(Math.round(n)).toLocaleString("en-US");}
+function fmt2(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+  var age=parseFloat(el("rsc-age").value), retire=parseFloat(el("rsc-retire").value);
+  var savings=parseFloat(el("rsc-savings").value), monthly=parseFloat(el("rsc-monthly").value);
+  var ret=parseFloat(el("rsc-return").value), infl=parseFloat(el("rsc-inflation").value);
+  var desired=parseFloat(el("rsc-desired").value), offset=parseFloat(el("rsc-offset").value);
+  var out=el("rsc-out"), chart=el("rsc-chart"), table=el("rsc-table");
+  function fail(msg){out.innerHTML="<span class='rsc-err'>"+msg+"</span>";chart.innerHTML="";table.innerHTML="";}
+  var vals=[age,retire,savings,monthly,ret,infl,desired,offset];
+  for(var i=0;i<vals.length;i++){if(!isFinite(vals[i])){fail("Please enter a number in every field.");return;}}
+  if(age<16||age>90){fail("Current age should be between 16 and 90.");return;}
+  if(retire<=age){fail("Retirement age must be greater than your current age.");return;}
+  if(retire>100){fail("Retirement age should be 100 or less.");return;}
+  if(savings<0||monthly<0||desired<0||offset<0){fail("Savings, contributions, spending and offset cannot be negative.");return;}
+  if(ret<-10||ret>20){fail("Expected return should be between -10% and 20%.");return;}
+  if(infl<0||infl>15){fail("Inflation should be between 0% and 15%.");return;}
+  var years=retire-age, n=Math.round(years*12), r=Math.pow(1+ret/100,1/12)-1;
+  var fvCurr=savings*Math.pow(1+ret/100,years);
+  var fvContrib=(r===0)?monthly*n:monthly*((Math.pow(1+r,n)-1)/r);
+  var proj=fvCurr+fvContrib;
+  var inflF=Math.pow(1+infl/100,years);
+  var netToday=Math.max(0,desired-offset);
+  var netFuture=netToday*inflF;
+  var nest=netFuture/0.04;
+  var diff=proj-nest;
+  var gap=Math.max(0,nest-fvCurr);
+  var req=(n===0)?0:((r===0)?gap/n:gap*r/(Math.pow(1+r,n)-1));
+  var projToday=proj/inflF, nestToday=nest/inflF;
+  var paidIn=savings+monthly*n, growth=proj-paidIn;
+  var verdict=(diff>=0)
+    ?"On track under these assumptions: a surplus of <strong>"+fmt(diff)+"</strong> above the nest egg target."
+    :"Shortfall of <strong>"+fmt(-diff)+"</strong> against the nest egg target. Saving <strong>"+fmt2(req)+" a month</strong> from now, instead of "+fmt(monthly)+", would close the gap under these assumptions.";
+  if(nest===0){verdict="Your Social Security/pension offset covers your full desired spending, so the nest egg target from savings is $0 under these assumptions. Your projected balance is extra cushion.";}
+  else if(req===0&&diff>=0){verdict="Your current savings alone are projected to reach the target, so the required monthly savings is $0 under these assumptions. Surplus: <strong>"+fmt(diff)+"</strong>.";}
+  out.innerHTML=
+    "<div class='rsc-big'>Projected balance at age "+retire+": "+fmt(proj)+"</div>"+
+    "Nest egg needed (4% guideline, not a guarantee): <strong>"+fmt(nest)+"</strong><br>"+
+    verdict+"<br>"+
+    "Required monthly savings to hit the target: <strong>"+fmt2(req)+"</strong> (you entered "+fmt(monthly)+")<br>"+
+    "In today's dollars: projected <strong>"+fmt(projToday)+"</strong> vs target <strong>"+fmt(nestToday)+"</strong><br>"+
+    "Spending your savings must cover: "+fmt(netToday)+" a year in today's dollars ("+fmt(netFuture)+" a year at retirement after inflation)<br>"+
+    "Money paid in: "+fmt(paidIn)+" (starting "+fmt(savings)+" + contributions "+fmt(monthly*n)+") | Investment growth: "+fmt(growth)+"<br>"+
+    "<span class='rsc-note'>Estimate only, based on your assumptions. Not financial advice and not a guarantee.</span>";
+  var rows=[], bal=savings, maxBal=savings, yearly=[{age:age,bal:savings}];
+  for(var y=1;y<=years;y++){
+    for(var m=0;m<12;m++){bal=bal*(1+r)+monthly;}
+    yearly.push({age:age+y,bal:bal});
+    if(bal>maxBal){maxBal=bal;}
+  }
+  var step=Math.max(1,Math.ceil(years/12)), bars="";
+  for(var k=0;k<yearly.length;k+=step){
+    var pct=maxBal>0?Math.max(1,Math.round(yearly[k].bal/maxBal*100)):0;
+    bars+="<div class='rsc-bar-row'><div class='rsc-bar-lab'>Age "+yearly[k].age+"</div><div class='rsc-bar-track'><div class='rsc-bar-fill' style='width:"+pct+"%'></div></div><div class='rsc-bar-val'>"+fmt(yearly[k].bal)+"</div></div>";
+  }
+  if((yearly.length-1)%step!==0){
+    var last=yearly[yearly.length-1], lp=maxBal>0?Math.max(1,Math.round(last.bal/maxBal*100)):0;
+    bars+="<div class='rsc-bar-row'><div class='rsc-bar-lab'>Age "+last.age+"</div><div class='rsc-bar-track'><div class='rsc-bar-fill' style='width:"+lp+"%'></div></div><div class='rsc-bar-val'>"+fmt(last.bal)+"</div></div>";
+  }
+  chart.innerHTML=bars;
+  var t="<table class='rsc-sched'><tr><th>Age</th><th>Contributions paid in</th><th>Balance</th><th>Balance in today's dollars</th></tr>";
+  for(var j=0;j<yearly.length;j++){
+    var yy=yearly[j].age-age;
+    t+="<tr><td>"+yearly[j].age+"</td><td>"+fmt(savings+monthly*12*yy)+"</td><td>"+fmt(yearly[j].bal)+"</td><td>"+fmt(yearly[j].bal/Math.pow(1+infl/100,yy))+"</td></tr>";
+  }
+  t+="</table>";
+  table.innerHTML=t;
+}
+var ids=["rsc-age","rsc-retire","rsc-savings","rsc-monthly","rsc-return","rsc-inflation","rsc-desired","rsc-offset"];
+for(var i=0;i<ids.length;i++){el(ids[i]).addEventListener("input",calc);}
+el("rsc-calc").addEventListener("click",calc);
+calc();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Retirement Savings Calculator","url":"https://www.freetoolspedia.com/p/retirement-savings-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Project your retirement balance, estimate the nest egg you need with the 4% guideline, see your shortfall or surplus, and solve for the required monthly savings with inflation and Social Security offset."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much do I need to retire?","acceptedAnswer":{"@type":"Answer","text":"It depends on your spending. A common guideline is 25 times the yearly spending your savings must cover, which is the 4% rule turned around. For $36,000 a year from savings in today's dollars, the guideline target is $900,000 in today's dollars."}},{"@type":"Question","name":"Is the 4% rule guaranteed to make my money last?","acceptedAnswer":{"@type":"Answer","text":"No. It is a historical planning guideline for roughly 30-year retirements, not a guarantee. Early retirement, poor early returns, high fees or high inflation can break it."}},{"@type":"Question","name":"Should I enter Social Security in today's dollars or future dollars?","acceptedAnswer":{"@type":"Answer","text":"Today's dollars. Enter your estimated yearly benefit as if you were receiving it now, and the calculator inflates it along with your spending need."}},{"@type":"Question","name":"What return should I assume?","acceptedAnswer":{"@type":"Answer","text":"Test a range, for example 5%, 7% and 9% before retirement, and check whether the plan still works at the lower end. The 7% default is an assumption for illustration, not a prediction."}},{"@type":"Question","name":"Does this include taxes or an employer 401(k) match?","acceptedAnswer":{"@type":"Answer","text":"Taxes are not modelled. Include any employer match in your monthly contribution. For 2026 the IRS employee 401(k) deferral limit is $24,500 plus catch-ups, and the IRA limit is $7,500 plus a catch-up at 50 and older."}}]}
+</script>

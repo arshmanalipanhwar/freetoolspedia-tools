@@ -1,0 +1,153 @@
+<!-- Suggested title: Salary Growth Calculator - Raises and Promotion | FreeToolsPedia -->
+<!-- Search description: Salary growth calculator: project raises, a promotion jump and inflation-adjusted pay, compare two paths and solve the raise needed for a target. -->
+<!-- Slug: salary-growth-calculator | data-cat: money -->
+<!-- Verified defaults test (node, Dec 15 2026): A $65,000, 3.5%/yr, 10 yrs, promotion year 4 +12%, inflation 2.5%: year 1 $67,275.00, year 4 $83,539.67, year 10 $102,691.59 nominal / $80,222.51 in today's dollars, total earnings years 1-10 $858,860.46, real total $744,369.79. B $70,000, 2%/yr, promotion year 6 +8%: final $92,155.98, total $814,629.41. Target $100,000: required raise 3.23%/yr, starting salary needed $63,296.32. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.barrow{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;margin:5px 0;font-size:12px;color:#1c2b1c}.bartrack{background:#eef4ee;border-radius:6px;padding:2px}.bar{height:12px;border-radius:4px;background:#14532d;min-width:2px}.bar.real{background:#8fcea6;margin-top:2px}.legend{font-size:13px;color:#4b5b4b}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.barrow{grid-template-columns:44px 1fr}}</style>
+<p class="sub"><strong>A 3% raise and a 3% raise are not the same thing once inflation and promotions enter the picture.</strong> This salary growth calculator projects your pay year by year from your current salary and expected annual raise, adds a one-time promotion jump in the year you choose, and shows every future salary two ways: the nominal amount on the paycheck, and what it is worth in today's dollars after inflation. It totals your earnings over the whole period, works backwards from a target salary to the annual raise (or starting salary) you would need, and compares two career paths side by side - for example, staying and growing at 3.5% a year versus switching jobs for a higher starting salary but slower raises.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your salary numbers are not uploaded.</div>
+<div class="card"><h2>Salary Growth Calculator</h2>
+<h3>Path A: your current path</h3>
+<div class="controls">
+<div><label for="salary">Current annual salary ($)</label><input id="salary" type="number" min="0" step="500" value="65000"></div>
+<div><label for="raise">Expected annual raise (%)</label><input id="raise" type="number" step="0.1" value="3.5"></div>
+<div><label for="years">Years to project</label><input id="years" type="number" min="1" max="40" step="1" value="10"></div>
+<div><label for="inflation">Assumed inflation per year (%)</label><input id="inflation" type="number" step="0.1" value="2.5"></div>
+<div><label for="promoYear">Promotion in year (0 = none)</label><input id="promoYear" type="number" min="0" step="1" value="4"></div>
+<div><label for="promoPct">Promotion jump (%)</label><input id="promoPct" type="number" step="1" value="12"></div>
+<div><label for="target">Target salary to solve for ($)</label><input id="target" type="number" min="0" step="1000" value="100000"></div>
+</div>
+<h3>Path B: the alternative to compare</h3>
+<div class="controls">
+<div><label for="salaryB">Path B starting salary ($)</label><input id="salaryB" type="number" min="0" step="500" value="70000"></div>
+<div><label for="raiseB">Path B annual raise (%)</label><input id="raiseB" type="number" step="0.1" value="2"></div>
+<div><label for="promoYearB">Path B promotion in year (0 = none)</label><input id="promoYearB" type="number" min="0" step="1" value="6"></div>
+<div><label for="promoPctB">Path B promotion jump (%)</label><input id="promoPctB" type="number" step="1" value="8"></div>
+</div>
+<div id="out"></div>
+<p class="note">How to read the years: today is year 0 at your current salary. Year 1 is next year's salary after one annual raise, and so on. A promotion jump is applied on top of that year's normal raise, in the year you pick. "In today's dollars" divides each future salary by inflation compounded to that year, so you can see whether your buying power is really growing. Total earnings add up years 1 through the final year; today's salary is not counted again. The 2.5% inflation figure is an assumption you can change, not a forecast.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: $65,000 growing at 3.5% a year with a 12% promotion jump in year 4 reaches $102,691.59 in year 10, which is $80,222.51 in today's dollars at 2.5% inflation, with $858,860.46 earned over the ten years.</div></noscript>
+<script>
+//PURE START
+function salaryPath(salary,raisePct,years,promoYear,promoPct,inflationPct){
+  var sal=salary,rows=[],total=0,totalReal=0;
+  for(var t=1;t<=years;t++){
+    sal=sal*(1+raisePct/100);
+    if(t===promoYear){sal=sal*(1+promoPct/100);}
+    var real=sal/Math.pow(1+inflationPct/100,t);
+    total+=sal;totalReal+=real;
+    rows.push({year:t,nominal:sal,real:real,cumulative:total});
+  }
+  return {rows:rows,final:sal,finalReal:rows[rows.length-1].real,total:total,totalReal:totalReal};
+}
+function salaryCalc(o){
+  var a=salaryPath(o.salary,o.raise,o.years,o.promoYear,o.promoPct,o.inflation);
+  var b=salaryPath(o.salaryB,o.raiseB,o.years,o.promoYearB,o.promoPctB,o.inflation);
+  var promoFactor=(o.promoYear>=1&&o.promoYear<=o.years)?(1+o.promoPct/100):1;
+  var requiredRaise=(Math.pow(o.target/(o.salary*promoFactor),1/o.years)-1)*100;
+  var startNeeded=o.target/(Math.pow(1+o.raise/100,o.years)*promoFactor);
+  var crossover=0,cumCrossover=0,ca=0,cb=0;
+  for(var i=0;i<o.years;i++){
+    if(crossover===0&&a.rows[i].nominal>=b.rows[i].nominal){crossover=i+1;}
+    ca+=a.rows[i].nominal;cb+=b.rows[i].nominal;
+    if(cumCrossover===0&&ca>=cb){cumCrossover=i+1;}
+  }
+  return {a:a,b:b,requiredRaise:requiredRaise,startNeeded:startNeeded,
+    nominalGrowth:(a.final/o.salary-1)*100,
+    realGrowth:(a.finalReal/o.salary-1)*100,
+    realAnnual:((1+o.raise/100)/(1+o.inflation/100)-1)*100,
+    finalDiff:a.final-b.final,totalDiff:a.total-b.total,
+    crossover:crossover,cumCrossover:cumCrossover};
+}
+function validSalary(o){
+  function pathOk(s,r,py,pp){
+    return s>0&&s<=10000000&&r>=-20&&r<=50&&
+      py>=0&&py<=o.years&&Math.floor(py)===py&&pp>=-50&&pp<=200;
+  }
+  return o.years>=1&&o.years<=40&&Math.floor(o.years)===o.years&&
+    o.inflation>=-5&&o.inflation<=20&&o.target>0&&o.target<=100000000&&
+    pathOk(o.salary,o.raise,o.promoYear,o.promoPct)&&
+    pathOk(o.salaryB,o.raiseB,o.promoYearB,o.promoPctB);
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return (n<0?"-$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function calc(){
+  function v(id){return +document.getElementById(id).value;}
+  var o={salary:v("salary"),raise:v("raise"),years:v("years"),inflation:v("inflation"),
+    promoYear:v("promoYear"),promoPct:v("promoPct"),target:v("target"),
+    salaryB:v("salaryB"),raiseB:v("raiseB"),promoYearB:v("promoYearB"),promoPctB:v("promoPctB")};
+  var out=document.getElementById("out");
+  if(!validSalary(o)){
+    out.innerHTML="<div class='warn'>Check the inputs: salaries above $0, raises between -20% and 50%, years between 1 and 40, a promotion year between 0 (none) and the number of years, promotion jumps between -50% and 200%, inflation between -5% and 20%, and a target above $0.</div>";return;
+  }
+  var r=salaryCalc(o);
+  var maxBar=0,i;
+  for(i=0;i<r.a.rows.length;i++){if(r.a.rows[i].nominal>maxBar){maxBar=r.a.rows[i].nominal;}}
+  var chart="<p class='legend'><strong>Path A by year</strong><span class='sw' style='background:#14532d'></span>Nominal salary<span class='sw' style='background:#8fcea6'></span>In today's dollars</p>";
+  var rowsHtml="";
+  for(i=0;i<r.a.rows.length;i++){
+    var row=r.a.rows[i],rowB=r.b.rows[i];
+    var wN=Math.max(1,row.nominal/maxBar*100),wR=Math.max(1,row.real/maxBar*100);
+    chart+="<div class='barrow'><span>Year "+row.year+"</span><div class='bartrack'><div class='bar' style='width:"+wN+"%'></div><div class='bar real' style='width:"+wR+"%'></div></div></div>";
+    rowsHtml+="<tr><td>Year "+row.year+(row.year===o.promoYear?" (promotion)":"")+"</td><td>"+fmt(row.nominal)+"</td><td>"+fmt(row.real)+"</td><td>"+fmt(rowB.nominal)+"</td><td>"+fmt(row.cumulative)+"</td></tr>";
+  }
+  var verdict;
+  if(Math.abs(r.totalDiff)<0.005){verdict="The two paths pay the same total over "+o.years+" years.";}
+  else{
+    var winner=r.totalDiff>0?"Path A":"Path B";
+    verdict="<strong>"+winner+" pays "+fmt(Math.abs(r.totalDiff))+" more in total</strong> over "+o.years+" years";
+    if(r.cumCrossover>0&&winner==="Path A"){verdict+=", and Path A's cumulative earnings pass Path B's in year "+r.cumCrossover;}
+    verdict+=".";
+  }
+  var realNote=o.raise>o.inflation?
+    "Your "+o.raise+"% raise beats "+o.inflation+"% inflation, so buying power grows about "+r.realAnnual.toFixed(2)+"% a year before any promotion.":
+    "Your "+o.raise+"% raise does not beat "+o.inflation+"% inflation, so buying power changes about "+r.realAnnual.toFixed(2)+"% a year before any promotion - a nominal raise can still be a real pay cut.";
+  out.innerHTML="<div class='result'><div class='big'>Year "+o.years+" salary: "+fmt(r.a.final)+" ("+fmt(r.a.finalReal)+" in today's dollars)</div>"+
+  "<p>Path A grows from "+fmt(o.salary)+" to <strong>"+fmt(r.a.final)+"</strong> in "+o.years+" years: <strong>+"+r.nominalGrowth.toFixed(1)+"% nominal</strong>, but <strong>"+(r.realGrowth>=0?"+":"")+r.realGrowth.toFixed(1)+"% in today's dollars</strong> after "+o.inflation+"% yearly inflation. "+realNote+"</p>"+
+  "<p><strong>Total earnings, years 1-"+o.years+": "+fmt(r.a.total)+"</strong> nominal, or "+fmt(r.a.totalReal)+" in today's dollars.</p>"+
+  chart+
+  "<div class='tblwrap'><table class='sched'><tr><th>Year</th><th>Path A salary</th><th>Path A in today's $</th><th>Path B salary</th><th>Path A cumulative</th></tr>"+rowsHtml+"</table></div>"+
+  "<p><strong>Solving for your "+fmt0(o.target)+" target:</strong> from "+fmt(o.salary)+" over "+o.years+" years"+(o.promoYear>=1?" with the "+o.promoPct+"% promotion in year "+o.promoYear:" with no promotion")+", you need an annual raise of <strong>"+r.requiredRaise.toFixed(2)+"% a year</strong>. At your current "+o.raise+"% raise instead, the starting salary needed to land on "+fmt0(o.target)+" is <strong>"+fmt(r.startNeeded)+"</strong>.</p>"+
+  "<p><strong>Path A vs Path B:</strong> Path B ("+fmt(o.salaryB)+" start, "+o.raiseB+"% raises"+(o.promoYearB>=1?", "+o.promoPctB+"% promotion in year "+o.promoYearB:"")+") ends at "+fmt(r.b.final)+" with "+fmt(r.b.total)+" total earnings. Path A's final salary is "+fmt(Math.abs(r.finalDiff))+" "+(r.finalDiff>=0?"higher":"lower")+". "+verdict+"</p></div>";
+}
+["salary","raise","years","inflation","promoYear","promoPct","target","salaryB","raiseB","promoYearB","promoPctB"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">Nominal raises versus real raises</h2>
+<p>The number on your offer letter is a nominal salary: the dollars printed on the paycheck. What those dollars buy depends on prices, which is why economists also track real, inflation-adjusted pay. If your salary rises 3.5% in a year when prices rise 2.5%, your buying power grows by roughly 1% - the exact figure is (1.035 / 1.025) - 1, about 0.98%, which this calculator uses rather than simple subtraction. If prices rise faster than your raise, you have taken a real pay cut even though the paycheck grew. That gap compounds quietly: over ten years at 2.5% inflation, prices rise about 28% in total, so a salary that merely keeps pace in name buys noticeably less. The "in today's dollars" column strips that effect out by dividing each future salary by compounded inflation, letting you compare a year-10 salary directly with what you earn now. For context on typical raises, the U.S. Bureau of Labor Statistics (BLS) Employment Cost Index reported that wages and salaries for private industry workers rose 3.1% over the 12 months ending September 2026 - an average across all workers and industries, not a promise for any individual job. Promotions and job switches are where individual growth usually jumps above that average, which is why the calculator models a promotion separately from the annual raise.</p>
+<h2 class="sec">How to use it</h2>
+<p>Enter your current salary, the annual raise you realistically expect, and how many years to project. If a promotion or job-level jump is plausible, set its year and percentage; set the year to 0 to model steady raises only. Adjust the inflation assumption to your own view - the pre-filled 2.5% is a round long-run assumption, not a forecast. Then set a target salary to see the two solver answers: the raise you would need every year to hit it, and the starting salary that would reach it at your current raise rate. Finally, use Path B for the alternative you are weighing - a job offer with a higher starting salary, a slower-growing employer, or a career change - and compare final salary and total earnings, not just the first year's pay.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Salary in year t = current salary x (1 + raise)^t
+  x (1 + promotion %) if the promotion year is
+  year t or earlier
+Salary in today's dollars = nominal salary
+  / (1 + inflation)^t
+Real annual growth = (1 + raise) / (1 + inflation) - 1
+Total earnings = sum of salaries in years 1 to N
+Raise needed for a target = (target / (current
+  salary x promotion factor))^(1/N) - 1
+Starting salary needed = target / ((1 + raise)^N
+  x promotion factor)</div>
+<p>The promotion factor is (1 + promotion %) when a promotion falls inside the projection, and 1 when there is none. Note that for the final salary, the promotion's timing does not matter - multiplication is multiplication - but timing matters a lot for total earnings: a promotion in year 2 pays the higher salary for eight extra years compared with the same promotion in year 10. The table's cumulative column makes that visible, and the Path B comparison uses total earnings, not just the ending salary, for exactly this reason.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The calculator opens with a $65,000 salary, 3.5% annual raises, a 12% promotion jump in year 4, 2.5% inflation and a 10-year horizon. Year 1 pays $65,000 x 1.035 = <strong>$67,275.00</strong>. By year 3 the salary is $72,066.66; in year 4 the normal raise and the promotion combine - $72,066.66 x 1.035 x 1.12 = <strong>$83,539.67</strong> - and growth continues at 3.5% from that higher base, reaching <strong>$102,691.59 in year 10</strong>. That is 58.0% more than today in nominal terms, but divided by ten years of 2.5% inflation it is <strong>$80,222.51 in today's dollars</strong>, a real gain of 23.4%. Total earnings across years 1 to 10 come to <strong>$858,860.46</strong> nominal, or $744,369.79 in today's dollars. Without the promotion, the same raises would end at only $91,688.92 - the single 12% jump is worth about $11,003 a year by year 10 and far more in cumulative pay. The solver shows that hitting the $100,000 target from $65,000 in ten years, with that promotion included, needs a raise of <strong>3.23% a year</strong> - slightly less than the assumed 3.5%, which is why the projection overshoots the target. At a steady 3.5% raise, a starting salary of <strong>$63,296.32</strong> would land exactly on $100,000.</p>
+<p>Path B starts higher, at $70,000, but grows at only 2% a year with an 8% promotion in year 6. It pays more in each of the first four years, yet Path A's year-4 promotion flips the annual comparison, Path A's cumulative earnings pass Path B's in year 5, and by year 10 Path B ends at $92,155.98 with $814,629.41 in total earnings - $44,231.05 less than Path A despite the $5,000 head start. That is the core lesson of the comparison: a higher starting salary with slow growth can lose to a lower start with faster raises and an earlier promotion, and only the year-by-year table shows when the crossover happens.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Comparing starting salaries only.</strong> A $70,000 offer growing at 2% and a $65,000 job growing at 3.5% with a promotion cross within a few years; total earnings over your horizon is the fair comparison. <strong>Treating a nominal raise as a real one:</strong> a 2% raise during 3% inflation is a pay cut in buying power, whatever the paycheck says. <strong>Adding percentages instead of compounding them:</strong> ten 3.5% raises are not a 35% increase but about 41%, because each raise applies to a larger base - and a promotion multiplies on top of that. <strong>Ignoring promotion timing:</strong> the same jump early in the window is worth much more in total pay than the same jump late, even though the final salary is identical. <strong>Assuming raises are guaranteed:</strong> employers freeze pay, change bands and restructure; run a pessimistic case with a lower raise before making a decision that depends on the optimistic one. <strong>Forgetting taxes and benefits:</strong> this tool projects gross salary only - a path with a better 401(k) match, cheaper health premiums or lower-tax location can win after those are counted, so check the full package.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is an educational projection, not financial or career advice. It assumes the same raise percentage every year, one promotion jump at most per path, and steady inflation at the rate you enter; real careers have uneven raises, bonuses, overtime, gaps and job changes that no smooth curve captures. Salaries are gross, before taxes, retirement contributions and benefit costs, and the inflation adjustment uses a single assumed rate rather than any official price index. The wage-growth context above is from the U.S. Bureau of Labor Statistics (BLS) Employment Cost Index, September 2026 release: private industry wages and salaries up 3.1% over the 12 months ending September 2026. The 2.5% inflation default and all raise and promotion figures are labelled assumptions for you to change, not BLS figures or forecasts.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a>, <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a>, <a href="https://www.freetoolspedia.com/p/401k-employer-match-calculator.html">401(k) Employer Match Calculator</a>, <a href="https://www.freetoolspedia.com/p/job-worth-calculator.html">Job Worth Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much will my salary be in 10 years with 3.5% raises?</strong><br>From $65,000, ten years of 3.5% raises alone reach $91,688.92. Add a 12% promotion jump in year 4 and the year-10 salary is $102,691.59, because the promotion raises the base that every later percentage raise applies to. Change the salary, raise and promotion inputs to model your own path.</p>
+<p><strong>What is the difference between nominal and real salary growth?</strong><br>Nominal growth is the change in the dollars on your paycheck; real growth adjusts for inflation to show the change in buying power. In the worked example the salary grows 58.0% nominally over ten years but only 23.4% in today's dollars at 2.5% yearly inflation, ending at $80,222.51 of today's buying power.</p>
+<p><strong>What annual raise do I need to reach a $100,000 salary?</strong><br>It depends on your starting salary, timeline and any promotion. From $65,000 over 10 years with a 12% promotion in year 4, the required raise is 3.23% a year. The solver also shows the starting salary needed at your current raise rate - $63,296.32 at 3.5% in this example.</p>
+<p><strong>Is a higher starting salary always better than faster raises?</strong><br>No. In the pre-filled comparison, Path B starts at $70,000 against Path A's $65,000 but grows at 2% instead of 3.5% with a later, smaller promotion. Path A passes it in annual pay in year 4, in cumulative earnings in year 5, and pays $44,231.05 more in total over ten years.</p>
+<p><strong>What is a typical annual raise?</strong><br>The U.S. Bureau of Labor Statistics Employment Cost Index reported private industry wages and salaries up 3.1% over the 12 months ending September 2026. That is an average across all workers; individual raises vary widely, and promotions or job switches usually produce larger jumps than annual merit increases.</p>
+<p><strong>Does the promotion year affect my final salary?</strong><br>Not the final salary - a 12% jump multiplies the same whenever it happens, so the ending figure is identical. It strongly affects total earnings, though: an early promotion pays the higher salary for more years. The year-by-year table and cumulative column show that difference.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial or career advice. Source named above: U.S. Bureau of Labor Statistics (BLS) Employment Cost Index, September 2026. Inflation, raise and promotion defaults are assumptions you can change.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Salary Growth Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much will my salary be in 10 years with 3.5% raises?", "acceptedAnswer": {"@type": "Answer", "text": "From $65,000, ten years of 3.5% raises alone reach $91,688.92. Add a 12% promotion jump in year 4 and the year-10 salary is $102,691.59, because the promotion raises the base that every later percentage raise applies to. Change the salary, raise and promotion inputs to model your own path."}}, {"@type": "Question", "name": "What is the difference between nominal and real salary growth?", "acceptedAnswer": {"@type": "Answer", "text": "Nominal growth is the change in the dollars on your paycheck; real growth adjusts for inflation to show the change in buying power. In the worked example the salary grows 58.0% nominally over ten years but only 23.4% in today's dollars at 2.5% yearly inflation, ending at $80,222.51 of today's buying power."}}, {"@type": "Question", "name": "What annual raise do I need to reach a $100,000 salary?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your starting salary, timeline and any promotion. From $65,000 over 10 years with a 12% promotion in year 4, the required raise is 3.23% a year. The solver also shows the starting salary needed at your current raise rate - $63,296.32 at 3.5% in this example."}}, {"@type": "Question", "name": "Is a higher starting salary always better than faster raises?", "acceptedAnswer": {"@type": "Answer", "text": "No. In the pre-filled comparison, Path B starts at $70,000 against Path A's $65,000 but grows at 2% instead of 3.5% with a later, smaller promotion. Path A passes it in annual pay in year 4, in cumulative earnings in year 5, and pays $44,231.05 more in total over ten years."}}, {"@type": "Question", "name": "What is a typical annual raise?", "acceptedAnswer": {"@type": "Answer", "text": "The U.S. Bureau of Labor Statistics Employment Cost Index reported private industry wages and salaries up 3.1% over the 12 months ending September 2026. That is an average across all workers; individual raises vary widely, and promotions or job switches usually produce larger jumps than annual merit increases."}}, {"@type": "Question", "name": "Does the promotion year affect my final salary?", "acceptedAnswer": {"@type": "Answer", "text": "Not the final salary - a 12% jump multiplies the same whenever it happens, so the ending figure is identical. It strongly affects total earnings, though: an early promotion pays the higher salary for more years. The year-by-year table and cumulative column show that difference."}}]}</script>

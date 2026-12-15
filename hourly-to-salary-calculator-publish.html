@@ -1,0 +1,236 @@
+<!-- Suggested title: Hourly to Salary Calculator: Annual, Monthly and Overtime Pay | FreeToolsPedia -->
+<!-- Search description: Free hourly to salary calculator: annual, monthly, biweekly and weekly pay, overtime at 1.5x, unpaid time off, benefits and compare two offers. -->
+<!-- Slug: hourly-to-salary-calculator | data-cat: money -->
+<!-- Defaults (worked example): hourly $25, 40 hours/week, 5 days/week, 52 weeks/year, 0 overtime, 0 weeks time off, benefits 0% = annual $52,000.00, monthly $4,333.33, biweekly $2,000.00, weekly $1,000.00, daily $200.00, effective hourly $25.00. Reverse: $52,000 salary / (40 x 52) = $25.00/hour. Overtime example: 5 overtime hours/week at 1.5x adds $187.50/week, annual $61,750.00. Unpaid example: 2 unpaid weeks = $50,000.00/year, effective $24.04 per scheduled hour; same 2 weeks as paid PTO = $52,000.00/year, $26.00 per hour actually worked. Compare defaults: Offer A $25/hour, 40h, 52wk, 2 unpaid weeks, 0% benefits = $50,000.00 total; Offer B $50,000 salary, 40h, 52wk, 2 paid PTO weeks, 20% benefits = $10,000.00 benefits, $60,000.00 total, so B is ahead by $10,000.00. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}.chart{margin:12px 0}.chart svg{width:100%;height:auto;display:block}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>What is that hourly wage really worth as a salary - and what is that salary worth per hour?</strong> Convert in both directions, with overtime at 1.5x, unpaid time off, paid PTO and the value of benefits counted properly. Then compare an hourly offer against a salaried offer side by side, because the bigger headline number is not always the better deal.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Hourly to Salary Calculator</h2>
+<div class="controls">
+<div><label for="mode">Convert</label><select id="mode"><option value="hourly" selected>Hourly wage to salary</option><option value="salary">Annual salary to hourly wage</option></select></div>
+<div><label for="amount" id="amountLabel">Hourly wage ($ per hour)</label><input id="amount" type="number" min="0" step="0.25" value="25"></div>
+<div><label for="hours">Regular hours per week</label><input id="hours" type="number" min="0" step="0.5" value="40"></div>
+<div><label for="days">Days worked per week</label><input id="days" type="number" min="0" step="0.5" value="5"></div>
+<div><label for="weeks">Scheduled weeks per year</label><input id="weeks" type="number" min="0" step="0.5" value="52"></div>
+<div><label for="overtime">Overtime hours per week (paid at 1.5x)</label><input id="overtime" type="number" min="0" step="0.5" value="0"></div>
+<div><label for="timeOff">Time off (weeks per year)</label><input id="timeOff" type="number" min="0" step="0.5" value="0"></div>
+<div><label for="ptoPaid">Is that time off paid (PTO)?</label><select id="ptoPaid"><option value="no" selected>No - unpaid time off</option><option value="yes">Yes - paid PTO</option></select></div>
+<div><label for="benefits">Benefits value (% of cash pay, optional)</label><input id="benefits" type="number" min="0" step="1" value="0"></div>
+</div>
+<p class="note">When you switch direction, the amount box keeps its number, so change it to match: for example $25 an hour in one direction, $52,000 a year in the other. Overtime is counted only in weeks actually worked, never during time off. Paid PTO weeks are paid at the regular rate; unpaid weeks are not paid at all. Benefits value is your estimate of health insurance, retirement match, paid leave value and similar extras as a percentage of cash pay - leave it at 0% if you only want cash.</p>
+<h3 class="sec">Compare two offers: hourly vs salary</h3>
+<p class="note">Offer A is hourly with unpaid time off. Offer B is a salary with paid PTO weeks already included in the salary. Benefits are added on top of cash pay for both, so the comparison is total compensation, not just the headline figure.</p>
+<div class="controls">
+<div><label for="aRate">Offer A: hourly wage ($)</label><input id="aRate" type="number" min="0" step="0.25" value="25"></div>
+<div><label for="aHours">Offer A: hours per week</label><input id="aHours" type="number" min="0" step="0.5" value="40"></div>
+<div><label for="aWeeks">Offer A: scheduled weeks per year</label><input id="aWeeks" type="number" min="0" step="0.5" value="52"></div>
+<div><label for="aUnpaid">Offer A: unpaid weeks off</label><input id="aUnpaid" type="number" min="0" step="0.5" value="2"></div>
+<div><label for="aBenefits">Offer A: benefits value (%)</label><input id="aBenefits" type="number" min="0" step="1" value="0"></div>
+<div><label for="bSalary">Offer B: annual salary ($)</label><input id="bSalary" type="number" min="0" step="500" value="50000"></div>
+<div><label for="bHours">Offer B: hours per week</label><input id="bHours" type="number" min="0" step="0.5" value="40"></div>
+<div><label for="bWeeks">Offer B: scheduled weeks per year</label><input id="bWeeks" type="number" min="0" step="0.5" value="52"></div>
+<div><label for="bPto">Offer B: paid PTO weeks (included)</label><input id="bPto" type="number" min="0" step="0.5" value="2"></div>
+<div><label for="bBenefits">Offer B: benefits value (%)</label><input id="bBenefits" type="number" min="0" step="1" value="20"></div>
+</div>
+<div id="out"></div>
+<p class="note">Gross pay before tax and deductions. For take-home pay after federal tax, FICA and state tax, use our <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">paycheck calculator</a> with the gross figure from here.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function convertPay(mode,amount,hours,days,weeks,overtime,timeOff,ptoPaid,benefitsPct){
+  var workedWeeks=weeks-timeOff;
+  var paidWeeks=ptoPaid?weeks:workedWeeks;
+  var payUnits=hours*paidWeeks+1.5*overtime*workedWeeks;
+  var baseHourly=(mode==="salary")?amount/payUnits:amount;
+  var annual=baseHourly*payUnits;
+  var scheduledHours=(hours+overtime)*weeks;
+  var workedHours=(hours+overtime)*workedWeeks;
+  var workedWeekPay=baseHourly*hours+1.5*baseHourly*overtime;
+  var benefitsValue=annual*benefitsPct/100;
+  return{baseHourly:baseHourly,annual:annual,monthly:annual/12,
+    biweekly:annual/26,weeklyAverage:annual/52,workedWeekPay:workedWeekPay,
+    daily:workedWeekPay/days,
+    effectiveHourly:annual/scheduledHours,
+    perWorkedHour:annual/workedHours,
+    benefitsValue:benefitsValue,totalComp:annual+benefitsValue,
+    paidWeeks:paidWeeks,workedWeeks:workedWeeks,workedHours:workedHours};
+}
+function compareOffers(aRate,aHours,aWeeks,aUnpaid,aBenefitsPct,
+    bSalary,bHours,bWeeks,bPto,bBenefitsPct){
+  var aWorkedWeeks=aWeeks-aUnpaid;
+  var aAnnual=aRate*aHours*aWorkedWeeks;
+  var aBenefits=aAnnual*aBenefitsPct/100;
+  var bBenefits=bSalary*bBenefitsPct/100;
+  var bWorkedWeeks=bWeeks-bPto;
+  return{
+    a:{annual:aAnnual,benefits:aBenefits,total:aAnnual+aBenefits,
+      workedWeeks:aWorkedWeeks,workedHours:aHours*aWorkedWeeks,
+      effectiveHourly:aAnnual/(aHours*aWeeks),
+      totalPerWorkedHour:(aAnnual+aBenefits)/(aHours*aWorkedWeeks)},
+    b:{annual:bSalary,benefits:bBenefits,total:bSalary+bBenefits,
+      workedWeeks:bWorkedWeeks,workedHours:bHours*bWorkedWeeks,
+      effectiveHourly:bSalary/(bHours*bWeeks),
+      totalPerWorkedHour:(bSalary+bBenefits)/(bHours*bWorkedWeeks)}
+  };
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(id){return +document.getElementById(id).value;}
+function validMain(mode,amount,hours,days,weeks,overtime,timeOff,benefitsPct){
+  var vals=[amount,hours,days,weeks,overtime,timeOff,benefitsPct];
+  for(var i=0;i<vals.length;i++){if(!isFinite(vals[i])){return false;}}
+  if(amount<=0||amount>100000000){return false;}
+  if(mode==="hourly"&&amount>10000){return false;}
+  if(hours<=0||hours>80){return false;}
+  if(days<=0||days>7){return false;}
+  if(weeks<=0||weeks>52){return false;}
+  if(overtime<0||overtime>60){return false;}
+  if(timeOff<0||timeOff>=weeks){return false;}
+  if(benefitsPct<0||benefitsPct>200){return false;}
+  return true;
+}
+function validCompare(aRate,aHours,aWeeks,aUnpaid,aBen,bSalary,bHours,bWeeks,bPto,bBen){
+  var vals=[aRate,aHours,aWeeks,aUnpaid,aBen,bSalary,bHours,bWeeks,bPto,bBen];
+  for(var i=0;i<vals.length;i++){if(!isFinite(vals[i])){return false;}}
+  if(aRate<=0||aRate>10000||bSalary<=0||bSalary>100000000){return false;}
+  if(aHours<=0||aHours>80||bHours<=0||bHours>80){return false;}
+  if(aWeeks<=0||aWeeks>52||bWeeks<=0||bWeeks>52){return false;}
+  if(aUnpaid<0||aUnpaid>=aWeeks||bPto<0||bPto>=bWeeks){return false;}
+  if(aBen<0||aBen>200||bBen<0||bBen>200){return false;}
+  return true;
+}
+function calc(){
+  var out=document.getElementById("out");
+  var mode=document.getElementById("mode").value;
+  document.getElementById("amountLabel").textContent=
+    (mode==="salary")?"Annual salary ($ per year)":"Hourly wage ($ per hour)";
+  var amount=num("amount"),hours=num("hours"),days=num("days"),weeks=num("weeks");
+  var overtime=num("overtime"),timeOff=num("timeOff"),benefitsPct=num("benefits");
+  var ptoPaid=document.getElementById("ptoPaid").value==="yes";
+  var aRate=num("aRate"),aHours=num("aHours"),aWeeks=num("aWeeks");
+  var aUnpaid=num("aUnpaid"),aBen=num("aBenefits");
+  var bSalary=num("bSalary"),bHours=num("bHours"),bWeeks=num("bWeeks");
+  var bPto=num("bPto"),bBen=num("bBenefits");
+  if(!validMain(mode,amount,hours,days,weeks,overtime,timeOff,benefitsPct)){
+    out.innerHTML="<div class='warn'>Enter an amount above $0, regular hours above 0 and up to 80, days above 0 and up to 7, scheduled weeks above 0 and up to 52, overtime of 0 or more, time off less than your scheduled weeks, and benefits between 0% and 200%.</div>";
+    return;
+  }
+  if(!validCompare(aRate,aHours,aWeeks,aUnpaid,aBen,bSalary,bHours,bWeeks,bPto,bBen)){
+    out.innerHTML="<div class='warn'>For the comparison, both offers need pay above $0, hours above 0 and up to 80, weeks above 0 and up to 52, time off less than the scheduled weeks, and benefits between 0% and 200%.</div>";
+    return;
+  }
+  var r=convertPay(mode,amount,hours,days,weeks,overtime,timeOff,ptoPaid,benefitsPct);
+  var c=compareOffers(aRate,aHours,aWeeks,aUnpaid,aBen,bSalary,bHours,bWeeks,bPto,bBen);
+  var big=(mode==="salary")?fmt(r.baseHourly)+" an hour":fmt(r.annual)+" a year";
+  var intro=(mode==="salary")?
+    "A salary of "+fmt(amount)+" over "+hours+" regular hours a week"+(overtime>0?" plus "+overtime+" overtime hours at 1.5x":"")+" and "+weeks+" scheduled weeks is a base rate of <strong>"+fmt(r.baseHourly)+" an hour</strong>.":
+    fmt(amount)+" an hour at "+hours+" regular hours a week"+(overtime>0?" plus "+overtime+" overtime hours at 1.5x":"")+" over "+weeks+" scheduled weeks is <strong>"+fmt(r.annual)+" a year</strong> before tax.";
+  var rows=
+    "<tr><td>Base hourly rate</td><td>"+fmt(r.baseHourly)+"</td></tr>"+
+    "<tr><td>Annual cash pay</td><td>"+fmt(r.annual)+"</td></tr>"+
+    "<tr><td>Monthly (annual / 12)</td><td>"+fmt(r.monthly)+"</td></tr>"+
+    "<tr><td>Biweekly (annual / 26 paychecks)</td><td>"+fmt(r.biweekly)+"</td></tr>"+
+    "<tr><td>Weekly average (annual / 52)</td><td>"+fmt(r.weeklyAverage)+"</td></tr>"+
+    "<tr><td>Pay in a worked week (with overtime)</td><td>"+fmt(r.workedWeekPay)+"</td></tr>"+
+    "<tr><td>Daily pay in a worked week ("+days+" days)</td><td>"+fmt(r.daily)+"</td></tr>"+
+    "<tr><td>Effective hourly after unpaid time (annual / scheduled hours)</td><td>"+fmt(r.effectiveHourly)+"</td></tr>"+
+    "<tr><td>Cash per hour actually worked</td><td>"+fmt(r.perWorkedHour)+"</td></tr>"+
+    "<tr><td>Benefits value ("+benefitsPct+"% of cash pay)</td><td>"+fmt(r.benefitsValue)+"</td></tr>"+
+    "<tr><td>Total compensation (cash + benefits)</td><td>"+fmt(r.totalComp)+"</td></tr>"+
+    "<tr><td>Paid weeks / worked weeks / hours worked</td><td>"+r.paidWeeks+" / "+r.workedWeeks+" / "+r.workedHours+"</td></tr>";
+  function bestClass(x,y){return x>y?" class='best'":"";}
+  var compareRows=
+    "<tr><td>Annual cash pay</td><td"+bestClass(c.a.annual,c.b.annual)+">"+fmt(c.a.annual)+"</td><td"+bestClass(c.b.annual,c.a.annual)+">"+fmt(c.b.annual)+"</td></tr>"+
+    "<tr><td>Benefits value</td><td"+bestClass(c.a.benefits,c.b.benefits)+">"+fmt(c.a.benefits)+"</td><td"+bestClass(c.b.benefits,c.a.benefits)+">"+fmt(c.b.benefits)+"</td></tr>"+
+    "<tr><td>Total compensation</td><td"+bestClass(c.a.total,c.b.total)+">"+fmt(c.a.total)+"</td><td"+bestClass(c.b.total,c.a.total)+">"+fmt(c.b.total)+"</td></tr>"+
+    "<tr><td>Weeks actually worked</td><td>"+c.a.workedWeeks+"</td><td>"+c.b.workedWeeks+"</td></tr>"+
+    "<tr><td>Hours actually worked</td><td>"+c.a.workedHours+"</td><td>"+c.b.workedHours+"</td></tr>"+
+    "<tr><td>Effective hourly cash (per scheduled hour)</td><td"+bestClass(c.a.effectiveHourly,c.b.effectiveHourly)+">"+fmt(c.a.effectiveHourly)+"</td><td"+bestClass(c.b.effectiveHourly,c.a.effectiveHourly)+">"+fmt(c.b.effectiveHourly)+"</td></tr>"+
+    "<tr><td>Total compensation per hour worked</td><td"+bestClass(c.a.totalPerWorkedHour,c.b.totalPerWorkedHour)+">"+fmt(c.a.totalPerWorkedHour)+"</td><td"+bestClass(c.b.totalPerWorkedHour,c.a.totalPerWorkedHour)+">"+fmt(c.b.totalPerWorkedHour)+"</td></tr>";
+  var maxTotal=Math.max(1,c.a.total,c.b.total);
+  function bar(label,value,y){
+    var w=Math.max(2,value/maxTotal*300);
+    return "<text x='0' y='"+(y+14)+"' font-size='12' fill='#1c2b1c'>"+label+"</text>"+
+      "<rect x='120' y='"+y+"' width='"+w+"' height='16' fill='#14532d'></rect>"+
+      "<text x='"+(126+w)+"' y='"+(y+14)+"' font-size='12' fill='#1c2b1c'>"+fmt(value)+"</text>";
+  }
+  var chart="<div class='chart'><strong>Total compensation compared</strong>"+
+    "<svg viewBox='0 0 640 70' role='img' aria-label='Bar chart comparing total compensation of offer A and offer B'>"+
+    bar("Offer A hourly",c.a.total,8)+bar("Offer B salary",c.b.total,38)+"</svg></div>";
+  var winner,diff=Math.abs(c.a.total-c.b.total);
+  if(c.a.total===c.b.total){
+    winner="The two offers tie on total compensation at <strong>"+fmt(c.a.total)+"</strong>.";
+  }else if(c.a.total>c.b.total){
+    winner="<strong>Offer A (hourly)</strong> is ahead by <strong>"+fmt(diff)+"</strong> a year in total compensation ("+fmt(c.a.total)+" vs "+fmt(c.b.total)+").";
+  }else{
+    winner="<strong>Offer B (salary)</strong> is ahead by <strong>"+fmt(diff)+"</strong> a year in total compensation ("+fmt(c.b.total)+" vs "+fmt(c.a.total)+").";
+  }
+  out.innerHTML="<div class='result'><div class='big'>"+big+"</div>"+intro+
+  "<table>"+rows+"</table>"+
+  "<strong>Compare two offers</strong> - the better figure in each row is highlighted."+
+  "<div class='tblwrap'><table class='sched'><tr><th>Measure</th><th>Offer A hourly</th><th>Offer B salary</th></tr>"+compareRows+"</table></div>"+
+  chart+"<p>"+winner+" Cash pay alone can point the other way once unpaid weeks and benefits are counted, which is exactly why both are in the table.</p>"+
+  "</div>";
+}
+["mode","amount","hours","days","weeks","overtime","timeOff","ptoPaid","benefits",
+"aRate","aHours","aWeeks","aUnpaid","aBenefits",
+"bSalary","bHours","bWeeks","bPto","bBenefits"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">The quick rule, and where it breaks</h2>
+<p>The shortcut everyone uses is doubling: $25 an hour is about $50,000 a year, $30 an hour is about $60,000. It works because a full-time year at 40 hours a week for 52 weeks is 2,080 hours, close enough to 2,000 that the hourly rate times two gives a rough salary in thousands. Rough is the problem. The shortcut assumes you are paid for all 52 weeks, work exactly 40 hours, get no overtime and receive no benefits. Change any one of those and the real figure moves by thousands of dollars. Two unpaid weeks off at $25 an hour removes $2,000. Five overtime hours a week at time-and-a-half adds $9,750. Benefits worth 20% of pay add $10,400 on a $52,000 salary, money that never appears in the headline wage but is very real when you compare an hourly job with no benefits against a salaried job with health insurance and a retirement match. The U.S. Bureau of Labor Statistics tracks this in its Employer Costs for Employee Compensation release, which separates wages from benefit costs precisely because benefits are a large share of what an employer pays and what a worker receives. This calculator keeps the simple conversion and then layers those adjustments on top, in both directions.</p>
+<h2 class="sec">How to use it</h2>
+<p>Choose the direction first. Hourly to salary starts from a wage per hour; salary to hourly starts from an annual salary and works backwards to the base hourly rate that salary represents at your hours, weeks, overtime and time off. Enter regular hours per week, days per week for the daily figure, and scheduled weeks per year - 52 for a year-round job, fewer for seasonal or school-year work. Add overtime hours per week if you regularly work them; they are paid at 1.5 times the base rate and only in weeks you actually work. Then enter time off and say whether it is paid. That one toggle is the difference between a salaried job with PTO, where vacation weeks still pay, and hourly work where a week off is a week with no paycheck. Finally, add a benefits percentage if you want total compensation rather than cash alone. Below that, the comparison puts an hourly offer with unpaid weeks against a salaried offer with paid PTO and benefits, and totals both. To check a single week of overtime in detail, see our <a href="https://www.freetoolspedia.com/p/overtime-pay-calculator.html">overtime pay calculator</a>, and for the value of a whole job offer including commute and hours, see our <a href="https://www.freetoolspedia.com/p/job-worth-calculator.html">job worth calculator</a>.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Worked weeks = scheduled weeks - time off weeks
+Paid weeks = scheduled weeks if PTO is paid, otherwise worked weeks
+Annual cash pay = hourly wage x regular hours x paid weeks
+                + 1.5 x hourly wage x overtime hours x worked weeks
+Base hourly from salary = annual salary /
+  (regular hours x paid weeks + 1.5 x overtime hours x worked weeks)
+Monthly = annual / 12
+Biweekly = annual / 26
+Weekly average = annual / 52
+Pay in a worked week = hourly x regular hours + 1.5 x hourly x overtime
+Daily pay = pay in a worked week / days per week
+Effective hourly after unpaid time =
+  annual / ((regular hours + overtime hours) x scheduled weeks)
+Cash per hour actually worked =
+  annual / ((regular hours + overtime hours) x worked weeks)
+Benefits value = annual cash pay x benefits %
+Total compensation = annual cash pay + benefits value</div>
+<p>Two hourly figures are shown because they answer different questions. Effective hourly after unpaid time spreads your annual pay over every scheduled hour, including unpaid weeks off, so it falls when time off is unpaid - it is the fair number for comparing against a salary that pays through vacation. Cash per hour actually worked divides only by hours on the job, so paid PTO and overtime premium push it above your base rate. Overtime at 1.5 times the regular rate follows the general federal rule described by the U.S. Department of Labor, Wage and Hour Division: nonexempt employees are generally entitled to at least one and a half times their regular rate for hours over 40 in a workweek. State rules and exemptions vary, and salaried exempt employees may not receive overtime at all, so treat the overtime line as an assumption you control, not a promise.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults are the textbook case: $25 an hour, 40 hours a week, 5 days a week, 52 weeks, no overtime and no time off. Annual pay is $25 x 40 x 52 = <strong>$52,000.00</strong>. Monthly pay is $52,000 / 12 = <strong>$4,333.33</strong>, biweekly pay is $52,000 / 26 = <strong>$2,000.00</strong>, weekly pay is <strong>$1,000.00</strong> and daily pay is $1,000 / 5 = <strong>$200.00</strong>. Effective hourly is $25.00, because nothing is unpaid. Run it backwards and the same numbers return: a $52,000 salary divided by 40 x 52 = 2,080 hours is <strong>$25.00 an hour</strong>.</p>
+<p>Now change one thing at a time. Add 5 overtime hours a week: each overtime hour pays $25 x 1.5 = $37.50, so overtime adds $187.50 a week and annual pay rises to <strong>$61,750.00</strong>, with cash per hour actually worked of $61,750 / (45 x 52) = $26.39. Instead, take 2 weeks off unpaid with no overtime: you are paid for 50 weeks, annual pay falls to <strong>$50,000.00</strong>, and effective hourly after unpaid time is $50,000 / 2,080 scheduled hours = <strong>$24.04</strong>, even though your wage never changed. Make those same 2 weeks paid PTO and annual pay stays <strong>$52,000.00</strong> while cash per hour actually worked rises to $52,000 / 2,000 worked hours = <strong>$26.00</strong>. Same wage, same time off, a $2,000 difference - which is why the PTO toggle matters more than most people expect.</p>
+<p>The comparison defaults show the trap in headline numbers. Offer A pays $25 an hour, which sounds like $52,000 a year, but with 2 unpaid weeks and no benefits it actually delivers $25 x 40 x 50 = <strong>$50,000.00</strong> in total. Offer B is a $50,000 salary - a smaller headline - with 2 paid PTO weeks included and benefits worth 20% of pay, which is $10,000.00, for total compensation of <strong>$60,000.00</strong>. Offer B is ahead by <strong>$10,000.00</strong> a year, and its total compensation per hour worked is $60,000 / 2,000 = $30.00 against Offer A's $25.00. Anyone comparing $25 an hour with a $50,000 salary using only the doubling shortcut would call them equal. They are not close. Once you have the gross figure you trust, our <a href="https://www.freetoolspedia.com/p/budget-by-paycheck-calculator.html">budget by paycheck calculator</a> can turn it into a spending plan.</p>
+<h2 class="sec">Limits to keep in mind</h2>
+<p>This is a gross-pay conversion, not a paycheck. Income tax, Social Security and Medicare, state tax, retirement contributions and health premiums all come out afterwards, and they do not come out evenly across pay frequencies. The benefits percentage is your estimate, not a valuation: health insurance you would not buy yourself is worth less to you than its cost to the employer, while a retirement match you would otherwise miss is worth close to face value, so run the comparison at more than one percentage if the answer is close. Overtime is assumed steady every worked week at exactly 1.5x; real overtime is lumpy, some employers pay double time, some states require daily overtime, and exempt salaried roles may pay nothing extra for long hours, which quietly lowers the effective hourly rate the more hours the job actually takes. Hours are assumed steady too - if a salary job regularly needs 50 hours to do a 40-hour job, enter 50 and watch the hourly figure fall. Bonuses, commissions, tips, shift differentials, unpaid lunch breaks, commuting time and job security are not included. A year is treated as exactly 52 weeks and 26 biweekly paychecks, so two months a year will contain three biweekly paychecks. General information only, not financial or legal advice.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much is $25 an hour as a salary?</strong><br>At 40 hours a week for 52 weeks, $25 an hour is $25 x 40 x 52 = $52,000 a year before tax, which is $4,333.33 a month, $2,000 biweekly, $1,000 a week and $200 a day over 5 days. Unpaid time off lowers it; overtime and benefits raise it.</p>
+<p><strong>How do I convert a salary to an hourly wage?</strong><br>Divide the annual salary by the hours it covers. A $52,000 salary at 40 hours a week for 52 weeks is $52,000 / 2,080 = $25.00 an hour. If the job includes paid PTO, overtime or longer weeks, use those hours instead, as this calculator does in salary-to-hourly mode.</p>
+<p><strong>How does unpaid time off change my effective hourly rate?</strong><br>It spreads the same wage over fewer paid weeks. At $25 an hour with 2 unpaid weeks, annual pay is $50,000 instead of $52,000, and effective hourly after unpaid time is $50,000 / 2,080 scheduled hours = $24.04. Paid PTO avoids the drop entirely.</p>
+<p><strong>How is overtime counted?</strong><br>Overtime hours are paid at 1.5 times the base rate, and only in weeks actually worked, never during time off. Five overtime hours a week at $25 an hour adds $187.50 a week, taking annual pay from $52,000 to $61,750 over 52 worked weeks.</p>
+<p><strong>What should I enter for benefits value?</strong><br>Your estimate of health insurance, retirement match and similar extras as a percentage of cash pay. At 20% on a $50,000 salary, benefits add $10,000 for total compensation of $60,000. The Bureau of Labor Statistics Employer Costs for Employee Compensation release shows how large the benefits share of total pay can be.</p>
+<p><strong>Is an hourly offer or a salary offer better?</strong><br>Compare total compensation and hours actually worked, not headlines. In the defaults, $25 an hour with 2 unpaid weeks and no benefits totals $50,000, while a $50,000 salary with paid PTO and 20% benefits totals $60,000, so the salary is ahead by $10,000 a year.</p>
+</div>
+<p class="note">Sources: U.S. Department of Labor, Wage and Hour Division - overtime pay guidance, dol.gov, for the general federal rule of 1.5 times the regular rate for hours over 40 in a workweek for nonexempt employees; U.S. Bureau of Labor Statistics - Employer Costs for Employee Compensation, bls.gov, for benefits as a separate component of total compensation. Last updated: December 15, 2026. Estimates only, not financial or legal advice.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/overtime-pay-calculator.html">Overtime Pay Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/job-worth-calculator.html">Job Worth Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Hourly to Salary Calculator: Annual, Monthly and Overtime Pay","url":"https://www.freetoolspedia.com/p/hourly-to-salary-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free hourly to salary calculator: annual, monthly, biweekly and weekly pay, overtime at 1.5x, unpaid time off, benefits and compare two offers."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much is $25 an hour as a salary?","acceptedAnswer":{"@type":"Answer","text":"At 40 hours a week for 52 weeks, $25 an hour is $25 x 40 x 52 = $52,000 a year before tax, which is $4,333.33 a month, $2,000 biweekly, $1,000 a week and $200 a day over 5 days. Unpaid time off lowers it; overtime and benefits raise it."}},
+{"@type":"Question","name":"How do I convert a salary to an hourly wage?","acceptedAnswer":{"@type":"Answer","text":"Divide the annual salary by the hours it covers. A $52,000 salary at 40 hours a week for 52 weeks is $52,000 / 2,080 = $25.00 an hour. If the job includes paid PTO, overtime or longer weeks, use those hours instead, as this calculator does in salary-to-hourly mode."}},
+{"@type":"Question","name":"How does unpaid time off change my effective hourly rate?","acceptedAnswer":{"@type":"Answer","text":"It spreads the same wage over fewer paid weeks. At $25 an hour with 2 unpaid weeks, annual pay is $50,000 instead of $52,000, and effective hourly after unpaid time is $50,000 / 2,080 scheduled hours = $24.04. Paid PTO avoids the drop entirely."}},
+{"@type":"Question","name":"How is overtime counted?","acceptedAnswer":{"@type":"Answer","text":"Overtime hours are paid at 1.5 times the base rate, and only in weeks actually worked, never during time off. Five overtime hours a week at $25 an hour adds $187.50 a week, taking annual pay from $52,000 to $61,750 over 52 worked weeks."}},
+{"@type":"Question","name":"What should I enter for benefits value?","acceptedAnswer":{"@type":"Answer","text":"Your estimate of health insurance, retirement match and similar extras as a percentage of cash pay. At 20% on a $50,000 salary, benefits add $10,000 for total compensation of $60,000. The Bureau of Labor Statistics Employer Costs for Employee Compensation release shows how large the benefits share of total pay can be."}},
+{"@type":"Question","name":"Is an hourly offer or a salary offer better?","acceptedAnswer":{"@type":"Answer","text":"Compare total compensation and hours actually worked, not headlines. In the defaults, $25 an hour with 2 unpaid weeks and no benefits totals $50,000, while a $50,000 salary with paid PTO and 20% benefits totals $60,000, so the salary is ahead by $10,000 a year."}}
+]}
+</script>

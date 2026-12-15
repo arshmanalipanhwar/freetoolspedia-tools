@@ -1,0 +1,240 @@
+<!-- Suggested title: Pregnancy Due Date Calculator by LMP, IVF or Ultrasound | FreeToolsPedia -->
+<!-- Search description: Free pregnancy due date calculator by LMP, conception, IVF or ultrasound. See gestational age, trimester, days left and key milestones. -->
+<!-- Slug: pregnancy-due-date-calculator | data-cat: everyday -->
+<!-- Defaults (worked example): LMP September 8, 2026, cycle 28 days = due date June 15, 2027 (LMP + 280 days). On December 15, 2026 gestational age is 14 weeks 0 days, second trimester, 182 days remaining. Same due date from conception September 22, 2026 (+266), IVF day-5 transfer September 27, 2026 (+261), or ultrasound December 1, 2026 at 12 weeks 0 days. Milestones: 12w Dec 1, 2026; 20w Jan 26, 2027; 28w Mar 23, 2027; 37w May 25, 2027; 39w Jun 8, 2027; 40w Jun 15, 2027. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>When is the baby due, and how far along is the pregnancy today?</strong> Pick the date you know best - the first day of your last period, the conception date, an IVF transfer date, or an ultrasound scan - and get the estimated due date, current gestational age in weeks and days, trimester, days remaining, and a table of key milestone dates.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your dates are not uploaded.</div>
+<div class="warn"><strong>Medical disclaimer:</strong> this calculator gives an estimate only and is not medical advice. A due date is a best guess, not a promise - most babies are not born on the exact day. Always confirm your due date and care plan with your OB-GYN, midwife or other qualified healthcare provider, and contact them promptly with any symptoms or concerns.</div>
+<div class="card"><h2>Pregnancy Due Date Calculator</h2>
+<div class="controls">
+<div><label for="method">Calculate from</label><select id="method"><option value="lmp" selected>Last menstrual period (LMP)</option><option value="conception">Conception date</option><option value="ivf">IVF transfer date</option><option value="ultrasound">Ultrasound scan</option></select></div>
+</div>
+<div id="sec-lmp">
+<h3 class="sec">Last menstrual period</h3>
+<div class="controls">
+<div><label for="lmpDate">First day of last period</label><input id="lmpDate" type="date" value="2026-09-08"></div>
+<div><label for="cycle">Usual cycle length (days)</label><input id="cycle" type="number" min="20" max="45" step="1" value="28"></div>
+</div>
+<p class="note">Use the first day of bleeding, not the last day. If your cycles are usually longer or shorter than 28 days, the due date is shifted by the difference, because ovulation usually happens about 14 days before the next period.</p>
+</div>
+<div id="sec-conception" style="display:none">
+<h3 class="sec">Conception date</h3>
+<div class="controls">
+<div><label for="conceptionDate">Date of conception</label><input id="conceptionDate" type="date" value="2026-09-22"></div>
+</div>
+<p class="note">Gestational age counts from about two weeks before conception, so the due date is 266 days (38 weeks) after conception.</p>
+</div>
+<div id="sec-ivf" style="display:none">
+<h3 class="sec">IVF transfer</h3>
+<div class="controls">
+<div><label for="ivfDate">Embryo transfer date</label><input id="ivfDate" type="date" value="2026-09-27"></div>
+<div><label for="embryoAge">Embryo age at transfer</label><select id="embryoAge"><option value="3">Day 3 embryo</option><option value="5" selected>Day 5 embryo (blastocyst)</option></select></div>
+</div>
+<p class="note">A day-5 blastocyst is already 2 weeks 5 days of gestational age on transfer day, so the due date is 261 days after transfer. For a day-3 embryo it is 263 days after transfer.</p>
+</div>
+<div id="sec-ultrasound" style="display:none">
+<h3 class="sec">Ultrasound scan</h3>
+<div class="controls">
+<div><label for="scanDate">Scan date</label><input id="scanDate" type="date" value="2026-12-01"></div>
+<div><label for="scanWeeks">Gestational age at scan - weeks</label><input id="scanWeeks" type="number" min="0" max="42" step="1" value="12"></div>
+<div><label for="scanDays">Gestational age at scan - extra days (0-6)</label><input id="scanDays" type="number" min="0" max="6" step="1" value="0"></div>
+</div>
+<p class="note">Enter the gestational age the scan reported on that date, for example 12 weeks 0 days. Early scans usually date a pregnancy more accurately than later scans.</p>
+</div>
+<div id="out"></div>
+<p class="note">Estimate only, not medical advice. If different methods give different dates, ask your OB-GYN or midwife which date they are using - the American College of Obstetricians and Gynecologists (ACOG) notes that the earliest accurate ultrasound is often used to confirm or revise a due date.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own dates. Estimate only, not medical advice - confirm with your OB-GYN or midwife.</div></noscript>
+<script>
+//PURE START
+function parseISODate(s){
+  if(typeof s!=="string"){return null;}
+  var p=s.split("-");
+  if(p.length!==3){return null;}
+  var y=+p[0],m=+p[1],d=+p[2];
+  if(!isFinite(y)||!isFinite(m)||!isFinite(d)){return null;}
+  if(y<1900||y>2200||m<1||m>12||d<1||d>31){return null;}
+  var ms=Date.UTC(y,m-1,d);
+  var dt=new Date(ms);
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d){return null;}
+  return Math.round(ms/86400000);
+}
+function dueFromLMP(lmpDays,cycle){return lmpDays+280+(cycle-28);}
+function dueFromConception(conceptionDays){return conceptionDays+266;}
+function dueFromIVF(transferDays,embryoAge){return transferDays+266-embryoAge;}
+function dueFromUltrasound(scanDays,scanWeeks,scanExtraDays){
+  return scanDays+(280-(scanWeeks*7+scanExtraDays));
+}
+function gestationalAgeDays(dueDays,todayDays){return 280-(dueDays-todayDays);}
+function trimesterFor(gaDays){
+  if(gaDays<0){return "Not started yet";}
+  if(gaDays<14*7){return "First trimester";}
+  if(gaDays<28*7){return "Second trimester";}
+  return "Third trimester";
+}
+function milestoneDays(dueDays,weeks){return dueDays-280+weeks*7;}
+//PURE END
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var WEEKDAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function fmtDate(days){
+  var dt=new Date(days*86400000);
+  return WEEKDAYS[dt.getUTCDay()]+", "+MONTHS[dt.getUTCMonth()]+" "+dt.getUTCDate()+", "+dt.getUTCFullYear();
+}
+function fmtShort(days){
+  var dt=new Date(days*86400000);
+  return MONTHS[dt.getUTCMonth()].slice(0,3)+" "+dt.getUTCDate()+", "+dt.getUTCFullYear();
+}
+function todayDays(){
+  var n=new Date();
+  return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);
+}
+function val(id){return document.getElementById(id).value;}
+function calc(){
+  var out=document.getElementById("out");
+  var method=val("method");
+  ["lmp","conception","ivf","ultrasound"].forEach(function(m){
+    document.getElementById("sec-"+m).style.display=(m===method)?"block":"none";
+  });
+  var due=null,methodText="";
+  if(method==="lmp"){
+    var lmp=parseISODate(val("lmpDate"));
+    var cycle=+val("cycle");
+    if(lmp===null||!isFinite(cycle)||cycle<20||cycle>45||Math.floor(cycle)!==cycle){
+      out.innerHTML="<div class='warn'>Enter the first day of your last period and a whole-number cycle length between 20 and 45 days. If your cycles are very irregular, an ultrasound date is usually more reliable - ask your provider.</div>";
+      return;
+    }
+    due=dueFromLMP(lmp,cycle);
+    methodText="Last period "+fmtShort(lmp)+" with a "+cycle+"-day cycle: due date = LMP + 280 days"+(cycle===28?"":" plus "+(cycle-28)+" days for the longer or shorter cycle")+".";
+  }else if(method==="conception"){
+    var conception=parseISODate(val("conceptionDate"));
+    if(conception===null){
+      out.innerHTML="<div class='warn'>Enter a valid conception date.</div>";
+      return;
+    }
+    due=dueFromConception(conception);
+    methodText="Conception "+fmtShort(conception)+": due date = conception + 266 days.";
+  }else if(method==="ivf"){
+    var transfer=parseISODate(val("ivfDate"));
+    var embryoAge=+val("embryoAge");
+    if(transfer===null||(embryoAge!==3&&embryoAge!==5)){
+      out.innerHTML="<div class='warn'>Enter a valid transfer date and choose a day-3 or day-5 embryo.</div>";
+      return;
+    }
+    due=dueFromIVF(transfer,embryoAge);
+    methodText="Day-"+embryoAge+" transfer on "+fmtShort(transfer)+": due date = transfer + "+(266-embryoAge)+" days.";
+  }else{
+    var scan=parseISODate(val("scanDate"));
+    var sw=+val("scanWeeks"),sd=+val("scanDays");
+    if(scan===null||!isFinite(sw)||!isFinite(sd)||sw<0||sw>42||sd<0||sd>6||Math.floor(sw)!==sw||Math.floor(sd)!==sd||(sw===42&&sd>0)){
+      out.innerHTML="<div class='warn'>Enter a valid scan date and the gestational age at the scan, from 0 weeks 0 days to 42 weeks 0 days, with extra days between 0 and 6.</div>";
+      return;
+    }
+    due=dueFromUltrasound(scan,sw,sd);
+    methodText="Scan on "+fmtShort(scan)+" at "+sw+" weeks "+sd+" days: due date = scan date + "+(280-(sw*7+sd))+" days.";
+  }
+  var today=todayDays();
+  var ga=gestationalAgeDays(due,today);
+  var gaWeeks=Math.floor(ga/7),gaExtra=ga-gaWeeks*7;
+  var remaining=due-today;
+  var gaText,remainingText,alertText="";
+  if(ga<0){
+    gaText="Not started yet by these dates";
+    alertText="<div class='warn'>These dates put the start of the pregnancy in the future. Check the date you entered. Estimate only, not medical advice.</div>";
+  }else{
+    gaText=gaWeeks+" weeks "+gaExtra+" days ("+ga+" days)";
+  }
+  if(ga>42*7){
+    alertText="<div class='warn'>These dates put the pregnancy beyond 42 weeks. Check the date you entered, and contact your OB-GYN or midwife promptly if this could be correct. Estimate only, not medical advice.</div>";
+  }
+  if(remaining>0){
+    remainingText=remaining+" days ("+Math.floor(remaining/7)+" weeks "+(remaining%7)+" days)";
+  }else if(remaining===0){
+    remainingText="Due today";
+  }else{
+    remainingText=Math.abs(remaining)+" days past the estimated due date";
+  }
+  var milestones=[
+    [8,"8 weeks"],
+    [12,"12 weeks - late first trimester; first-trimester screening is often done around 11-14 weeks"],
+    [16,"16 weeks"],
+    [20,"20 weeks - anatomy ultrasound is commonly scheduled around 18-22 weeks"],
+    [24,"24 weeks"],
+    [28,"28 weeks - third trimester begins"],
+    [32,"32 weeks"],
+    [36,"36 weeks"],
+    [37,"37 weeks - early term begins (37 weeks 0 days to 38 weeks 6 days)"],
+    [39,"39 weeks - full term begins (39 weeks 0 days to 40 weeks 6 days)"],
+    [40,"40 weeks - estimated due date"],
+    [41,"41 weeks - late term begins; ask your provider about the plan"]
+  ];
+  var rows="";
+  milestones.forEach(function(m){
+    var d=milestoneDays(due,m[0]);
+    var status=(d<today)?"Passed":((d===today)?"Today":"Upcoming");
+    rows+="<tr"+(m[0]===40?" class='best'":"")+"><td>"+m[1]+"</td><td>"+fmtShort(d)+"</td><td>"+status+"</td></tr>";
+  });
+  out.innerHTML=alertText+"<div class='result'><div class='big'>Estimated due date: "+fmtDate(due)+"</div>"+
+  methodText+
+  "<table>"+
+  "<tr><td>Estimated due date (40 weeks 0 days)</td><td>"+fmtShort(due)+"</td></tr>"+
+  "<tr><td>Gestational age today ("+fmtShort(today)+")</td><td>"+gaText+"</td></tr>"+
+  "<tr><td>Trimester today</td><td>"+trimesterFor(ga)+"</td></tr>"+
+  "<tr><td>Days remaining until due date</td><td>"+remainingText+"</td></tr>"+
+  "<tr><td>Estimated conception date (due date - 266 days)</td><td>"+fmtShort(due-266)+"</td></tr>"+
+  "<tr><td>Equivalent last-period date (due date - 280 days)</td><td>"+fmtShort(due-280)+"</td></tr>"+
+  "</table>"+
+  "<strong>Milestone dates</strong> - for planning only. Screening and scan timing varies; follow your provider's schedule."+
+  "<div class='tblwrap'><table class='sched'><tr><th>Milestone</th><th>Date</th><th>Status</th></tr>"+rows+"</table></div>"+
+  "<p>Estimate only, not medical advice. Confirm your due date with your OB-GYN or midwife.</p>"+
+  "</div>";
+}
+["method","lmpDate","cycle","conceptionDate","ivfDate","embryoAge","scanDate","scanWeeks","scanDays"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">Why pregnancy is counted as 40 weeks</h2>
+<p>Gestational age is counted from the first day of the last menstrual period (LMP), not from conception. That convention goes back to a time when the period date was the one date people usually knew, and it is still how doctors, midwives and ultrasound reports express how far along a pregnancy is. In a typical 28-day cycle, ovulation and conception happen about 14 days after the LMP, so a pregnancy is already counted as 2 weeks along on the day of conception. A full pregnancy is therefore 40 weeks, or 280 days, from the LMP, which is 38 weeks, or 266 days, from conception. The American College of Obstetricians and Gynecologists (ACOG) describes the same framework in its guidance on estimating the due date: the LMP-based date is checked against ultrasound measurements, and an early ultrasound can be used to confirm or revise it, because cycle length and ovulation timing vary from person to person and month to month.</p>
+<p>It also helps to know that the due date is the middle of a normal window, not a deadline. ACOG defines early term as 37 weeks 0 days through 38 weeks 6 days, full term as 39 weeks 0 days through 40 weeks 6 days, late term as 41 weeks 0 days through 41 weeks 6 days, and postterm as 42 weeks 0 days and beyond. Only a small share of babies arrive on the exact estimated date, so use the date for planning appointments, leave and supplies, while expecting the real day to move. To count the gap between any two dates, such as today and your due date, see our <a href="https://www.freetoolspedia.com/p/days-between-calculator.html">days between calculator</a>.</p>
+<h2 class="sec">How to use it</h2>
+<p>Choose the method that matches the date you trust most. <strong>Last period:</strong> enter the first day of your last period and your usual cycle length; leave 28 if you do not know, and the calculator shifts the due date if your cycle is usually longer or shorter. <strong>Conception:</strong> use this if you know the conception date from fertility tracking or treatment. <strong>IVF:</strong> enter the transfer date and whether the embryo was day 3 or day 5; IVF dates are usually the most exact starting point because the embryo's age is known. <strong>Ultrasound:</strong> enter the scan date and the gestational age the scan reported that day, such as 12 weeks 0 days; an early scan generally dates a pregnancy better than a later one. Whichever method you pick, the result shows the estimated due date, how far along the pregnancy is today, the trimester, the days remaining, and milestone dates from 8 weeks to 41 weeks.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">LMP method:        due date = first day of last period + 280 days + (cycle length - 28)
+Conception method: due date = conception date + 266 days
+IVF day-3 embryo:  due date = transfer date + 263 days
+IVF day-5 embryo:  due date = transfer date + 261 days
+Ultrasound method: due date = scan date + (280 - gestational age at scan in days)
+Gestational age today = 280 days - (due date - today)
+Trimesters: first = under 14 weeks, second = 14 to under 28 weeks, third = 28 weeks and over</div>
+<p>All four methods aim at the same target: the day gestational age reaches 40 weeks 0 days. They differ only in how the starting point is known. The LMP method assumes ovulation about 14 days before the next period, which is why the cycle-length adjustment is added. The IVF formulas work backwards from the embryo's known age: a day-5 blastocyst has a gestational age of 2 weeks 5 days at transfer, leaving 261 days to reach 40 weeks. The ultrasound formula simply counts forward the days still remaining after the scan.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults use the last-period method. Suppose the first day of the last period was <strong>September 8, 2026</strong> and the usual cycle is 28 days. Adding 280 days gives an estimated due date of <strong>June 15, 2027</strong>, with no cycle adjustment needed. On <strong>December 15, 2026</strong>, 98 days have passed since the LMP, so gestational age is exactly <strong>14 weeks 0 days</strong> - the first day of the second trimester - with <strong>182 days</strong> remaining until the due date. The milestone table for this pregnancy reads: 12 weeks on December 1, 2026; 20 weeks on January 26, 2027, around when the anatomy ultrasound is commonly scheduled; 28 weeks and the start of the third trimester on March 23, 2027; 37 weeks (early term) on May 25, 2027; 39 weeks (full term) on June 8, 2027; and the 40-week due date on June 15, 2027.</p>
+<p>The same pregnancy checks out under every other method, which is a good test of the arithmetic. Conception about 14 days after the LMP would be September 22, 2026, and September 22 plus 266 days is June 15, 2027. A day-5 IVF transfer on September 27, 2026 plus 261 days is also June 15, 2027. And an ultrasound on December 1, 2026 reporting 12 weeks 0 days leaves 280 - 84 = 196 days, which lands on June 15, 2027 as well. If your own methods disagree by more than a few days, that is normal - bring both dates to your provider and use the date they confirm. For planning around the baby's arrival, our <a href="https://www.freetoolspedia.com/p/daycare-cost-calculator.html">daycare cost calculator</a> can help estimate childcare costs.</p>
+<h2 class="sec">Limits to keep in mind</h2>
+<p>This calculator does date arithmetic; it does not examine you, and it cannot know when ovulation actually happened, whether the period you remember was a true period, or how the baby is growing. Irregular cycles, recent hormonal contraception, breastfeeding, bleeding in early pregnancy, and simply misremembering the LMP date can all move the true date by days or weeks, which is why providers confirm dating with an early ultrasound where possible. Later ultrasounds are less precise for dating because babies grow at more variable rates as pregnancy goes on, so a due date is not usually changed based on a late scan alone. Twins and other multiples, and pregnancies with certain medical conditions, often have a planned delivery earlier than 40 weeks; this tool does not account for that. Nothing here replaces prenatal care: keep your appointments, follow your provider's advice on screening and scans, and seek care promptly for pain, bleeding, reduced fetal movement, or any symptom that worries you. Estimate only, not medical advice.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How is a pregnancy due date calculated?</strong><br>From the first day of the last menstrual period, the due date is 280 days (40 weeks) later, adjusted if your usual cycle is longer or shorter than 28 days. From conception it is 266 days, from a day-5 IVF transfer 261 days, and from an ultrasound it is the scan date plus the days remaining to reach 40 weeks.</p>
+<p><strong>Why am I already 2 weeks pregnant at conception?</strong><br>Gestational age is counted from the first day of the last period, and in a typical 28-day cycle conception happens about 14 days after that. So on the day of conception the pregnancy is counted as 2 weeks along, and 40 weeks of gestational age equals about 38 weeks since conception.</p>
+<p><strong>Which method is most accurate?</strong><br>IVF transfer dates are usually the most exact because the embryo's age is known. Next, an early ultrasound generally dates a pregnancy more accurately than the last period alone, especially with irregular cycles. The American College of Obstetricians and Gynecologists (ACOG) advises using the earliest accurate ultrasound to confirm or revise the due date.</p>
+<p><strong>What if my cycle is not 28 days?</strong><br>Enter your usual cycle length and the calculator shifts the due date by the difference. A 32-day cycle adds 4 days, because ovulation usually happens about 14 days before the next period, so conception is later. With very irregular cycles, ask your provider about ultrasound dating instead.</p>
+<p><strong>When do the trimesters start and end?</strong><br>The first trimester runs from the last period to just under 14 weeks, the second from 14 weeks to just under 28 weeks, and the third from 28 weeks until birth. This calculator uses those boundaries for the trimester it shows.</p>
+<p><strong>How likely is the baby to arrive on the due date?</strong><br>Only a small share of babies are born on the exact estimated date. ACOG calls 39 weeks 0 days to 40 weeks 6 days full term, with early term from 37 weeks and late term from 41 weeks, so treat the due date as the middle of a normal window and confirm your plan with your OB-GYN or midwife.</p>
+</div>
+<p class="note">Sources: American College of Obstetricians and Gynecologists (ACOG), Committee Opinion No. 700, Methods for Estimating the Due Date, and ACOG guidance on defining term pregnancy (early term 37 weeks 0 days-38 weeks 6 days, full term 39 weeks 0 days-40 weeks 6 days, late term 41 weeks 0 days-41 weeks 6 days, postterm 42 weeks 0 days and beyond), acog.org. The 280-day LMP rule, 266-day conception rule and IVF transfer offsets are the standard arithmetic behind those methods. Last updated: December 15, 2026. Estimate only, not medical advice - confirm your due date with your OB-GYN or midwife.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/days-between-calculator.html">Days Between Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/date-add-subtract-calculator.html">Date Add Subtract Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/daycare-cost-calculator.html">Daycare Cost Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/calorie-calculator.html">Calorie Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pregnancy Due Date Calculator by LMP, IVF or Ultrasound","url":"https://www.freetoolspedia.com/p/pregnancy-due-date-calculator.html","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free pregnancy due date calculator by LMP, conception, IVF or ultrasound. See gestational age, trimester, days left and key milestones."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is a pregnancy due date calculated?","acceptedAnswer":{"@type":"Answer","text":"From the first day of the last menstrual period, the due date is 280 days (40 weeks) later, adjusted if your usual cycle is longer or shorter than 28 days. From conception it is 266 days, from a day-5 IVF transfer 261 days, and from an ultrasound it is the scan date plus the days remaining to reach 40 weeks."}},
+{"@type":"Question","name":"Why am I already 2 weeks pregnant at conception?","acceptedAnswer":{"@type":"Answer","text":"Gestational age is counted from the first day of the last period, and in a typical 28-day cycle conception happens about 14 days after that. So on the day of conception the pregnancy is counted as 2 weeks along, and 40 weeks of gestational age equals about 38 weeks since conception."}},
+{"@type":"Question","name":"Which method is most accurate?","acceptedAnswer":{"@type":"Answer","text":"IVF transfer dates are usually the most exact because the embryo's age is known. Next, an early ultrasound generally dates a pregnancy more accurately than the last period alone, especially with irregular cycles. The American College of Obstetricians and Gynecologists (ACOG) advises using the earliest accurate ultrasound to confirm or revise the due date."}},
+{"@type":"Question","name":"What if my cycle is not 28 days?","acceptedAnswer":{"@type":"Answer","text":"Enter your usual cycle length and the calculator shifts the due date by the difference. A 32-day cycle adds 4 days, because ovulation usually happens about 14 days before the next period, so conception is later. With very irregular cycles, ask your provider about ultrasound dating instead."}},
+{"@type":"Question","name":"When do the trimesters start and end?","acceptedAnswer":{"@type":"Answer","text":"The first trimester runs from the last period to just under 14 weeks, the second from 14 weeks to just under 28 weeks, and the third from 28 weeks until birth. This calculator uses those boundaries for the trimester it shows."}},
+{"@type":"Question","name":"How likely is the baby to arrive on the due date?","acceptedAnswer":{"@type":"Answer","text":"Only a small share of babies are born on the exact estimated date. ACOG calls 39 weeks 0 days to 40 weeks 6 days full term, with early term from 37 weeks and late term from 41 weeks, so treat the due date as the middle of a normal window and confirm your plan with your OB-GYN or midwife."}}
+]}
+</script>

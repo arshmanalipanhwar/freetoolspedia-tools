@@ -1,0 +1,241 @@
+<!-- Suggested title: GLP-1 Cost Tracker - Monthly & Annual Cost | FreeToolsPedia -->
+<!-- Search description: Free GLP-1 cost tracker: compare copay vs cash price, add fees, visits and labs, see monthly and annual totals. No sign-up. -->
+<!-- Slug: glp1-cost-tracker | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c;font-size:15px}.result td,.result th{padding:6px 4px;border-bottom:1px solid #cfe3d2;text-align:left}.result td:last-child,.result th:last-child{text-align:right;font-weight:700;white-space:nowrap}.scroll{overflow-x:auto}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.small{background:#14532d;color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:21px}.result table{font-size:14px}}</style>
+<p class="sub"><strong>What does your GLP-1 medication really cost each month?</strong> Enter the prices you actually pay. This tracker adds pharmacy or delivery fees, clinician visits, labs and supplies, compares an insurance copay scenario with a cash-price scenario, and shows monthly and annual totals, cost per week and per day, and how much to set aside from each paycheck. You can also log what you have already paid.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser, your numbers are not uploaded, and the expense log is stored only in your browser storage on this device.</div>
+<div class="warn"><strong>Cost tracking only - please read:</strong> this page only adds up prices that you enter for a GLP-1 medication (as prescribed by your clinician). It does not cover how any medication should be used or whether any medication is right for you. Talk to your doctor or pharmacist about your care and prescription. Prices vary by pharmacy, plan and place, and the defaults here are examples only, not current prices. Savings programs have eligibility rules and limits, so check the official terms before counting on a discount.</div>
+<div class="card"><h2>GLP-1 Cost Tracker</h2><div class="controls">
+<div><label for="cash">Cash price per month, no insurance ($) - example</label><input id="cash" type="number" min="0" step="0.01" value="900"></div>
+<div><label for="copay">Insurance copay per month ($) - example</label><input id="copay" type="number" min="0" step="0.01" value="200"></div>
+<div><label for="saveA">Savings-card or program discount, Scenario A ($/month)</label><input id="saveA" type="number" min="0" step="0.01" value="50"></div>
+<div><label for="saveB">Savings-card or program discount, Scenario B ($/month)</label><input id="saveB" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="pharmFee">Pharmacy or delivery fee ($/month)</label><input id="pharmFee" type="number" min="0" step="0.01" value="10"></div>
+<div><label for="supplies">Supplies and other monthly costs ($/month)</label><input id="supplies" type="number" min="0" step="0.01" value="15"></div>
+<div><label for="visitCost">Clinician visit cost, your share ($ per visit)</label><input id="visitCost" type="number" min="0" step="0.01" value="100"></div>
+<div><label for="visitsYr">Clinician visits per year</label><input id="visitsYr" type="number" min="0" max="52" step="1" value="3"></div>
+<div><label for="labCost">Lab cost, your share ($ each time)</label><input id="labCost" type="number" min="0" step="0.01" value="60"></div>
+<div><label for="labsYr">Lab rounds per year</label><input id="labsYr" type="number" min="0" max="52" step="1" value="2"></div>
+<div><label for="months">Months to total up</label><input id="months" type="number" min="1" max="120" step="1" value="12"></div>
+<div><label for="paychecksYr">Paychecks per year</label><select id="paychecksYr"><option value="52">52 - weekly</option><option value="26" selected>26 - every 2 weeks</option><option value="24">24 - twice a month</option><option value="12">12 - monthly</option></select></div>
+</div><div class="result" id="out" aria-live="polite"></div>
+<button class="act" type="button" id="copyBtn">Copy summary</button><button class="act" type="button" id="printBtn">Print summary</button><span class="note" id="copyMsg" aria-live="polite"></span>
+<p class="note">Scenario A is the insurance path (copay minus any usable discount); Scenario B is the cash path (cash price minus any discount there). A discount never takes the medication cost below $0. The same fees, visits, labs and supplies are added to both, so the difference is the medication payment itself.</p></div>
+<div class="card"><h2>Expense log - what you already paid</h2>
+<p>Add each real payment as it happens. The running total stays on this device in your browser storage; it is a personal budgeting record, not a medical record, and this page does not send it anywhere.</p>
+<div class="controls">
+<div><label for="logDate">Date</label><input id="logDate" type="date" value="2026-12-15"></div>
+<div><label for="logItem">Item</label><input id="logItem" type="text" maxlength="80" placeholder="Example: pharmacy payment"></div>
+<div><label for="logAmount">Amount ($)</label><input id="logAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+</div>
+<button class="act" type="button" id="addLogBtn">Add to log</button><button class="act" type="button" id="clearLogBtn">Clear whole log</button><span class="note" id="logMsg" aria-live="polite"></span>
+<div class="result" id="logOut" aria-live="polite"></div>
+<p class="note">Tip: compare the log total with the monthly estimate. If real payments are higher, find the forgotten cost and add it to the calculator.</p></div>
+<noscript><div class="warn">This tracker needs JavaScript. The worked example below shows the method: a $200 copay minus a $50 savings discount is $150, plus $60 a month of fees, visits, labs and supplies, for $210 a month and $2,520 a year. At a $900 cash price with the same $60 of other costs, the total is $960 a month and $11,520 a year.</div></noscript>
+<script>
+//PURE START
+function glpCalc(cash,copay,saveA,saveB,pharmFee,supplies,visitCost,visitsYr,labCost,labsYr,months,paychecksYr){
+  var visitMonthly=visitCost*visitsYr/12;
+  var labMonthly=labCost*labsYr/12;
+  var otherMonthly=pharmFee+supplies+visitMonthly+labMonthly;
+  var medA=Math.max(0,copay-saveA);
+  var medB=Math.max(0,cash-saveB);
+  var monthlyA=medA+otherMonthly;
+  var monthlyB=medB+otherMonthly;
+  var annualA=monthlyA*12;
+  var annualB=monthlyB*12;
+  return{visitMonthly:visitMonthly,labMonthly:labMonthly,otherMonthly:otherMonthly,
+    medA:medA,medB:medB,monthlyA:monthlyA,monthlyB:monthlyB,annualA:annualA,annualB:annualB,
+    periodA:monthlyA*months,periodB:monthlyB*months,
+    weekA:annualA/52,weekB:annualB/52,dayA:annualA/365,dayB:annualB/365,
+    paycheckA:annualA/paychecksYr,paycheckB:annualB/paychecksYr,
+    diffMonthly:monthlyB-monthlyA,diffAnnual:annualB-annualA};
+}
+function logTotal(rows){
+  var t=0;
+  for(var i=0;i<rows.length;i++){t+=rows[i].amount;}
+  return t;
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var lastSummary="";
+function calc(){
+  var cash=+document.getElementById("cash").value,
+  copay=+document.getElementById("copay").value,
+  saveA=+document.getElementById("saveA").value,
+  saveB=+document.getElementById("saveB").value,
+  pharmFee=+document.getElementById("pharmFee").value,
+  supplies=+document.getElementById("supplies").value,
+  visitCost=+document.getElementById("visitCost").value,
+  visitsYr=+document.getElementById("visitsYr").value,
+  labCost=+document.getElementById("labCost").value,
+  labsYr=+document.getElementById("labsYr").value,
+  months=+document.getElementById("months").value,
+  paychecksYr=+document.getElementById("paychecksYr").value,
+  out=document.getElementById("out");
+  var money=[cash,copay,saveA,saveB,pharmFee,supplies,visitCost,labCost];
+  for(var i=0;i<money.length;i++){
+    if(!(money[i]>=0)){out.innerHTML="All prices and costs must be $0 or more. Use your own real amounts, or 0 for a cost you do not have.";lastSummary="";return;}
+  }
+  if(!Number.isInteger(visitsYr)||visitsYr<0||visitsYr>52){out.innerHTML="Clinician visits per year must be a whole number from 0 to 52.";lastSummary="";return;}
+  if(!Number.isInteger(labsYr)||labsYr<0||labsYr>52){out.innerHTML="Lab rounds per year must be a whole number from 0 to 52.";lastSummary="";return;}
+  if(!Number.isInteger(months)||months<1||months>120){out.innerHTML="Months to total up must be a whole number from 1 to 120.";lastSummary="";return;}
+  var r=glpCalc(cash,copay,saveA,saveB,pharmFee,supplies,visitCost,visitsYr,labCost,labsYr,months,paychecksYr);
+  var diffText;
+  if(r.diffMonthly>0.005){diffText="Scenario B (cash) costs "+fmt(r.diffMonthly)+" more per month, or "+fmt(r.diffAnnual)+" more per year, than Scenario A (insurance) with the numbers you entered.";}
+  else if(r.diffMonthly<-0.005){diffText="Scenario A (insurance) costs "+fmt(-r.diffMonthly)+" more per month, or "+fmt(-r.diffAnnual)+" more per year, than Scenario B (cash) with the numbers you entered. Check both figures with your plan and pharmacy before you decide anything.";}
+  else{diffText="Both scenarios cost the same with the numbers you entered.";}
+  out.innerHTML="<div class='big'>"+fmt(r.monthlyA)+" per month with insurance</div>"+
+  fmt(r.monthlyB)+" per month at the cash price. "+diffText+
+  "<table>"+
+  "<tr><th>Cost</th><th>Scenario A: insurance</th><th>Scenario B: cash</th></tr>"+
+  "<tr><td>Medication payment after discount</td><td>"+fmt(r.medA)+"</td><td>"+fmt(r.medB)+"</td></tr>"+
+  "<tr><td>Pharmacy or delivery fee</td><td>"+fmt(pharmFee)+"</td><td>"+fmt(pharmFee)+"</td></tr>"+
+  "<tr><td>Clinician visits, monthly share</td><td>"+fmt(r.visitMonthly)+"</td><td>"+fmt(r.visitMonthly)+"</td></tr>"+
+  "<tr><td>Labs, monthly share</td><td>"+fmt(r.labMonthly)+"</td><td>"+fmt(r.labMonthly)+"</td></tr>"+
+  "<tr><td>Supplies and other monthly costs</td><td>"+fmt(supplies)+"</td><td>"+fmt(supplies)+"</td></tr>"+
+  "<tr><td><strong>Monthly total</strong></td><td><strong>"+fmt(r.monthlyA)+"</strong></td><td><strong>"+fmt(r.monthlyB)+"</strong></td></tr>"+
+  "<tr><td>Annual total (12 months)</td><td>"+fmt(r.annualA)+"</td><td>"+fmt(r.annualB)+"</td></tr>"+
+  "<tr><td>Total over "+months+" month"+(months===1?"":"s")+"</td><td>"+fmt(r.periodA)+"</td><td>"+fmt(r.periodB)+"</td></tr>"+
+  "<tr><td>Cost per week</td><td>"+fmt(r.weekA)+"</td><td>"+fmt(r.weekB)+"</td></tr>"+
+  "<tr><td>Cost per day</td><td>"+fmt(r.dayA)+"</td><td>"+fmt(r.dayB)+"</td></tr>"+
+  "<tr><td>Set aside per paycheck ("+paychecksYr+" a year)</td><td>"+fmt(r.paycheckA)+"</td><td>"+fmt(r.paycheckB)+"</td></tr>"+
+  "</table>"+
+  "<p class='note'>Visits and labs are spread evenly over 12 months to make a monthly budget figure, even though the real bills may arrive in only a few months. Prices vary and can change; recheck your copay, cash price and any savings discount whenever a plan or program term changes.</p>";
+  lastSummary="GLP-1 cost tracker summary (prices entered by me; examples are not current prices)\n"+
+  "Scenario A, insurance: "+fmt(r.monthlyA)+" per month, "+fmt(r.annualA)+" per year, "+fmt(r.periodA)+" over "+months+" months.\n"+
+  "Scenario B, cash: "+fmt(r.monthlyB)+" per month, "+fmt(r.annualB)+" per year, "+fmt(r.periodB)+" over "+months+" months.\n"+
+  "Medication payment after discount: A "+fmt(r.medA)+", B "+fmt(r.medB)+". Other monthly costs: "+fmt(r.otherMonthly)+".\n"+
+  "Set aside per paycheck: A "+fmt(r.paycheckA)+", B "+fmt(r.paycheckB)+" ("+paychecksYr+" paychecks a year). Cost per week: A "+fmt(r.weekA)+", B "+fmt(r.weekB)+".";
+}
+var LOG_KEY="glp1CostLogV1";
+function loadLog(){
+  try{
+    var raw=window.localStorage.getItem(LOG_KEY);
+    if(!raw)return[];
+    var rows=JSON.parse(raw);
+    if(!Array.isArray(rows))return[];
+    return rows.filter(function(x){return x&&typeof x.date==="string"&&typeof x.item==="string"&&typeof x.amount==="number"&&x.amount>0;});
+  }catch(e){return[];}
+}
+function saveLog(rows){
+  try{window.localStorage.setItem(LOG_KEY,JSON.stringify(rows));return true;}
+  catch(e){return false;}
+}
+function renderLog(){
+  var rows=loadLog(),out=document.getElementById("logOut");
+  if(rows.length===0){
+    out.innerHTML="No payments logged yet. Add your first real payment above and the running total will appear here.";
+    return;
+  }
+  var html="<div class='scroll'><table><tr><th>Date</th><th>Item</th><th>Amount</th><th></th></tr>";
+  for(var i=0;i<rows.length;i++){
+    html+="<tr><td>"+esc(rows[i].date)+"</td><td>"+esc(rows[i].item)+"</td><td>"+fmt(rows[i].amount)+"</td>"+
+    "<td><button class='small' type='button' data-del='"+i+"'>Delete</button></td></tr>";
+  }
+  html+="</table></div><strong>Running total: "+fmt(logTotal(rows))+"</strong> across "+rows.length+" payment"+(rows.length===1?"":"s")+".";
+  out.innerHTML=html;
+  var btns=out.querySelectorAll("[data-del]");
+  for(var j=0;j<btns.length;j++){
+    btns[j].addEventListener("click",function(){
+      var rows2=loadLog();
+      rows2.splice(+this.getAttribute("data-del"),1);
+      saveLog(rows2);
+      document.getElementById("logMsg").textContent=" Row deleted.";
+      renderLog();
+    });
+  }
+}
+document.getElementById("addLogBtn").addEventListener("click",function(){
+  var date=document.getElementById("logDate").value,
+  item=document.getElementById("logItem").value.trim(),
+  amount=+document.getElementById("logAmount").value,
+  msg=document.getElementById("logMsg");
+  if(!date){msg.textContent=" Choose the payment date first.";return;}
+  if(!item){msg.textContent=" Write what the payment was for.";return;}
+  if(!(amount>0)){msg.textContent=" Enter an amount above $0.";return;}
+  var rows=loadLog();
+  rows.push({date:date,item:item,amount:amount});
+  rows.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+  if(!saveLog(rows)){msg.textContent=" Your browser would not save the log. It may be in private mode or storage may be full.";return;}
+  document.getElementById("logItem").value="";
+  document.getElementById("logAmount").value="";
+  msg.textContent=" Added.";
+  renderLog();
+});
+document.getElementById("clearLogBtn").addEventListener("click",function(){
+  try{window.localStorage.removeItem(LOG_KEY);}catch(e){}
+  document.getElementById("logMsg").textContent=" Log cleared from this browser.";
+  renderLog();
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var msg=document.getElementById("copyMsg");
+  if(!lastSummary){msg.textContent=" Fix the calculator inputs first, then copy.";return;}
+  function done(){msg.textContent=" Summary copied.";}
+  function fail(){msg.textContent=" Copy did not work in this browser. Use Print summary instead.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummary).then(done,fail);
+  }else{
+    var ta=document.createElement("textarea");
+    ta.value=lastSummary;
+    document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand("copy");done();}catch(e){fail();}
+    document.body.removeChild(ta);
+  }
+});
+document.getElementById("printBtn").addEventListener("click",function(){window.print();});
+["cash","copay","saveA","saveB","pharmFee","supplies","visitCost","visitsYr","labCost","labsYr","months","paychecksYr"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+renderLog();
+</script>
+<h2 class="sec">Why the monthly price is not the whole cost</h2>
+<p>The amount at the pharmacy counter is rarely the full monthly cost. There may be a pharmacy or delivery fee, clinician visits, lab work a few times a year, and small supplies that are easy to forget. Together, these extras can turn a manageable copay into a budget surprise, or make a cash price heavier than it first looked.</p>
+<p>This tracker puts every cost you enter on one page. Nothing here guesses a price for you: the defaults are round example numbers so the arithmetic is easy to check, and every field is editable. Replace them with your own receipts, plan summary and pharmacy quote. If a cost does not apply to you, enter 0.</p>
+<h2 class="sec">How to use this tracker</h2>
+<p>Enter the cash price per month and the insurance copay per month. Add any savings discount you can actually use in each scenario; if you are not sure you qualify, enter 0 until the program confirms it. Then add the pharmacy or delivery fee, supplies, your share of a clinician visit and visits per year, and your share of labs and lab rounds per year. Choose how many months to total up and how many paychecks you get in a year. The comparison updates as you type, and the expense log records what you have really paid.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Medication payment, Scenario A = max(0, insurance copay - Scenario A discount)
+Medication payment, Scenario B = max(0, cash price - Scenario B discount)
+Visit share per month = visit cost x visits per year / 12
+Lab share per month = lab cost x lab rounds per year / 12
+Other monthly costs = pharmacy fee + supplies + visit share + lab share
+Monthly total = medication payment + other monthly costs
+Annual total = monthly total x 12
+Total over chosen months = monthly total x months
+Cost per week = annual total / 52
+Cost per day = annual total / 365
+Set aside per paycheck = annual total / paychecks per year</div>
+<p>A discount is capped at the price it applies to, so the medication payment never goes below $0. Visits and labs are spread evenly across the year for a smooth monthly budget figure; in real life those bills land in specific months, so keep a small buffer for months when they arrive together.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults on this page are the example, and they are examples only, not current prices. Suppose the cash price is <strong>$900</strong> a month and the insurance copay is <strong>$200</strong> a month. A savings discount of <strong>$50</strong> applies in the insurance scenario, so the medication payment there is $200 - $50 = <strong>$150</strong>. No discount is entered for the cash scenario, so that medication payment stays <strong>$900</strong>.</p>
+<p>Other costs: $10 pharmacy or delivery fee plus $15 supplies, clinician visits at $100 three times a year ($25 a month), and labs at $60 twice a year ($10 a month). That is $10 + $15 + $25 + $10 = <strong>$60 a month</strong>.</p>
+<p>Scenario A, with insurance, is $150 + $60 = <strong>$210 a month</strong>, <strong>$2,520 a year</strong>, about <strong>$48.46 a week</strong> and about <strong>$6.90 a day</strong>. With 26 paychecks a year, setting aside about <strong>$96.92 per paycheck</strong> covers it. Scenario B, at the cash price, is $900 + $60 = <strong>$960 a month</strong>, <strong>$11,520 a year</strong>, about <strong>$221.54 a week</strong>, about <strong>$31.56 a day</strong>, or about <strong>$443.08 per paycheck</strong>. The difference is $750 a month, or $9,000 a year. Your own numbers will differ; the method is what carries over.</p>
+<h2 class="sec">Insurance copay versus cash price</h2>
+<div class="scroll"><table class="plain"><tr><th>Question to check</th><th>Scenario A: insurance</th><th>Scenario B: cash</th></tr><tr><td>What do you enter?</td><td>Your monthly copay from your plan</td><td>The monthly cash quote from the pharmacy</td></tr><tr><td>Can a savings discount apply?</td><td>Only if the program terms allow it with your plan</td><td>Only if the program terms allow it without insurance</td></tr><tr><td>What else can change the real cost?</td><td>Deductibles, coverage rules and plan changes</td><td>Pharmacy pricing and program caps or end dates</td></tr><tr><td>Where do you confirm it?</td><td>Your plan documents and the pharmacy</td><td>The pharmacy quote and the official program page</td></tr></table></div>
+<p>A copay is not always the same every month: a deductible can make early payments higher, and coverage rules can change when a plan year turns over. Cash prices vary between pharmacies and can change too. That is why this tool asks for your numbers instead of publishing a price list. When a number changes, update the field and the annual total updates with it.</p>
+<h2 class="sec">Savings programs: read the eligibility rules</h2>
+<p>Savings programs and savings cards can lower what some people pay, but they are not automatic. They commonly have eligibility rules, such as the type of insurance you have, a maximum saving per month and per year, and an expiry date, and some cannot be combined with certain coverage. Enter a discount only after the official program page or your pharmacist confirms you qualify and the amount. Until then, plan with $0 and treat any saving as a bonus. Re-check the terms when the program renews.</p>
+<h2 class="sec">Budgeting by paycheck</h2>
+<p>Most people are paid weekly or every two weeks, so the paycheck figure protects the budget. In the example, $210 a month is about $96.92 from each of 26 paychecks; moving that into a separate savings pocket on payday means the pharmacy charge never competes with rent in the same week. The cash scenario, about $443.08 per paycheck, shows the same idea at a harder level. If the per-paycheck amount does not fit, take that clear number to your clinician and pharmacist when you talk about cost; this page cannot judge your options, it only makes the size of the cost clear.</p>
+<h2 class="sec">Keeping the expense log honest</h2>
+<p>Each time you pay - pharmacy, delivery, visit, labs, supplies - add one row. After two or three months, compare the running total with the calculator estimate. If the log is higher, something is missing, such as a fee set to $0 or labs billed separately; add it to the calculator fields. The log lives only in this browser on this device and will not follow you to another phone or computer, so copy or print the summary now and then if you want a paper record.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Counting only the pharmacy charge</strong> and forgetting visits, labs, fees and supplies. <strong>Counting an unconfirmed discount</strong> - plan at $0 until approved. <strong>Using an old price</strong> after a plan year or program term changes. <strong>Forgetting the deductible</strong>, which can make early months cost more. <strong>Treating the example defaults as real prices.</strong> <strong>Never writing payments down</strong>, so small fees stay invisible.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is a budgeting estimate, not medical advice and not financial advice. It assumes your monthly amounts stay the same, visits and labs spread evenly, and any discount entered applies every month. It does not model deductibles, coverage limits, price changes, program caps, taxes or refunds. Confirm your copay with your plan, your cash price with your pharmacy, and any discount with the official program terms. For any question about your prescription or care, talk to your doctor or pharmacist.</p>
+<p>Sources: FDA medication guides in general (fda.gov) for official patient information; manufacturer savings program pages in general for eligibility rules, caps and expiry terms - always the official page for your exact program; your own plan documents, pharmacy quotes and receipts for every price entered. No price here is a claim about a current list price.</p>
+<p>Related tools: <a href="/p/medical-bill-calculator.html">Medical Bill Calculator</a>, <a href="/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a>, <a href="/p/savings-goal-calculator.html">Savings Goal Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What does this GLP-1 cost tracker calculate?</strong><br>It adds your medication payment to pharmacy or delivery fees, clinician visits, labs and supplies, then shows monthly and annual totals, a total over your chosen months, cost per week and per day, and a per-paycheck set-aside amount.</p>
+<p><strong>Are the default prices current prices?</strong><br>No. The $900 cash price, $200 copay and other defaults are round examples so you can check the math. Prices vary by pharmacy, plan and place, so replace every number with your own.</p>
+<p><strong>How do I compare insurance with paying cash?</strong><br>Scenario A uses your copay minus any confirmed discount. Scenario B uses the cash price minus any confirmed discount there. Both add the same fees, visits, labs and supplies, and the tool shows the monthly and annual difference.</p>
+<p><strong>Can I count on a savings-card discount?</strong><br>Only after the official program confirms you qualify. Savings programs have eligibility rules, caps and end dates, and some cannot be combined with certain coverage. Plan with $0 until the discount is confirmed.</p>
+<p><strong>Where is my expense log stored?</strong><br>Only in your own browser storage on this device. This page does not upload it. Clearing browser data can remove it, and the Clear whole log button deletes it at any time.</p>
+<p><strong>Is this medical or financial advice?</strong><br>No. It is a cost-tracking estimate using prices you enter. Talk to your doctor or pharmacist about your care and your prescription, and confirm prices with your plan and pharmacy.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Cost tracking only, using prices you enter. Defaults are examples, not current prices. Prices vary, and savings programs have eligibility rules - check the official terms and talk to your doctor or pharmacist about your own care.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GLP-1 Cost Tracker", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this GLP-1 cost tracker calculate?", "acceptedAnswer": {"@type": "Answer", "text": "It adds your medication payment to pharmacy or delivery fees, clinician visits, labs and supplies, then shows monthly and annual totals, a total over your chosen months, cost per week and per day, and a per-paycheck set-aside amount."}}, {"@type": "Question", "name": "Are the default prices current prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. The $900 cash price, $200 copay and other defaults are round examples so you can check the math. Prices vary by pharmacy, plan and place, so replace every number with your own."}}, {"@type": "Question", "name": "How do I compare insurance with paying cash?", "acceptedAnswer": {"@type": "Answer", "text": "Scenario A uses your copay minus any confirmed discount. Scenario B uses the cash price minus any confirmed discount there. Both add the same fees, visits, labs and supplies, and the tool shows the monthly and annual difference."}}, {"@type": "Question", "name": "Can I count on a savings-card discount?", "acceptedAnswer": {"@type": "Answer", "text": "Only after the official program confirms you qualify. Savings programs have eligibility rules, caps and end dates, and some cannot be combined with certain coverage. Plan with $0 until the discount is confirmed."}}, {"@type": "Question", "name": "Where is my expense log stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your own browser storage on this device. This page does not upload it. Clearing browser data can remove it, and the Clear whole log button deletes it at any time."}}, {"@type": "Question", "name": "Is this medical or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a cost-tracking estimate using prices you enter. Talk to your doctor or pharmacist about your care and your prescription, and confirm prices with your plan and pharmacy."}}]}</script>

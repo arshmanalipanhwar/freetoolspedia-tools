@@ -1,0 +1,207 @@
+<!-- Suggested title: Fasting Window Planner: 16:8 Schedule | FreeToolsPedia -->
+<!-- Search description: Plan a 12:12, 14:10, 16:8, 18:6 or custom eating window. Get start and end times, a weekly table and reminder times to copy or print. -->
+<!-- Slug: fasting-window-planner | data-cat: everyday -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.controls input:disabled{background:#eef2ee;color:#8a9a8a}.copybtn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin:8px 8px 0 0}.copybtn:hover{background:#1d6b3c}textarea.summary{width:100%;min-height:150px;padding:12px;font-size:14px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;background:#fbfdfb}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.err{background:#fdecec;border:1px solid #f2b8b8;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6;color:#7a1f1f}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}table.sched th{background:#14532d;color:#fff}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.bar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid #b9c9b9;margin:10px 0 4px}.bar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;min-width:0;overflow:hidden;white-space:nowrap}.bar .eat{background:#22a35a}.bar .fast{background:#14532d}.barlabels{display:flex;justify-content:space-between;font-size:12px;color:#6b7a6b}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}}@media print{.copybtn{display:none}}</style>
+<p class="sub"><strong>What time does the eating window open and close?</strong> Pick a pattern such as 16:8, enter either the time you start eating or the time you finish eating, and this planner works out the rest of the clock for you: the eating window, the fasting window, a full weekly schedule table, and reminder times you can copy or print. It handles windows that cross midnight, so a late eating window that ends at 4:00 AM is labelled with the correct day instead of leaving you to guess.</p>
+<div class="warn"><strong>Important - schedule tool only, not medical advice.</strong> This page only does clock arithmetic. It does not say whether fasting is right for you, and it makes no health claims. Do not use it to decide whether to fast. Talk to a clinician first, especially if you are pregnant or breastfeeding, under 18, have diabetes or take medicine that affects blood sugar, have a history of an eating disorder, must take medicine with food, or have any medical condition. If you feel unwell at any time, seek professional guidance promptly.</div>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your times are not uploaded.</div>
+<div class="card"><h2>Fasting Window Planner</h2>
+<div class="controls">
+<div><label for="pattern">Pattern (fasting hours : eating hours)</label><select id="pattern">
+<option value="12">12:12 - 12 hours fasting, 12 hours eating</option>
+<option value="14">14:10 - 14 hours fasting, 10 hours eating</option>
+<option value="16" selected>16:8 - 16 hours fasting, 8 hours eating</option>
+<option value="18">18:6 - 18 hours fasting, 6 hours eating</option>
+<option value="custom">Custom fasting hours</option>
+</select></div>
+<div><label for="customHours">Custom fasting hours (only for Custom)</label><input id="customHours" type="number" min="1" max="23" step="0.5" value="15" disabled></div>
+<div><label for="anchorMode">The time I am entering is...</label><select id="anchorMode">
+<option value="start" selected>My first meal - eating window starts</option>
+<option value="end">I finish eating - eating window ends</option>
+</select></div>
+<div><label for="anchorTime">Time</label><input id="anchorTime" type="time" value="12:00"></div>
+</div>
+<p class="note">Tip: if you know when your last meal finishes, choose "I finish eating" - that is the end of the eating window, not the time the last meal starts. Custom fasting hours can use half hours, for example 15.5.</p>
+<div id="out"></div>
+<h3>Weekly schedule</h3>
+<p class="note">The same window repeated each day. The day shown is the day the eating window starts; a window that crosses midnight shows the next day for its end time.</p>
+<div class="tblwrap" id="weekOut"></div>
+<h3>Reminder times - copy or print</h3>
+<textarea id="summary" class="summary" readonly aria-label="Copy-ready schedule and reminder times"></textarea>
+<button type="button" class="copybtn" id="copyBtn">Copy schedule</button>
+<button type="button" class="copybtn" id="printBtn">Print</button>
+<span class="note" id="copyMsg"></span>
+</div>
+<noscript><div class="warn">This planner needs JavaScript. The worked example below shows the method by hand: a 16:8 pattern starting at 12:00 PM gives an eating window of 12:00 PM to 8:00 PM and a fasting window of 8:00 PM to 12:00 PM the next day.</div></noscript>
+
+<h2 class="sec">How the planner works</h2>
+<p>Every pattern on this page is written as fasting hours first, then eating hours, and the two numbers always add up to 24. In a 16:8 pattern, 16 hours are the fasting window and 8 hours are the eating window. In a 12:12 pattern the day is split in half. A custom pattern works the same way: if you enter 15.5 fasting hours, the eating window is 24 - 15.5 = 8.5 hours. The planner never changes your pattern; it only places it on the clock at the time you choose.</p>
+<p>You give the planner one fixed point, called the anchor time. If the anchor is your first meal, the eating window starts there and the end time is the start plus the eating hours. If the anchor is the time you finish eating, the planner counts backwards: the start time is the end minus the eating hours. Either way, the fasting window is simply the rest of the 24 hours - it begins the moment the eating window ends and finishes when the next eating window opens. Because a day is a circle, times that run past midnight wrap around to the next day, and the planner labels them "next day" so the schedule stays clear.</p>
+<div class="formula">Eating hours = 24 - fasting hours
+If anchor = first meal:  eating end = eating start + eating hours
+If anchor = finish time: eating start = eating end - eating hours
+Fasting window = eating end, until the next eating start (24 hours later)</div>
+<p>The green bar in the result shows one calendar day from midnight to midnight. The lighter green part is the eating window and the dark green part is the fasting window. If your eating window crosses midnight, you will see a light segment at both ends of the bar - the end of last night's window in the early morning, and the start of tonight's window in the evening. That is correct, not a mistake: it is one window shown on a day that starts at midnight.</p>
+
+<h2 class="sec">Worked example (the default settings)</h2>
+<p>The tool opens with a 16:8 pattern and a first meal at 12:00 PM, so you can check the maths straight away. Eating hours are 24 - 16 = 8. The eating window therefore runs from 12:00 PM to 8:00 PM (12:00 + 8 hours = 20:00). The fasting window runs from 8:00 PM until the next eating window opens at 12:00 PM the next day, which is exactly 16 hours. The reminder times are 11:45 AM (15 minutes before the window opens), 12:00 PM (window opens), 7:30 PM (30 minutes before it closes) and 8:00 PM (window closes).</p>
+<p>Now a midnight example. Keep 16:8 but set the first meal to 8:00 PM, as someone on a late shift might. The eating window is 8:00 PM to 4:00 AM the next day, because 20:00 + 8 hours = 28:00, and 28:00 on a 24-hour clock is 4:00 AM. The fasting window is then 4:00 AM to 8:00 PM on that next day. In the weekly table, the row for Monday reads "Mon 8:00 PM - Tue 4:00 AM" for eating and "Tue 4:00 AM - Tue 8:00 PM" for fasting. Counting backwards works too: choose "I finish eating", enter 8:00 PM with a 16:8 pattern, and the planner gives a start of 12:00 PM - the same schedule as the default, reached from the other end.</p>
+
+<h2 class="sec">Reading the pattern names</h2>
+<div class="tblwrap"><table class="sched">
+<tr><th>Pattern</th><th>Fasting window</th><th>Eating window</th><th>Example eating window</th></tr>
+<tr><td>12:12</td><td>12 hours</td><td>12 hours</td><td>7:00 AM - 7:00 PM</td></tr>
+<tr><td>14:10</td><td>14 hours</td><td>10 hours</td><td>9:00 AM - 7:00 PM</td></tr>
+<tr><td>16:8</td><td>16 hours</td><td>8 hours</td><td>12:00 PM - 8:00 PM</td></tr>
+<tr><td>18:6</td><td>18 hours</td><td>6 hours</td><td>1:00 PM - 7:00 PM</td></tr>
+<tr><td>Custom</td><td>Your choice, 1 to 23 hours</td><td>24 minus fasting hours</td><td>Depends on your start time</td></tr>
+</table></div>
+<p>These examples only show how the notation works - they are not recommendations. The first number is always the fasting hours, which is the part people most often mix up: 16:8 does not mean eating for 16 hours. If a schedule you have seen written down looks like the reverse of what you expected, check which number comes first before you set your reminders.</p>
+
+<h2 class="sec">Planning your week and reminders</h2>
+<p>The weekly table repeats the same window every day, which suits a fixed routine. If your work hours change between weekdays and weekends, run the planner twice - once for each start time - and copy both summaries into your notes or calendar. The reminder list gives you four times worth setting on your phone: a short warning before the window opens, the opening time itself, a 30-minute warning before it closes so a last meal is not rushed, and the closing time. Copy the summary and paste it into a calendar event, a notes app or a message to yourself, or use the Print button for a paper copy for the fridge.</p>
+<p>Two clock details are worth remembering. First, daylight saving changes and travel across time zones move clock times by an hour or more; the planner works in local clock time, so re-check your window after the clocks change. Second, "finish eating" means the time you actually stop, not the time you sit down. If your last meal starts at 7:30 PM and takes half an hour, the end of the eating window is 8:00 PM - entering 7:30 PM as the finish time would shift the whole schedule 30 minutes earlier than you intended.</p>
+
+<h2 class="sec">Common mistakes this planner helps you avoid</h2>
+<p>The most common error is simple addition across noon and midnight. Adding 8 hours to 12:00 PM gives 8:00 PM, not 8:00 AM, and adding 8 hours to 8:00 PM gives 4:00 AM the next day, not 4:00 PM. The second error is forgetting that the fasting window ends at the next day's start time, so an 8:00 PM finish with a noon start is a 16-hour fast even though it spans two calendar dates. The third is entering a last-meal start time where a finish time belongs, described above. If your result looks wrong, check these three things first: the pattern order, the anchor choice, and whether an end time falls on the next day.</p>
+
+<div class="faq">
+<h2 class="sec">Frequently asked questions</h2>
+<p><strong>What does 16:8 mean?</strong><br>It is a way of writing a daily schedule: 16 hours in the fasting window and 8 hours in the eating window, adding up to 24 hours. This planner only places that pattern on the clock at the time you choose; it does not recommend any pattern.</p>
+<p><strong>Should I enter my first meal time or my last meal time?</strong><br>Either works. Choose "My first meal" if you know when eating starts, or "I finish eating" if you know when it ends. For the finish option, enter the time you stop eating, not the time the last meal begins.</p>
+<p><strong>What if my eating window crosses midnight?</strong><br>The planner handles it and labels the end time as the next day. For example, 16:8 starting at 8:00 PM gives an eating window of 8:00 PM to 4:00 AM the next day, and the weekly table shows both days.</p>
+<p><strong>Can I use a pattern that is not listed?</strong><br>Yes. Choose Custom and enter fasting hours from 1 to 23, including half hours such as 15.5. The eating window is worked out as 24 minus your fasting hours.</p>
+<p><strong>Does this tool tell me whether fasting is safe or healthy for me?</strong><br>No. It is a schedule and reminder tool only and gives no medical advice or health claims. Talk to a clinician before making changes to how you eat, especially if you are pregnant or breastfeeding, under 18, have diabetes, take medicine with food or for blood sugar, or have a history of an eating disorder.</p>
+<p><strong>Are my times uploaded or saved?</strong><br>No. The calculations run in your browser and nothing is sent to a server. Use the Copy or Print button if you want to keep the schedule.</p>
+</div>
+
+<h2 class="sec">Sources and notes</h2>
+<p>This page is general information and clock arithmetic only. Pattern names such as 12:12, 14:10, 16:8 and 18:6 are widely used labels for daily eating schedules; naming them here is not an endorsement of any of them. General background information about eating patterns and healthy eating is published by public health bodies such as the U.S. Centers for Disease Control and Prevention (CDC) and the UK National Health Service (NHS); this page does not summarise or replace their guidance, and personal decisions belong with your own clinician. Times are shown in 12-hour format with AM and PM, and the weekly table assumes the same window every day. Last updated: December 15, 2026.</p>
+<div class="warn"><strong>Disclaimer:</strong> This planner is for scheduling only and is not medical advice. It does not recommend fasting or any particular pattern. Seek professional guidance before changing how you eat, and do not use this tool if you are pregnant or breastfeeding, under 18, have diabetes or take blood-sugar medicine, must take medicine with food, or have a history of an eating disorder, unless a clinician who knows your situation advises you personally.</div>
+<p>More tools: <a href="/p/sleep-calculator.html">Sleep Calculator</a> | <a href="/p/time-duration-calculator.html">Time Duration Calculator</a> | <a href="/p/days-between-calculator.html">Days Between Calculator</a> | <a href="/p/meal-plan-cost-calculator.html">Meal Plan Cost Calculator</a></p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fasting Window Planner","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Plan a 12:12, 14:10, 16:8, 18:6 or custom eating window. Get start and end times, a weekly table and reminder times to copy or print."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does 16:8 mean?","acceptedAnswer":{"@type":"Answer","text":"It is a way of writing a daily schedule: 16 hours in the fasting window and 8 hours in the eating window, adding up to 24 hours. This planner only places that pattern on the clock at the time you choose; it does not recommend any pattern."}},
+{"@type":"Question","name":"Should I enter my first meal time or my last meal time?","acceptedAnswer":{"@type":"Answer","text":"Either works. Choose My first meal if you know when eating starts, or I finish eating if you know when it ends. For the finish option, enter the time you stop eating, not the time the last meal begins."}},
+{"@type":"Question","name":"What if my eating window crosses midnight?","acceptedAnswer":{"@type":"Answer","text":"The planner handles it and labels the end time as the next day. For example, 16:8 starting at 8:00 PM gives an eating window of 8:00 PM to 4:00 AM the next day, and the weekly table shows both days."}},
+{"@type":"Question","name":"Can I use a pattern that is not listed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Custom and enter fasting hours from 1 to 23, including half hours such as 15.5. The eating window is worked out as 24 minus your fasting hours."}},
+{"@type":"Question","name":"Does this tool tell me whether fasting is safe or healthy for me?","acceptedAnswer":{"@type":"Answer","text":"No. It is a schedule and reminder tool only and gives no medical advice or health claims. Talk to a clinician before making changes to how you eat, especially if you are pregnant or breastfeeding, under 18, have diabetes, take medicine with food or for blood sugar, or have a history of an eating disorder."}},
+{"@type":"Question","name":"Are my times uploaded or saved?","acceptedAnswer":{"@type":"Answer","text":"No. The calculations run in your browser and nothing is sent to a server. Use the Copy or Print button if you want to keep the schedule."}}
+]}
+</script>
+<script>
+//PURE START
+function parseTime(s){
+  if(!/^\d{2}:\d{2}$/.test(s||""))return null;
+  var p=s.split(":"),h=+p[0],m=+p[1];
+  if(h>23||m>59)return null;
+  return h*60+m;
+}
+function modDay(min){return ((min%1440)+1440)%1440;}
+function fmtClock(min){
+  var t=modDay(min),h=Math.floor(t/60),m=t%60;
+  var ap=h<12?"AM":"PM",h12=h%12;if(h12===0)h12=12;
+  return h12+":"+(m<10?"0":"")+m+" "+ap;
+}
+function dayWord(totalMin){
+  if(totalMin<0)return "previous day";
+  if(totalMin>=1440)return "next day";
+  return "same day";
+}
+function fmtWithDay(totalMin){return fmtClock(totalMin)+" ("+dayWord(totalMin)+")";}
+function fmtDur(min){
+  var h=Math.floor(min/60),m=min%60,parts=[];
+  if(h>0)parts.push(h+(h===1?" hour":" hours"));
+  if(m>0)parts.push(m+(m===1?" minute":" minutes"));
+  return parts.length?parts.join(" "):"0 minutes";
+}
+function computePlan(fastHours,anchorMode,anchorMin){
+  if(typeof fastHours!=="number"||!isFinite(fastHours))return{error:"Enter fasting hours as a number."};
+  if(fastHours<1||fastHours>23)return{error:"Fasting hours must be between 1 and 23, so the eating window is at least 1 hour."};
+  if(anchorMin===null||anchorMin===undefined)return{error:"Enter a valid time."};
+  if(anchorMode!=="start"&&anchorMode!=="end")return{error:"Choose whether the time is your first meal or when you finish eating."};
+  var fastMin=Math.round(fastHours*60),eatMin=1440-fastMin;
+  var eatStart=(anchorMode==="start")?anchorMin:modDay(anchorMin-eatMin);
+  var eatEnd=eatStart+eatMin;
+  var fastStart=eatEnd,fastEnd=eatStart+1440;
+  return{fastMin:fastMin,eatMin:eatMin,eatStart:eatStart,eatEnd:eatEnd,
+    fastStart:fastStart,fastEnd:fastEnd,
+    reminders:[
+      {label:"15 minutes before eating window opens",at:eatStart-15},
+      {label:"Eating window opens (first meal)",at:eatStart},
+      {label:"30 minutes before eating window closes",at:eatEnd-30},
+      {label:"Eating window closes - fasting window starts",at:eatEnd}
+    ]};
+}
+function daySegments(plan){
+  var segs=[],s=plan.eatStart,e=plan.eatEnd;
+  if(e<=1440){segs.push({from:0,to:s,kind:"fast"});segs.push({from:s,to:e,kind:"eat"});segs.push({from:e,to:1440,kind:"fast"});}
+  else{segs.push({from:0,to:e-1440,kind:"eat"});segs.push({from:e-1440,to:s,kind:"fast"});segs.push({from:s,to:1440,kind:"eat"});}
+  return segs.filter(function(x){return x.to>x.from;});
+}
+var DAY_NAMES=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+function weekRows(plan){
+  return DAY_NAMES.map(function(day,i){
+    var next=DAY_NAMES[(i+1)%7];
+    function lab(total){return (total>=1440?next:day)+" "+fmtClock(total);}
+    return{day:day,eating:lab(plan.eatStart)+" - "+lab(plan.eatEnd),
+      fasting:lab(plan.fastStart)+" - "+lab(plan.fastEnd)};
+  });
+}
+function patternLabel(fastMin){
+  var f=fastMin/60,e=(1440-fastMin)/60;
+  function n(x){return (x%1===0)?String(x):String(x);}
+  return n(f)+":"+n(e);
+}
+//PURE END
+function el(id){return document.getElementById(id);}
+function render(){
+  var pattern=el("pattern").value;
+  el("customHours").disabled=(pattern!=="custom");
+  var fastHours=(pattern==="custom")?parseFloat(el("customHours").value):parseFloat(pattern);
+  var plan=computePlan(fastHours,el("anchorMode").value,parseTime(el("anchorTime").value));
+  if(plan.error){
+    el("out").innerHTML='<div class="err">'+plan.error+'</div>';
+    el("weekOut").innerHTML="";el("summary").value="";return;
+  }
+  var segs=daySegments(plan),bar="";
+  segs.forEach(function(sg){
+    var pct=((sg.to-sg.from)/1440*100).toFixed(2);
+    var label=(sg.to-sg.from>=150)?(sg.kind==="eat"?"Eating":"Fasting"):"";
+    bar+='<div class="'+sg.kind+'" style="width:'+pct+'%">'+label+'</div>';
+  });
+  el("out").innerHTML='<div class="result"><div class="big">Eating window: '+fmtClock(plan.eatStart)+' - '+fmtWithDay(plan.eatEnd)+'</div>'
+    +'Pattern '+patternLabel(plan.fastMin)+' - eating '+fmtDur(plan.eatMin)+', fasting '+fmtDur(plan.fastMin)+'.<br>'
+    +'Fasting window: '+fmtWithDay(plan.fastStart)+' - '+fmtWithDay(plan.fastEnd)+'.<br>'
+    +'Reminders: '+plan.reminders.map(function(r){return fmtWithDay(r.at);}).join(" | ")+'</div>'
+    +'<div class="bar" role="img" aria-label="24 hour bar showing eating and fasting windows">'+bar+'</div>'
+    +'<div class="barlabels"><span>12:00 AM</span><span>6:00 AM</span><span>12:00 PM</span><span>6:00 PM</span><span>12:00 AM</span></div>';
+  var rows=weekRows(plan),html='<table class="sched"><tr><th>Day eating starts</th><th>Eating window</th><th>Fasting window</th></tr>';
+  rows.forEach(function(r){html+="<tr><td>"+r.day+"</td><td>"+r.eating+"</td><td>"+r.fasting+"</td></tr>";});
+  el("weekOut").innerHTML=html+"</table>";
+  var lines=["Fasting Window Planner - pattern "+patternLabel(plan.fastMin),
+    "Eating window: "+fmtClock(plan.eatStart)+" - "+fmtWithDay(plan.eatEnd)+" ("+fmtDur(plan.eatMin)+")",
+    "Fasting window: "+fmtWithDay(plan.fastStart)+" - "+fmtWithDay(plan.fastEnd)+" ("+fmtDur(plan.fastMin)+")",
+    "","Weekly schedule:"];
+  rows.forEach(function(r){lines.push(r.day+": eat "+r.eating+"; fast "+r.fasting);});
+  lines.push("","Reminder times:");
+  plan.reminders.forEach(function(r){lines.push("- "+fmtWithDay(r.at)+" - "+r.label);});
+  lines.push("","Schedule tool only, not medical advice. Talk to a clinician before changing how you eat.");
+  el("summary").value=lines.join("\n");
+}
+["pattern","customHours","anchorMode","anchorTime"].forEach(function(id){
+  el(id).addEventListener("input",render);el(id).addEventListener("change",render);
+});
+el("copyBtn").addEventListener("click",function(){
+  var t=el("summary");t.select();
+  function done(){el("copyMsg").textContent="Copied.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand("copy");done();});}
+  else{document.execCommand("copy");done();}
+});
+el("printBtn").addEventListener("click",function(){window.print();});
+render();
+</script>

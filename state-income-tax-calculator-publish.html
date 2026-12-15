@@ -1,0 +1,303 @@
+<!-- Suggested title: State Income Tax Calculator: Flat and Bracket Estimate | FreeToolsPedia -->
+<!-- Search description: Free state income tax calculator: no-tax, flat-rate and editable bracket modes, effective and marginal rate, and monthly take-home. No sign-up. -->
+<!-- Slug: state-income-tax-calculator | data-cat: tax -->
+<!-- Defaults (worked example): Custom flat example, income $85,000, deduction/exemption $5,000, credits $0, flat rate 5% editable = taxable $80,000, state tax $4,000, effective rate 4.71% of income, marginal rate 5.00%, take-home after state tax only $81,000, monthly tax $333.33, monthly take-home $6,750.00. Bracket example rows (NOT any state's official table): 4% up to $20,000, 6% up to $60,000, 9% above = on $80,000 taxable, tax $5,000 before credits. -->
+<!-- Accuracy design: no-tax states set 0%; flat states prefill an approximate editable rate labelled verify; progressive states load clearly-labelled EXAMPLE bracket rows the user must replace with official brackets. No full 50-state table is hard-coded, because brackets, deductions and credits change by year and filing status. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}.bracketrow{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin:10px 0}.bracketrow label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.bracketrow input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}.btn.secondary{background:#fff;color:#14532d;border:1.5px solid #14532d;padding:9px 12px}.hidden{display:none}@media(max-width:640px){.controls{grid-template-columns:1fr}.bracketrow{grid-template-columns:1fr 1fr}.bracketrow .btn{grid-column:1/-1}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>How much state income tax will you owe, and what is left each month?</strong> Pick your state to load its tax structure - no tax on wages, a flat rate, or progressive brackets - then check the rate against your state revenue department and edit it if needed. You get state tax, effective rate, marginal rate and take-home after state tax.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="warn"><strong>Rates are editable estimates - verify before you rely on them.</strong> State brackets, deductions and credits change by year and filing status, so this calculator does not pretend to hard-code a full 50-state table. No-tax states are set to 0%, flat-rate states prefill an approximate rate you can edit, and progressive states load clearly labelled <strong>example</strong> bracket rows that you must replace with your state's official brackets. Check your state department of revenue, or the Tax Foundation's state income tax rates and brackets summary, for the current year.</div>
+<div class="card"><h2>State Income Tax Calculator</h2>
+<div class="controls">
+<div><label for="state">State (sets the structure below)</label><select id="state">
+<option value="custom" selected>Custom / example - flat 5% editable</option>
+<optgroup label="No state income tax on wages - 0%">
+<option value="TX">Texas (TX) - no tax on wages</option>
+<option value="FL">Florida (FL) - no tax on wages</option>
+<option value="WA">Washington (WA) - no tax on wages</option>
+<option value="NV">Nevada (NV) - no tax on wages</option>
+<option value="SD">South Dakota (SD) - no tax on wages</option>
+<option value="WY">Wyoming (WY) - no tax on wages</option>
+<option value="AK">Alaska (AK) - no tax on wages</option>
+<option value="TN">Tennessee (TN) - no tax on wages</option>
+<option value="NH">New Hampshire (NH) - no tax on wages</option>
+</optgroup>
+<optgroup label="Flat-rate states - approximate rate, editable, verify">
+<option value="PA">Pennsylvania (PA) - flat, approx. 3.07%</option>
+<option value="IL">Illinois (IL) - flat, approx. 4.95%</option>
+<option value="IN">Indiana (IN) - flat, approx. 3.05%</option>
+<option value="MI">Michigan (MI) - flat, approx. 4.25%</option>
+<option value="CO">Colorado (CO) - flat, approx. 4.40%</option>
+<option value="AZ">Arizona (AZ) - flat, approx. 2.50%</option>
+<option value="NC">North Carolina (NC) - flat, approx. 4.25%</option>
+</optgroup>
+<optgroup label="Progressive states - example brackets, replace with official">
+<option value="CA">California (CA) - progressive, enter official brackets</option>
+<option value="NY">New York (NY) - progressive, enter official brackets</option>
+<option value="NJ">New Jersey (NJ) - progressive, enter official brackets</option>
+<option value="OR">Oregon (OR) - progressive, enter official brackets</option>
+<option value="MN">Minnesota (MN) - progressive, enter official brackets</option>
+<option value="HI">Hawaii (HI) - progressive, enter official brackets</option>
+</optgroup>
+</select></div>
+<div><label for="mode">Tax structure</label><select id="mode">
+<option value="none">No state income tax (0%)</option>
+<option value="flat" selected>Flat rate (editable)</option>
+<option value="brackets">Progressive brackets (editable rows)</option>
+</select></div>
+<div><label for="income">Annual income before state tax ($)</label><input id="income" type="number" min="0" step="1" value="85000"></div>
+<div><label for="deduction">State deduction / exemptions ($)</label><input id="deduction" type="number" min="0" step="1" value="5000"></div>
+<div><label for="credits">State tax credits ($, optional)</label><input id="credits" type="number" min="0" step="1" value="0"></div>
+<div id="flatWrap"><label for="flatRate">Flat tax rate (% - editable estimate, verify)</label><input id="flatRate" type="number" min="0" step="0.01" value="5"></div>
+</div>
+<p class="note" id="stateNote">Custom example: a 5% flat rate on income after a $5,000 deduction. Pick a state above to load its structure, then verify the rate for your tax year and filing status.</p>
+<div id="bracketWrap" class="hidden">
+<h3 class="sec">Bracket rows - example only, replace with your state's official brackets</h3>
+<p class="note">Each row taxes the slice of <strong>taxable</strong> income up to that limit at that row's rate. Enter 0 as the limit on the last row for "everything above". The rows below (4% up to $20,000, 6% up to $60,000, 9% above) are an example to show the method - they are not California's, New York's or any other state's official table. Copy your real thresholds and rates from your state revenue department for your filing status and year.</p>
+<div id="bracketRows"></div>
+<button type="button" class="btn secondary" id="addBracket">Add bracket row</button>
+</div>
+<div id="out"></div>
+<p class="note">Enter your state's standard deduction, personal exemption or other deduction total in the deduction field - some states have no standard deduction and use exemptions instead, and some tax income differently from the federal return. Credits are subtracted after the tax is calculated and cannot take the result below $0 here; refundable credits are not modelled. City and county income taxes, sales tax and property tax are not included. Editing the rate, mode or brackets switches the state selector to Custom, so the result is never labelled as a state whose settings you changed.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+var EXAMPLE_BRACKETS=[{upTo:20000,rate:4},{upTo:60000,rate:6},{upTo:0,rate:9}];
+var STATE_PRESETS={
+  custom:{mode:"flat",rate:5,kind:"custom"},
+  TX:{mode:"none",rate:0,kind:"none"},FL:{mode:"none",rate:0,kind:"none"},
+  WA:{mode:"none",rate:0,kind:"none"},NV:{mode:"none",rate:0,kind:"none"},
+  SD:{mode:"none",rate:0,kind:"none"},WY:{mode:"none",rate:0,kind:"none"},
+  AK:{mode:"none",rate:0,kind:"none"},TN:{mode:"none",rate:0,kind:"none"},
+  NH:{mode:"none",rate:0,kind:"none"},
+  PA:{mode:"flat",rate:3.07,kind:"flat"},IL:{mode:"flat",rate:4.95,kind:"flat"},
+  IN:{mode:"flat",rate:3.05,kind:"flat"},MI:{mode:"flat",rate:4.25,kind:"flat"},
+  CO:{mode:"flat",rate:4.4,kind:"flat"},AZ:{mode:"flat",rate:2.5,kind:"flat"},
+  NC:{mode:"flat",rate:4.25,kind:"flat"},
+  CA:{mode:"brackets",rate:null,kind:"brackets"},NY:{mode:"brackets",rate:null,kind:"brackets"},
+  NJ:{mode:"brackets",rate:null,kind:"brackets"},OR:{mode:"brackets",rate:null,kind:"brackets"},
+  MN:{mode:"brackets",rate:null,kind:"brackets"},HI:{mode:"brackets",rate:null,kind:"brackets"}
+};
+function sortBrackets(brackets){
+  return brackets.slice().sort(function(a,b){
+    var au=(a.upTo>0?a.upTo:Infinity),bu=(b.upTo>0?b.upTo:Infinity);
+    return au-bu;
+  });
+}
+function computeStateTax(income,deduction,credits,mode,flatRate,brackets){
+  var taxable=Math.max(0,income-deduction);
+  var taxBefore=0,marginal=0,breakdown=[];
+  if(mode==="none"){
+    marginal=0;
+  }else if(mode==="flat"){
+    taxBefore=taxable*flatRate/100;
+    marginal=flatRate;
+    breakdown=[{from:0,to:taxable,amount:taxable,rate:flatRate,tax:taxBefore}];
+  }else{
+    var rows=sortBrackets(brackets),prev=0,i,row,limit,amount,rowTax;
+    marginal=rows.length?rows[rows.length-1].rate:0;
+    for(i=0;i<rows.length;i++){
+      row=rows[i];
+      limit=(row.upTo>0?row.upTo:Infinity);
+      if(taxable<limit){marginal=row.rate;}
+      amount=Math.max(0,Math.min(taxable,limit)-prev);
+      rowTax=amount*row.rate/100;
+      taxBefore+=rowTax;
+      breakdown.push({from:prev,to:Math.min(taxable,limit),amount:amount,rate:row.rate,tax:rowTax,limit:row.upTo});
+      if(limit!==Infinity){prev=limit;}
+      if(taxable<limit){break;}
+    }
+    if(taxable===0&&rows.length){marginal=rows[0].rate;}
+  }
+  var creditsApplied=Math.min(credits,taxBefore);
+  var tax=Math.max(0,taxBefore-credits);
+  var takeHome=income-tax;
+  return{taxable:taxable,taxBeforeCredits:taxBefore,creditsApplied:creditsApplied,tax:tax,
+    effectiveGross:income>0?tax/income*100:0,
+    effectiveTaxable:taxable>0?tax/taxable*100:0,
+    marginal:marginal,takeHome:takeHome,
+    monthlyTax:tax/12,monthlyTakeHome:takeHome/12,breakdown:breakdown};
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(n){return n.toFixed(2)+"%";}
+function num(id){return +document.getElementById(id).value;}
+var applyingPreset=false;
+function bracketRowHTML(upTo,rate){
+  return "<div class='bracketrow'>"+
+  "<div><label>Taxable income up to ($, 0 = everything above)</label><input class='bUpTo' type='number' min='0' step='1' value='"+upTo+"'></div>"+
+  "<div><label>Rate on that slice (%)</label><input class='bRate' type='number' min='0' step='0.01' value='"+rate+"'></div>"+
+  "<button type='button' class='btn secondary bRemove'>Remove</button></div>";
+}
+function loadExampleBrackets(){
+  var html="";
+  EXAMPLE_BRACKETS.forEach(function(b){html+=bracketRowHTML(b.upTo,b.rate);});
+  document.getElementById("bracketRows").innerHTML=html;
+}
+function readBrackets(){
+  var ups=document.querySelectorAll(".bUpTo"),rates=document.querySelectorAll(".bRate"),rows=[],i;
+  for(i=0;i<ups.length;i++){rows.push({upTo:+ups[i].value,rate:+rates[i].value});}
+  return rows;
+}
+document.getElementById("bracketRows").addEventListener("input",function(){markCustom();calc();});
+document.getElementById("bracketRows").addEventListener("click",function(e){
+  if(e.target.className.indexOf("bRemove")<0){return;}
+  if(document.querySelectorAll(".bracketrow").length<=1){return;}
+  var row=e.target.parentNode;
+  row.parentNode.removeChild(row);
+  markCustom();calc();
+});
+function markCustom(){
+  if(applyingPreset){return;}
+  var sel=document.getElementById("state");
+  if(sel.value!=="custom"){
+    sel.value="custom";
+    document.getElementById("stateNote").textContent="Custom settings: you edited the structure, rate or brackets, so this is no longer labelled as the state you picked. Verify these figures against your state revenue department for your tax year and filing status.";
+  }
+}
+function updateModeVisibility(){
+  var mode=document.getElementById("mode").value;
+  document.getElementById("flatWrap").className=(mode==="flat"?"":"hidden");
+  document.getElementById("bracketWrap").className=(mode==="brackets"?"":"hidden");
+}
+function applyState(){
+  var code=document.getElementById("state").value;
+  var preset=STATE_PRESETS[code];
+  var note=document.getElementById("stateNote");
+  applyingPreset=true;
+  document.getElementById("mode").value=preset.mode;
+  if(preset.mode==="flat"){document.getElementById("flatRate").value=preset.rate;}
+  if(preset.mode==="brackets"){loadExampleBrackets();}
+  applyingPreset=false;
+  if(preset.kind==="none"){
+    note.textContent=code+" has no state income tax on wages, so the rate is set to 0%. Other taxes can still apply, and some income types are treated differently - check your state revenue department if your income is not wages.";
+  }else if(preset.kind==="flat"){
+    note.textContent=code+" is shown as a flat-rate state with an approximate prefilled rate of "+preset.rate+"%. This is an editable estimate, not a guarantee for your tax year - verify it with your state revenue department or the Tax Foundation summary, and edit the rate if it has changed.";
+  }else if(preset.kind==="brackets"){
+    note.textContent=code+" uses progressive brackets. The bracket rows loaded below are an EXAMPLE only and are not "+code+"'s official table. Replace every threshold and rate with the official brackets for your filing status and tax year from your state revenue department before relying on the result.";
+  }else{
+    note.textContent="Custom example: a 5% flat rate on income after a $5,000 deduction. Pick a state above to load its structure, then verify the rate for your tax year and filing status.";
+  }
+  updateModeVisibility();
+  calc();
+}
+function calc(){
+  var out=document.getElementById("out");
+  var income=num("income"),deduction=num("deduction"),credits=num("credits");
+  var mode=document.getElementById("mode").value;
+  var flatRate=num("flatRate");
+  var brackets=readBrackets();
+  var bad=false,i;
+  if(!isFinite(income)||!isFinite(deduction)||!isFinite(credits)){bad=true;}
+  if(income<0||income>100000000||deduction<0||deduction>100000000||credits<0||credits>100000000){bad=true;}
+  if(mode==="flat"&&(!isFinite(flatRate)||flatRate<0||flatRate>100)){bad=true;}
+  if(mode==="brackets"){
+    if(!brackets.length){bad=true;}
+    var unlimited=0,seen={};
+    for(i=0;i<brackets.length;i++){
+      if(!isFinite(brackets[i].upTo)||!isFinite(brackets[i].rate)){bad=true;}
+      if(brackets[i].upTo<0||brackets[i].upTo>100000000||brackets[i].rate<0||brackets[i].rate>100){bad=true;}
+      if(brackets[i].upTo===0){unlimited++;}
+      if(brackets[i].upTo>0&&seen[brackets[i].upTo]){bad=true;}
+      seen[brackets[i].upTo]=true;
+    }
+    if(unlimited!==1){bad=true;}
+  }
+  if(bad){
+    out.innerHTML="<div class='warn'>Enter income, deduction and credits of $0 or more, and rates between 0% and 100%. In bracket mode, give each row a different limit and use 0 (everything above) on exactly one row - the last one, so income above your highest threshold is still taxed.</div>";
+    return;
+  }
+  var r=computeStateTax(income,deduction,credits,mode,flatRate,brackets);
+  var modeLabel=mode==="none"?"no state income tax (0%)":(mode==="flat"?"flat "+pct(flatRate)+" (editable estimate)":"your editable brackets");
+  var breakdownHTML="";
+  if(mode==="brackets"&&r.breakdown.length){
+    var rows="";
+    r.breakdown.forEach(function(b){
+      var label=b.limit>0?("Up to "+fmt(b.limit)):"Everything above";
+      rows+="<tr><td>"+label+"</td><td>"+fmt(b.amount)+"</td><td>"+pct(b.rate)+"</td><td>"+fmt(b.tax)+"</td></tr>";
+    });
+    breakdownHTML="<strong>Tax by bracket slice</strong><div class='tblwrap'><table class='sched'><tr><th>Bracket</th><th>Taxable in slice</th><th>Rate</th><th>Tax</th></tr>"+rows+"</table></div>"+
+    "<p>Only the slice of income inside each bracket is taxed at that bracket's rate. Earning into a higher bracket never taxes all of your income at the higher rate.</p>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>State tax: "+fmt(r.tax)+" a year ("+fmt(r.monthlyTax)+" a month)</div>"+
+  "On "+fmt(income)+" of income with "+fmt(deduction)+" of deduction or exemptions, taxable income is <strong>"+fmt(r.taxable)+"</strong> under "+modeLabel+"."+
+  "<table>"+
+  "<tr><td>Annual income</td><td>"+fmt(income)+"</td></tr>"+
+  "<tr><td>Deduction / exemptions</td><td>"+fmt(deduction)+"</td></tr>"+
+  "<tr><td>Taxable income</td><td>"+fmt(r.taxable)+"</td></tr>"+
+  "<tr><td>Tax before credits</td><td>"+fmt(r.taxBeforeCredits)+"</td></tr>"+
+  "<tr><td>Credits applied</td><td>"+fmt(r.creditsApplied)+"</td></tr>"+
+  "<tr><td>State income tax</td><td>"+fmt(r.tax)+"</td></tr>"+
+  "<tr><td>Effective rate (tax / total income)</td><td>"+pct(r.effectiveGross)+"</td></tr>"+
+  "<tr><td>Effective rate on taxable income</td><td>"+pct(r.effectiveTaxable)+"</td></tr>"+
+  "<tr><td>Marginal rate (next taxable dollar)</td><td>"+pct(r.marginal)+"</td></tr>"+
+  "<tr><td>Take-home after state tax only</td><td>"+fmt(r.takeHome)+"</td></tr>"+
+  "<tr><td>Monthly state tax</td><td>"+fmt(r.monthlyTax)+"</td></tr>"+
+  "<tr><td>Monthly take-home after state tax only</td><td>"+fmt(r.monthlyTakeHome)+"</td></tr>"+
+  "</table>"+breakdownHTML+
+  "<p>Take-home here subtracts state income tax only. Federal income tax, Social Security and Medicare, local taxes and any payroll deductions still come out separately - use our paycheck calculator for the full picture.</p>"+
+  "</div>";
+}
+["income","deduction","credits"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+});
+document.getElementById("flatRate").addEventListener("input",function(){markCustom();calc();});
+document.getElementById("mode").addEventListener("change",function(){markCustom();updateModeVisibility();calc();});
+document.getElementById("state").addEventListener("change",applyState);
+document.getElementById("addBracket").addEventListener("click",function(){
+  if(document.querySelectorAll(".bracketrow").length>=12){return;}
+  var div=document.createElement("div");
+  div.innerHTML=bracketRowHTML(100000,5);
+  document.getElementById("bracketRows").appendChild(div.firstChild);
+  markCustom();calc();
+});
+loadExampleBrackets();
+updateModeVisibility();
+calc();
+</script>
+<h2 class="sec">Why this calculator makes you check the rate</h2>
+<p>State income tax looks simple until you try to publish one table for everyone. Nine states - Texas, Florida, Washington, Nevada, South Dakota, Wyoming, Alaska, Tennessee and New Hampshire - have no state income tax on wages. A group of states, including Pennsylvania, Illinois, Indiana, Michigan, Colorado, Arizona and North Carolina, charge one flat rate on taxable income. The rest, including California, New York, New Jersey, Oregon, Minnesota and Hawaii, use progressive brackets where the rate rises in slices as taxable income grows. On top of that, the standard deduction, personal exemptions, credits and bracket thresholds differ by state, change between tax years, and often differ for single, married and head-of-household filers. A calculator that hard-codes all of that and never updates it quietly becomes wrong. So this tool does the honest version: it loads the right <em>structure</em> for your state, prefills flat rates as editable estimates, loads clearly labelled example brackets for progressive states, and asks you to verify the figures against your state department of revenue or the Tax Foundation's state income tax rates and brackets summary. The arithmetic is then exact for the figures you entered.</p>
+<h2 class="sec">How to use it</h2>
+<p>Pick your state first. A no-tax state sets the rate to 0%. A flat-rate state prefills an approximate rate - for example Pennsylvania at about 3.07% or Illinois at about 4.95% - which you should check for your tax year and edit if it has changed. A progressive state switches to bracket mode and loads example rows; replace every threshold and rate with the official brackets for your filing status, adding rows if your state has more brackets. Then enter your annual income, your state's deduction or exemption total, and any state credits you expect. If you edit the rate, mode or brackets after picking a state, the selector switches to Custom, so a changed figure is never presented as that state's official rate. For the federal side, pair this with our <a href="https://www.freetoolspedia.com/p/federal-income-tax-calculator.html">federal income tax calculator</a>, and for the amount that actually lands in your account use the <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">paycheck calculator</a>.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Taxable income = max(0, annual income - deduction / exemptions)
+No-tax mode:  tax before credits = 0
+Flat mode:    tax before credits = taxable income x flat rate
+Bracket mode: tax before credits = sum over brackets of
+              (slice of taxable income in that bracket x bracket rate)
+State tax = max(0, tax before credits - credits)
+Effective rate = state tax / annual income x 100
+Marginal rate = rate on the next taxable dollar
+Take-home after state tax = annual income - state tax
+Monthly figures = annual figure / 12</div>
+<p>The effective rate is the share of your whole income that goes to state tax, which is the number that matters for budgeting and for comparing a job offer in one state with a job in another. The marginal rate only applies to the next dollar of taxable income; in a progressive system it is higher than the effective rate, because the earlier slices of income were taxed at lower rates. Confusing the two is the most common state tax mistake: moving into a higher bracket does not re-tax all of your income at the higher rate.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults are a custom flat-rate example, so every number can be checked by hand. Annual income is $85,000 and the deduction is $5,000, so taxable income is $85,000 - $5,000 = <strong>$80,000</strong>. At the editable flat rate of 5%, tax before credits is $80,000 x 5% = <strong>$4,000</strong>, and with no credits the state tax is $4,000. The effective rate is $4,000 / $85,000 x 100 = <strong>4.71%</strong> of total income, lower than the 5.00% marginal rate because the first $5,000 was deducted. Take-home after state tax only is $85,000 - $4,000 = <strong>$81,000</strong> a year, which is $6,750.00 a month, while the tax itself is $333.33 a month. Federal tax and payroll taxes still come out on top of this.</p>
+<p>Now switch the structure to brackets without changing the income. The example rows tax the first $20,000 of taxable income at 4% ($800), the next $40,000 up to $60,000 at 6% ($2,400), and the remaining $20,000 above $60,000 at 9% ($1,800). Total tax before credits is $800 + $2,400 + $1,800 = <strong>$5,000</strong>, an effective rate of 5.88% of the $85,000 income, even though the marginal rate is 9%. That gap between 5.88% and 9% is exactly why the effective rate, not the top bracket, tells you what state tax really costs. Remember those three rows are an example of the method, not any state's official table.</p>
+<h2 class="sec">Limits to keep in mind</h2>
+<p>This is an estimate for planning, not a tax return. It assumes one income figure and one deduction total; it does not model how your state defines income, which can differ from federal taxable income, or rules for retirement income, capital gains, part-year residency, income earned in another state, or credits that phase out as income rises. Refundable credits that could take tax below zero are not modelled, and neither are city or county income taxes, which some places charge on top of the state tax. A no-tax state still charges other taxes, such as sales and property tax, so 0% here does not mean a tax-free move. Flat rates prefilled in the selector are approximate and labelled as estimates, and progressive example brackets must be replaced with official figures; rates for a future year may already have been changed by your state legislature. Always confirm with your state department of revenue, or a qualified tax professional, before filing, setting withholding or accepting a job in a new state. General information only, not tax advice.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Which states have no state income tax on wages?</strong><br>Texas, Florida, Washington, Nevada, South Dakota, Wyoming, Alaska, Tennessee and New Hampshire are set to 0% in this calculator. Other taxes, such as sales and property tax, can still apply, and some non-wage income is treated differently.</p>
+<p><strong>Why are the flat rates labelled approximate and editable?</strong><br>Flat-rate states such as Pennsylvania (about 3.07%) and Illinois (about 4.95%) change their rates over time, and the right figure depends on your tax year. The prefilled rate is a starting estimate; verify it with your state revenue department and edit it if needed.</p>
+<p><strong>Why do progressive states load example brackets instead of a table?</strong><br>Bracket thresholds, deductions and credits change by year and filing status, so a hard-coded table goes stale. Selecting a state such as California or New York loads example rows to show the method; replace them with the official brackets for your filing status and year.</p>
+<p><strong>What is the difference between effective and marginal rate?</strong><br>The effective rate is total state tax divided by total income - 4.71% in the worked example. The marginal rate, 5.00% there, is the rate on the next taxable dollar. In a bracket system the marginal rate is higher than the effective rate.</p>
+<p><strong>What should I enter as the deduction?</strong><br>Your state's standard deduction, personal exemption or combined deduction total for your filing status. Some states have no standard deduction and use exemptions instead. If you are unsure, check your state revenue department or last year's state return.</p>
+<p><strong>Does take-home here include federal tax?</strong><br>No. Take-home after state tax subtracts state income tax only. Federal income tax, Social Security and Medicare, local taxes and payroll deductions come out separately; use the paycheck calculator for the full amount.</p>
+</div>
+<p class="note">Sources: Tax Foundation, State Individual Income Tax Rates and Brackets summary, taxfoundation.org, for the no-tax, flat-rate and progressive structure of state systems; your state department of revenue for the official rate, brackets, deduction and credits for your tax year and filing status, which you should verify before relying on any prefilled estimate. Last updated: December 15, 2026. Estimates only, not tax advice.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/federal-income-tax-calculator.html">Federal Income Tax Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/1099-quarterly-tax-calculator.html">1099 Quarterly Tax Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/tax-refund-estimator.html">Tax Refund Estimator</a> &middot; <a href="https://www.freetoolspedia.com/p/sales-tax-calculator.html">Sales Tax Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"State Income Tax Calculator: Flat and Bracket Estimate","url":"https://www.freetoolspedia.com/p/state-income-tax-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free state income tax calculator: no-tax, flat-rate and editable bracket modes, effective and marginal rate, and monthly take-home. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which states have no state income tax on wages?","acceptedAnswer":{"@type":"Answer","text":"Texas, Florida, Washington, Nevada, South Dakota, Wyoming, Alaska, Tennessee and New Hampshire are set to 0% in this calculator. Other taxes, such as sales and property tax, can still apply, and some non-wage income is treated differently."}},
+{"@type":"Question","name":"Why are the flat rates labelled approximate and editable?","acceptedAnswer":{"@type":"Answer","text":"Flat-rate states such as Pennsylvania (about 3.07%) and Illinois (about 4.95%) change their rates over time, and the right figure depends on your tax year. The prefilled rate is a starting estimate; verify it with your state revenue department and edit it if needed."}},
+{"@type":"Question","name":"Why do progressive states load example brackets instead of a table?","acceptedAnswer":{"@type":"Answer","text":"Bracket thresholds, deductions and credits change by year and filing status, so a hard-coded table goes stale. Selecting a state such as California or New York loads example rows to show the method; replace them with the official brackets for your filing status and year."}},
+{"@type":"Question","name":"What is the difference between effective and marginal rate?","acceptedAnswer":{"@type":"Answer","text":"The effective rate is total state tax divided by total income - 4.71% in the worked example. The marginal rate, 5.00% there, is the rate on the next taxable dollar. In a bracket system the marginal rate is higher than the effective rate."}},
+{"@type":"Question","name":"What should I enter as the deduction?","acceptedAnswer":{"@type":"Answer","text":"Your state's standard deduction, personal exemption or combined deduction total for your filing status. Some states have no standard deduction and use exemptions instead. If you are unsure, check your state revenue department or last year's state return."}},
+{"@type":"Question","name":"Does take-home here include federal tax?","acceptedAnswer":{"@type":"Answer","text":"No. Take-home after state tax subtracts state income tax only. Federal income tax, Social Security and Medicare, local taxes and payroll deductions come out separately; use the paycheck calculator for the full amount."}}
+]}
+</script>

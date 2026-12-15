@@ -1,0 +1,317 @@
+<!-- Suggested title: AI Token Cost Calculator - Compare Models | FreeToolsPedia -->
+<!-- Search description: Free AI token cost calculator: compare 3 editable model rates, estimate tokens from words, and see cost per request, user, month and year. -->
+<!-- Slug: ai-token-cost-calculator | data-cat: ai -->
+<!-- Verified defaults test: 2,000 input + 500 output tokens, 1,000 requests/day, 30 days, 500 users, 20% of input cached at 50% discount, 0% batched. Example A $2/$8 per 1M = $0.0076/request, $228.00/month, $2,736/year, $0.456/user/month. Example B $0.50/$1.50 = $49.50/month. Example C $10/$30 = $990/month. Estimator: 1,500 words and 8,000 characters both estimate 2,000 tokens. Node test results reported in build summary. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}
+.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+button.atcbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.atcbtn:hover{background:#1d6b3c}button.atcbtn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.good{color:#14532d;font-weight:700}
+table.atct{border-collapse:collapse;width:100%;margin:10px 0}table.atct th,table.atct td{border:1px solid #cfe3d2;padding:8px 10px;text-align:right;white-space:nowrap}table.atct th{background:#14532d;color:#fff}table.atct td:first-child,table.atct th:first-child{text-align:left;white-space:normal}
+.scroll{overflow-x:auto}
+.big{font-size:24px;font-weight:800;color:#14532d}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}table.atct th,table.atct td{padding:7px 6px;font-size:14px}}
+</style>
+<p class="sub"><strong>Estimate what an AI feature will cost before you build it - per request, per user, per month and per year.</strong> Enter your average input and output tokens, how many requests you expect each day, and the price per 1 million tokens for up to three models or rate plans. The calculator compares them side by side, applies optional prompt-caching and batch discounts, and includes a words-to-tokens estimator for when you only know how long your prompts and replies are.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark, and everything runs in your browser - your usage numbers and model names are never uploaded. <strong>The three rates below are editable examples only, checked as examples on December 15, 2026 - they are not claimed prices for any named model.</strong> AI prices change often, so copy the current input and output prices from your provider's official pricing page into the boxes before you budget.</div>
+
+<div class="card">
+<h2>AI Token Cost Calculator</h2>
+<h3 class="sec">Your usage</h3>
+<div class="controls">
+<div><label for="atc-in">Input tokens per request (prompt)</label><input id="atc-in" type="number" min="0" max="10000000" step="1" value="2000"></div>
+<div><label for="atc-out">Output tokens per request (reply)</label><input id="atc-out" type="number" min="0" max="10000000" step="1" value="500"></div>
+<div><label for="atc-req">Requests per day</label><input id="atc-req" type="number" min="1" max="100000000" step="1" value="1000"></div>
+<div><label for="atc-days">Active days per month</label><input id="atc-days" type="number" min="1" max="31" step="1" value="30"></div>
+<div><label for="atc-users">Users per month (for cost per user)</label><input id="atc-users" type="number" min="1" max="100000000" step="1" value="500"></div>
+</div>
+<h3 class="sec">Optional discounts (set to 0 if you do not use them)</h3>
+<div class="controls">
+<div><label for="atc-cached-share">Input tokens served from cache (%)</label><input id="atc-cached-share" type="number" min="0" max="100" step="1" value="20"></div>
+<div><label for="atc-cached-disc">Discount on cached input tokens (%)</label><input id="atc-cached-disc" type="number" min="0" max="100" step="1" value="50"></div>
+<div><label for="atc-batch-share">Requests sent as batch / async (%)</label><input id="atc-batch-share" type="number" min="0" max="100" step="1" value="0"></div>
+<div><label for="atc-batch-disc">Batch discount on those requests (%)</label><input id="atc-batch-disc" type="number" min="0" max="100" step="1" value="50"></div>
+</div>
+<p class="note">Caching and batch terms differ by provider: some bill cached input at its own per-million rate, some charge to write or store a cache, and batch usually means waiting hours instead of getting an instant reply. Convert your provider's terms into the percentages above - for example, if cached input costs one tenth of normal input, that is a 90% discount on the cached share. If you are unsure, set the shares to 0 for a no-discount estimate.</p>
+<h3 class="sec">Compare up to 3 models or rate plans (editable example rates, December 15, 2026)</h3>
+<div class="controls">
+<div><label for="atc-name-a">Model A name</label><input id="atc-name-a" type="text" value="Example A - mid-size model" maxlength="60"></div>
+<div><label for="atc-name-b">Model B name</label><input id="atc-name-b" type="text" value="Example B - small / fast model" maxlength="60"></div>
+<div><label for="atc-in-a">A: input price per 1M tokens ($)</label><input id="atc-in-a" type="number" min="0" max="100000" step="0.01" value="2"></div>
+<div><label for="atc-out-a">A: output price per 1M tokens ($)</label><input id="atc-out-a" type="number" min="0" max="100000" step="0.01" value="8"></div>
+<div><label for="atc-in-b">B: input price per 1M tokens ($)</label><input id="atc-in-b" type="number" min="0" max="100000" step="0.01" value="0.5"></div>
+<div><label for="atc-out-b">B: output price per 1M tokens ($)</label><input id="atc-out-b" type="number" min="0" max="100000" step="0.01" value="1.5"></div>
+<div><label for="atc-name-c">Model C name</label><input id="atc-name-c" type="text" value="Example C - large model" maxlength="60"></div>
+<div><label for="atc-in-c">C: input price per 1M tokens ($)</label><input id="atc-in-c" type="number" min="0" max="100000" step="0.01" value="10"></div>
+<div><label for="atc-out-c">C: output price per 1M tokens ($)</label><input id="atc-out-c" type="number" min="0" max="100000" step="0.01" value="30"></div>
+</div>
+<div id="atc-output" aria-live="polite"></div>
+<p><button class="atcbtn" type="button" id="atc-copy">Copy cost summary</button></p>
+<p class="note" id="atc-copy-status" aria-live="polite"></p>
+</div>
+
+<div class="card">
+<h2>Tokens estimator - from words or characters</h2>
+<p>Do not know your token counts? Estimate them from text length. For English, OpenAI's Help Center gives the rule of thumb that 1 token is about 4 characters or about three quarters of a word, so 100 tokens are about 75 words. That means tokens are roughly words divided by 0.75, or characters divided by 4. Code, numbers, other languages and unusual formatting can tokenize very differently, so treat this as a starting estimate and check real usage in your provider dashboard.</p>
+<div class="controls">
+<div><label for="atc-words">Words in the text</label><input id="atc-words" type="number" min="0" max="100000000" step="1" value="1500"></div>
+<div><label for="atc-chars">Characters in the text (including spaces)</label><input id="atc-chars" type="number" min="0" max="1000000000" step="1" value="8000"></div>
+</div>
+<div id="atc-est-output" aria-live="polite"></div>
+<p>
+<button class="atcbtn" type="button" id="atc-use-in">Use word estimate as input tokens</button>
+<button class="atcbtn alt" type="button" id="atc-use-out">Use word estimate as output tokens</button>
+</p>
+<p class="note">Tip: count everything the model actually receives, not just the user's message. System prompts, instructions, retrieved documents, tool definitions and earlier chat turns you resend all count as input tokens on every request, and reasoning or "thinking" tokens are billed as output by providers that charge for them - check your provider's pricing page for how it counts them.</p>
+</div>
+
+<h2 class="sec">How AI token pricing works</h2>
+<p>AI APIs do not charge per question or per month of chat. They charge per <strong>token</strong>, the chunk of text a model reads and writes, and prices are usually quoted <strong>per 1 million tokens</strong> (sometimes written per 1M or per MTok). Input and output tokens have separate prices, and output is normally the more expensive of the two, because generating text token by token costs the provider more than reading a prompt. That split is why two features with the same number of requests can have very different bills: a summarizer that reads long documents and writes short summaries is input-heavy, while a story or code generator that reads a short prompt and writes pages is output-heavy.</p>
+<p>The second thing that surprises people is that a chat conversation re-sends history. On most APIs each request is stateless, so your app sends the system prompt, the instructions, any documents you retrieved, and the earlier turns again with every new message. A conversation that starts at 500 input tokens can quietly grow to 5,000 input tokens per request by the twentieth turn, and every one of those tokens is billed again unless prompt caching applies. When you estimate, use the average request size you expect in production, not the size of your first test prompt.</p>
+<p><strong>Prompt caching</strong> lets a provider reuse a repeated prompt prefix - a long system prompt, a fixed document, a set of tool definitions - instead of processing it from scratch. Providers price this differently: cached input may have its own lower per-million rate, and writing or storing a cache may cost extra. <strong>Batch or asynchronous processing</strong> is the other common discount: if the work can wait, such as overnight classification, embedding backfills or bulk summaries, providers may charge less than for instant requests. This calculator models both as simple percentages so you can match whatever terms your provider currently offers, and you can set them to zero to see the undiscounted cost.</p>
+<p>Finally, compare models on <strong>cost per successful task</strong>, not just price per token. A cheaper model that needs retries, longer prompts or human cleanup can cost more overall than a pricier model that gets it right first time, and a large model used for a simple classification is money wasted. The side-by-side table is for budgeting the token bill; quality, speed, context length and reliability still need your own testing on your real prompts. No calculator can guarantee that a model will perform well, that prices will stay the same, or that an AI feature will earn money.</p>
+
+<h2 class="sec">Formula used by this calculator</h2>
+<p><strong>Input cost per request</strong> = input tokens / 1,000,000 x input price per 1M, reduced by the caching discount: multiply by (1 - cached share % x cached discount %).</p>
+<p><strong>Output cost per request</strong> = output tokens / 1,000,000 x output price per 1M.</p>
+<p><strong>Cost per request</strong> = (input cost + output cost) x (1 - batch share % x batch discount %). <strong>Monthly cost</strong> = cost per request x requests per day x active days per month. <strong>Yearly cost</strong> = monthly cost x 12. <strong>Cost per user per month</strong> = monthly cost / users per month. The token estimator uses tokens = words / 0.75 and tokens = characters / 4, the English rules of thumb described above.</p>
+
+<h2 class="sec">Worked example (the defaults on this page)</h2>
+<p>A support assistant averages <strong>2,000 input tokens</strong> per request (system prompt, help articles and chat history - about 1,500 words) and <strong>500 output tokens</strong> per reply. It handles <strong>1,000 requests a day</strong> on <strong>30 active days</strong> a month for <strong>500 users</strong>, which is 30,000 requests, 60 million input tokens and 15 million output tokens a month. About <strong>20% of the input</strong> is a repeated prefix served from cache at a <strong>50% discount</strong>, and nothing is batched.</p>
+<p>On <strong>Example A</strong> at $2 per 1M input and $8 per 1M output: input costs 2,000 / 1,000,000 x $2 = $0.0040 per request, caching saves 20% x 50% = 10% of that ($0.0004), and output costs 500 / 1,000,000 x $8 = $0.0040. Total is <strong>$0.0076 per request</strong>, so the month costs $0.0076 x 30,000 = <strong>$228.00</strong>, the year <strong>$2,736</strong>, and each of the 500 users costs <strong>$0.456 a month</strong> in tokens.</p>
+<p>On <strong>Example B</strong> at $0.50 input and $1.50 output, the same usage is $0.00165 per request and <strong>$49.50 a month</strong>. On <strong>Example C</strong> at $10 input and $30 output, it is $0.033 per request and <strong>$990 a month</strong> - twenty times Example B for identical traffic. That spread is the real lesson: model choice and prompt size move the bill far more than small discounts do. Trimming the input from 2,000 to 1,000 tokens, or routing simple requests to the small model and hard ones to the large model, usually saves more than negotiating percentages.</p>
+
+<h2 class="sec">Ways to lower the bill</h2>
+<p><strong>Shorten the prompt.</strong> Every instruction, example and document you send is billed on every request. Remove stale instructions, send only the document chunks that are relevant, and summarize old chat turns instead of resending them in full.</p>
+<p><strong>Cap the output.</strong> Set a sensible maximum reply length. Output tokens are usually the priciest, and an uncapped model that writes essays when you need two sentences is a quiet budget leak.</p>
+<p><strong>Route by difficulty.</strong> Use a small, fast model for classification, extraction and simple replies, and reserve a large model for the requests that genuinely need it. Compare the blended cost here by entering your expected mix as separate scenarios.</p>
+<p><strong>Cache what repeats.</strong> If the same system prompt or document goes with every request, check your provider's caching terms and model them with the caching fields above. <strong>Batch what can wait.</strong> Reports, backfills and bulk jobs rarely need instant answers.</p>
+<p><strong>Watch real usage.</strong> Log input and output tokens per request from the API response, review the average and the expensive tail weekly, and set provider spend alerts or caps where available. Estimates plan the budget; logs keep it honest. When you price the product around the feature, our <a href="https://www.freetoolspedia.com/p/profit-margin-calculator.html">Profit Margin Calculator</a> and <a href="https://www.freetoolspedia.com/p/break-even-calculator.html">Break-Even Calculator</a> help check that subscription or usage pricing covers token costs with room to spare.</p>
+
+<h2 class="sec">Common estimating mistakes</h2>
+<p><strong>Counting only the user's message.</strong> System prompts, retrieved text, tool definitions and resent history are input too. For many chatbots they are most of the input.</p>
+<p><strong>Using launch prices forever.</strong> Providers change models and prices, add cached and batch rates, and retire old models. Re-check the official pricing page and update the rate boxes before each budget decision - that is why the rates here are editable examples with a date, not fixed claims.</p>
+<p><strong>Forgetting reasoning tokens.</strong> Models that "think" before answering may bill those hidden tokens as output. If your provider does this, include an allowance in output tokens per request.</p>
+<p><strong>Estimating from one test prompt.</strong> Real users write longer messages, paste documents and hold longer conversations. Use averages from logs or a pilot, and test a busy-day scenario by raising requests per day.</p>
+<p><strong>Ignoring everything except tokens.</strong> Hosting, databases, search or retrieval services, image or audio charges, taxes and support time sit on top of the token bill. This calculator estimates tokens only.</p>
+
+<div class="warn"><strong>Honest limits and sources.</strong> This is an estimate, not a quote, invoice or guarantee of cost, accuracy, quality or earnings. The three model rates are editable examples dated December 15, 2026, not claimed current prices for any provider or model - always copy current rates from the official pricing pages of your provider (for example the OpenAI API pricing page, Anthropic's Claude API pricing documentation, or Google's Gemini API pricing page) before budgeting. The words-to-tokens rule of thumb (1 token is about 4 characters or about three quarters of an English word; 100 tokens are about 75 words) follows OpenAI's Help Center token guidance; other languages, code and formats differ. Caching and batch terms, reasoning-token billing, minimum charges, taxes and rate limits vary by provider and plan and are not included beyond the percentages you enter. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much does 1 million AI tokens cost?</strong><br>It depends entirely on the model and on whether the tokens are input or output, which is why this calculator asks you to enter the prices. Copy the current per-1M input and output prices from your provider's official pricing page into the model boxes. The example rates on this page ($0.50/$1.50, $2/$8 and $10/$30 per 1M) show how wide the range can be, but they are examples dated December 15, 2026, not prices for named models.</p>
+<p><strong>How many tokens is 1,000 words?</strong><br>About 1,333 tokens for ordinary English, using the rule of thumb that 100 tokens are about 75 words (words divided by 0.75). By characters, 1 token is about 4 characters, so 4,000 characters are about 1,000 tokens. Code, other languages and heavy formatting can differ a lot, so check real counts in your provider dashboard.</p>
+<p><strong>Why is output usually priced higher than input?</strong><br>Reading a prompt can be done in parallel, while generating a reply happens one token at a time, which costs the provider more compute per token. That is why capping reply length and asking for concise answers are effective ways to cut the bill.</p>
+<p><strong>How do I model prompt caching and batch discounts?</strong><br>Enter what share of your input tokens is served from cache and how big the discount on those tokens is. If cached input costs one tenth of normal input, the discount is 90%. For batch, enter what share of requests can run asynchronously and the batch discount percentage. Set the shares to 0 if you do not use either, and check your provider's terms, because cache writes, storage and batch turnaround rules differ.</p>
+<p><strong>What should I include in input tokens per request?</strong><br>Everything sent to the model: system prompt, instructions, the user's message, earlier chat turns you resend, retrieved documents and tool or function definitions. For output, include the visible reply plus any reasoning or thinking tokens your provider bills as output.</p>
+<p><strong>Are my numbers uploaded anywhere?</strong><br>No. The comparison, estimator and copied summary are generated in your browser. Nothing is uploaded, there is no sign-up, and no API key is needed or asked for.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> cost per request = (input tokens / 1,000,000 x input price per 1M, reduced by cached share x cached discount) + (output tokens / 1,000,000 x output price per 1M), then reduced by batch share x batch discount. Example: 2,000 input and 500 output tokens at $2/$8 per 1M with 20% of input cached at 50% off = $0.0076 per request; at 1,000 requests a day for 30 days that is $228.00 a month. Enable JavaScript for the three-model comparison and the words-to-tokens estimator.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/ai-caption-generator.html">AI Caption Generator</a> - captions for posts and products.</p>
+<p><a href="https://www.freetoolspedia.com/p/ai-image-generator.html">AI Image Generator</a> - create images from a prompt.</p>
+<p><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - count words and characters before estimating tokens.</p>
+<p><a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI Calculator</a> - compare AI cost against the value it returns.</p>
+<p><a href="https://www.freetoolspedia.com/p/subscription-audit-calculator.html">Subscription Audit Calculator</a> - find recurring software costs to cut.</p>
+<p><a href="https://www.freetoolspedia.com/p/profit-margin-calculator.html">Profit Margin Calculator</a> - price your product above its AI costs.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+function money(n,dp){
+  if(dp===undefined)dp=2;
+  var neg=n<0;var v=Math.abs(n);
+  var parts=v.toFixed(dp).split('.');
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (neg?'-$':'$')+(parts.length>1?parts.join('.'):parts[0]);
+}
+function moneySmall(n){
+  var t=money(n,6);
+  while(t.length>0&&t.charAt(t.length-1)==='0'&&t.split('.')[1].length>4)t=t.slice(0,-1);
+  return t;
+}
+function fmtInt(n){
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+}
+function calcCosts(inp){
+  var errors=[];
+  function num(name,v,min,max,whole){
+    if(v===''||v===null||v===undefined||isNaN(Number(v))){errors.push(name+' must be a number.');return 0;}
+    v=Number(v);
+    if(v<min||v>max)errors.push(name+' must be between '+min+' and '+max+'.');
+    if(whole&&Math.floor(v)!==v)errors.push(name+' must be a whole number.');
+    return v;
+  }
+  var inTok=num('Input tokens per request',inp.inTok,0,10000000,true);
+  var outTok=num('Output tokens per request',inp.outTok,0,10000000,true);
+  var reqDay=num('Requests per day',inp.reqDay,1,100000000,true);
+  var days=num('Active days per month',inp.days,1,31,true);
+  var users=num('Users per month',inp.users,1,100000000,true);
+  var cachedShare=num('Cached input share',inp.cachedShare,0,100,false);
+  var cachedDisc=num('Cached input discount',inp.cachedDisc,0,100,false);
+  var batchShare=num('Batch share',inp.batchShare,0,100,false);
+  var batchDisc=num('Batch discount',inp.batchDisc,0,100,false);
+  if(inTok+outTok<=0)errors.push('Enter at least some input or output tokens per request.');
+  var models=inp.models.map(function(m,i){
+    return {name:(m.name||'').trim()||('Model '+(i+1)),
+      inPrice:num('Model '+(i+1)+' input price',m.inPrice,0,100000,false),
+      outPrice:num('Model '+(i+1)+' output price',m.outPrice,0,100000,false)};
+  });
+  if(errors.length)return {errors:errors};
+  var reqMonth=reqDay*days;
+  var cacheFactor=1-(cachedShare/100)*(cachedDisc/100);
+  var batchFactor=1-(batchShare/100)*(batchDisc/100);
+  var results=models.map(function(m){
+    var inCost=inTok/1000000*m.inPrice*cacheFactor;
+    var outCost=outTok/1000000*m.outPrice;
+    var perReq=(inCost+outCost)*batchFactor;
+    var monthly=Math.round(perReq*reqMonth*10000)/10000;
+    return {name:m.name,inPrice:m.inPrice,outPrice:m.outPrice,
+      inCost:inCost,outCost:outCost,perReq:perReq,
+      daily:perReq*reqDay,monthly:monthly,yearly:monthly*12,
+      perUser:monthly/users,per1000:perReq*1000};
+  });
+  var cheapest=results[0],priciest=results[0];
+  results.forEach(function(r){
+    if(r.monthly<cheapest.monthly)cheapest=r;
+    if(r.monthly>priciest.monthly)priciest=r;
+  });
+  return {errors:[],inTok:inTok,outTok:outTok,reqDay:reqDay,days:days,users:users,
+    reqMonth:reqMonth,inTokensMonth:inTok*reqMonth,outTokensMonth:outTok*reqMonth,
+    cachedShare:cachedShare,cachedDisc:cachedDisc,batchShare:batchShare,batchDisc:batchDisc,
+    results:results,cheapest:cheapest,priciest:priciest,
+    savingVsPriciest:priciest.monthly-cheapest.monthly};
+}
+function estimateTokens(words,chars){
+  var errors=[];
+  function num(name,v,max){
+    if(v===''||v===null||v===undefined||isNaN(Number(v))){errors.push(name+' must be a number.');return 0;}
+    v=Number(v);
+    if(v<0||v>max)errors.push(name+' must be between 0 and '+max+'.');
+    if(Math.floor(v)!==v)errors.push(name+' must be a whole number.');
+    return v;
+  }
+  var w=num('Words',words,100000000);
+  var c=num('Characters',chars,1000000000);
+  if(errors.length)return {errors:errors};
+  return {errors:[],words:w,chars:c,fromWords:Math.round(w/0.75),fromChars:Math.round(c/4)};
+}
+function summaryText(q){
+  var lines=['AI token cost estimate (editable example rates - check your provider pricing page)'];
+  lines.push('Usage: '+fmtInt(q.inTok)+' input + '+fmtInt(q.outTok)+' output tokens per request, '+
+    fmtInt(q.reqDay)+' requests/day x '+q.days+' days = '+fmtInt(q.reqMonth)+' requests/month, '+fmtInt(q.users)+' users.');
+  lines.push('Discounts: '+q.cachedShare+'% of input cached at '+q.cachedDisc+'% off; '+
+    q.batchShare+'% of requests batched at '+q.batchDisc+'% off.');
+  q.results.forEach(function(r){
+    lines.push('- '+r.name+' ($'+r.inPrice+' in / $'+r.outPrice+' out per 1M): '+
+      moneySmall(r.perReq)+' per request, '+money(r.monthly)+' per month, '+
+      money(r.yearly,0)+' per year, '+money(r.perUser,4)+' per user per month.');
+  });
+  lines.push('Estimate only - actual bills depend on real token counts, provider terms, taxes and price changes.');
+  return lines.join('\n');
+}
+/*PURE-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function readInputs(){
+  return {inTok:$('atc-in').value,outTok:$('atc-out').value,reqDay:$('atc-req').value,
+    days:$('atc-days').value,users:$('atc-users').value,
+    cachedShare:$('atc-cached-share').value,cachedDisc:$('atc-cached-disc').value,
+    batchShare:$('atc-batch-share').value,batchDisc:$('atc-batch-disc').value,
+    models:[
+      {name:$('atc-name-a').value,inPrice:$('atc-in-a').value,outPrice:$('atc-out-a').value},
+      {name:$('atc-name-b').value,inPrice:$('atc-in-b').value,outPrice:$('atc-out-b').value},
+      {name:$('atc-name-c').value,inPrice:$('atc-in-c').value,outPrice:$('atc-out-c').value}
+    ]};
+}
+var last=null;
+function render(){
+  var q=calcCosts(readInputs());
+  last=q.errors.length?null:q;
+  if(q.errors.length){
+    $('atc-output').innerHTML='<div class="err"><strong>Please fix:</strong><br>'+q.errors.map(esc).join('<br>')+'</div>';
+    return;
+  }
+  var h='<div class="result"><p>Cheapest on these rates: <span class="big">'+esc(q.cheapest.name)+'</span> at <strong>'+
+    money(q.cheapest.monthly)+' per month</strong> ('+moneySmall(q.cheapest.perReq)+' per request, '+
+    money(q.cheapest.perUser,4)+' per user per month).</p>';
+  if(q.savingVsPriciest>0){
+    h+='<p>That is <strong>'+money(q.savingVsPriciest)+' per month less</strong> than '+esc(q.priciest.name)+
+      ' for the same usage - before any quality, speed or reliability differences, which you still need to test.</p>';
+  }
+  h+='<p>Monthly volume: '+fmtInt(q.reqMonth)+' requests, '+fmtInt(q.inTokensMonth)+' input tokens and '+
+    fmtInt(q.outTokensMonth)+' output tokens.</p></div>';
+  h+='<div class="scroll"><table class="atct"><tr><th>Model / rate plan</th><th>Per request</th><th>Per 1,000 requests</th><th>Per day</th><th>Per month</th><th>Per year</th><th>Per user / month</th></tr>';
+  q.results.forEach(function(r){
+    var mark=(r===q.cheapest&&q.savingVsPriciest>0)?' <span class="good">(cheapest)</span>':'';
+    h+='<tr><td><strong>'+esc(r.name)+'</strong>'+mark+'<br><span class="note">$'+r.inPrice+' in / $'+r.outPrice+' out per 1M</span></td>'+
+      '<td>'+moneySmall(r.perReq)+'</td><td>'+money(r.per1000)+'</td><td>'+money(r.daily)+'</td>'+
+      '<td><strong>'+money(r.monthly)+'</strong></td><td>'+money(r.yearly,0)+'</td><td>'+money(r.perUser,4)+'</td></tr>';
+  });
+  h+='</table></div><p class="note">Rates are the editable examples you entered, not claimed provider prices. Copy current rates from your provider official pricing page, and re-check them before budgeting - AI prices change often.</p>';
+  $('atc-output').innerHTML=h;
+}
+function renderEst(){
+  var e=estimateTokens($('atc-words').value,$('atc-chars').value);
+  if(e.errors.length){
+    $('atc-est-output').innerHTML='<div class="err"><strong>Please fix:</strong><br>'+e.errors.map(esc).join('<br>')+'</div>';
+    return null;
+  }
+  $('atc-est-output').innerHTML='<div class="result"><p>'+fmtInt(e.words)+' words is about <strong>'+
+    fmtInt(e.fromWords)+' tokens</strong>. '+fmtInt(e.chars)+' characters is about <strong>'+
+    fmtInt(e.fromChars)+' tokens</strong>.</p><p class="note">English rule of thumb only - code, other languages and formatting differ.</p></div>';
+  return e;
+}
+document.querySelectorAll('.card input').forEach(function(el){
+  el.addEventListener('input',function(){render();renderEst();});
+  el.addEventListener('change',function(){render();renderEst();});
+});
+$('atc-use-in').addEventListener('click',function(){
+  var e=renderEst();if(!e)return;
+  $('atc-in').value=e.fromWords;render();
+  $('atc-copy-status').textContent='Input tokens set to '+fmtInt(e.fromWords)+' from the word estimate.';
+});
+$('atc-use-out').addEventListener('click',function(){
+  var e=renderEst();if(!e)return;
+  $('atc-out').value=e.fromWords;render();
+  $('atc-copy-status').textContent='Output tokens set to '+fmtInt(e.fromWords)+' from the word estimate.';
+});
+$('atc-copy').addEventListener('click',function(){
+  if(!last){$('atc-copy-status').textContent='Fix the inputs above first, then copy the summary.';return;}
+  var text=summaryText(last);
+  function done(){$('atc-copy-status').textContent='Cost summary copied. Paste it into your budget or proposal.';}
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}
+    catch(e){$('atc-copy-status').textContent='Copy did not work in this browser - read the table above instead.';}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+});
+render();renderEst();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Token Cost Calculator","url":"https://www.freetoolspedia.com/p/ai-token-cost-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI token cost calculator: compare three editable model rates per 1M input and output tokens, apply caching and batch discounts, estimate tokens from words or characters, and see cost per request, per user, per month and per year. No sign-up, runs in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does 1 million AI tokens cost?","acceptedAnswer":{"@type":"Answer","text":"It depends entirely on the model and on whether the tokens are input or output, which is why this calculator asks you to enter the prices. Copy the current per-1M input and output prices from your provider official pricing page into the model boxes. The example rates on this page ($0.50/$1.50, $2/$8 and $10/$30 per 1M) show how wide the range can be, but they are examples dated December 15, 2026, not prices for named models."}},
+{"@type":"Question","name":"How many tokens is 1,000 words?","acceptedAnswer":{"@type":"Answer","text":"About 1,333 tokens for ordinary English, using the rule of thumb that 100 tokens are about 75 words (words divided by 0.75). By characters, 1 token is about 4 characters, so 4,000 characters are about 1,000 tokens. Code, other languages and heavy formatting can differ a lot, so check real counts in your provider dashboard."}},
+{"@type":"Question","name":"Why is output usually priced higher than input?","acceptedAnswer":{"@type":"Answer","text":"Reading a prompt can be done in parallel, while generating a reply happens one token at a time, which costs the provider more compute per token. That is why capping reply length and asking for concise answers are effective ways to cut the bill."}},
+{"@type":"Question","name":"How do I model prompt caching and batch discounts?","acceptedAnswer":{"@type":"Answer","text":"Enter what share of your input tokens is served from cache and how big the discount on those tokens is. If cached input costs one tenth of normal input, the discount is 90%. For batch, enter what share of requests can run asynchronously and the batch discount percentage. Set the shares to 0 if you do not use either, and check your provider terms, because cache writes, storage and batch turnaround rules differ."}},
+{"@type":"Question","name":"What should I include in input tokens per request?","acceptedAnswer":{"@type":"Answer","text":"Everything sent to the model: system prompt, instructions, the user message, earlier chat turns you resend, retrieved documents and tool or function definitions. For output, include the visible reply plus any reasoning or thinking tokens your provider bills as output."}},
+{"@type":"Question","name":"Are my numbers uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The comparison, estimator and copied summary are generated in your browser. Nothing is uploaded, there is no sign-up, and no API key is needed or asked for."}}
+]}
+</script>

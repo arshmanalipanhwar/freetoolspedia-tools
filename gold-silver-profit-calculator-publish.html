@@ -1,0 +1,150 @@
+<!-- Suggested title: Gold & Silver Profit Calculator - Melt Value | FreeToolsPedia -->
+<!-- Search description: Free gold and silver profit calculator: melt value, premiums, dealer spread, break-even spot price and tax estimate. No sign-up. -->
+<!-- Slug: gold-silver-profit-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c;font-size:15px}.result td,.result th{padding:6px 4px;border-bottom:1px solid #cfe3d2;text-align:left}.result td:last-child,.result th:last-child{text-align:right;font-weight:700;white-space:nowrap}.scroll{overflow-x:auto}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:21px}.result table{font-size:14px}}</style>
+<p class="sub"><strong>Did your gold or silver really make money?</strong> Enter the weight, purity, the spot price when you bought, the premium you paid, and the spot price and dealer discount when you sell. You will see the melt value, your total cost, what you actually receive, profit or loss in dollars and percent, the break-even spot price, and an optional tax estimate.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded. It does not fetch live metal prices, so you enter the spot prices yourself.</div>
+<div class="card"><h2>Gold &amp; Silver Profit Calculator</h2><div class="controls">
+<div><label for="metal">Metal</label><select id="metal"><option value="gold" selected>Gold</option><option value="silver">Silver</option></select></div>
+<div><label for="weight">Weight per item</label><input id="weight" type="number" min="0" step="0.001" value="1"></div>
+<div><label for="unit">Weight unit</label><select id="unit"><option value="troy" selected>Troy ounces</option><option value="gram">Grams</option><option value="kg">Kilograms</option><option value="dwt">Pennyweight (dwt)</option></select></div>
+<div><label for="qty">Quantity (number of items)</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+<div><label for="purity">Purity</label><select id="purity"><option value="1" selected>24k gold (100%)</option><option value="0.9167">22k gold (91.67%)</option><option value="0.75">18k gold (75%)</option><option value="0.5833">14k gold (58.33%)</option><option value="0.999">Silver .999 fine (99.9%)</option><option value="0.925">Silver .925 sterling (92.5%)</option><option value="custom">Custom percent fineness</option></select></div>
+<div><label for="custompurity">Custom purity (%) - only if custom is chosen</label><input id="custompurity" type="number" min="0" max="100" step="0.01" value="99.9"></div>
+<div><label for="buyspot">Buy spot price per troy ounce ($)</label><input id="buyspot" type="number" min="0" step="0.01" value="2600"></div>
+<div><label for="premium">Buy premium over spot (%)</label><input id="premium" type="number" min="0" step="0.1" value="5"></div>
+<div><label for="sellspot">Sell spot price per troy ounce ($)</label><input id="sellspot" type="number" min="0" step="0.01" value="3000"></div>
+<div><label for="discount">Dealer discount below spot when selling (%)</label><input id="discount" type="number" min="0" step="0.1" value="2"></div>
+<div><label for="spotdate">Sell spot price date (your own note)</label><input id="spotdate" type="date" value="2026-12-15"></div>
+<div><label for="years">Years held (0 if you do not want this)</label><input id="years" type="number" min="0" step="0.1" value="2"></div>
+<div><label for="taxon">Include capital-gains tax estimate?</label><select id="taxon"><option value="yes" selected>Yes, estimate tax on a profit</option><option value="no">No tax estimate</option></select></div>
+<div><label for="taxrate">Tax rate on profit (%) - editable</label><input id="taxrate" type="number" min="0" max="100" step="0.1" value="28"></div>
+</div><div class="result" id="out" aria-live="polite"></div><p class="note">Spot prices are the market price for one troy ounce of pure metal. The default prices on this page are a worked example, not today's price. Check a current quote from your dealer or a market source, type it in, and note the date. Changing the metal does not change the prices for you, because gold and silver spot prices are very different - update both spot fields and the purity when you switch metal.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method: 1 troy ounce of 24k gold bought at $2,600 spot plus a 5% premium costs $2,730, and sold at $3,000 spot minus a 2% dealer discount brings $2,940, a profit of $210 before tax.</div></noscript>
+<script>
+//PURE START
+function unitToTroy(weight,unit){
+  if(unit==="troy")return weight;
+  if(unit==="gram")return weight/31.1035;
+  if(unit==="kg")return weight*1000/31.1035;
+  if(unit==="dwt")return weight*0.05;
+  return NaN;
+}
+function metalCalc(weight,unit,qty,purity,buySpot,premiumPct,sellSpot,discountPct,years,taxOn,taxRatePct){
+  var grossOz=unitToTroy(weight,unit)*qty;
+  var fineOz=grossOz*purity;
+  var melt=fineOz*sellSpot;
+  var cost=fineOz*buySpot*(1+premiumPct/100);
+  var proceeds=fineOz*sellSpot*(1-discountPct/100);
+  var profit=proceeds-cost;
+  var profitPct=(cost>0)?profit/cost*100:0;
+  var breakEven=(fineOz>0&&discountPct<100)?cost/(fineOz*(1-discountPct/100)):null;
+  var annualized=null;
+  if(years>0&&cost>0){
+    annualized=(proceeds>0)?(Math.pow(proceeds/cost,1/years)-1)*100:-100;
+  }
+  var tax=(taxOn&&profit>0)?profit*taxRatePct/100:0;
+  return{grossOz:grossOz,fineOz:fineOz,melt:melt,cost:cost,proceeds:proceeds,profit:profit,profitPct:profitPct,breakEven:breakEven,annualized:annualized,tax:tax,afterTaxProfit:profit-tax,afterTaxProceeds:proceeds-tax,premiumPaid:fineOz*buySpot*premiumPct/100,discountTaken:fineOz*sellSpot*discountPct/100};
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(n){return n.toFixed(2)+"%";}
+function calc(){
+  var metal=document.getElementById("metal").value,
+  weight=+document.getElementById("weight").value,
+  unit=document.getElementById("unit").value,
+  qty=+document.getElementById("qty").value,
+  puritySel=document.getElementById("purity").value,
+  customPurity=+document.getElementById("custompurity").value,
+  buySpot=+document.getElementById("buyspot").value,
+  premium=+document.getElementById("premium").value,
+  sellSpot=+document.getElementById("sellspot").value,
+  discount=+document.getElementById("discount").value,
+  spotDate=document.getElementById("spotdate").value,
+  years=+document.getElementById("years").value,
+  taxOn=document.getElementById("taxon").value==="yes",
+  taxRate=+document.getElementById("taxrate").value,
+  out=document.getElementById("out");
+  var purity=(puritySel==="custom")?customPurity/100:+puritySel;
+  if(!(weight>0)){out.innerHTML="Enter a weight above 0 for one item.";return;}
+  if(!Number.isInteger(qty)||qty<1||qty>100000){out.innerHTML="Quantity must be a whole number from 1 to 100,000.";return;}
+  if(!(purity>0)||purity>1){out.innerHTML="Purity must be above 0% and no more than 100%. Check the custom purity field.";return;}
+  if(!(buySpot>0)){out.innerHTML="Enter the buy spot price per troy ounce, above $0. This tool does not fetch live prices.";return;}
+  if(!(sellSpot>=0)){out.innerHTML="Sell spot price cannot be negative. Enter the spot price you are testing.";return;}
+  if(!(premium>=0)||premium>1000){out.innerHTML="Buy premium must be between 0% and 1,000%.";return;}
+  if(!(discount>=0)||discount>=100){out.innerHTML="Dealer discount must be 0% or more and below 100%.";return;}
+  if(!(years>=0)||years>100){out.innerHTML="Years held must be between 0 and 100. Use 0 to skip the yearly return.";return;}
+  if(!(taxRate>=0)||taxRate>100){out.innerHTML="Tax rate must be between 0% and 100%.";return;}
+  var r=metalCalc(weight,unit,qty,purity,buySpot,premium,sellSpot,discount,years,taxOn,taxRate);
+  var metalName=(metal==="gold")?"Gold":"Silver";
+  var verdict=(r.profit>0.005)?"Profit before tax":((r.profit<-0.005)?"Loss before tax":"Break-even before tax");
+  var dateNote=spotDate?(" Sell spot is your figure noted for "+spotDate+", not a live quote from this page."):"";
+  var annRow=(r.annualized===null)?"<tr><td>Annualized return</td><td>Enter years held</td></tr>":"<tr><td>Annualized return over "+years+" year"+(years===1?"":"s")+"</td><td>"+pct(r.annualized)+" per year</td></tr>";
+  var taxRows;
+  if(!taxOn){taxRows="<tr><td>Tax estimate</td><td>Not included</td></tr>";}
+  else if(r.profit>0){taxRows="<tr><td>Tax estimate at "+taxRate+"% of profit</td><td>"+fmt(r.tax)+"</td></tr><tr><td>Profit after this tax estimate</td><td>"+fmt(r.afterTaxProfit)+"</td></tr><tr><td>You keep after this tax estimate</td><td>"+fmt(r.afterTaxProceeds)+"</td></tr>";}
+  else{taxRows="<tr><td>Tax estimate</td><td>$0.00 - no profit to tax in this test</td></tr>";}
+  out.innerHTML="<div class='big'>"+fmt(r.profit)+" ("+pct(r.profitPct)+")</div>"+
+  verdict+" on "+qty+" item"+(qty===1?"":"s")+" of "+metalName.toLowerCase()+". Melt value at your sell spot price is <strong>"+fmt(r.melt)+"</strong>, but after the dealer discount you would receive <strong>"+fmt(r.proceeds)+"</strong>."+dateNote+
+  "<table>"+
+  "<tr><td>Total weight</td><td>"+r.grossOz.toFixed(4)+" troy oz</td></tr>"+
+  "<tr><td>Pure metal content (fine troy oz)</td><td>"+r.fineOz.toFixed(4)+" troy oz</td></tr>"+
+  "<tr><td>Melt value at sell spot</td><td>"+fmt(r.melt)+"</td></tr>"+
+  "<tr><td>Total cost (buy spot + "+premium+"% premium)</td><td>"+fmt(r.cost)+"</td></tr>"+
+  "<tr><td>Premium part of your cost</td><td>"+fmt(r.premiumPaid)+"</td></tr>"+
+  "<tr><td>Gross proceeds (sell spot - "+discount+"% discount)</td><td>"+fmt(r.proceeds)+"</td></tr>"+
+  "<tr><td>Dealer discount taken</td><td>"+fmt(r.discountTaken)+"</td></tr>"+
+  "<tr><td>Profit / loss</td><td>"+fmt(r.profit)+" ("+pct(r.profitPct)+")</td></tr>"+
+  "<tr><td>Break-even sell spot price</td><td>"+fmt(r.breakEven)+" per troy oz</td></tr>"+
+  annRow+taxRows+
+  "</table><p class='note'>Break-even spot is the sell spot price where proceeds exactly equal your cost, at the dealer discount you entered. Shipping, insurance, assay fees, sales tax on the purchase and storage costs are not included - add them to your real cost before you decide.</p>";
+}
+["metal","weight","unit","qty","purity","custompurity","buyspot","premium","sellspot","discount","spotdate","years","taxon","taxrate"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});calc();
+</script>
+<h2 class="sec">Spot price, premium and spread: the three numbers that decide your profit</h2>
+<p>Gold and silver are priced by the troy ounce. The <strong>spot price</strong> is the market price for one troy ounce of pure metal. You almost never buy or sell at spot. When you buy a coin or bar, the dealer adds a <strong>premium</strong> over spot to cover minting, shipping and margin. When you sell, a dealer often pays below spot, which this calculator calls the <strong>dealer discount</strong>. The gap between what you pay over spot and what you get back under spot is the spread, and the spot price has to rise enough to cover that spread before you make anything.</p>
+<p>That is why a rising metal price does not always mean a profit. Small silver coins and jewelry usually carry high premiums, so they need a bigger rise to break even than a large bar bought close to spot.</p>
+<h2 class="sec">How to use this calculator</h2>
+<p>Choose gold or silver, then enter the weight of one item and its unit: troy ounces, grams, kilograms or pennyweight. Enter how many items you have. Pick the purity, such as 22k gold or .925 sterling silver, or choose custom and type the percent fineness stamped on the item. Enter the spot price per troy ounce from when you bought and the premium percent you paid over it. Then enter the sell spot price you want to test, the date you noted it, and the discount a dealer would take. Add the years you held the metal for a yearly return figure, and set the tax rate if you want a rough tax estimate.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">1 troy ounce = 31.1035 grams. 1 pennyweight (dwt) = 1/20 troy ounce.
+Gross troy ounces = weight in troy ounces x quantity
+Fine troy ounces = gross troy ounces x purity (for example 0.75 for 18k)
+Melt value = fine troy ounces x sell spot price
+Total cost = fine troy ounces x buy spot price x (1 + premium % / 100)
+Gross proceeds = fine troy ounces x sell spot price x (1 - discount % / 100)
+Profit = gross proceeds - total cost
+Profit % = profit / total cost x 100
+Break-even spot = total cost / (fine troy ounces x (1 - discount % / 100))
+Annualized return = (proceeds / cost) ^ (1 / years held) - 1
+Tax estimate = profit x tax rate, only when profit is above $0</div>
+<p>Only the pure metal content counts. A 20 gram 18k gold item is 75% gold, so it holds 20 / 31.1035 x 0.75 = about 0.4823 fine troy ounces, worth about $1,446.78 at a $3,000 sell spot price before any dealer discount. Stones, settings and brand value are not melt value, and a buyer may pay nothing extra for them.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults on this page are the example. One <strong>1 troy ounce 24k gold</strong> coin, bought when spot was <strong>$2,600</strong> with a <strong>5% premium</strong>, costs 1 x $2,600 x 1.05 = <strong>$2,730</strong>. Two years later you test a sell spot price of <strong>$3,000</strong>. The melt value is <strong>$3,000</strong>, but a dealer paying <strong>2% below spot</strong> gives you $3,000 x 0.98 = <strong>$2,940</strong>. Profit before tax is $2,940 - $2,730 = <strong>$210</strong>, which is <strong>7.69%</strong> on your cost, or about <strong>3.77% per year</strong> over two years. The break-even sell spot price is $2,730 / 0.98 = about <strong>$2,785.71</strong>: below that spot price, this coin loses money even though gold may be above the $2,600 you started from. At a 28% tax rate on the profit, the tax estimate is $58.80 and you keep $151.20 of profit.</p>
+<h2 class="sec">A silver example where the spread eats the gain</h2>
+<p>Try this in the calculator: silver, 10 troy ounces, .999 fine, buy spot $30 with a 15% premium, sell spot $36 with a 5% dealer discount. The pure content is 9.99 fine troy ounces. Your cost is 9.99 x $30 x 1.15 = about <strong>$344.66</strong>. Proceeds are 9.99 x $36 x 0.95 = about <strong>$341.66</strong>. Silver rose 20%, from $30 to $36, yet you still lose about <strong>$3.00</strong>, because the 15% premium going in and the 5% discount coming out took more than the rise gave. This is the most common surprise for new buyers, and it is why the premium you pay matters as much as the price chart.</p>
+<h2 class="sec">Purity guide</h2>
+<div class="scroll"><table class="plain"><tr><th>Marking</th><th>Pure metal</th><th>Typical items</th></tr><tr><td>24k gold</td><td>100% nominal</td><td>Fine gold bars and some coins</td></tr><tr><td>22k gold</td><td>91.67%</td><td>Many gold coins and jewelry</td></tr><tr><td>18k gold</td><td>75%</td><td>Quality jewelry</td></tr><tr><td>14k gold</td><td>58.33%</td><td>Everyday jewelry</td></tr><tr><td>.999 silver</td><td>99.9%</td><td>Silver bars and bullion coins</td></tr><tr><td>.925 silver</td><td>92.5%</td><td>Sterling silver jewelry and flatware</td></tr></table></div>
+<p>Real 24k and .999 items are a touch below 100% pure, so use custom purity, for example 99.9, to include that difference. If an item has no stamp, get it tested rather than guessing.</p>
+<h2 class="sec">Break-even price and yearly return</h2>
+<p>The break-even spot price tells you the sell spot price at which you get your cost back after the dealer discount. If spot is well above it, you have room for a fall; if it is close, fees can turn a small gain into a loss. The annualized return spreads profit over the years held, so 7.69% over two years shows as about 3.77% per year, which is easier to compare with other investments. Metal prices can fall as well as rise.</p>
+<h2 class="sec">Tax on gold and silver profit</h2>
+<p>In the United States, the IRS treats coins and precious metals as collectibles. IRS Topic No. 409 explains that the tax on a net capital gain from collectibles held more than one year is capped at a maximum 28% rate, and your actual rate can be lower depending on your income. Gains on metal held one year or less are generally taxed as ordinary income, and state tax may apply on top. That is why the tax rate field here is editable and starts at 28: it is a starting point for a rough estimate, not your personal rate. Set it to your own expected rate, or turn the estimate off. Check IRS guidance or a tax professional for your situation.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using the wrong ounce.</strong> Precious metals use troy ounces of 31.1035 grams, not kitchen ounces of about 28.35 grams. <strong>Counting jewelry weight as pure gold.</strong> An 18k ring is only 75% gold, and stones add weight but no melt value. <strong>Forgetting the premium.</strong> Comparing only spot prices hides the spread, as the silver example shows. <strong>Assuming melt value is what you receive.</strong> Dealers buy below spot, and small or damaged items can get larger discounts. <strong>Ignoring extra costs.</strong> Shipping, insurance, storage and sales tax on some purchases all raise your true cost. <strong>Testing with a stale spot price.</strong> Note the date of the price you entered and refresh it before you sell; this page does not provide a live quote.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This calculator is an estimate for planning, not financial or tax advice, and it does not predict metal prices. Spot prices, premiums and discounts are numbers you enter; the defaults are a worked example, not a current market quote. It assumes the purity and weight you enter are correct, that one premium and one discount apply to the whole quantity, and that there are no extra fees. Real dealer offers vary by item, condition, quantity and day, and a collectible coin may sell for more or less than melt. Get a real buy-back quote before you rely on a figure.</p>
+<p>Sources: IRS Topic No. 409, Capital Gains and Losses, for the collectibles maximum 28% rate on long-term gains (irs.gov); the troy ounce definition of 31.1035 grams, rounded from 31.1034768 grams, and pennyweight as 1/20 troy ounce, from standard weights and measures references such as NIST. Your dealer quote is the final source for premium and discount.</p>
+<p>Related tools: <a href="/p/capital-gains-tax-calculator.html">Capital Gains Tax Calculator</a>, <a href="/p/investment-return-calculator.html">Investment Return Calculator</a>, <a href="/p/roi-calculator.html">ROI Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How is gold melt value calculated?</strong><br>Convert the weight to troy ounces, multiply by the purity to get fine troy ounces, then multiply by the spot price. A 20 gram 18k item holds about 0.4823 fine troy ounces, worth about $1,446.78 at $3,000 spot before any dealer discount.</p>
+<p><strong>Why did I lose money when the metal price went up?</strong><br>The premium you paid over spot when buying, plus the discount below spot when selling, can be larger than the price rise. In the silver example, a 20% rise still lost about $3.00 after a 15% premium and 5% discount.</p>
+<p><strong>What is the break-even spot price?</strong><br>It is the sell spot price where your proceeds exactly equal your cost at the dealer discount you entered. In the gold example it is about $2,785.71, above the $2,600 buy spot price because of the spread.</p>
+<p><strong>Does this calculator show live gold and silver prices?</strong><br>No. You enter both spot prices yourself and note the date of the sell price. The default $2,600 and $3,000 figures are a worked example, not a current market quote.</p>
+<p><strong>How is profit on gold and silver taxed in the US?</strong><br>The IRS treats coins and precious metals as collectibles, with tax on a long-term net capital gain capped at a maximum 28% rate under IRS Topic No. 409. Your rate can be lower, short-term gains are taxed differently, and state tax may apply, so edit the rate field.</p>
+<p><strong>Which purity should I choose for jewelry?</strong><br>Use the stamp on the item: 22k is 91.67% gold, 18k is 75%, 14k is 58.33%, and .925 sterling silver is 92.5%. If there is no stamp, get the item tested rather than guessing.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial or tax advice. Spot prices are entered by you - this page does not provide live metal prices.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gold and Silver Profit Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is gold melt value calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Convert the weight to troy ounces, multiply by the purity to get fine troy ounces, then multiply by the spot price. A 20 gram 18k item holds about 0.4823 fine troy ounces, worth about $1,446.78 at $3,000 spot before any dealer discount."}}, {"@type": "Question", "name": "Why did I lose money when the metal price went up?", "acceptedAnswer": {"@type": "Answer", "text": "The premium you paid over spot when buying, plus the discount below spot when selling, can be larger than the price rise. In the silver example, a 20% rise still lost about $3.00 after a 15% premium and 5% discount."}}, {"@type": "Question", "name": "What is the break-even spot price?", "acceptedAnswer": {"@type": "Answer", "text": "It is the sell spot price where your proceeds exactly equal your cost at the dealer discount you entered. In the gold example it is about $2,785.71, above the $2,600 buy spot price because of the spread."}}, {"@type": "Question", "name": "Does this calculator show live gold and silver prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. You enter both spot prices yourself and note the date of the sell price. The default $2,600 and $3,000 figures are a worked example, not a current market quote."}}, {"@type": "Question", "name": "How is profit on gold and silver taxed in the US?", "acceptedAnswer": {"@type": "Answer", "text": "The IRS treats coins and precious metals as collectibles, with tax on a long-term net capital gain capped at a maximum 28% rate under IRS Topic No. 409. Your rate can be lower, short-term gains are taxed differently, and state tax may apply, so edit the rate field."}}, {"@type": "Question", "name": "Which purity should I choose for jewelry?", "acceptedAnswer": {"@type": "Answer", "text": "Use the stamp on the item: 22k is 91.67% gold, 18k is 75%, 14k is 58.33%, and .925 sterling silver is 92.5%. If there is no stamp, get the item tested rather than guessing."}}]}</script>

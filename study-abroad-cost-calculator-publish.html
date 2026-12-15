@@ -1,0 +1,155 @@
+<!-- Suggested title: Study Abroad Cost Calculator - Total Cost | FreeToolsPedia -->
+<!-- Search description: Free study abroad cost calculator: tuition, living, flights, visa, scholarship, currency conversion, and compare two destinations. -->
+<!-- Slug: study-abroad-cost-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:16px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c;font-size:15px}.result td,.result th{padding:6px 4px;border-bottom:1px solid #cfe3d2;text-align:left}.result td:nth-child(2),.result td:nth-child(3),.result th:nth-child(2),.result th:nth-child(3){text-align:right;font-weight:700;white-space:nowrap}.scroll{overflow-x:auto}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:21px}.result table{font-size:13px}}</style>
+<p class="sub"><strong>What will studying abroad really cost, in total and per month?</strong> Enter tuition, housing and food, flights, visa and insurance, books and personal costs, then subtract any scholarship. Convert the total into your home currency, compare two destinations side by side, and see how much to save each month before you start.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Study Abroad Cost Calculator</h2>
+<p class="note">All default numbers below are <strong>example numbers only</strong>. They are not the price of any real country, city or university. Replace every field with figures from your own offer letter, the university cost of attendance page, and current visa, insurance and flight prices.</p>
+<h3>Destination A (example numbers)</h3><div class="controls">
+<div><label for="aName">Destination A name</label><input id="aName" type="text" value="Destination A" maxlength="40"></div>
+<div><label for="aTuition">Tuition per year (destination currency)</label><input id="aTuition" type="number" min="0" step="any" value="20000"></div>
+<div><label for="aHousing">Housing and food per year</label><input id="aHousing" type="number" min="0" step="any" value="10000"></div>
+<div><label for="aTravel">Travel and flights per year</label><input id="aTravel" type="number" min="0" step="any" value="1500"></div>
+<div><label for="aVisa">Visa and insurance per year</label><input id="aVisa" type="number" min="0" step="any" value="1000"></div>
+<div><label for="aBooks">Books and personal costs per year</label><input id="aBooks" type="number" min="0" step="any" value="2500"></div>
+<div><label for="aScholarship">Scholarship or aid per year</label><input id="aScholarship" type="number" min="0" step="any" value="5000"></div>
+<div><label for="aYears">Years of study</label><input id="aYears" type="number" min="0.5" max="10" step="0.5" value="2"></div>
+<div><label for="aOnetime">One-time costs (application, deposit, setup)</label><input id="aOnetime" type="number" min="0" step="any" value="2000"></div>
+<div><label for="aRate">Exchange rate: home currency per 1 destination unit</label><input id="aRate" type="number" min="0" step="any" value="1.10"></div>
+</div>
+<h3>Destination B (example numbers, for comparison)</h3><div class="controls">
+<div><label for="bName">Destination B name</label><input id="bName" type="text" value="Destination B" maxlength="40"></div>
+<div><label for="bTuition">Tuition per year (destination currency)</label><input id="bTuition" type="number" min="0" step="any" value="12000"></div>
+<div><label for="bHousing">Housing and food per year</label><input id="bHousing" type="number" min="0" step="any" value="8000"></div>
+<div><label for="bTravel">Travel and flights per year</label><input id="bTravel" type="number" min="0" step="any" value="1000"></div>
+<div><label for="bVisa">Visa and insurance per year</label><input id="bVisa" type="number" min="0" step="any" value="800"></div>
+<div><label for="bBooks">Books and personal costs per year</label><input id="bBooks" type="number" min="0" step="any" value="2200"></div>
+<div><label for="bScholarship">Scholarship or aid per year</label><input id="bScholarship" type="number" min="0" step="any" value="4000"></div>
+<div><label for="bYears">Years of study</label><input id="bYears" type="number" min="0.5" max="10" step="0.5" value="2"></div>
+<div><label for="bOnetime">One-time costs (application, deposit, setup)</label><input id="bOnetime" type="number" min="0" step="any" value="1500"></div>
+<div><label for="bRate">Exchange rate: home currency per 1 destination unit</label><input id="bRate" type="number" min="0" step="any" value="1.00"></div>
+</div>
+<h3>Your savings plan (for Destination A)</h3><div class="controls">
+<div><label for="savedHome">Already saved (home currency)</label><input id="savedHome" type="number" min="0" step="any" value="5200"></div>
+<div><label for="monthsStart">Months until your start date</label><input id="monthsStart" type="number" min="1" max="120" step="1" value="12"></div>
+</div><div class="result" id="out" aria-live="polite"></div>
+<p class="note">The exchange rate is editable because rates move every day. If 1 destination unit buys 1.10 home units, enter 1.10. If your home currency is weaker, the rate will be a larger number, for example 280 home units per 1 destination unit. Check a current rate before you rely on the home-currency total, and test a worse rate to see your safety margin.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method: Destination A costs 35,000 per year before aid, 30,000 per year after a 5,000 scholarship, and 62,000 in total for 2 years plus 2,000 one-time costs.</div></noscript>
+<script>
+//PURE START
+function destCalc(tuition,housing,travel,visa,books,scholarship,years,onetime,rate){
+  var grossAnnual=tuition+housing+travel+visa+books;
+  var netAnnual=grossAnnual-scholarship;
+  var totalDest=netAnnual*years+onetime;
+  return{grossAnnual:grossAnnual,netAnnual:netAnnual,totalDest:totalDest,
+    avgYearDest:totalDest/years,monthlyDest:netAnnual/12,avgMonthlyDest:totalDest/(years*12),
+    firstYearDest:netAnnual+onetime,totalHome:totalDest*rate,netAnnualHome:netAnnual*rate,
+    monthlyHome:netAnnual*rate/12,avgYearHome:totalDest*rate/years,
+    avgMonthlyHome:totalDest*rate/(years*12),firstYearHome:(netAnnual+onetime)*rate};
+}
+function savingsCalc(targetHome,savedHome,months){
+  var remaining=Math.max(0,targetHome-savedHome);
+  return{remaining:remaining,perMonth:remaining/months};
+}
+//PURE END
+function fmt(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function val(id){return +document.getElementById(id).value;}
+function readDest(p){
+  return{name:document.getElementById(p+"Name").value.trim()||("Destination "+p.toUpperCase()),
+    tuition:val(p+"Tuition"),housing:val(p+"Housing"),travel:val(p+"Travel"),visa:val(p+"Visa"),
+    books:val(p+"Books"),scholarship:val(p+"Scholarship"),years:val(p+"Years"),
+    onetime:val(p+"Onetime"),rate:val(p+"Rate")};
+}
+function checkDest(d,label){
+  var costs=[d.tuition,d.housing,d.travel,d.visa,d.books,d.scholarship,d.onetime];
+  for(var i=0;i<costs.length;i++){if(!(costs[i]>=0)||costs[i]>10000000)return label+": every cost and the scholarship must be 0 or more.";}
+  if(d.tuition+d.housing+d.travel+d.visa+d.books<=0)return label+": enter at least one yearly cost above 0.";
+  if(d.scholarship>d.tuition+d.housing+d.travel+d.visa+d.books)return label+": scholarship per year cannot be more than the total yearly costs. Reduce it or raise the costs it covers.";
+  if(!(d.years>0)||d.years>10)return label+": years of study must be above 0 and no more than 10. Use 0.5 for a half year.";
+  if(!(d.rate>0)||d.rate>1000000)return label+": exchange rate must be above 0. Enter home currency units per 1 destination unit.";
+  return "";
+}
+function calc(){
+  var a=readDest("a"),b=readDest("b"),out=document.getElementById("out");
+  var saved=val("savedHome"),months=val("monthsStart");
+  var err=checkDest(a,"Destination A")||checkDest(b,"Destination B");
+  if(err){out.innerHTML=err;return;}
+  if(!(saved>=0)){out.innerHTML="Already saved cannot be negative.";return;}
+  if(!Number.isInteger(months)||months<1||months>120){out.innerHTML="Months until your start date must be a whole number from 1 to 120.";return;}
+  var ra=destCalc(a.tuition,a.housing,a.travel,a.visa,a.books,a.scholarship,a.years,a.onetime,a.rate);
+  var rb=destCalc(b.tuition,b.housing,b.travel,b.visa,b.books,b.scholarship,b.years,b.onetime,b.rate);
+  var saveFirst=savingsCalc(ra.firstYearHome,saved,months);
+  var saveFull=savingsCalc(ra.totalHome,saved,months);
+  var diff=ra.totalHome-rb.totalHome;
+  var diffText;
+  if(Math.abs(diff)<0.005){diffText="Both destinations cost the same in home currency on these numbers.";}
+  else if(diff>0){diffText=esc(b.name)+" costs "+fmt(diff)+" home currency less than "+esc(a.name)+" in total ("+fmt(diff/ra.totalHome*100)+"% less).";}
+  else{diffText=esc(a.name)+" costs "+fmt(-diff)+" home currency less than "+esc(b.name)+" in total ("+fmt(-diff/rb.totalHome*100)+"% less).";}
+  function row(label,va,vb){return "<tr><td>"+label+"</td><td>"+va+"</td><td>"+vb+"</td></tr>";}
+  out.innerHTML="<div class='big'>"+esc(a.name)+": "+fmt(ra.totalHome)+" home currency total</div>"+
+  fmt(ra.netAnnualHome)+" home currency per year after aid, about "+fmt(ra.monthlyHome)+" per month during study. "+
+  esc(b.name)+" totals "+fmt(rb.totalHome)+" home currency. "+diffText+
+  "<div class='scroll'><table><tr><th>Cost</th><th>"+esc(a.name)+"</th><th>"+esc(b.name)+"</th></tr>"+
+  row("Yearly costs before aid (destination currency)",fmt(ra.grossAnnual),fmt(rb.grossAnnual))+
+  row("Scholarship or aid per year",fmt(a.scholarship),fmt(b.scholarship))+
+  row("Net cost per year (destination currency)",fmt(ra.netAnnual),fmt(rb.netAnnual))+
+  row("Years of study",a.years,b.years)+
+  row("One-time costs (destination currency)",fmt(a.onetime),fmt(b.onetime))+
+  row("Total program cost (destination currency)",fmt(ra.totalDest),fmt(rb.totalDest))+
+  row("Exchange rate (home per 1 destination unit)",a.rate,b.rate)+
+  row("Total program cost (home currency)",fmt(ra.totalHome),fmt(rb.totalHome))+
+  row("Net cost per year (home currency)",fmt(ra.netAnnualHome),fmt(rb.netAnnualHome))+
+  row("Average per year including one-time costs (home)",fmt(ra.avgYearHome),fmt(rb.avgYearHome))+
+  row("Monthly cost during study, net year / 12 (home)",fmt(ra.monthlyHome),fmt(rb.monthlyHome))+
+  row("Average per month including one-time costs (home)",fmt(ra.avgMonthlyHome),fmt(rb.avgMonthlyHome))+
+  row("First year plus one-time costs (home currency)",fmt(ra.firstYearHome),fmt(rb.firstYearHome))+
+  "</table></div>"+
+  "<p><strong>Savings plan for "+esc(a.name)+":</strong> first year plus one-time costs come to "+fmt(ra.firstYearHome)+" home currency. You have saved "+fmt(saved)+", so "+fmt(saveFirst.remaining)+" remains. Save <strong>"+fmt(saveFirst.perMonth)+" home currency per month</strong> for "+months+" months to reach that first-year target by your start date.</p>"+
+  "<p class='note'>Saving the full program cost before you start would take "+fmt(saveFull.perMonth)+" home currency per month over the same "+months+" months. Most students save the first year first, then keep saving or earn during the program, but check your visa proof-of-funds rule: some countries want proof for the first year, others for more.</p>";
+}
+["aName","aTuition","aHousing","aTravel","aVisa","aBooks","aScholarship","aYears","aOnetime","aRate","bName","bTuition","bHousing","bTravel","bVisa","bBooks","bScholarship","bYears","bOnetime","bRate","savedHome","monthsStart"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});calc();
+</script>
+<h2 class="sec">Why tuition is only part of the real cost</h2>
+<p>Many students compare universities by tuition alone, then get surprised by rent, food, flights, insurance and visa costs. EducationUSA, the U.S. Department of State network that advises students on studying in the United States, tells students to plan for the full cost of attendance, not just tuition, and to check what proof of funds a visa application needs. The College Board describes the same idea for college budgets in the United States: tuition and fees, housing and food, books and supplies, transportation and personal expenses together make the cost of attendance. This calculator follows that structure for any destination. You enter each part yourself, because real prices depend on your university, city, course and lifestyle, and no honest tool can quote one price for a whole country.</p>
+<p>The IIE Open Doors report, from the Institute of International Education, tracks where students study abroad, but it does not set your budget. That comes from your offer letter, university cost page, housing price, insurer and airline.</p>
+<h2 class="sec">How to use this calculator</h2>
+<p>Start with Destination A. Name it, for example with a university and city, then enter yearly tuition, housing and food, travel and flights, visa and insurance, and books and personal costs, all in the destination currency. Enter any scholarship or aid per year, the years of study, and one-time costs such as application fees, a housing deposit, document translation, medical checks or first setup costs like bedding and a laptop. Then enter the exchange rate as home currency units per 1 destination unit. Fill in Destination B the same way for a second offer, even if it is in a different currency, because each destination has its own rate field. Finally, enter what you have already saved in home currency and the months left until your start date. Results update as you type.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Yearly costs before aid = tuition + housing/food + travel/flights
+                        + visa/insurance + books/personal
+Net cost per year = yearly costs before aid - scholarship per year
+Total program cost = net cost per year x years of study + one-time costs
+Total in home currency = total program cost x exchange rate
+Monthly cost during study = net cost per year / 12
+Average per year = total program cost / years of study
+Savings per month = (first year + one-time costs, in home currency
+                     - already saved) / months until start date</div>
+<p>Two monthly figures are shown on purpose. Monthly cost during study spreads one net year over 12 months, which helps you plan a monthly budget for rent and food. Average per month including one-time costs spreads the whole program, deposits and all, over every month of study, which helps you compare destinations fairly. The savings plan targets the first year plus one-time costs, because that is the money most students need ready at the start, while later years can be saved or earned during the program if your visa rules allow work.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults on this page are the example, and every number is an example only, not a real place. Destination A charges <strong>20,000</strong> tuition, <strong>10,000</strong> housing and food, <strong>1,500</strong> travel and flights, <strong>1,000</strong> visa and insurance and <strong>2,500</strong> books and personal costs per year. That is <strong>35,000</strong> per year before aid. A scholarship of <strong>5,000</strong> per year brings the net cost to <strong>30,000</strong> per year. Over <strong>2 years</strong>, plus <strong>2,000</strong> one-time costs, the total program cost is <strong>62,000</strong> in destination currency. At an example exchange rate of <strong>1.10</strong> home units per destination unit, the total is <strong>68,200.00</strong> in home currency, the net cost is <strong>33,000.00</strong> per year, and the monthly cost during study is <strong>2,750.00</strong> home currency.</p>
+<p>Destination B in the example costs 12,000 tuition, 8,000 housing and food, 1,000 travel, 800 visa and insurance and 2,200 books and personal per year, which is 24,000 before aid. After a 4,000 scholarship the net cost is 20,000 per year, and 2 years plus 1,500 one-time costs gives a total of 41,500 destination currency. At an example rate of 1.00, that is also 41,500.00 home currency, so Destination B costs 26,700.00 home currency less than Destination A, about 39.15% less. Cheaper does not always mean better value, but now the size of the difference is clear before you decide.</p>
+<p>For savings, Destination A first year plus one-time costs is 32,000 destination currency, or 35,200.00 home currency at the example rate. If you have already saved 5,200 home currency and your start date is 12 months away, 30,000.00 remains, so you need to save <strong>2,500.00 home currency per month</strong>. Saving the full 68,200.00 program cost in the same 12 months would take 5,250.00 per month, which the tool also shows so you can judge what is realistic.</p>
+<h2 class="sec">Comparing two destinations fairly</h2>
+<p>Compare net cost, not headline tuition. Higher tuition with a large scholarship can cost less than a cheaper university with no aid, and a low-tuition city can have high rent. Keep the same categories and lifestyle level for both destinations. Check whether each scholarship renews every year and what grades it needs; if aid covers only one year, run the tool with and without it. Compare program length too: a shorter degree can beat a cheaper yearly price.</p>
+<h2 class="sec">Exchange rates and a safety margin</h2>
+<p>Exchange rates change daily, and fees change too: tuition and rent can rise, and visa or insurance fees are set by governments and insurers. A budget built on one exact rate has no room for bad luck. Test a rate 5 to 10 percent worse and see whether the home-currency total still fits your budget or loan limit. Keep a small emergency fund outside this calculator too. If the plan only works at the best possible rate, it is too tight.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Counting tuition only.</strong> Housing, food, flights and insurance can match tuition in an expensive city. <strong>Forgetting one-time costs.</strong> Deposits, application fees, document checks and first setup costs all arrive before your first class. <strong>Assuming the scholarship covers everything.</strong> Read whether aid covers tuition only, whether it renews, and what grades it needs. <strong>Using a rate the wrong way round.</strong> This tool wants home units per 1 destination unit, so a weaker home currency means a bigger number, not a smaller one. <strong>Planning to earn it all after arrival.</strong> Student work hours are limited by visa rules in many countries, and jobs are not guaranteed, so do not build the whole budget on future earnings. <strong>Ignoring proof of funds.</strong> A visa officer may want bank proof for a set amount before you travel, even if you plan to pay year by year.</p>
+<h2 class="sec">Limits of this estimate</h2>
+<p>This is a planning estimate, not financial or immigration advice. Every cost here is user-entered: the tool has no database of country or university prices, and the defaults are labelled examples only. It assumes the same net cost every year, a fixed exchange rate, and a scholarship that renews at the same amount. It does not model tuition rises, rent rises, loan interest, taxes, part-time earnings, or refunds of deposits. Visa fees, insurance requirements and proof-of-funds rules differ by country and change over time, so check the official embassy or immigration website for your destination, and confirm tuition and aid in writing from the university before you pay anything.</p>
+<p>Sources: EducationUSA guidance on planning and financing study in the United States (educationusa.state.gov); Institute of International Education, IIE Open Doors data on international student mobility (opendoorsdata.org); College Board explanation of cost of attendance components (bigfuture.collegeboard.org). Your university offer letter and official government visa pages are the final source for your own figures.</p>
+<p>Related tools: <a href="/p/college-cost-calculator.html">College Cost Calculator</a>, <a href="/p/currency-converter.html">Currency Converter</a>, <a href="/p/savings-goal-calculator.html">Savings Goal Calculator</a>, <a href="/p/student-loan-payoff-calculator.html">Student Loan Payoff Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What costs should I include for studying abroad?</strong><br>Include tuition, housing and food, travel and flights, visa and insurance, and books and personal costs for each year, plus one-time costs such as application fees and deposits. Then subtract any scholarship or aid per year.</p>
+<p><strong>Are the default numbers real prices for a country?</strong><br>No. The defaults are example numbers only, chosen to show the method. Enter figures from your own offer letter, university cost page, and current visa, insurance and flight prices.</p>
+<p><strong>How does the exchange rate field work?</strong><br>Enter home currency units per 1 destination unit. At a rate of 1.10, a 62,000 destination-currency total becomes 68,200.00 home currency. Rates change daily, so check a current rate and test a worse one.</p>
+<p><strong>How much should I save each month before I start?</strong><br>The tool targets the first year plus one-time costs. In the example that target is 35,200.00 home currency; with 5,200 saved and 12 months left, you need 2,500.00 per month.</p>
+<p><strong>How do I compare two study destinations?</strong><br>Fill in both destinations with the same cost categories, each with its own exchange rate. The table compares net cost per year, total program cost in home currency, and monthly cost, and states which destination costs less and by how much.</p>
+<p><strong>Is this financial or immigration advice?</strong><br>No. It is an educational estimate using numbers you enter. Confirm tuition, scholarship terms, visa fees and proof-of-funds rules with the university and official government sources.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Estimates only, not financial or immigration advice. Exchange rates and fees change - check current official figures before you decide.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Study Abroad Cost Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What costs should I include for studying abroad?", "acceptedAnswer": {"@type": "Answer", "text": "Include tuition, housing and food, travel and flights, visa and insurance, and books and personal costs for each year, plus one-time costs such as application fees and deposits. Then subtract any scholarship or aid per year."}}, {"@type": "Question", "name": "Are the default numbers real prices for a country?", "acceptedAnswer": {"@type": "Answer", "text": "No. The defaults are example numbers only, chosen to show the method. Enter figures from your own offer letter, university cost page, and current visa, insurance and flight prices."}}, {"@type": "Question", "name": "How does the exchange rate field work?", "acceptedAnswer": {"@type": "Answer", "text": "Enter home currency units per 1 destination unit. At a rate of 1.10, a 62,000 destination-currency total becomes 68,200.00 home currency. Rates change daily, so check a current rate and test a worse one."}}, {"@type": "Question", "name": "How much should I save each month before I start?", "acceptedAnswer": {"@type": "Answer", "text": "The tool targets the first year plus one-time costs. In the example that target is 35,200.00 home currency; with 5,200 saved and 12 months left, you need 2,500.00 per month."}}, {"@type": "Question", "name": "How do I compare two study destinations?", "acceptedAnswer": {"@type": "Answer", "text": "Fill in both destinations with the same cost categories, each with its own exchange rate. The table compares net cost per year, total program cost in home currency, and monthly cost, and states which destination costs less and by how much."}}, {"@type": "Question", "name": "Is this financial or immigration advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate using numbers you enter. Confirm tuition, scholarship terms, visa fees and proof-of-funds rules with the university and official government sources."}}]}</script>

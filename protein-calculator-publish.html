@@ -1,0 +1,143 @@
+<!-- Suggested title: Protein Calculator - Grams Per Day by Weight and Goal -->
+<!-- Search description: Free protein calculator: daily grams by weight, goal and activity, with per-meal targets and simple food equivalents. No sign-up. -->
+<!-- Slug: protein-calculator | data-cat: everyday -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td,.result th{padding:6px 4px;border-bottom:1px solid #cfe3d2;text-align:left}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}table.plain{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}table.plain th,table.plain td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}table.plain th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto}.err{color:#8a1f1f;font-weight:700}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:21px}}</style>
+<p class="sub"><strong>How much protein do you need each day?</strong> It depends mainly on your body weight and your goal. A person who sits most of the day needs far less than a person who lifts weights, tries to lose fat without losing muscle, or is older and wants to protect strength. This free protein calculator turns your weight, goal and activity into a clear daily range in grams, a simple target for each meal, and easy food examples so the number means something on your plate. It shows a range, because research gives ranges, not one magic gram.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The calculator runs in your browser and nothing you type is uploaded.</div>
+<div class="card"><h2>Protein Calculator</h2><div class="controls">
+<div><label for="weight">Body weight</label><input id="weight" type="number" min="0" step="any" value="180" inputmode="decimal"></div>
+<div><label for="unit">Weight unit</label><select id="unit"><option value="lb" selected>Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select></div>
+<div><label for="goal">Your goal</label><select id="goal"><option value="general">General health - little exercise</option><option value="active">Active - regular exercise</option><option value="muscle" selected>Muscle gain - strength training</option><option value="fatloss">Fat loss - keep muscle in a calorie deficit</option><option value="older">Older adult - protect muscle and strength</option></select></div>
+<div><label for="activity">Activity level</label><select id="activity"><option value="0">Sedentary - desk work, little exercise</option><option value="0">Light - exercise 1 to 3 days a week</option><option value="0.1" selected>Moderate - exercise 3 to 5 days a week</option><option value="0.2">Very active - hard training 6 to 7 days, or physical job</option></select></div>
+</div>
+<p class="note">Adults only. Use your current body weight. If you carry a lot of extra body fat, a target based on goal weight or lean weight is often more sensible - see the notes below and ask a dietitian if you are unsure.</p>
+<div class="result" id="result" aria-live="polite"></div></div>
+
+<h2 class="sec">How this protein calculator works</h2>
+<p>Protein targets in research are usually written as grams per kilogram of body weight per day, shortened to g/kg. That is why the calculator first changes pounds into kilograms: one pound is 0.45359237 kilograms. It then picks a starting range for your goal, adds a small activity adjustment, and multiplies by your weight in kilograms. Moderate activity adds 0.1 g/kg and very hard activity adds 0.2 g/kg. Sedentary and light activity add nothing, because the goal range already covers normal daily movement and light exercise.</p>
+<div class="formula">weight in kg = weight in lb x 0.45359237<br>daily protein (g) = weight in kg x (goal range in g/kg + activity adjustment)<br>protein calories = protein grams x 4<br>per meal = daily protein / number of meals</div>
+<p>The middle of the range is a practical daily target. The low end is a sensible minimum for that goal, and the high end is a useful ceiling for most people. More is not always better: extra protein still has calories and can push fiber and vegetables off the plate. Aim to land inside the range most days, spread across meals, and judge the result by your training, hunger, weight trend and health markers over weeks, not by one perfect day.</p>
+
+<h2 class="sec">Protein ranges by goal</h2>
+<table class="plain"><tr><th>Goal</th><th>Starting range</th><th>Why this range</th></tr>
+<tr><td>General health</td><td>0.8 to 1.0 g/kg</td><td>0.8 g/kg is the adult Recommended Dietary Allowance, the amount set to meet basic needs for most healthy adults.</td></tr>
+<tr><td>Active</td><td>1.2 to 1.6 g/kg</td><td>Regular exercisers generally need more than the basic allowance to repair and maintain muscle.</td></tr>
+<tr><td>Muscle gain</td><td>1.6 to 2.0 g/kg</td><td>Inside the 1.4 to 2.0 g/kg range the ISSN position stand calls sufficient for most exercising people.</td></tr>
+<tr><td>Fat loss</td><td>1.6 to 2.4 g/kg</td><td>A higher intake helps protect lean muscle and control hunger during a calorie deficit. The top end suits lean, trained people best.</td></tr>
+<tr><td>Older adult</td><td>1.0 to 1.2 g/kg</td><td>Older adults often need more than the basic allowance to protect muscle, strength and function.</td></tr></table>
+<p>These are starting ranges, not medical prescriptions. The Dietary Guidelines for Americans describe protein foods as part of a healthy eating pattern and set the adult protein Recommended Dietary Allowance at 0.8 grams per kilogram of body weight. That allowance was designed to prevent deficiency in generally healthy adults, not to maximize muscle gain or protect muscle during hard dieting. The International Society of Sports Nutrition, in its protein position stand, concludes that 1.4 to 2.0 g/kg per day is sufficient for most exercising individuals, with higher intakes sometimes used by lean, trained people during calorie restriction. This calculator stays inside that evidence and labels the higher fat-loss end clearly.</p>
+
+<h2 class="sec">Worked example: 180 lb, muscle gain, moderate activity</h2>
+<p>The calculator opens with this example so you can check the math. A weight of 180 lb is 180 x 0.45359237, which is about <strong>81.6 kg</strong>. The muscle-gain starting range is 1.6 to 2.0 g/kg, and moderate activity adds 0.1, so the range used is <strong>1.7 to 2.1 g/kg</strong>. Multiply by 81.6 kg and the daily target is about <strong>139 to 171 grams of protein a day</strong>, with a middle target of about <strong>155 grams</strong>. Protein has about 4 calories per gram, so that range is roughly <strong>555 to 686 protein calories</strong>, about 621 calories at the middle target. Split across three meals, each meal needs about 46 to 57 grams. Split across four meals or three meals plus a snack, each eating occasion needs about 35 to 43 grams. Per-meal numbers are easier to use, because you can build each plate to one clear number.</p>
+
+<h2 class="sec">What the grams look like in food</h2>
+<p>Food values vary by brand, cut and cooking method, so treat every value here as approximate. One large egg has about 6 grams of protein. Cooked skinless chicken breast has about 31 grams per 100 grams, roughly 26 grams in a 3-ounce cooked serving. Plain nonfat Greek yogurt has about 10 grams per 100 grams, roughly 17 grams in a 170-gram single-serve cup. The result table uses the middle target and shows how much of one single food would supply all of it. Nobody should eat only eggs or only yogurt all day; the table is there to make the size of the target real. In practice you mix foods: eggs or yogurt at breakfast, chicken, fish, tofu, beans or lentils at lunch and dinner, and milk, cottage cheese, nuts or a shake as a snack if you still fall short.</p>
+<table class="plain"><tr><th>Food (approximate)</th><th>Protein</th><th>Simple use</th></tr>
+<tr><td>1 large egg</td><td>about 6 g</td><td>3 eggs give about 18 g at breakfast.</td></tr>
+<tr><td>Cooked chicken breast, 100 g</td><td>about 31 g</td><td>A palm-and-a-half portion covers most of one meal target.</td></tr>
+<tr><td>Plain nonfat Greek yogurt, 170 g cup</td><td>about 17 g</td><td>Good snack or breakfast base; add fruit and nuts.</td></tr>
+<tr><td>Cooked lentils, 1 cup</td><td>about 18 g</td><td>Plant option with fiber; pair with grains across the day.</td></tr>
+<tr><td>Milk, 1 cup</td><td>about 8 g</td><td>Easy extra grams with meals or in a shake.</td></tr></table>
+<p>Plant-based eaters can reach the same targets with soy foods, lentils, beans, chickpeas, peas, nuts, seeds and grains. Because plant proteins are often less concentrated, portions need to be larger and variety across the day matters more. A protein powder is only a convenience food: it can close a 20 to 30 gram gap on a busy day, but it is not required, and whole foods bring fiber, vitamins and minerals that a shake does not.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Using pounds as if they were kilograms.</strong> A 180 lb person who multiplies 180 by 1.7 gets 306 grams, almost double the real target. Always convert first, or use the unit toggle in this calculator and check which unit is selected.</p>
+<p><strong>Eating almost all protein at dinner.</strong> Muscle repair works better when protein is spread across the day. Three meals of about 40 to 55 grams beat one small breakfast, a light lunch and a giant dinner for most active people.</p>
+<p><strong>Chasing the highest number while ignoring calories.</strong> During fat loss, protein protects muscle, but total calories still decide whether weight falls. A very high protein target that pushes you over your calorie budget will slow fat loss even if the grams look impressive.</p>
+<p><strong>Copying a bodybuilder target at a very different body size.</strong> Grams per kilogram scales with your body. A smaller person needs fewer total grams than a larger person at the same goal, and that is normal, not a sign of eating too little.</p>
+<p><strong>Forgetting drinks and snacks.</strong> Milk in coffee, yogurt, cheese, nuts and shakes all count. Many people who think they eat 80 grams are already near 110 grams once snacks are included, so track two or three normal days before making big changes.</p>
+
+<div class="warn"><strong>Estimate only - not medical advice.</strong> Sources: U.S. Department of Agriculture and U.S. Department of Health and Human Services, <em>Dietary Guidelines for Americans</em> (adult protein RDA 0.8 g/kg) - <a href="https://www.dietaryguidelines.gov/">dietaryguidelines.gov</a>; Jager R. et al., International Society of Sports Nutrition position stand on protein and exercise, <em>Journal of the International Society of Sports Nutrition</em>, 2017 (1.4 to 2.0 g/kg sufficient for most exercising people, higher intakes sometimes used in calorie restriction). Food protein values are approximate USDA-style averages and vary by product. This tool is for generally healthy adults. It does not cover pregnancy, breastfeeding, kidney or liver disease, eating disorders, or recovery from illness or surgery. Talk to a clinician or registered dietitian for personal guidance. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much protein do I need per day?</strong><br>For general health, start at the adult allowance of 0.8 grams per kilogram of body weight, up to about 1.0. Active people usually need 1.2 to 1.6, muscle gain 1.6 to 2.0, fat loss 1.6 to 2.4, and older adults 1.0 to 1.2 grams per kilogram, before the small activity adjustment used here.</p>
+<p><strong>How many grams of protein for a 180 lb person building muscle?</strong><br>180 lb is about 81.6 kg. At 1.7 to 2.1 g/kg for muscle gain with moderate activity, the target is about 139 to 171 grams a day, with a middle target near 155 grams, or about 46 to 57 grams across three meals.</p>
+<p><strong>Is 0.8 g/kg enough?</strong><br>It is the Recommended Dietary Allowance for generally healthy adults and meets basic needs for most people. It is usually not the best target for building muscle, dieting hard, or protecting muscle in older age, where research supports higher ranges.</p>
+<p><strong>How much protein should I eat per meal?</strong><br>Divide your daily target by your meals. This calculator shows both three-meal and four-meal splits. For the 155 gram example, that is about 52 grams per meal across three meals at the middle target, or about 39 grams across four.</p>
+<p><strong>Can I eat too much protein?</strong><br>For healthy adults, intakes inside these ranges are widely used. Very high intakes add calories and can crowd out fiber and other nutrients. People with kidney disease or other medical conditions need personal medical guidance before raising protein.</p>
+<p><strong>Do I need protein powder?</strong><br>No. Powder is convenient when whole food falls short, but eggs, dairy, meat, fish, soy, beans and lentils can cover the target. Use powder to close a gap, not as the base of every meal.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> change pounds to kilograms by multiplying by 0.45359237, then multiply by your goal range: general health 0.8 to 1.0, active 1.2 to 1.6, muscle gain 1.6 to 2.0, fat loss 1.6 to 2.4, older adult 1.0 to 1.2 grams per kilogram. Add 0.1 for moderate activity or 0.2 for very hard activity. Example: 180 lb is 81.6 kg; muscle gain with moderate activity gives 139 to 171 grams a day. Enable JavaScript for your own result.</p></noscript>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/calorie-calculator.html">Calorie Calculator</a> - maintenance calories with an honest range.</p>
+<p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - body mass index and healthy weight range.</p>
+<p><a href="https://www.freetoolspedia.com/p/body-fat-calculator.html">Body Fat Calculator</a> - estimate body fat from measurements.</p>
+<p><a href="https://www.freetoolspedia.com/p/tdee-calculator.html">TDEE Calculator</a> - total daily energy expenditure.</p>
+<p><a href="https://www.freetoolspedia.com/p/water-intake-calculator.html">Water Intake Calculator</a> - daily water target by weight and activity.</p>
+<p><a href="https://www.freetoolspedia.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a> - weekly food budget by household size.</p>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+/*PURE-START*/
+function proteinCalc(o){
+var ranges={general:[0.8,1.0],active:[1.2,1.6],muscle:[1.6,2.0],fatloss:[1.6,2.4],older:[1.0,1.2]};
+var kg=o.unit==='kg'?o.weight:o.weight*0.45359237;
+var base=ranges[o.goal]||ranges.general;
+var perKgLow=base[0]+o.activity;
+var perKgHigh=base[1]+o.activity;
+var low=kg*perKgLow;
+var high=kg*perKgHigh;
+var mid=(low+high)/2;
+return{kg:kg,perKgLow:perKgLow,perKgHigh:perKgHigh,low:low,high:high,mid:mid,
+calLow:low*4,calHigh:high*4,calMid:mid*4,
+meal3Low:low/3,meal3High:high/3,meal3Mid:mid/3,
+meal4Low:low/4,meal4High:high/4,meal4Mid:mid/4,
+eggs:mid/6,chickenG:mid/31*100,chickenOz:mid/31*100/28.349523125,yogurtCups:mid/17,yogurtG:mid/10*100};
+}
+/*PURE-END*/
+function fmt(n){return Math.round(n).toLocaleString('en-US');}
+function calc(){
+var w=num('weight');var unit=$('unit').value;
+var min=unit==='kg'?15:30;var max=unit==='kg'?450:1000;
+if(!(w>=min&&w<=max)){$('result').innerHTML='<p class="err">Please enter a body weight between '+min+' and '+max+' '+unit+'.</p>';return;}
+var r=proteinCalc({weight:w,unit:unit,goal:$('goal').value,activity:parseFloat($('activity').value)});
+$('result').innerHTML='<div class="big">About '+fmt(r.low)+' to '+fmt(r.high)+' g protein a day</div>'
++'<p>Middle target: <strong>'+fmt(r.mid)+' g a day</strong> for '+r.kg.toFixed(1)+' kg body weight at '+r.perKgLow.toFixed(1)+' to '+r.perKgHigh.toFixed(1)+' g/kg.</p><table>'
++'<tr><td>Per meal, 3 meals</td><td>'+fmt(r.meal3Low)+' to '+fmt(r.meal3High)+' g (mid '+fmt(r.meal3Mid)+' g)</td></tr>'
++'<tr><td>Per meal, 4 meals</td><td>'+fmt(r.meal4Low)+' to '+fmt(r.meal4High)+' g (mid '+fmt(r.meal4Mid)+' g)</td></tr>'
++'<tr><td>Protein calories</td><td>'+fmt(r.calLow)+' to '+fmt(r.calHigh)+' cal (mid '+fmt(r.calMid)+' cal)</td></tr></table>'
++'<p><strong>Food equivalents for the middle target (approximate, mix foods in real life):</strong></p><table>'
++'<tr><th>Food</th><th>Approx. protein</th><th>Amount for '+fmt(r.mid)+' g alone</th></tr>'
++'<tr><td>Large egg</td><td>about 6 g each</td><td>about '+r.eggs.toFixed(1)+' eggs</td></tr>'
++'<tr><td>Cooked chicken breast</td><td>about 31 g per 100 g</td><td>about '+fmt(r.chickenG)+' g ('+r.chickenOz.toFixed(1)+' oz)</td></tr>'
++'<tr><td>Plain nonfat Greek yogurt</td><td>about 17 g per 170 g cup</td><td>about '+r.yogurtCups.toFixed(1)+' cups ('+fmt(r.yogurtG)+' g)</td></tr></table>';
+}
+var lastUnit='lb';
+$('unit').addEventListener('change',function(){
+var w=num('weight');var u=$('unit').value;
+if(w>0&&u!==lastUnit){$('weight').value=u==='kg'?(w*0.45359237).toFixed(1):(w/0.45359237).toFixed(1);}
+lastUnit=u;calc();
+});
+['weight','goal','activity'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+calc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How much protein do I need per day?","acceptedAnswer":{"@type":"Answer","text":"For general health, start at the adult allowance of 0.8 grams per kilogram of body weight, up to about 1.0. Active people usually need 1.2 to 1.6, muscle gain 1.6 to 2.0, fat loss 1.6 to 2.4, and older adults 1.0 to 1.2 grams per kilogram, before the small activity adjustment used here."}},
+    {"@type":"Question","name":"How many grams of protein for a 180 lb person building muscle?","acceptedAnswer":{"@type":"Answer","text":"180 lb is about 81.6 kg. At 1.7 to 2.1 g/kg for muscle gain with moderate activity, the target is about 139 to 171 grams a day, with a middle target near 155 grams, or about 46 to 57 grams across three meals."}},
+    {"@type":"Question","name":"Is 0.8 g/kg enough?","acceptedAnswer":{"@type":"Answer","text":"It is the Recommended Dietary Allowance for generally healthy adults and meets basic needs for most people. It is usually not the best target for building muscle, dieting hard, or protecting muscle in older age, where research supports higher ranges."}},
+    {"@type":"Question","name":"How much protein should I eat per meal?","acceptedAnswer":{"@type":"Answer","text":"Divide your daily target by your meals. This calculator shows both three-meal and four-meal splits. For the 155 gram example, that is about 52 grams per meal across three meals at the middle target, or about 39 grams across four."}},
+    {"@type":"Question","name":"Can I eat too much protein?","acceptedAnswer":{"@type":"Answer","text":"For healthy adults, intakes inside these ranges are widely used. Very high intakes add calories and can crowd out fiber and other nutrients. People with kidney disease or other medical conditions need personal medical guidance before raising protein."}},
+    {"@type":"Question","name":"Do I need protein powder?","acceptedAnswer":{"@type":"Answer","text":"No. Powder is convenient when whole food falls short, but eggs, dairy, meat, fish, soy, beans and lentils can cover the target. Use powder to close a gap, not as the base of every meal."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Protein Calculator",
+  "url": "https://www.freetoolspedia.com/p/protein-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "description": "Free protein calculator: daily grams by weight, goal and activity, with per-meal targets and simple food equivalents. No sign-up."
+}
+</script>

@@ -1,0 +1,178 @@
+<!-- Suggested title: TikTok Earnings Calculator: Views & RPM | FreeToolsPedia -->
+<!-- Search description: Estimate TikTok earnings from your own RPM, brand deals, LIVE gifts and affiliate commission. Solve views needed for a target. No sign-up. -->
+<!-- Slug: tiktok-earnings-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched tr.base td{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}.btn:hover{background:#1b6b3a}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>How much could your TikTok earn at your own rates, and how many views would a monthly target need?</strong> Enter your monthly views and your own earnings per 1,000 views (RPM), then add brand deals, LIVE gifts and affiliate or shop commission. You will see a monthly and yearly estimate, a comparison of two RPM scenarios, and the views needed to reach your target.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser only - your numbers are not uploaded, and it never asks you to connect or log in to your TikTok account.</div>
+<div class="warn"><strong>Estimate only - no earnings guarantee.</strong> TikTok does not pay every creator the same fixed amount per view, and this page does not claim an official TikTok rate. Every rate pre-filled below is an editable example only, not a typical rate and not a promise. Replace each one with your own figures from your TikTok account, brand agreements and shop reports. Creator programs, eligibility rules and payout terms can change and may not be available to every account or country, so check the official TikTok Help Center on tiktok.com before you rely on any program income.</div>
+<div class="card"><h2>TikTok Earnings Calculator</h2>
+<h3 class="sec">Views and program income</h3>
+<div class="controls">
+<div><label for="monthlyViews">Monthly views</label><input id="monthlyViews" type="number" min="0" step="1000" value="1000000"></div>
+<div><label for="rpm">Your RPM - Scenario A ($ per 1,000 views, example only)</label><input id="rpm" type="number" min="0" step="0.01" value="0.5"></div>
+<div><label for="rpmB">Scenario B RPM to compare ($ per 1,000 views, example only)</label><input id="rpmB" type="number" min="0" step="0.01" value="0.8"></div>
+<div><label for="target">Target total income per month ($)</label><input id="target" type="number" min="0" step="10" value="2000"></div>
+</div>
+<h3 class="sec">Brand deals</h3>
+<div class="controls">
+<div><label for="brandCount">Brand deals per month</label><input id="brandCount" type="number" min="0" step="1" value="2"></div>
+<div><label for="brandPrice">Price per brand deal ($)</label><input id="brandPrice" type="number" min="0" step="10" value="250"></div>
+</div>
+<h3 class="sec">LIVE gifts</h3>
+<div class="controls">
+<div><label for="giftUnits">LIVE gift units received per month (units you track)</label><input id="giftUnits" type="number" min="0" step="100" value="10000"></div>
+<div><label for="coinValue">Your value per gift unit ($, editable example)</label><input id="coinValue" type="number" min="0" step="0.001" value="0.01"></div>
+</div>
+<p class="note">Do not assume the price a viewer pays for coins is the amount you receive. Enter the units and the value per unit from your own account statement, so the gift line matches what you actually expect to be paid.</p>
+<h3 class="sec">Affiliate and shop commission</h3>
+<div class="controls">
+<div><label for="affiliateSales">Affiliate or shop sales per month ($)</label><input id="affiliateSales" type="number" min="0" step="10" value="2000"></div>
+<div><label for="commissionPct">Your commission rate (%)</label><input id="commissionPct" type="number" min="0" max="100" step="0.5" value="10"></div>
+</div>
+<div id="out"></div>
+<p><button class="btn" id="copyBtn" type="button">Copy summary</button> <span class="note" id="copyMsg"></span></p>
+<p class="note">Leave any income source you do not have at 0. Avoid double counting: if your RPM already includes a payment that you also enter as a brand deal, gift or commission below, count it only once.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function tiktokEarnings(monthlyViews,rpm,rpmB,brandCount,brandPrice,giftUnits,coinValue,affiliateSales,commissionPct,target){
+  var programMonthly=monthlyViews/1000*rpm;
+  var programMonthlyB=monthlyViews/1000*rpmB;
+  var brandMonthly=brandCount*brandPrice;
+  var giftMonthly=giftUnits*coinValue;
+  var affiliateMonthly=affiliateSales*commissionPct/100;
+  var otherMonthly=brandMonthly+giftMonthly+affiliateMonthly;
+  var totalMonthly=programMonthly+otherMonthly;
+  var totalMonthlyB=programMonthlyB+otherMonthly;
+  var needFromViews=Math.max(0,target-otherMonthly);
+  function viewsFor(rate){return rate>0?needFromViews/rate*1000:null;}
+  return{
+    programMonthly:programMonthly,programMonthlyB:programMonthlyB,
+    brandMonthly:brandMonthly,giftMonthly:giftMonthly,
+    affiliateMonthly:affiliateMonthly,otherMonthly:otherMonthly,
+    totalMonthly:totalMonthly,totalYearly:totalMonthly*12,
+    dailyTotal:totalMonthly/30,
+    totalMonthlyB:totalMonthlyB,totalYearlyB:totalMonthlyB*12,
+    scenarioDiffMonthly:totalMonthlyB-totalMonthly,
+    scenarioDiffYearly:(totalMonthlyB-totalMonthly)*12,
+    needFromViews:needFromViews,
+    viewsNeededA:viewsFor(rpm),viewsNeededB:viewsFor(rpmB),
+    alreadyMet:otherMonthly>=target
+  };
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtInt(n){return Math.round(n).toLocaleString("en-US");}
+function num(id){return +document.getElementById(id).value;}
+var lastSummary="";
+function calc(){
+  var out=document.getElementById("out");
+  var views=num("monthlyViews"),rpm=num("rpm"),rpmB=num("rpmB"),target=num("target");
+  var brandCount=num("brandCount"),brandPrice=num("brandPrice");
+  var giftUnits=num("giftUnits"),coinValue=num("coinValue");
+  var affiliateSales=num("affiliateSales"),commissionPct=num("commissionPct");
+  var all=[views,rpm,rpmB,target,brandCount,brandPrice,giftUnits,coinValue,affiliateSales,commissionPct];
+  for(var i=0;i<all.length;i++){if(!isFinite(all[i])||all[i]<0){
+    out.innerHTML="<div class='warn'>Enter 0 or more in every field. Views, rates, prices and the target cannot be negative or blank.</div>";lastSummary="";return;}}
+  if(commissionPct>100){out.innerHTML="<div class='warn'>Commission cannot be more than 100%. Enter the percentage of each sale that you keep.</div>";lastSummary="";return;}
+  if(views>100000000000||giftUnits>100000000000){out.innerHTML="<div class='warn'>Views or gift units look too large - check for an extra zero.</div>";lastSummary="";return;}
+  if(rpm>10000||rpmB>10000||coinValue>10000){out.innerHTML="<div class='warn'>RPM is dollars per 1,000 views, not per view. Enter your own rate from your account, up to $10,000 here.</div>";lastSummary="";return;}
+  if(brandCount>100000||brandPrice>100000000||affiliateSales>1000000000||target>1000000000){out.innerHTML="<div class='warn'>A price, sales amount or target looks too large - check for an extra zero.</div>";lastSummary="";return;}
+  var r=tiktokEarnings(views,rpm,rpmB,brandCount,brandPrice,giftUnits,coinValue,affiliateSales,commissionPct,target);
+  function solverCell(v){
+    if(r.alreadyMet){return "0 - brand, gift and commission income already meets the target";}
+    if(v===null){return "Not possible at an RPM of $0 - enter an RPM above $0";}
+    return fmtInt(v)+" views/month";
+  }
+  var html="<div class='result'><span class='big'>Estimated "+fmt(r.totalMonthly)+" per month</span> ("+fmt(r.totalYearly)+" per year at the same rate)<table>"+
+  "<tr><td>Program income: "+fmtInt(views)+" views at "+fmt(rpm)+" RPM (Scenario A)</td><td>"+fmt(r.programMonthly)+"</td></tr>"+
+  "<tr><td>Brand deals: "+fmtInt(brandCount)+" x "+fmt(brandPrice)+"</td><td>"+fmt(r.brandMonthly)+"</td></tr>"+
+  "<tr><td>LIVE gifts: "+fmtInt(giftUnits)+" units x "+fmt(coinValue)+"</td><td>"+fmt(r.giftMonthly)+"</td></tr>"+
+  "<tr><td>Affiliate/shop commission: "+commissionPct+"% of "+fmt(affiliateSales)+" in sales</td><td>"+fmt(r.affiliateMonthly)+"</td></tr>"+
+  "<tr><td>Total estimated income per month</td><td>"+fmt(r.totalMonthly)+"</td></tr>"+
+  "<tr><td>Total per year (monthly x 12)</td><td>"+fmt(r.totalYearly)+"</td></tr>"+
+  "<tr><td>Average per day (monthly / 30)</td><td>"+fmt(r.dailyTotal)+"</td></tr></table>"+
+  "<strong>Views needed for your "+fmt(target)+"/month target</strong><table>"+
+  "<tr><td>Must come from views after brand, gift and commission income</td><td>"+fmt(r.needFromViews)+"</td></tr>"+
+  "<tr><td>At Scenario A RPM of "+fmt(rpm)+"</td><td>"+solverCell(r.viewsNeededA)+"</td></tr>"+
+  "<tr><td>At Scenario B RPM of "+fmt(rpmB)+"</td><td>"+solverCell(r.viewsNeededB)+"</td></tr></table>"+
+  "<p class='note'>A year here is 12 months at the same rate. Real views, rates, deals and sales change from month to month, so treat this as a planning estimate, not a payout forecast.</p></div>";
+  html+="<h3 class='sec'>Compare two RPM scenarios</h3><p class='note'>Views and all other income stay the same. Only the RPM changes, so you can see how much of your plan depends on the rate you actually receive.</p><div class='tblwrap'><table class='sched'><tr><th>Scenario</th><th>RPM</th><th>Program income / month</th><th>Total / month</th><th>Total / year</th></tr>"+
+  "<tr class='base'><td>Scenario A (your main rate)</td><td>"+fmt(rpm)+"</td><td>"+fmt(r.programMonthly)+"</td><td>"+fmt(r.totalMonthly)+"</td><td>"+fmt(r.totalYearly)+"</td></tr>"+
+  "<tr><td>Scenario B (comparison rate)</td><td>"+fmt(rpmB)+"</td><td>"+fmt(r.programMonthlyB)+"</td><td>"+fmt(r.totalMonthlyB)+"</td><td>"+fmt(r.totalYearlyB)+"</td></tr></table></div>"+
+  "<p>Scenario B is <strong>"+fmt(Math.abs(r.scenarioDiffMonthly))+" per month "+(r.scenarioDiffMonthly>=0?"more":"less")+"</strong> than Scenario A ("+fmt(Math.abs(r.scenarioDiffYearly))+" per year) at the same "+fmtInt(views)+" monthly views.</p>";
+  out.innerHTML=html;
+  lastSummary="TikTok earnings estimate (FreeToolsPedia)\n"+
+  "Monthly views: "+fmtInt(views)+" at Scenario A RPM "+fmt(rpm)+"\n"+
+  "Program income: "+fmt(r.programMonthly)+"/month\n"+
+  "Brand deals: "+fmt(r.brandMonthly)+"/month\n"+
+  "LIVE gifts: "+fmt(r.giftMonthly)+"/month\n"+
+  "Affiliate/shop commission: "+fmt(r.affiliateMonthly)+"/month\n"+
+  "Total: "+fmt(r.totalMonthly)+"/month, "+fmt(r.totalYearly)+"/year\n"+
+  "Scenario B RPM "+fmt(rpmB)+" total: "+fmt(r.totalMonthlyB)+"/month\n"+
+  "Target: "+fmt(target)+"/month; views needed at Scenario A: "+(r.alreadyMet?"0 (already met by other income)":(r.viewsNeededA===null?"not possible at $0 RPM":fmtInt(r.viewsNeededA)))+"\n"+
+  "Estimate only, based on rates entered by the user. No earnings guarantee.";
+}
+["monthlyViews","rpm","rpmB","target","brandCount","brandPrice","giftUnits","coinValue","affiliateSales","commissionPct"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var msg=document.getElementById("copyMsg");
+  if(!lastSummary){msg.textContent="Fix the inputs above first, then copy.";return;}
+  function done(){msg.textContent="Copied.";}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=lastSummary;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){msg.textContent="Copy failed - select the result text manually.";}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastSummary).then(done,fallback);}else{fallback();}
+});
+calc();
+</script>
+<h2 class="sec">How this TikTok earnings calculator works</h2>
+<p>TikTok income usually comes from more than one place, so this calculator keeps four sources separate. The first is program income from views, using RPM - revenue per 1,000 views. Work out your own RPM by dividing program income you actually received by the views it came from, then multiplying by 1,000. That personal rate is the honest input, because earnings per view can differ by country, audience, video type, program and period, and not every view may count the same way. The $0.50 and $0.80 values pre-filled here are labelled examples only, never an official or typical TikTok rate; replace them with a low and a high rate from your own account, or test a range if you have no earnings history yet.</p>
+<p>The other sources use units you already deal with: brand deals are deals per month multiplied by your price per deal; LIVE gifts are gift units multiplied by your own editable value per unit, because what a viewer spends and what a creator receives are not assumed here; affiliate and shop income is monthly sales multiplied by your commission percentage. Adding the four lines gives a monthly estimate, multiplying by 12 gives a yearly run-rate, and the solver works backwards from a target income to the views it would need.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Program income per month = monthly views / 1,000 x your RPM
+Brand deal income = deals per month x price per deal
+LIVE gift income = gift units per month x your value per unit
+Affiliate/shop income = monthly sales x commission % / 100
+Total per month = program + brand deals + LIVE gifts + commission
+Total per year = total per month x 12
+Views needed = (target - brand - gift - commission income) / RPM x 1,000</div>
+<p>The solver subtracts brand, gift and commission income from the target first, because that part needs no views. The remainder must come from program income, so dividing it by an RPM gives the views required - shown at both Scenario A and B rates. If other income already meets the target, it asks for zero extra views; at an RPM of $0 it says the target cannot be reached from views, instead of showing a misleading huge number.</p>
+<h2 class="sec">Worked example (the default numbers)</h2>
+<p>The pre-filled values are an example for checking the arithmetic, not a claim about what creators typically earn. Views: 1,000,000 monthly views at an example Scenario A RPM of $0.50 gives 1,000 x $0.50 = $500.00 of program income. Brand deals: 2 deals at $250 each give $500.00. LIVE gifts: 10,000 gift units at an editable example value of $0.01 per unit give $100.00. Affiliate and shop commission: 10% of $2,000 in monthly sales gives $200.00. Added together, the estimate is $1,300.00 per month, $15,600.00 per year if every month matched, and about $43.33 per day across a 30-day month.</p>
+<p>At the example Scenario B RPM of $0.80, the same 1,000,000 views would produce $800.00 of program income and a $1,600.00 monthly total - $300.00 more per month and $3,600.00 more per year, with no extra views at all. For a $2,000 monthly target, the $800.00 from brand deals, gifts and commission leaves $1,200.00 to come from views. At the Scenario A RPM of $0.50 that needs 2,400,000 views a month, while at the Scenario B RPM of $0.80 it needs 1,500,000 views a month. That gap shows whether your goal depends more on views, your rate, or non-view income.</p>
+<h2 class="sec">Where to find your own numbers</h2>
+<p>Start with your own account, not a rate quoted on another website. If you are in a creator program, take what you were actually paid for a recent period and the views it covered, and work out your RPM from those figures. Also run your weakest recent month, not only your best. Use brand prices from real offers or agreements, and gift units, values, sales and commission percentages from your own account reports. With no history yet, treat every result as a scenario to test, not a forecast.</p>
+<h2 class="sec">Honest limits of this estimate</h2>
+<p>This calculator is arithmetic on numbers you enter; it cannot know whether your account is eligible for any TikTok creator program, whether a video will count, what rate you will receive, or when you will be paid. Programs, eligibility rules, gift and shop terms, and payout conditions can change, and availability can differ by account and country - check the official TikTok Help Center on tiktok.com for the rules that apply to you. The estimate is gross income before taxes, fees, product costs, editing time, equipment and any share owed to collaborators. Views and sales rarely stay flat for twelve months, so the yearly figure is a run-rate, not a prediction or guarantee.</p>
+<h2 class="sec">Common mistakes this calculator helps you avoid</h2>
+<p>First, copying an earnings-per-view rate from the internet and treating it as a promise. Second, counting every view as if it earned the same program income, instead of using your own RPM from real payments. Third, assuming coin or gift prices paid by viewers equal the amount paid to the creator - enter your own value per unit. Fourth, double counting the same payment in two lines, or ignoring brand, gift and commission income that may be steadier than view income. Fifth, annualizing one viral month or holiday sales spike as if it will repeat twelve times. Finally, planning to a target without checking the views it needs at a low RPM. Run a cautious, middle and strong case, and prefer decisions that still work in the cautious one.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much does TikTok pay per 1,000 views?</strong><br>There is no single fixed rate this page can promise for your account. Earnings per 1,000 views depend on the program, eligibility, audience and period, so enter your own RPM from your account. The pre-filled RPM values here are editable examples only.</p>
+<p><strong>What is RPM in this calculator?</strong><br>RPM is revenue per 1,000 views. Work it out from your own figures by dividing program income by the views it came from, then multiplying by 1,000. Program income here is monthly views divided by 1,000, multiplied by your RPM.</p>
+<p><strong>Why are brand deals, LIVE gifts and commission separate?</strong><br>Because they do not depend on views in the same way. Keeping them on separate lines shows which source carries your income and lets you test, for example, one more brand deal against a higher RPM.</p>
+<p><strong>What value should I enter for LIVE gifts?</strong><br>Enter the gift units you track and the value per unit from your own account statement. Do not assume the price a viewer pays for coins is the amount you receive; the $0.01 value pre-filled here is only an editable example.</p>
+<p><strong>How does the views-needed solver work?</strong><br>It subtracts brand, gift and commission income from your monthly target, then divides the remainder by an RPM to get the views needed. You see the answer at both Scenario A and Scenario B rates.</p>
+<p><strong>Does this calculator guarantee earnings or program eligibility?</strong><br>No. It is arithmetic on numbers you enter. Actual income depends on your real views, rates, deals, sales and TikTok program rules, which can change. Check the official TikTok Help Center on tiktok.com for current eligibility and payout terms.</p>
+</div>
+<p class="note">Sources: TikTok Help Center on tiktok.com - official help pages for creator programs, LIVE gifts, TikTok Shop and affiliate terms, and payout rules; check there for the current rules and eligibility that apply to your account and country, because programs and terms can change. Your own TikTok account, brand agreements and shop reports are the source for the RPM, deal prices, gift values, sales and commission rates you enter. Last updated: December 15, 2026. Estimates only, not financial advice and not an earnings guarantee.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="/p/youtube-revenue-calculator.html">YouTube Revenue Calculator</a> &middot; <a href="/p/engagement-rate-calculator.html">Engagement Rate Calculator</a> &middot; <a href="/p/sponsorship-rate-calculator.html">Sponsorship Rate Calculator</a> &middot; <a href="/p/ugc-rate-calculator.html">UGC Rate Calculator</a> &middot; <a href="/p/tiktok-shop-profit-calculator.html">TikTok Shop Profit Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TikTok Earnings Calculator: Views and RPM","url":"https://www.freetoolspedia.com/p/tiktok-earnings-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate TikTok earnings from your own RPM, brand deals, LIVE gifts and affiliate commission. Solve views needed for a target. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does TikTok pay per 1,000 views?","acceptedAnswer":{"@type":"Answer","text":"There is no single fixed rate this page can promise for your account. Earnings per 1,000 views depend on the program, eligibility, audience and period, so enter your own RPM from your account. The pre-filled RPM values here are editable examples only."}},
+{"@type":"Question","name":"What is RPM in this calculator?","acceptedAnswer":{"@type":"Answer","text":"RPM is revenue per 1,000 views. Work it out from your own figures by dividing program income by the views it came from, then multiplying by 1,000. Program income here is monthly views divided by 1,000, multiplied by your RPM."}},
+{"@type":"Question","name":"Why are brand deals, LIVE gifts and commission separate?","acceptedAnswer":{"@type":"Answer","text":"Because they do not depend on views in the same way. Keeping them on separate lines shows which source carries your income and lets you test, for example, one more brand deal against a higher RPM."}},
+{"@type":"Question","name":"What value should I enter for LIVE gifts?","acceptedAnswer":{"@type":"Answer","text":"Enter the gift units you track and the value per unit from your own account statement. Do not assume the price a viewer pays for coins is the amount you receive; the $0.01 value pre-filled here is only an editable example."}},
+{"@type":"Question","name":"How does the views-needed solver work?","acceptedAnswer":{"@type":"Answer","text":"It subtracts brand, gift and commission income from your monthly target, then divides the remainder by an RPM to get the views needed. You see the answer at both Scenario A and Scenario B rates."}},
+{"@type":"Question","name":"Does this calculator guarantee earnings or program eligibility?","acceptedAnswer":{"@type":"Answer","text":"No. It is arithmetic on numbers you enter. Actual income depends on your real views, rates, deals, sales and TikTok program rules, which can change. Check the official TikTok Help Center on tiktok.com for current eligibility and payout terms."}}
+]}
+</script>

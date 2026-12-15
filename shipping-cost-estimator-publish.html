@@ -1,0 +1,182 @@
+<!-- Suggested title: Shipping Cost Estimator: Dim Weight & Quote Comparison -->
+<!-- Search description: Estimate shipping cost from actual and dimensional weight, your rate per pound, zone multiplier, add-ons, and three carrier quotes you enter. -->
+<!-- Slug: shipping-cost-estimator | data-cat: money -->
+<style>
+.sc-wrap{max-width:860px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.65;padding:8px}
+.sc-wrap *{box-sizing:border-box}
+.sc-hero{background:#14532d;color:#fff;border-radius:14px;padding:22px;margin-bottom:18px}
+.sc-hero p{margin:0;color:#dcfce7}
+.sc-card{background:#fff;border:1px solid #d1d5db;border-top:5px solid #14532d;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sc-field label{display:block;font-weight:bold;margin-bottom:5px;color:#14532d}
+.sc-field input,.sc-field select{width:100%;padding:11px;border:1px solid #9ca3af;border-radius:8px;font-size:16px;background:#fff;color:#111827}
+.sc-field small{display:block;color:#4b5563;margin-top:4px}
+.sc-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:13px 22px;font-size:16px;font-weight:bold;cursor:pointer;width:100%;margin-top:16px}
+.sc-btn:hover{background:#166534}
+.sc-error{display:none;background:#fef2f2;border:1px solid #dc2626;color:#991b1b;border-radius:8px;padding:12px;margin-top:14px}
+.sc-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sc-result{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px}
+.sc-result span{display:block;color:#374151;font-size:14px}
+.sc-result strong{display:block;color:#14532d;font-size:24px;margin-top:3px;word-break:break-word}
+.sc-total{background:#14532d;border-color:#14532d}
+.sc-total span,.sc-total strong{color:#fff}
+.sc-table{width:100%;border-collapse:collapse;margin:12px 0}
+.sc-table th,.sc-table td{border:1px solid #d1d5db;padding:10px;text-align:left;vertical-align:top}
+.sc-table th{background:#14532d;color:#fff}
+.sc-note{background:#fffbeb;border-left:5px solid #d97706;padding:13px 15px;border-radius:6px}
+.sc-wrap h2{color:#14532d;line-height:1.3;margin-top:28px}
+.sc-wrap h3{color:#14532d}
+.sc-faq{border-top:1px solid #d1d5db;padding:12px 0}
+@media(max-width:640px){.sc-grid,.sc-results{grid-template-columns:1fr}.sc-card{padding:15px}.sc-table th,.sc-table td{padding:8px;font-size:14px}}
+</style>
+<div class="sc-wrap">
+<div class="sc-hero">
+<p><strong>Estimate a parcel price before you buy a label.</strong> Compare actual weight with dimensional weight, add your own rate and fees, then check three quotes you received. This tool does not fetch live carrier prices.</p>
+</div>
+
+<div class="sc-card">
+<h2>Shipping Cost Estimator</h2>
+<p>Enter the packed box size and weight first. Then enter a rate per pound and base fee from your own carrier account, rate card, marketplace shipping table, or a quote you already have. Every price field below is user-entered. The starting numbers are only a worked example, not a USPS, UPS, or FedEx price.</p>
+<div class="sc-grid">
+<div class="sc-field"><label for="sc-length">Box length (inches)</label><input id="sc-length" type="number" min="0.01" step="0.01" value="18"><small>Measure the outside of the packed box.</small></div>
+<div class="sc-field"><label for="sc-width">Box width (inches)</label><input id="sc-width" type="number" min="0.01" step="0.01" value="12"><small>Use the widest point if the parcel bulges.</small></div>
+<div class="sc-field"><label for="sc-height">Box height (inches)</label><input id="sc-height" type="number" min="0.01" step="0.01" value="10"><small>Include padding and any raised tape or label area.</small></div>
+<div class="sc-field"><label for="sc-actual">Actual weight (lb)</label><input id="sc-actual" type="number" min="0.01" step="0.01" value="8"><small>Weigh the finished parcel, including packaging.</small></div>
+<div class="sc-field"><label for="sc-preset">Dimensional weight preset</label><select id="sc-preset"><option value="166" selected>Domestic example - divisor 166</option><option value="139">International example - divisor 139</option><option value="custom">Custom divisor</option></select><small>Presets are editable. Always match the divisor in your carrier service guide.</small></div>
+<div class="sc-field"><label for="sc-divisor">Divisor (cubic inches per lb)</label><input id="sc-divisor" type="number" min="1" step="0.01" value="166"><small>Lower divisor means higher dimensional weight.</small></div>
+<div class="sc-field"><label for="sc-rate">Your rate per billable lb ($)</label><input id="sc-rate" type="number" min="0" step="0.01" value="0.85"><small>User-entered rate only. This is not a live carrier rate.</small></div>
+<div class="sc-field"><label for="sc-base">Your base fee ($)</label><input id="sc-base" type="number" min="0" step="0.01" value="6.50"><small>Fixed starting fee from your own rate card or quote.</small></div>
+<div class="sc-field"><label for="sc-zone">Zone or distance multiplier</label><input id="sc-zone" type="number" min="0.01" step="0.01" value="1.20"><small>Example: 1.00 for a nearby zone, 1.20 for a farther zone.</small></div>
+<div class="sc-field"><label for="sc-items">Items in the parcel</label><input id="sc-items" type="number" min="1" step="1" value="4"><small>Used only to spread the total cost per item.</small></div>
+<div class="sc-field"><label for="sc-packaging">Packaging cost ($)</label><input id="sc-packaging" type="number" min="0" step="0.01" value="1.75"><small>Box, filler, tape, label, and other materials.</small></div>
+<div class="sc-field"><label for="sc-insurance">Insurance add-on ($)</label><input id="sc-insurance" type="number" min="0" step="0.01" value="2.40"><small>Enter 0 if coverage is included or not wanted.</small></div>
+<div class="sc-field"><label for="sc-signature">Signature add-on ($)</label><input id="sc-signature" type="number" min="0" step="0.01" value="3.25"><small>Enter 0 if no signature service is needed.</small></div>
+</div>
+
+<h3>Compare three quotes you entered</h3>
+<p>Type the total price from three labels, invoices, rate tables, or checkout screens you checked yourself. Keep the service level, delivery time, insurance, and address type the same, or the cheapest quote may not be the best value. The generic names and amounts below are example placeholders, not prices from any named carrier.</p>
+<div class="sc-grid">
+<div class="sc-field"><label for="sc-q1name">Quote 1 name</label><input id="sc-q1name" type="text" value="Quote A"><small>Example: a service name from your own quote.</small></div>
+<div class="sc-field"><label for="sc-q1">Quote 1 total ($)</label><input id="sc-q1" type="number" min="0" step="0.01" value="34.20"></div>
+<div class="sc-field"><label for="sc-q2name">Quote 2 name</label><input id="sc-q2name" type="text" value="Quote B"><small>Use the same parcel and destination for all three.</small></div>
+<div class="sc-field"><label for="sc-q2">Quote 2 total ($)</label><input id="sc-q2" type="number" min="0" step="0.01" value="31.75"></div>
+<div class="sc-field"><label for="sc-q3name">Quote 3 name</label><input id="sc-q3name" type="text" value="Quote C"><small>Include surcharges in each total if you know them.</small></div>
+<div class="sc-field"><label for="sc-q3">Quote 3 total ($)</label><input id="sc-q3" type="number" min="0" step="0.01" value="36.90"></div>
+</div>
+<button class="sc-btn" id="sc-calc" type="button">Calculate Shipping Estimate</button>
+<div class="sc-error" id="sc-error" role="alert" aria-live="polite"></div>
+<div class="sc-results" aria-live="polite">
+<div class="sc-result"><span>Dimensional weight</span><strong id="sc-dim">13.01 lb</strong></div>
+<div class="sc-result"><span>Billable weight, rounded up</span><strong id="sc-billable">14 lb</strong></div>
+<div class="sc-result"><span>Freight after zone multiplier</span><strong id="sc-freight">$22.08</strong></div>
+<div class="sc-result"><span>Add-ons total</span><strong id="sc-addons">$7.40</strong></div>
+<div class="sc-result sc-total"><span>Estimated total</span><strong id="sc-total">$29.48</strong></div>
+<div class="sc-result"><span>Cost per item</span><strong id="sc-peritem">$7.37</strong></div>
+<div class="sc-result"><span>Cheapest entered quote</span><strong id="sc-cheapest">Quote B - $31.75</strong></div>
+<div class="sc-result"><span>Estimate vs cheapest quote</span><strong id="sc-difference">$2.27 less</strong></div>
+</div>
+<p id="sc-summary">Dimensional weight is higher than the 8 lb actual weight, so the parcel is billed as 14 lb in this example.</p>
+</div>
+<noscript><p class="sc-note">JavaScript is off, so the calculator cannot update. You can still use the formula and worked example below with a hand calculator.</p></noscript>
+
+<h2>How Shipping Cost Is Estimated</h2>
+<p>A shipping price is rarely based on scale weight alone. Carriers also consider how much space a parcel takes in a truck or aircraft. A large box of pillows may weigh only a few pounds, but it can block space that could hold many smaller parcels. Dimensional weight, often shortened to dim weight, converts box volume into a weight-like number. The carrier generally bills the greater of actual weight and dimensional weight, subject to the rules for that service.</p>
+<p>This estimator separates the calculation into clear parts so you can see which input is driving the price. First it multiplies length, width, and height to get cubic inches. Next it divides that volume by your selected divisor. It then compares dimensional weight with actual weight and rounds the larger number up to the next whole pound. That rounded figure is the billable weight used here. Some services use different rounding, minimums, or size thresholds, so treat the result as a planning estimate rather than a label quote.</p>
+<p>After billable weight is known, the tool multiplies it by your rate per pound and adds your base fee. The zone or distance multiplier is then applied to that freight subtotal. Packaging, insurance, and signature amounts are added after the multiplier, because those are usually separate costs rather than distance-based freight. Finally, the total is divided by the number of items in the parcel. Per-item cost is useful for sellers who need to build shipping into a product price, compare bundle sizes, or decide whether free shipping is realistic.</p>
+
+<h2>Formula Used</h2>
+<div class="sc-card">
+<p><strong>Box volume</strong> = length x width x height</p>
+<p><strong>Dimensional weight</strong> = box volume / divisor</p>
+<p><strong>Billable weight</strong> = larger of actual weight and dimensional weight, rounded up to a whole pound</p>
+<p><strong>Freight</strong> = (base fee + billable weight x rate per lb) x zone multiplier</p>
+<p><strong>Estimated total</strong> = freight + packaging + insurance + signature</p>
+<p><strong>Cost per item</strong> = estimated total / number of items</p>
+</div>
+<p>The defaults on this page use a domestic example divisor of 166 and an international example divisor of 139. Both are editable because divisors vary by carrier, service, account type, and country. A smaller divisor produces a larger dimensional weight. For the same 2,160 cubic inch box, dividing by 166 gives about 13.01 lb, while dividing by 139 gives about 15.54 lb. After rounding up, that is the difference between billing at 14 lb and 16 lb before any rate is applied.</p>
+
+<h2>Worked Example</h2>
+<p>The calculator opens with this exact example. A packed box measures 18 inches by 12 inches by 10 inches and weighs 8 lb on a scale. Its volume is 18 x 12 x 10 = 2,160 cubic inches. With the domestic example divisor of 166, dimensional weight is 2,160 / 166 = 13.01 lb. Because 13.01 lb is greater than the 8 lb actual weight, billable weight rounds up to 14 lb.</p>
+<table class="sc-table">
+<tr><th>Step</th><th>Calculation</th><th>Result</th></tr>
+<tr><td>Weight charge</td><td>14 lb x $0.85 user-entered rate</td><td>$11.90</td></tr>
+<tr><td>Add base fee</td><td>$11.90 + $6.50</td><td>$18.40</td></tr>
+<tr><td>Apply zone multiplier</td><td>$18.40 x 1.20</td><td>$22.08</td></tr>
+<tr><td>Add packaging, insurance, signature</td><td>$1.75 + $2.40 + $3.25</td><td>$7.40</td></tr>
+<tr><td>Estimated total</td><td>$22.08 + $7.40</td><td>$29.48</td></tr>
+<tr><td>Cost per item</td><td>$29.48 / 4 items</td><td>$7.37</td></tr>
+</table>
+<p>The three example quote totals are $34.20, $31.75, and $36.90. Quote B is cheapest at $31.75. The $29.48 estimate is $2.27 less than that entered quote. That gap does not prove a carrier will charge $29.48. It may mean your rate per pound is too low, a residential or remote-area surcharge is missing, the quote includes faster service, or the carrier uses a different divisor or rounding rule. Use the comparison to find questions to check before buying.</p>
+
+<h2>Which Divisor Should You Use?</h2>
+<p>Use the divisor printed in the current service guide or rate agreement for the exact service you plan to buy. Carrier rules are not interchangeable. UPS publishes different dimensional weight treatment for different rate types, including a 139 divisor for Daily Rates and 166 for domestic Retail Rates in its U.S. guides. FedEx package services commonly use a 139 divisor in U.S. and international guidance. USPS rules depend on the mail class and parcel size, and its Domestic Mail Manual should be checked for the current Priority Mail and related parcel rules before relying on either preset. That is why this page labels 166 as a domestic example and 139 as an international example, and why the divisor field stays editable.</p>
+<p>Rounding matters too. Carriers may round each box side up to the next whole inch, round dimensional weight up to the next pound, apply a minimum billable weight, or add oversize and additional-handling fees. A box measured as 18.1 inches may be treated as 19 inches by a service that rounds dimensions up. If your parcel is close to a weight or size cutoff, enter the rounded dimensions and compare the result with a real quote. For irregular parcels, carriers may measure the smallest rectangular box that would contain the item.</p>
+<p>International shipping adds more variables. Customs duties, taxes, brokerage, currency conversion, restricted items, and country-specific delivery fees are not included in this estimator. The international preset changes only the divisor. It does not turn the result into a landed-cost quote. For cross-border parcels, confirm the carrier divisor, declared value rules, and who pays duties and taxes before promising a delivered price to a buyer.</p>
+
+<h2>Ways to Lower the Estimate</h2>
+<p>The fastest saving is often a smaller box. Cutting unused air reduces volume, and volume is what creates dimensional weight. Choose packaging that protects the item without leaving several empty inches on every side. If several items ship together, test one combined parcel against separate parcels: combining can save base fees, but a much larger box can raise billable weight. The per-item result helps compare those choices on the same basis.</p>
+<p>Next, check whether add-ons are needed for every order. Insurance may already be included up to a limit, and signature service may be worth it only for high-value or theft-prone deliveries. Packaging cost also deserves attention. A slightly stronger box can prevent damage and returns, while an oversized premium box can raise both material cost and freight. Finally, compare quotes at the same service level and delivery promise. A slower ground service, a nearby drop-off point, or a marketplace label program may cost less than a retail counter price, but only a quote for your account and destination can confirm it.</p>
+<p class="sc-note"><strong>Important:</strong> This is an estimate using rates and quotes you enter. It is not a live USPS, UPS, or FedEx quote and does not include every surcharge, tax, duty, or fee. Confirm the final price, divisor, rounding, and service terms with the carrier before purchasing a label.</p>
+<p>Sources named for divisor rules: UPS Rate and Service Guide (Daily Rates and Retail Rates), FedEx Service Guide, and USPS Domestic Mail Manual. Carrier guides change, so check the current edition for your service and account type. Last updated: December 15, 2026.</p>
+
+<h2>Frequently Asked Questions</h2>
+<div class="sc-faq"><h3>What is dimensional weight?</h3><p>Dimensional weight converts parcel volume into a weight-like number: length x width x height, divided by a carrier divisor. Carriers generally bill the greater of actual weight and dimensional weight, under the rules for the chosen service.</p></div>
+<div class="sc-faq"><h3>Why does this tool show divisors of 166 and 139?</h3><p>They are editable examples: 166 for a domestic example and 139 for an international example. Actual divisors vary by carrier, service, and account type, so replace the preset with the divisor in your current carrier guide or agreement.</p></div>
+<div class="sc-faq"><h3>Are the starting prices real carrier prices?</h3><p>No. The rate per pound, base fee, add-ons, and three quote totals are user-entered example values. This tool does not fetch live USPS, UPS, or FedEx prices, and you should enter figures from your own account, rate card, or quote.</p></div>
+<div class="sc-faq"><h3>How is billable weight calculated here?</h3><p>The tool compares actual weight with dimensional weight, takes the larger number, and rounds it up to the next whole pound. Some carriers use different rounding, minimums, or size thresholds, so confirm the rule for your service.</p></div>
+<div class="sc-faq"><h3>What does the zone multiplier do?</h3><p>It scales the base fee plus weight charge to reflect distance or shipping zone. A multiplier of 1.00 leaves freight unchanged, while 1.20 raises that freight subtotal by 20 percent before add-ons are included.</p></div>
+<div class="sc-faq"><h3>How should I compare the three carrier quotes?</h3><p>Enter totals for the same packed parcel, destination, service speed, insurance, and signature options. Include known surcharges in each total. The cheapest entered quote is highlighted, but delivery time and reliability still matter.</p></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Shipping Cost Estimator","url":"https://www.freetoolspedia.com/p/shipping-cost-estimator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate shipping cost from actual and dimensional weight, a user-entered rate per pound, zone multiplier, add-ons, and three user-entered carrier quotes."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is dimensional weight?","acceptedAnswer":{"@type":"Answer","text":"Dimensional weight converts parcel volume into a weight-like number: length x width x height, divided by a carrier divisor. Carriers generally bill the greater of actual weight and dimensional weight, under the rules for the chosen service."}},{"@type":"Question","name":"Why does this tool show divisors of 166 and 139?","acceptedAnswer":{"@type":"Answer","text":"They are editable examples: 166 for a domestic example and 139 for an international example. Actual divisors vary by carrier, service, and account type, so replace the preset with the divisor in your current carrier guide or agreement."}},{"@type":"Question","name":"Are the starting prices real carrier prices?","acceptedAnswer":{"@type":"Answer","text":"No. The rate per pound, base fee, add-ons, and three quote totals are user-entered example values. This tool does not fetch live USPS, UPS, or FedEx prices, and you should enter figures from your own account, rate card, or quote."}},{"@type":"Question","name":"How is billable weight calculated here?","acceptedAnswer":{"@type":"Answer","text":"The tool compares actual weight with dimensional weight, takes the larger number, and rounds it up to the next whole pound. Some carriers use different rounding, minimums, or size thresholds, so confirm the rule for your service."}},{"@type":"Question","name":"What does the zone multiplier do?","acceptedAnswer":{"@type":"Answer","text":"It scales the base fee plus weight charge to reflect distance or shipping zone. A multiplier of 1.00 leaves freight unchanged, while 1.20 raises that freight subtotal by 20 percent before add-ons are included."}},{"@type":"Question","name":"How should I compare the three carrier quotes?","acceptedAnswer":{"@type":"Answer","text":"Enter totals for the same packed parcel, destination, service speed, insurance, and signature options. Include known surcharges in each total. The cheapest entered quote is highlighted, but delivery time and reliability still matter."}}]}
+</script>
+<script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+function num(id){return parseFloat(el(id).value);}
+function money(v){return "$"+v.toFixed(2);}
+function fail(msg){var e=el("sc-error");e.textContent=msg;e.style.display="block";}
+function calc(){
+var length=num("sc-length"),width=num("sc-width"),height=num("sc-height"),actual=num("sc-actual");
+var divisor=num("sc-divisor"),rate=num("sc-rate"),base=num("sc-base"),zone=num("sc-zone");
+var items=num("sc-items"),packaging=num("sc-packaging"),insurance=num("sc-insurance"),signature=num("sc-signature");
+var quotes=[{name:el("sc-q1name").value.trim()||"Quote 1",total:num("sc-q1")},{name:el("sc-q2name").value.trim()||"Quote 2",total:num("sc-q2")},{name:el("sc-q3name").value.trim()||"Quote 3",total:num("sc-q3")}];
+var values=[length,width,height,actual,divisor,rate,base,zone,items,packaging,insurance,signature,quotes[0].total,quotes[1].total,quotes[2].total];
+for(var i=0;i<values.length;i++){if(!isFinite(values[i])){fail("Please fill every number field with a valid number.");return;}}
+if(length<=0||width<=0||height<=0||actual<=0){fail("Box dimensions and actual weight must be greater than zero.");return;}
+if(divisor<=0||zone<=0){fail("Divisor and zone multiplier must be greater than zero.");return;}
+if(rate<0||base<0||packaging<0||insurance<0||signature<0){fail("Rates, fees, and add-ons cannot be negative.");return;}
+if(items<1||Math.floor(items)!==items){fail("Items in the parcel must be a whole number of at least 1.");return;}
+for(var q=0;q<quotes.length;q++){if(quotes[q].total<0){fail("Quote totals cannot be negative.");return;}}
+el("sc-error").style.display="none";
+var dim=(length*width*height)/divisor;
+var billable=Math.ceil(Math.max(actual,dim));
+var freight=(base+billable*rate)*zone;
+var addons=packaging+insurance+signature;
+var total=freight+addons;
+var cheapest=quotes[0];
+for(var j=1;j<quotes.length;j++){if(quotes[j].total<cheapest.total){cheapest=quotes[j];}}
+var diff=cheapest.total-total;
+el("sc-dim").textContent=dim.toFixed(2)+" lb";
+el("sc-billable").textContent=billable+" lb";
+el("sc-freight").textContent=money(freight);
+el("sc-addons").textContent=money(addons);
+el("sc-total").textContent=money(total);
+el("sc-peritem").textContent=money(total/items);
+el("sc-cheapest").textContent=cheapest.name+" - "+money(cheapest.total);
+el("sc-difference").textContent=Math.abs(diff)<0.005?"Same":money(Math.abs(diff))+(diff>0?" less":" more");
+el("sc-summary").textContent=(dim>actual?"Dimensional weight is higher than the actual weight, so this parcel is billed by size at ":"Actual weight is higher than dimensional weight, so this parcel is billed by scale weight at ")+billable+" lb. Estimated total is "+money(total)+", or "+money(total/items)+" per item.";
+}
+el("sc-preset").addEventListener("change",function(){if(this.value!=="custom"){el("sc-divisor").value=this.value;}calc();});
+el("sc-divisor").addEventListener("input",function(){el("sc-preset").value="custom";});
+var ids=["sc-length","sc-width","sc-height","sc-actual","sc-divisor","sc-rate","sc-base","sc-zone","sc-items","sc-packaging","sc-insurance","sc-signature","sc-q1name","sc-q1","sc-q2name","sc-q2","sc-q3name","sc-q3"];
+for(var k=0;k<ids.length;k++){el(ids[k]).addEventListener("input",calc);}
+el("sc-calc").addEventListener("click",calc);
+calc();
+})();
+</script>
+</div>

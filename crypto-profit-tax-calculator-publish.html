@@ -1,0 +1,156 @@
+<!-- Suggested title: Crypto Profit & Tax Calculator - ROI | FreeToolsPedia -->
+<!-- Search description: Crypto profit and tax calculator: enter buy and sell prices, fees and holding period to estimate gain, ROI, break-even price and capital gains tax. -->
+<!-- Slug: crypto-profit-tax-calculator | data-cat: tax -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff;text-align:right}table.sched th:first-child,table.sched td:first-child{text-align:left;white-space:normal}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>Sold crypto, or thinking about selling?</strong> This crypto profit and tax calculator works out your gain or loss, return on investment (ROI), break-even sell price and estimated capital gains tax from numbers you enter: how much you bought, what you paid, what you sold for, and the fees on both sides. Pick short-term (held one year or less) or long-term (more than one year), set your tax rates, and the result updates as you type. A second purchase lot is included if your coins came from two buys.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser and your numbers are not uploaded. It has no live price feed and makes no price prediction - you enter the buy and sell prices from your own records.</div>
+<div class="card"><h2>Crypto Profit &amp; Tax Calculator</h2>
+<h3>Lot 1 - your first purchase</h3>
+<div class="controls">
+<div><label for="qty1">Amount sold from lot 1 (coins)</label><input id="qty1" type="number" min="0" step="any" value="0.5"></div>
+<div><label for="buy1">Buy price per coin, lot 1 ($)</label><input id="buy1" type="number" min="0" step="any" value="60000"></div>
+<div><label for="buyFee1">Buy fee for lot 1 ($)</label><input id="buyFee1" type="number" min="0" step="any" value="30"></div>
+<div><label for="hold1">Holding period, lot 1</label><select id="hold1"><option value="short">Short-term - held 1 year or less</option><option value="long" selected>Long-term - held more than 1 year</option></select></div>
+</div>
+<h3>Lot 2 - optional second purchase</h3>
+<div class="controls">
+<div><label for="qty2">Amount sold from lot 2 (coins, 0 if none)</label><input id="qty2" type="number" min="0" step="any" value="0"></div>
+<div><label for="buy2">Buy price per coin, lot 2 ($)</label><input id="buy2" type="number" min="0" step="any" value="0"></div>
+<div><label for="buyFee2">Buy fee for lot 2 ($)</label><input id="buyFee2" type="number" min="0" step="any" value="0"></div>
+<div><label for="hold2">Holding period, lot 2</label><select id="hold2"><option value="short" selected>Short-term - held 1 year or less</option><option value="long">Long-term - held more than 1 year</option></select></div>
+</div>
+<h3>The sale and your tax rates</h3>
+<div class="controls">
+<div><label for="sell">Sell price per coin ($)</label><input id="sell" type="number" min="0" step="any" value="80000"></div>
+<div><label for="sellFee">Sell fee, total for this sale ($)</label><input id="sellFee" type="number" min="0" step="any" value="40"></div>
+<div><label for="shortRate">Short-term tax rate you expect (%)</label><input id="shortRate" type="number" min="0" step="any" value="22"></div>
+<div><label for="longRate">Long-term tax rate you expect (%)</label><input id="longRate" type="number" min="0" step="any" value="15"></div>
+</div>
+<div id="out"></div>
+<p class="note">Enter only the amount sold and the cost belonging to those coins, not your whole wallet. For a partial sale, use the quantity sold and its share of the buy fee. The sell fee is shared between lots in proportion to the amount sold from each. The pre-filled 22% short-term and 15% long-term rates are examples to edit - add state or extra federal tax into the rate if you want it included.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the method by hand: 0.5 coin bought at $60,000 with a $30 buy fee and sold at $80,000 with a $40 sell fee gives a $30,030 cost basis, $39,960 of proceeds and a $9,930 gain before tax.</div></noscript>
+<script>
+//PURE START
+function cryptoCalc(o){
+  var lots=[];
+  var raw=[{qty:o.qty1,buy:o.buy1,fee:o.buyFee1,hold:o.hold1},
+           {qty:o.qty2,buy:o.buy2,fee:o.buyFee2,hold:o.hold2}];
+  var totalQty=o.qty1+o.qty2;
+  var basis=0,shortGain=0,longGain=0;
+  for(var i=0;i<raw.length;i++){
+    var L=raw[i];
+    if(L.qty<=0)continue;
+    var lotBasis=L.qty*L.buy+L.fee;
+    var lotProceeds=L.qty*o.sell-o.sellFee*L.qty/totalQty;
+    var gain=lotProceeds-lotBasis;
+    basis+=lotBasis;
+    if(L.hold==="short"){shortGain+=gain;}else{longGain+=gain;}
+    lots.push({qty:L.qty,buy:L.buy,hold:L.hold,basis:lotBasis,proceeds:lotProceeds,gain:gain});
+  }
+  var proceeds=totalQty*o.sell-o.sellFee;
+  var gain=proceeds-basis;
+  var tax=0;
+  if(shortGain>=0&&longGain>=0){
+    tax=shortGain*o.shortRate/100+longGain*o.longRate/100;
+  }else if(shortGain<0&&longGain>0){
+    tax=Math.max(0,shortGain+longGain)*o.longRate/100;
+  }else if(longGain<0&&shortGain>0){
+    tax=Math.max(0,shortGain+longGain)*o.shortRate/100;
+  }
+  return{lots:lots,totalQty:totalQty,basis:basis,proceeds:proceeds,gain:gain,
+    roi:gain/basis*100,tax:tax,afterTaxProfit:gain-tax,
+    afterTaxProceeds:proceeds-tax,afterTaxRoi:(gain-tax)/basis*100,
+    breakEven:(basis+o.sellFee)/totalQty,avgCost:basis/totalQty,
+    shortGain:shortGain,longGain:longGain,
+    effectiveRate:gain>0?tax/gain*100:0};
+}
+function validCrypto(o){
+  function fin(x){return typeof x==="number"&&isFinite(x);}
+  var nums=[o.qty1,o.buy1,o.buyFee1,o.qty2,o.buy2,o.buyFee2,o.sell,o.sellFee,o.shortRate,o.longRate];
+  for(var i=0;i<nums.length;i++){if(!fin(nums[i]))return false;}
+  if(o.qty1<=0||o.qty1>1000000000||o.buy1<=0||o.buy1>1000000000)return false;
+  if(o.qty2<0||o.qty2>1000000000||o.buy2<0||o.buy2>1000000000)return false;
+  if(o.qty2>0&&o.buy2<=0)return false;
+  if(o.buyFee1<0||o.buyFee2<0||o.sellFee<0)return false;
+  if(o.buyFee1>1000000000||o.buyFee2>1000000000||o.sellFee>1000000000)return false;
+  if(o.sell<0||o.sell>1000000000)return false;
+  if(o.shortRate<0||o.shortRate>70||o.longRate<0||o.longRate>70)return false;
+  if(o.hold1!=="short"&&o.hold1!=="long")return false;
+  if(o.hold2!=="short"&&o.hold2!=="long")return false;
+  return true;
+}
+//PURE END
+function fmt(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(n){return n.toFixed(2)+"%";}
+function qtyFmt(n){return n.toLocaleString("en-US",{maximumFractionDigits:8});}
+function calc(){
+  function v(id){return +document.getElementById(id).value;}
+  var o={qty1:v("qty1"),buy1:v("buy1"),buyFee1:v("buyFee1"),hold1:document.getElementById("hold1").value,
+    qty2:v("qty2"),buy2:v("buy2"),buyFee2:v("buyFee2"),hold2:document.getElementById("hold2").value,
+    sell:v("sell"),sellFee:v("sellFee"),shortRate:v("shortRate"),longRate:v("longRate")};
+  var out=document.getElementById("out");
+  if(!validCrypto(o)){
+    out.innerHTML="<div class='warn'>Check the inputs: lot 1 needs an amount above 0 and a buy price above $0; lot 2 can be 0, but if you enter an amount there it also needs a buy price above $0. Fees and the sell price cannot be negative, and each tax rate must be between 0% and 70%.</div>";return;
+  }
+  var r=cryptoCalc(o);
+  var rows="";
+  for(var i=0;i<r.lots.length;i++){
+    var L=r.lots[i];
+    rows+="<tr><td>Lot "+(i+1)+": "+qtyFmt(L.qty)+" coin at "+fmt(L.buy)+" ("+(L.hold==="short"?"short-term":"long-term")+")</td><td>"+fmt(L.basis)+"</td><td>"+fmt(L.proceeds)+"</td><td>"+fmt(L.gain)+"</td></tr>";
+  }
+  var gainWord=r.gain>=0?"Gain":"Loss";
+  var taxNote;
+  if(r.gain>0){
+    taxNote="<p>Estimated tax is "+fmt(r.tax)+", an effective "+pct(r.effectiveRate)+" of the gain, using your "+o.shortRate+"% short-term and "+o.longRate+"% long-term rates. A short-term loss is set against a long-term gain first, and the other way round, before the remaining gain is taxed. Your real bill can differ: on an actual return the rate depends on your total taxable income and filing status, other gains and losses in the same year, loss carryovers, and possibly state tax.</p>";
+  }else if(r.gain<0){
+    taxNote="<p>No tax is estimated on a loss, so the after-tax figure below does not count any tax benefit. In general a capital loss first offsets capital gains; if losses still exceed gains, up to $3,000 of the net loss ($1,500 if married filing separately) can lower other income in a year and the rest can carry forward, per IRS Topic No. 409. This tool does not work out that benefit.</p>";
+  }else{
+    taxNote="<p>You are exactly at break-even before tax, so no capital gains tax is estimated.</p>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>"+gainWord+" before tax: "+fmt(r.gain)+" ("+pct(r.roi)+" ROI)</div>"+
+  "<div class='tblwrap'><table class='sched'><tr><th>Lot</th><th>Cost basis</th><th>Proceeds after sell fee</th><th>Gain / loss</th></tr>"+rows+
+  "<tr><td><strong>Total: "+qtyFmt(r.totalQty)+" coin</strong></td><td class='best'>"+fmt(r.basis)+"</td><td class='best'>"+fmt(r.proceeds)+"</td><td class='best'>"+fmt(r.gain)+"</td></tr></table></div>"+
+  "<p><strong>Estimated capital gains tax: "+fmt(r.tax)+"</strong><br>"+
+  "<strong>Profit after estimated tax: "+fmt(r.afterTaxProfit)+"</strong> ("+pct(r.afterTaxRoi)+" after-tax ROI)<br>"+
+  "Cash from the sale after the sell fee and estimated tax: "+fmt(r.afterTaxProceeds)+"<br>"+
+  "Average cost per coin including buy fees: "+fmt(r.avgCost)+"<br>"+
+  "<strong>Break-even sell price: "+fmt(r.breakEven)+" per coin</strong> at the sell fee you entered - sell above that and this sale makes a gain before tax, sell below it and it makes a loss.</p>"+taxNote+"</div>";
+}
+["qty1","buy1","buyFee1","hold1","qty2","buy2","buyFee2","hold2","sell","sellFee","shortRate","longRate"]
+ .forEach(function(id){document.getElementById(id).addEventListener("input",calc);document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+<h2 class="sec">How to use it</h2>
+<p>Start with lot 1: amount sold, buy price per coin, buy fee, and holding period. If some coins came from a second purchase at a different price or date, add them as lot 2; otherwise leave lot 2 at zero. Then enter the sell price, total sell fee and your expected tax rates. If you swapped one coin for another or paid with crypto, use the dollar value of what you received as the sell price - that exchange is still a disposal. For more than two purchases, group similar lots or run the calculator again and add the results, remembering that all your gains and losses for the year are netted together on a real return.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Cost basis (per lot) = amount x buy price + buy fee
+Proceeds = total amount x sell price - sell fee
+Gain or loss = proceeds - total cost basis
+ROI % = gain / cost basis x 100
+Break-even sell price = (cost basis + sell fee) / amount
+Estimated tax = taxable gain x the rate you entered
+Profit after tax = gain - estimated tax</div>
+<p>The buy fee raises your cost basis and lowers your taxable gain; the sell fee lowers your proceeds. Both are easy to miss if you only compare buy and sell prices. For tax, short-term and long-term results are added up separately, and a loss on one side offsets a gain on the other before tax is figured on what remains. One flat rate that you choose is then applied per holding period - a simplification, since a real long-term gain can be split across the 0%, 15% and 20% rates. Treat the tax line as a planning estimate, not a filing figure.</p>
+<h2 class="sec">Worked example: the pre-filled numbers</h2>
+<p>The calculator opens with 0.5 coin bought at $60,000 per coin with a $30 buy fee, held for more than one year, and sold at $80,000 per coin with a $40 sell fee. Lot 2 is zero, the short-term rate is 22% and the long-term rate is 15%. The cost basis is 0.5 x $60,000 + $30 = <strong>$30,030</strong>, so the average cost is $60,060 per coin once the fee is counted. Proceeds are 0.5 x $80,000 - $40 = <strong>$39,960</strong>. The gain is $39,960 - $30,030 = <strong>$9,930</strong>, an ROI of 33.07% on the money put in - slightly less than the 33.33% rise in the coin price itself, because the fees take a small bite. At the 15% long-term rate, estimated tax is $9,930 x 15% = <strong>$1,489.50</strong>, leaving a profit after estimated tax of <strong>$8,440.50</strong> and $38,470.50 of cash from the sale after the fee and tax. The break-even sell price is ($30,030 + $40) / 0.5 = <strong>$60,140 per coin</strong>: any sale above that price makes a gain before tax. If the same coins had been held for one year or less and taxed at the 22% short-term rate instead, estimated tax would be $2,184.60 and the after-tax profit $7,745.40 - a difference of $695.10 on this one sale, which is why the holding period matters.</p>
+<h2 class="sec">Short-term vs long-term, and what the IRS says</h2>
+<p>For U.S. federal tax, the Internal Revenue Service (IRS) treats virtual currency and other digital assets as property, not currency, under Notice 2014-21 and its digital assets guidance. Selling crypto for dollars, exchanging it for another coin, or paying with it generally produces a capital gain or loss: what you received minus your cost basis. The IRS virtual currency frequently asked questions and <a href="https://www.irs.gov/taxtopics/tc409">IRS Topic No. 409, Capital gains and losses</a>, set the line: held more than one year is long-term, one year or less is short-term. Short-term gains are taxed at ordinary income rates; long-term gains generally at 0%, 15% or 20% depending on taxable income and filing status. The exact rate is personal, so this tool lets you type your own. Each purchase has its own clock, which is what the two lots are for. Buying crypto, or moving it between your own wallets, is not a sale.</p>
+<h2 class="sec">If you made a loss</h2>
+<p>A sell price below break-even shows the loss and negative ROI, with estimated tax of zero. A realized loss is not always wasted: capital losses generally offset capital gains first, and up to $3,000 of a remaining net loss ($1,500 if married filing separately) can lower other income that year, with the rest carried forward, per IRS Topic No. 409. This tool does not value that benefit or track your carryover - keep records of dates, amounts, prices and fees for every buy and sale.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Forgetting the fees</strong> - on small trades they can be the difference between a gain and a loss. <strong>Using the whole wallet:</strong> if you bought 2 coins and sold 0.5, the basis is the cost of 0.5 coin. <strong>Mixing up the holding period:</strong> exactly one year is still short-term. <strong>Assuming one rate fits everyone:</strong> 15% long-term is common, but some qualify for 0% and higher incomes can face 20%, plus possible state tax. <strong>Treating a swap as tax-free</strong> - it is a disposal of the first coin. <strong>Counting income as profit:</strong> mining, staking, airdrop or work-payment coins can be taxable income when received, separate from the later sale covered here.</p>
+<h2 class="sec">Limits, sources and last updated</h2>
+<p>This is an educational estimate only, not tax, financial or investment advice, and it does not prepare a return. It covers one sale of up to two lots at one sell price, with one flat rate per holding period that you supply. It excludes your other income, deductions, credits, other gains and losses, carryovers, the possible 3.8% net investment income tax, and state tax unless you add them into the rate. It does not handle income coins, gifts, inherited coins, dealer activity or special basis rules, and it does not decide which coins you sold - that identification is yours to document. Rules can change and differ outside the United States. Sources: IRS digital assets guidance, Notice 2014-21, IRS virtual currency frequently asked questions, and IRS Topic No. 409. Check current IRS guidance or ask a qualified tax professional for your situation.</p>
+<p>Related tools: <a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI Calculator</a>, <a href="https://www.freetoolspedia.com/p/investment-return-calculator.html">Investment Return Calculator</a>, <a href="https://www.freetoolspedia.com/p/federal-income-tax-calculator.html">Federal Income Tax Calculator</a>, <a href="https://www.freetoolspedia.com/p/tax-refund-estimator.html">Tax Refund Estimator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How is crypto profit calculated?</strong><br>Profit is proceeds minus cost basis. Cost basis is the amount sold multiplied by the buy price, plus the buy fee. Proceeds are the amount sold multiplied by the sell price, minus the sell fee. In the pre-filled example, 0.5 coin bought at $60,000 with a $30 fee and sold at $80,000 with a $40 fee gives a $30,030 basis, $39,960 of proceeds and a $9,930 gain.</p>
+<p><strong>What is the difference between short-term and long-term crypto gains?</strong><br>It is the holding period. Coins held for one year or less produce a short-term gain or loss, taxed at ordinary income rates. Coins held for more than one year produce a long-term gain or loss, generally taxed at 0%, 15% or 20% depending on taxable income, per IRS Topic No. 409. Each purchase lot has its own holding period.</p>
+<p><strong>How much tax will I pay on a crypto gain?</strong><br>It depends on your holding period, total taxable income, filing status, other gains and losses, and state rules, so this calculator lets you enter your own short-term and long-term rates. At the pre-filled 15% long-term rate, the example gain of $9,930 gives estimated tax of $1,489.50. Treat that as a planning estimate, not a filing figure.</p>
+<p><strong>What is the break-even sell price?</strong><br>It is the sell price per coin at which proceeds exactly cover your cost basis and sell fee: (cost basis + sell fee) divided by the amount sold. In the example that is ($30,030 + $40) / 0.5 = $60,140 per coin. Sell above it for a gain before tax; sell below it for a loss.</p>
+<p><strong>Do crypto losses reduce my tax?</strong><br>They can. Capital losses generally offset capital gains first, and up to $3,000 of a remaining net loss ($1,500 if married filing separately) can lower other income in a year, with the rest carried forward, per IRS Topic No. 409. This calculator shows the loss but does not value that tax benefit.</p>
+<p><strong>Is swapping one coin for another taxable?</strong><br>Generally yes for U.S. federal tax: the IRS treats digital assets as property, so exchanging one coin for another is a disposal of the first coin and can produce a capital gain or loss. In this calculator, enter the dollar value of what you received as the sell price.</p>
+</div>
+<p class="note">Last updated December 15, 2026. Estimate only, not tax advice. Sources named above: Internal Revenue Service (IRS) digital assets guidance, IRS Notice 2014-21, IRS virtual currency frequently asked questions, and IRS Topic No. 409, Capital gains and losses.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crypto Profit & Tax Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is crypto profit calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Profit is proceeds minus cost basis. Cost basis is the amount sold multiplied by the buy price, plus the buy fee. Proceeds are the amount sold multiplied by the sell price, minus the sell fee. In the pre-filled example, 0.5 coin bought at $60,000 with a $30 fee and sold at $80,000 with a $40 fee gives a $30,030 basis, $39,960 of proceeds and a $9,930 gain."}}, {"@type": "Question", "name": "What is the difference between short-term and long-term crypto gains?", "acceptedAnswer": {"@type": "Answer", "text": "It is the holding period. Coins held for one year or less produce a short-term gain or loss, taxed at ordinary income rates. Coins held for more than one year produce a long-term gain or loss, generally taxed at 0%, 15% or 20% depending on taxable income, per IRS Topic No. 409. Each purchase lot has its own holding period."}}, {"@type": "Question", "name": "How much tax will I pay on a crypto gain?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your holding period, total taxable income, filing status, other gains and losses, and state rules, so this calculator lets you enter your own short-term and long-term rates. At the pre-filled 15% long-term rate, the example gain of $9,930 gives estimated tax of $1,489.50. Treat that as a planning estimate, not a filing figure."}}, {"@type": "Question", "name": "What is the break-even sell price?", "acceptedAnswer": {"@type": "Answer", "text": "It is the sell price per coin at which proceeds exactly cover your cost basis and sell fee: (cost basis + sell fee) divided by the amount sold. In the example that is ($30,030 + $40) / 0.5 = $60,140 per coin. Sell above it for a gain before tax; sell below it for a loss."}}, {"@type": "Question", "name": "Do crypto losses reduce my tax?", "acceptedAnswer": {"@type": "Answer", "text": "They can. Capital losses generally offset capital gains first, and up to $3,000 of a remaining net loss ($1,500 if married filing separately) can lower other income in a year, with the rest carried forward, per IRS Topic No. 409. This calculator shows the loss but does not value that tax benefit."}}, {"@type": "Question", "name": "Is swapping one coin for another taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Generally yes for U.S. federal tax: the IRS treats digital assets as property, so exchanging one coin for another is a disposal of the first coin and can produce a capital gain or loss. In this calculator, enter the dollar value of what you received as the sell price."}}]}</script>

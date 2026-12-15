@@ -1,0 +1,162 @@
+<!-- Suggested title: YouTube Revenue Calculator: RPM & Shorts | FreeToolsPedia -->
+<!-- Search description: Estimate YouTube revenue from your own long-form and Shorts RPM, plus memberships and sponsors. Solve views needed for a target. No sign-up. -->
+<!-- Slug: youtube-revenue-calculator | data-cat: money -->
+<!-- Defaults (worked example only, not typical or promised RPM): long-form 10,000 views/day at example RPM $5.00 = 300,000 views and $1,500.00 per 30-day month; Shorts 50,000 views/day at example RPM $0.05 = 1,500,000 views and $75.00/month; memberships/other $100/month + sponsors $250/month = $1,925.00/month, $23,100.00/year (monthly x 12), blended RPM $0.88. Target $3,000/month: after $350 other income, $2,650 must come from views = 530,000 long-form views/month alone, 53,000,000 Shorts views/month alone, or about 3,028,571 total views/month at the same mix. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched tr.base td{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>How much could your channel earn at your own RPM, and how many views would a monthly target need?</strong> Enter your long-form views and RPM separately from your Shorts views and RPM, add memberships or sponsor income if you have it, and see a monthly and yearly estimate, a target-views solver, and a sensitivity table for when RPM moves up or down.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded, and it never asks you to connect your YouTube account.</div>
+<div class="warn"><strong>Estimate only - no earnings guarantee.</strong> YouTube does not pay a fixed amount per view and does not publish a standard RPM for all channels. The RPM values pre-filled below are a worked example only, not a typical rate and not a promise. Replace them with your own RPM from YouTube Studio, or test a range of values. This calculator also cannot promise Partner Program eligibility, approval, or payment.</div>
+<div class="card"><h2>YouTube Revenue Calculator</h2>
+<div class="controls">
+<div><label for="period">Views entered are per...</label><select id="period"><option value="day" selected>Day</option><option value="month">Month (30 days)</option></select></div>
+<div><label for="target">Target total income per month ($)</label><input id="target" type="number" min="0" step="10" value="3000"></div>
+</div>
+<h3 class="sec">Long-form videos</h3>
+<div class="controls">
+<div><label for="longViews">Long-form views</label><input id="longViews" type="number" min="0" step="100" value="10000"></div>
+<div><label for="longRpm">Your long-form RPM ($ per 1,000 views)</label><input id="longRpm" type="number" min="0" step="0.01" value="5"></div>
+</div>
+<h3 class="sec">Shorts</h3>
+<div class="controls">
+<div><label for="shortsViews">Shorts views</label><input id="shortsViews" type="number" min="0" step="100" value="50000"></div>
+<div><label for="shortsRpm">Your Shorts RPM ($ per 1,000 views)</label><input id="shortsRpm" type="number" min="0" step="0.01" value="0.05"></div>
+</div>
+<h3 class="sec">Other monthly income (optional)</h3>
+<div class="controls">
+<div><label for="memberIncome">Memberships and other YouTube income ($/month)</label><input id="memberIncome" type="number" min="0" step="1" value="100"></div>
+<div><label for="sponsorIncome">Sponsors and off-YouTube income ($/month)</label><input id="sponsorIncome" type="number" min="0" step="1" value="250"></div>
+</div>
+<div id="out"></div>
+<p class="note">Avoid double counting: the RPM shown in YouTube Analytics already includes revenue sources such as ads, YouTube Premium, channel memberships, Super Chat and Super Stickers. If you paste that total RPM above, leave the memberships field at $0. Only add memberships separately if your RPM figures cover ads and Premium alone. Sponsor deals paid outside YouTube are not part of YouTube RPM, so those can always be added separately.</p>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function youtubeRevenue(longViews,longRpm,shortsViews,shortsRpm,period,memberIncome,sponsorIncome,target){
+  var mult=(period==="month")?1:30;
+  var longMonthlyViews=longViews*mult;
+  var shortsMonthlyViews=shortsViews*mult;
+  var longMonthly=longMonthlyViews/1000*longRpm;
+  var shortsMonthly=shortsMonthlyViews/1000*shortsRpm;
+  var viewMonthly=longMonthly+shortsMonthly;
+  var otherMonthly=memberIncome+sponsorIncome;
+  var totalMonthly=viewMonthly+otherMonthly;
+  var totalViews=longMonthlyViews+shortsMonthlyViews;
+  var blendedRpm=totalViews>0?viewMonthly/totalViews*1000:null;
+  var needFromViews=Math.max(0,target-otherMonthly);
+  function viewsFor(rpm){return rpm>0?needFromViews/rpm*1000:null;}
+  var solver={
+    needFromViews:needFromViews,
+    longOnlyMonthly:viewsFor(longRpm),
+    shortsOnlyMonthly:viewsFor(shortsRpm),
+    sameMixMonthly:(blendedRpm&&blendedRpm>0)?needFromViews/blendedRpm*1000:null,
+    alreadyMet:otherMonthly>=target
+  };
+  var factors=[0.5,0.75,1,1.25,1.5];
+  var sensitivity=factors.map(function(f){
+    var viewRev=viewMonthly*f;
+    return{factor:f,longRpm:longRpm*f,shortsRpm:shortsRpm*f,
+      viewMonthly:viewRev,totalMonthly:viewRev+otherMonthly,
+      totalYearly:(viewRev+otherMonthly)*12};
+  });
+  return{longMonthlyViews:longMonthlyViews,shortsMonthlyViews:shortsMonthlyViews,
+    totalViews:totalViews,longMonthly:longMonthly,shortsMonthly:shortsMonthly,
+    viewMonthly:viewMonthly,otherMonthly:otherMonthly,totalMonthly:totalMonthly,
+    totalYearly:totalMonthly*12,dailyTotal:totalMonthly/30,blendedRpm:blendedRpm,
+    solver:solver,sensitivity:sensitivity};
+}
+//PURE END
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtInt(n){return Math.round(n).toLocaleString("en-US");}
+function num(id){return +document.getElementById(id).value;}
+function calc(){
+  var out=document.getElementById("out");
+  var period=document.getElementById("period").value;
+  var lv=num("longViews"),lr=num("longRpm"),sv=num("shortsViews"),sr=num("shortsRpm");
+  var mi=num("memberIncome"),si=num("sponsorIncome"),target=num("target");
+  var all=[lv,lr,sv,sr,mi,si,target];
+  for(var i=0;i<all.length;i++){if(!isFinite(all[i])||all[i]<0){
+    out.innerHTML="<div class='warn'>Enter 0 or more in every field. Views, RPM, other income and the target cannot be negative.</div>";return;}}
+  if(lv>100000000000||sv>100000000000){out.innerHTML="<div class='warn'>Views look too large - check for an extra zero. The limit here is 100 billion views in the period you selected.</div>";return;}
+  if(lr>10000||sr>10000){out.innerHTML="<div class='warn'>RPM is dollars per 1,000 views, not per view. Enter your own RPM from YouTube Studio, up to $10,000 here.</div>";return;}
+  if(mi>100000000||si>100000000||target>1000000000){out.innerHTML="<div class='warn'>Income or target looks too large - check for an extra zero.</div>";return;}
+  var r=youtubeRevenue(lv,lr,sv,sr,period,mi,si,target);
+  var s=r.solver;
+  function solverCell(v){
+    if(s.alreadyMet){return "0 - other income already meets the target";}
+    if(v===null){return "Not possible at an RPM of $0 - enter an RPM above $0";}
+    return fmtInt(v)+" views/month ("+fmtInt(v/30)+"/day)";
+  }
+  var html="<div class='result'><span class='big'>Estimated "+fmt(r.totalMonthly)+" per month</span> ("+fmt(r.totalYearly)+" per year at the same rate)<table>"+
+  "<tr><td>Long-form: "+fmtInt(r.longMonthlyViews)+" views/month at "+fmt(lr)+" RPM</td><td>"+fmt(r.longMonthly)+"</td></tr>"+
+  "<tr><td>Shorts: "+fmtInt(r.shortsMonthlyViews)+" views/month at "+fmt(sr)+" RPM</td><td>"+fmt(r.shortsMonthly)+"</td></tr>"+
+  "<tr><td>View-based revenue subtotal</td><td>"+fmt(r.viewMonthly)+"</td></tr>"+
+  "<tr><td>Memberships, sponsors and other income</td><td>"+fmt(r.otherMonthly)+"</td></tr>"+
+  "<tr><td>Total estimated revenue per month</td><td>"+fmt(r.totalMonthly)+"</td></tr>"+
+  "<tr><td>Total per year (monthly x 12)</td><td>"+fmt(r.totalYearly)+"</td></tr>"+
+  "<tr><td>Average per day</td><td>"+fmt(r.dailyTotal)+"</td></tr>"+
+  "<tr><td>Blended RPM across all "+fmtInt(r.totalViews)+" views/month</td><td>"+(r.blendedRpm===null?"-":fmt(r.blendedRpm))+"</td></tr></table>"+
+  "<strong>Views needed for your "+fmt(target)+"/month target</strong><table>"+
+  "<tr><td>Must come from views after other income</td><td>"+fmt(s.needFromViews)+"</td></tr>"+
+  "<tr><td>If all from long-form at your RPM</td><td>"+solverCell(s.longOnlyMonthly)+"</td></tr>"+
+  "<tr><td>If all from Shorts at your RPM</td><td>"+solverCell(s.shortsOnlyMonthly)+"</td></tr>"+
+  "<tr><td>At the same long-form / Shorts mix as now</td><td>"+solverCell(s.sameMixMonthly)+"</td></tr></table>"+
+  "<p class='note'>A month here is 30 days and a year is 12 such months. Real months, view counts and RPM vary, so treat this as a planning estimate, not a payout forecast.</p></div>";
+  html+="<h3 class='sec'>Sensitivity: what if RPM moves?</h3><p class='note'>Both RPM values are scaled together while views and other income stay the same. Use this to see how much of your plan depends on RPM holding steady.</p><div class='tblwrap'><table class='sched'><tr><th>RPM scenario</th><th>Long-form RPM</th><th>Shorts RPM</th><th>View revenue / month</th><th>Total / month</th><th>Total / year</th></tr>";
+  r.sensitivity.forEach(function(row){
+    var label=(row.factor===1)?"Your RPM (base)":((row.factor<1?"-":"+")+Math.round(Math.abs(row.factor-1)*100)+"% RPM");
+    html+="<tr"+(row.factor===1?" class='base'":"")+"><td>"+label+"</td><td>"+fmt(row.longRpm)+"</td><td>"+fmt(row.shortsRpm)+"</td><td>"+fmt(row.viewMonthly)+"</td><td>"+fmt(row.totalMonthly)+"</td><td>"+fmt(row.totalYearly)+"</td></tr>";
+  });
+  html+="</table></div>";
+  out.innerHTML=html;
+}
+["period","longViews","longRpm","shortsViews","shortsRpm","memberIncome","sponsorIncome","target"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">How this YouTube revenue calculator works</h2>
+<p>The calculator is built around one number you supply yourself: RPM, short for revenue per mille. Mille means thousand, so RPM is the money earned per 1,000 views. YouTube defines RPM in YouTube Analytics as your total reported revenue multiplied by 1,000 and divided by your total views in the same period, after YouTube's revenue share. Because it is measured after that share and counts views that showed no ad, RPM is normally lower than CPM, which is what advertisers pay per 1,000 ad impressions before the share. For planning what lands in your account, RPM is the useful figure, and it is personal to your channel: it depends on your niche, audience countries, video length, season, ad formats and how many of your views are monetized. That is exactly why this page does not hand you a ready-made RPM as if it were a fact. Any site quoting one universal rate per 1,000 views is guessing about your channel. Here, you enter your own RPM - ideally copied from YouTube Studio for a recent period - and the arithmetic stays honest.</p>
+<p>Long-form videos and Shorts are kept completely separate, with their own views and their own RPM, because the two formats monetize very differently and mixing them into one average hides what is really earning. A channel can have enormous Shorts views and still earn most of its money from a much smaller number of long-form views, or the reverse if long-form RPM is low. The result table shows each format's monthly views and revenue on its own line, then a blended RPM across all views so you can see the overall rate. Views can be entered per day or per 30-day month, whichever matches the analytics you have in front of you, and the yearly figure is simply the monthly estimate multiplied by 12. Memberships, Super Chat style income and sponsor deals can be added as monthly amounts, with one important warning about double counting explained under the calculator: YouTube's own RPM already includes several of those sources.</p>
+<h2 class="sec">Formula</h2>
+<div class="formula">Monthly views = views per day x 30   (or your monthly views as entered)
+Format revenue per month = monthly views / 1,000 x RPM for that format
+Total per month = long-form revenue + Shorts revenue + memberships/other + sponsors
+Total per year = total per month x 12
+Blended RPM = view-based revenue / total monthly views x 1,000
+Views needed for a target = (target - other monthly income) / RPM x 1,000</div>
+<p>The target solver works backwards from the monthly income you want. It first subtracts membership, sponsor and other income, because that part does not need views. Whatever remains must be earned from views, and dividing it by an RPM gives the views required. You get three answers: the views needed if everything came from long-form at your long-form RPM, if everything came from Shorts at your Shorts RPM, and if your current mix of the two formats stayed in the same proportion. The gap between the first two numbers is often the most useful insight on the page - it shows how many more Shorts views a target demands compared with long-form views at your rates, which can change where you spend your production time.</p>
+<h2 class="sec">Worked example (the default numbers)</h2>
+<p>The pre-filled values are an example for checking the maths, not a claim about what channels typically earn. Long-form: 10,000 views a day is 300,000 views in a 30-day month, and at an example RPM of $5.00 that is 300 x $5.00 = $1,500.00 a month. Shorts: 50,000 views a day is 1,500,000 views a month, and at an example RPM of $0.05 that is 1,500 x $0.05 = $75.00 a month - five times the views producing one twentieth of the revenue, which is why the formats must not be averaged together. Add $100 of memberships and other YouTube income and $250 of sponsor income and the estimate is $1,925.00 a month, or $23,100.00 a year if every month matched. Across all 1,800,000 monthly views, the blended RPM is about $0.88.</p>
+<p>For a $3,000 monthly target, the $350 of other income leaves $2,650 to be earned from views. At the example long-form RPM of $5.00 that needs 530,000 long-form views a month, about 17,667 a day. At the example Shorts RPM of $0.05 it needs 53,000,000 Shorts views a month. Keeping the current mix, it needs about 3,028,571 total views a month. The sensitivity table then shows the same plan with both RPM values 50% and 25% lower and 25% and 50% higher, because RPM moves with advertiser demand through the year and a plan that only works at your best-ever RPM is fragile. Try your lowest recent month's RPM as well as your average before relying on any of these figures.</p>
+<h2 class="sec">Where to find your own RPM</h2>
+<p>If your channel is monetized, open YouTube Studio, go to Analytics and then the Revenue tab; the content performance report shows RPM, and you can look at long-form videos and Shorts separately to get a figure for each format. Use a period long enough to smooth out one viral video or one quiet week - 28 or 90 days is usually more representative than a single day. If you are not monetized yet, you have no RPM of your own, so treat every number you type here as a scenario to test, not a forecast: run a low, middle and high guess, look at the sensitivity table, and ask whether the channel still makes sense at the low end. Remember also that estimated revenue in Analytics can be adjusted before it is finalized and paid through AdSense for YouTube, and taxes, currency conversion and payment thresholds sit between an estimate and money in your bank.</p>
+<h2 class="sec">Eligibility and payment basics</h2>
+<p>Earning ad revenue requires being accepted into the YouTube Partner Program and having an active AdSense for YouTube account linked to your channel, alongside requirements such as following the channel monetization policies, living where the program is available, having no active Community Guidelines strikes, using 2-Step Verification and having advanced features access. YouTube's official Partner Program overview lists the current eligibility thresholds and application steps; check that page directly, because thresholds and features can change and meeting a view or subscriber number alone does not guarantee acceptance - channels are reviewed. Nothing on this page can promise eligibility, approval, a particular RPM or a payout date. Sponsors and other off-YouTube income follow your own agreements and disclosure duties, not YouTube's revenue share, which is why they are entered as plain monthly amounts.</p>
+<h2 class="sec">Common mistakes this calculator helps you avoid</h2>
+<p>First, using CPM instead of RPM: CPM is the advertiser price before YouTube's share and only counts monetized impressions, so plugging CPM into a per-view estimate overstates income. Second, adding memberships on top of a total RPM that already includes them, which double counts the same money. Third, judging a Shorts strategy by views alone without converting those views at a Shorts RPM. Fourth, annualizing one exceptional month: a video that spikes in December or goes viral once does not repeat twelve times automatically, so the yearly figure here is a run-rate, not a prediction. Fifth, forgetting costs - editing time, equipment, music licences, taxes and any revenue share with collaborators all come out of the gross estimate shown here. Use the result as a planning range, revisit it whenever your Studio RPM changes, and let your own data replace the example values as soon as you have it.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much does YouTube pay per 1,000 views?</strong><br>There is no fixed rate. YouTube pays a share of revenue, and what you keep per 1,000 views is your channel's RPM, which varies by niche, audience, format and season. Enter your own RPM from YouTube Studio; the pre-filled values here are only a worked example.</p>
+<p><strong>What is the difference between RPM and CPM?</strong><br>CPM is what advertisers pay per 1,000 ad impressions, before YouTube's revenue share. RPM is what you earned per 1,000 views after the share, counting all views including ones with no ad, so RPM is normally lower and is the right input for estimating your income.</p>
+<p><strong>Why are Shorts and long-form calculated separately?</strong><br>Because their RPM values are usually very different, a single blended rate hides which format earns the money. Separate inputs show each format's revenue, the blended RPM, and how many views a target needs from each format on its own.</p>
+<p><strong>Should I add memberships on top of my RPM?</strong><br>Only if your RPM covers ads and Premium alone. The RPM in YouTube Analytics already includes sources such as memberships, Super Chat and Super Stickers, so adding them again would double count. Sponsor income paid outside YouTube can always be added separately.</p>
+<p><strong>How does the target solver work?</strong><br>It subtracts your other monthly income from the target, then divides the remainder by an RPM to get the views needed. You see the answer for long-form only, Shorts only, and your current mix of both formats.</p>
+<p><strong>Does this calculator guarantee earnings or Partner Program approval?</strong><br>No. It is arithmetic on numbers you enter. Actual revenue depends on your real RPM, views, monetization status and YouTube's policies and review, and eligibility must be checked on YouTube's official Partner Program page.</p>
+</div>
+<p class="note">Sources: YouTube Help - "Understand ad revenue analytics" (support.google.com/youtube/answer/9314357) for the RPM and CPM definitions and what RPM includes; YouTube Help - "YouTube Partner Program overview &amp; eligibility" (support.google.com/youtube/answer/72851) for Partner Program requirements and the linked AdSense for YouTube account; YouTube Help - "Check your YouTube revenue" (support.google.com/youtube/answer/9314488) for finding revenue and RPM in YouTube Studio Analytics. Last updated: December 15, 2026. Estimates only, not financial advice and not an earnings guarantee.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/ugc-rate-calculator.html">UGC Rate Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/tiktok-shop-profit-calculator.html">TikTok Shop Profit Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/freelance-rate-calculator.html">Freelance Rate Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Revenue Calculator: RPM, Shorts and Target Views","url":"https://www.freetoolspedia.com/p/youtube-revenue-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate YouTube revenue from your own long-form and Shorts RPM, plus memberships and sponsors. Solve views needed for a target. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does YouTube pay per 1,000 views?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed rate. YouTube pays a share of revenue, and what you keep per 1,000 views is your channel's RPM, which varies by niche, audience, format and season. Enter your own RPM from YouTube Studio; the pre-filled values here are only a worked example."}},
+{"@type":"Question","name":"What is the difference between RPM and CPM?","acceptedAnswer":{"@type":"Answer","text":"CPM is what advertisers pay per 1,000 ad impressions, before YouTube's revenue share. RPM is what you earned per 1,000 views after the share, counting all views including ones with no ad, so RPM is normally lower and is the right input for estimating your income."}},
+{"@type":"Question","name":"Why are Shorts and long-form calculated separately?","acceptedAnswer":{"@type":"Answer","text":"Because their RPM values are usually very different, a single blended rate hides which format earns the money. Separate inputs show each format's revenue, the blended RPM, and how many views a target needs from each format on its own."}},
+{"@type":"Question","name":"Should I add memberships on top of my RPM?","acceptedAnswer":{"@type":"Answer","text":"Only if your RPM covers ads and Premium alone. The RPM in YouTube Analytics already includes sources such as memberships, Super Chat and Super Stickers, so adding them again would double count. Sponsor income paid outside YouTube can always be added separately."}},
+{"@type":"Question","name":"How does the target solver work?","acceptedAnswer":{"@type":"Answer","text":"It subtracts your other monthly income from the target, then divides the remainder by an RPM to get the views needed. You see the answer for long-form only, Shorts only, and your current mix of both formats."}},
+{"@type":"Question","name":"Does this calculator guarantee earnings or Partner Program approval?","acceptedAnswer":{"@type":"Answer","text":"No. It is arithmetic on numbers you enter. Actual revenue depends on your real RPM, views, monetization status and YouTube's policies and review, and eligibility must be checked on YouTube's official Partner Program page."}}
+]}
+</script>

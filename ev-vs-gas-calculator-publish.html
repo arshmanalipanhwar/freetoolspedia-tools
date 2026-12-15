@@ -1,0 +1,219 @@
+<!-- Suggested title: EV vs Gas Car Cost Calculator | FreeToolsPedia -->
+<!-- Search description: Compare EV vs gas car total cost over 8 years: fuel, charging, maintenance, insurance, resale, savings, break-even and cost per mile. -->
+<!-- Slug: ev-vs-gas-calculator | data-cat: money -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}ul,ol{line-height:1.65}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}table.sched td.best{background:#d9f2e0;font-weight:800;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}.barrow{display:grid;grid-template-columns:110px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:14px;color:#1c2b1c}.bartrack{background:#e3eee3;border-radius:8px;height:22px;overflow:hidden}.barfill{height:100%;background:#14532d}.barfill.gas{background:#8a9a8a}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}.result .big{font-size:20px}.barrow{grid-template-columns:80px 1fr 90px}}</style>
+<p class="sub"><strong>Is an electric car really cheaper than a gas car?</strong> The honest answer is: it depends on how much more the EV costs to buy, how many miles you drive, what you pay for gasoline, and what you pay for electricity. A driver who charges at home and drives 15,000 miles a year can save a lot. A driver who mostly uses expensive public fast chargers and drives only 6,000 miles a year may never earn back a higher purchase price. This calculator puts both cars on the same clock, counts the costs that actually differ, and shows the year the EV catches up - if it catches up at all.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. The math runs in your browser and your numbers are not uploaded. Every starting number below is a labelled worked example only, not a current price, rate or quote. Gas prices, electricity prices, insurance and resale values change by state, city and month, so replace every example number with your own figures before you decide.</div>
+<div class="card"><h2>EV vs Gas Car Cost Calculator</h2>
+<h3>How long and how far</h3>
+<div class="controls">
+<div><label for="years">Years you will keep the car</label><input id="years" type="number" min="1" max="20" step="1" value="8"></div>
+<div><label for="milesYr">Miles driven per year</label><input id="milesYr" type="number" min="1" step="500" value="12000"></div>
+</div>
+<h3>Gas car</h3>
+<div class="controls">
+<div><label for="gasPriceCar">Gas car purchase price, out the door ($)</label><input id="gasPriceCar" type="number" min="0" step="500" value="32000"></div>
+<div><label for="mpg">Gas car fuel economy (MPG)</label><input id="mpg" type="number" min="1" step="1" value="32"></div>
+<div><label for="gasGal">Gasoline price ($ per gallon)</label><input id="gasGal" type="number" min="0" step="0.05" value="3.50"></div>
+<div><label for="gasMaint">Gas car maintenance and repairs per year ($)</label><input id="gasMaint" type="number" min="0" step="50" value="900"></div>
+<div><label for="gasIns">Gas car insurance per year ($) - optional</label><input id="gasIns" type="number" min="0" step="50" value="1800"></div>
+<div><label for="gasResale">Gas car resale value at end ($) - optional</label><input id="gasResale" type="number" min="0" step="500" value="11000"></div>
+</div>
+<h3>Electric car (EV)</h3>
+<div class="controls">
+<div><label for="evPriceCar">EV purchase price, out the door ($)</label><input id="evPriceCar" type="number" min="0" step="500" value="38000"></div>
+<div><label for="miKwh">EV efficiency (miles per kWh)</label><input id="miKwh" type="number" min="0.1" step="0.1" value="3.5"></div>
+<div><label for="homeKwh">Home electricity price ($ per kWh)</label><input id="homeKwh" type="number" min="0" step="0.01" value="0.17"></div>
+<div><label for="publicKwh">Public charging price ($ per kWh)</label><input id="publicKwh" type="number" min="0" step="0.01" value="0.45"></div>
+<div><label for="homeShare">Share of charging done at home (%)</label><input id="homeShare" type="number" min="0" max="100" step="5" value="85"></div>
+<div><label for="evMaint">EV maintenance and repairs per year ($)</label><input id="evMaint" type="number" min="0" step="50" value="500"></div>
+<div><label for="evIns">EV insurance per year ($) - optional</label><input id="evIns" type="number" min="0" step="50" value="1950"></div>
+<div><label for="evResale">EV resale value at end ($) - optional</label><input id="evResale" type="number" min="0" step="500" value="13000"></div>
+</div>
+<div class="result" id="out"></div>
+<p class="note">Insurance and resale are optional: set them to 0 if you do not want them in the comparison, or enter the same insurance for both cars if your quotes are equal. Include any tax credit, rebate or dealer discount you are actually sure of inside the out-the-door purchase price - do not count a credit you may not qualify for. Home charger installation, loan interest and registration are not included; add a charger cost to the EV purchase price if you will pay for one.</p></div>
+<noscript><div class="warn">This calculator needs JavaScript to run. The worked example below shows the full method with the same starting numbers, so you can still check the math by hand.</div></noscript>
+
+<h2 class="sec">How this EV vs gas comparison works</h2>
+<p>Most online comparisons only compare fuel. That is the easiest part, and it is also where the EV almost always wins, so a fuel-only chart makes the answer look settled when it is not. The real question is whether the yearly fuel and maintenance savings are big enough, and arrive fast enough, to repay any extra money you paid on day one. This tool therefore adds up five things for each car over the same number of years: the purchase price, fuel or electricity, maintenance and repairs, insurance, and then it subtracts the resale value you expect to get back at the end. The car with the lower total is the cheaper car to own for that period, under the numbers you entered.</p>
+<p>Two break-even figures are shown, because they answer two different questions. The first is the running-cost payback: how long the yearly savings take to repay the full extra purchase price, ignoring resale. The second is the net break-even after resale: the extra purchase price minus the extra resale value, divided by the yearly savings. The second number is always shorter when the EV is expected to sell for more, but that extra resale money only arrives on the day you sell, so treat the first number as the cash-flow view and the second as the whole-ownership view. If the EV costs the same or less to buy and also costs less to run, there is no payback period at all - it is ahead from the start.</p>
+<p>Electricity is priced as a blend, because very few drivers charge in only one place. You enter a home rate, a public charging rate, and the share of charging you expect to do at home. The tool mixes them into one average price per kWh. This matters more than most people expect: home electricity is often three times cheaper per mile than gasoline, while public DC fast charging can cost about the same per mile as an efficient gas car. A driver with a driveway and a driver who depends on public chargers are running two completely different calculations, even in the same EV.</p>
+
+<h2 class="sec">The formula</h2>
+<div class="formula">Gas fuel per year  = miles per year / MPG x price per gallon
+EV kWh per year    = miles per year / miles per kWh
+Blended $/kWh      = home share x home $/kWh + public share x public $/kWh
+EV charging / year = kWh per year x blended $/kWh
+Running cost / yr  = fuel or charging + maintenance + insurance
+Total cost         = purchase price + running cost x years - resale value
+Yearly EV saving   = gas running cost - EV running cost
+Payback (years)    = extra EV purchase price / yearly EV saving
+Cost per mile      = total cost / (miles per year x years)</div>
+<p>Nothing in the formula is hidden. There is no assumed inflation, no discount rate and no guessed future gas price, because adding those would make the result look more precise than it really is. Instead, the gas-price sensitivity table under the result shows what happens if gasoline is cheaper or more expensive than your entry, which is the single guess most likely to be wrong over 8 years. If the EV only wins at $5.00 a gallon, you should know that before you buy, not after.</p>
+
+<h2 class="sec">Worked example with the starting numbers</h2>
+<p>The calculator opens with this example, and every number below matches the boxes above exactly. You keep the car for <strong>8 years</strong> and drive <strong>12,000 miles a year</strong>, which is 96,000 miles in total. The gas car costs <strong>$32,000</strong> out the door, returns <strong>32 MPG</strong>, and gasoline costs <strong>$3.50 per gallon</strong>. It needs <strong>$900 a year</strong> of maintenance, <strong>$1,800 a year</strong> of insurance, and should sell for <strong>$11,000</strong> at the end. The EV costs <strong>$38,000</strong>, so the purchase-price difference is $6,000. It travels <strong>3.5 miles per kWh</strong>. Home electricity is <strong>$0.17 per kWh</strong>, public charging is <strong>$0.45 per kWh</strong>, and <strong>85%</strong> of charging happens at home. EV maintenance is <strong>$500 a year</strong>, insurance is <strong>$1,950 a year</strong> (a $150 difference), and expected resale is <strong>$13,000</strong>. These are example figures for checking the math, not a claim about any real car or any current price.</p>
+<p>Gas fuel: 12,000 / 32 = 375 gallons a year, and 375 x $3.50 = <strong>$1,312.50 a year</strong>. EV electricity: 12,000 / 3.5 = 3,428.57 kWh a year. The blended electricity price is 85% x $0.17 + 15% x $0.45 = $0.1445 + $0.0675 = <strong>$0.212 per kWh</strong>, so charging costs 3,428.57 x $0.212 = <strong>$726.86 a year</strong>. Fuel alone saves about $585.64 a year. Maintenance saves another $400, but insurance costs $150 more, so the total running saving is $585.64 + $400 - $150 = <strong>$835.64 a year</strong>. The gas car costs $1,312.50 + $900 + $1,800 = $4,012.50 a year to run; the EV costs $726.86 + $500 + $1,950 = $3,176.86 a year.</p>
+<p>Over 8 years the gas car totals $32,000 + ($4,012.50 x 8) - $11,000 = <strong>$53,100.00</strong>. The EV totals $38,000 + ($3,176.86 x 8) - $13,000 = <strong>$50,414.86</strong>. So in this example the EV saves <strong>$2,685.14</strong> over 8 years. Cost per mile, counting everything, is $53,100 / 96,000 = <strong>$0.5531</strong> for the gas car and $50,414.86 / 96,000 = <strong>$0.5252</strong> for the EV. Fuel-only cost per mile is $0.1094 for gas against $0.0606 for the EV, which shows why fuel charts look dramatic while total-cost differences are smaller: purchase price, insurance and resale are most of the money.</p>
+<p>The payback math: the $6,000 extra purchase price divided by $835.64 a year is <strong>7.18 years, about 86.2 months</strong>, of running savings. After counting the $2,000 extra resale value, the net extra cost is $4,000, and $4,000 / $835.64 = <strong>4.79 years, about 57.4 months</strong>. Notice how close the cash payback is to the full 8-year period. If this driver sold the car after 5 years instead of 8, or drove fewer miles, or paid more for public charging, the gas car could easily come out ahead. That is the most useful thing this calculator can tell you: not just who wins, but how much room for error the win has.</p>
+<p>The sensitivity table makes the same point from the gas-price side. At $2.50 a gallon the gas car total falls to $50,100.00 and it beats the EV by $314.86. At $3.00 the EV saves $1,185.14. At the example $3.50 it saves $2,685.14, at $4.00 it saves $4,185.14, at $4.50 it saves $5,685.14, and at $5.00 it saves $7,185.14. Every $0.50 per gallon moves the 8-year answer by $1,500 in this example, because 375 gallons a year for 8 years is 3,000 gallons. High-mileage drivers should run this table with their own miles first, since miles are the lever that makes every fuel-price difference bigger.</p>
+
+<h2 class="sec">How to get your own numbers</h2>
+<ul>
+<li><strong>MPG:</strong> use your real average, not the window sticker. Reset your trip computer for a few tanks, or use the EPA rating for the exact model and trim from fueleconomy.gov and then be a little pessimistic.</li>
+<li><strong>Miles per kWh:</strong> EPA figures are often shown as kWh per 100 miles. Divide 100 by that number to get miles per kWh. For example, 28 kWh per 100 miles is 100 / 28 = about 3.57 miles per kWh. Cold weather, highway speed and roof cargo all reduce it.</li>
+<li><strong>Home electricity price:</strong> read it off your utility bill as the full per-kWh charge including delivery and taxes, not just the energy line. If you have time-of-use rates and will charge overnight, use the overnight rate.</li>
+<li><strong>Public charging price:</strong> check the networks near you and on your regular trips. Prices are usually per kWh, sometimes with session or idle fees; add a little for those fees.</li>
+<li><strong>Home charging share:</strong> be honest. Apartment drivers without assigned parking often end up at 0-30% home charging, which changes the answer completely.</li>
+<li><strong>Insurance:</strong> get a real quote for both cars with the same coverage. EV insurance can be higher or lower depending on the model and repair costs in your area; guessing here can flip a close result.</li>
+<li><strong>Resale:</strong> look at used prices for 8-year-old versions of similar cars today. Battery health, warranty length and new-model prices all affect EV resale, so test a low resale value as well as a hopeful one.</li>
+</ul>
+
+<h2 class="sec">Common mistakes</h2>
+<ul>
+<li><strong>Comparing fuel only.</strong> Fuel is where the EV looks best. Purchase price and insurance are where it can lose. Always compare totals.</li>
+<li><strong>Using the sticker MPG and the best-case EV range.</strong> Both cars do worse in winter, at highway speed and in stop-and-go traffic. Use realistic figures for both, or the comparison is rigged.</li>
+<li><strong>Assuming 100% home charging without a place to plug in.</strong> If you cannot charge at home or work, enter your real public share. Public fast charging can erase most of the fuel saving.</li>
+<li><strong>Counting a tax credit you may not get.</strong> Credits have income limits, price caps, assembly rules and expiry dates. Only subtract a credit inside the purchase price if you have checked that you and the car qualify.</li>
+<li><strong>Forgetting the home charger.</strong> A Level 2 charger and installation can cost hundreds to a few thousand dollars. Add it to the EV purchase price if you will pay for it.</li>
+<li><strong>Ignoring how long you keep cars.</strong> A payback of 7 years is fine if you keep cars for 10 years and a problem if you trade in every 4. Set the years box to your real habit, not the habit you wish you had.</li>
+<li><strong>Treating one gas price as permanent.</strong> Nobody knows the 8-year average price of gasoline or electricity. Use the sensitivity table and check whether the answer survives a cheaper-gas world.</li>
+<li><strong>Leaving maintenance at zero for both.</strong> EVs skip oil changes and many engine parts, but tires, brakes, suspension and out-of-warranty repairs still cost money on both cars.</li>
+</ul>
+
+<h2 class="sec">More free car and money tools</h2>
+<p>Work out your real fuel economy first with the <a href="/p/mpg-calculator.html">MPG Calculator</a>, then price home charging in detail with the <a href="/p/ev-home-charging-cost-calculator.html">EV Home Charging Cost Calculator</a>. If you are deciding how to pay for the car, compare the <a href="/p/lease-vs-buy-car-calculator.html">Lease vs Buy Car Calculator</a> and the <a href="/p/car-payment-calculator.html">Car Payment Calculator</a>. Planning a road trip in the gas car? Try the <a href="/p/gas-trip-cost-calculator.html">Gas Trip Cost Calculator</a>, and if battery wear is your worry, see the <a href="/p/ev-battery-degradation-calculator.html">EV Battery Degradation Calculator</a>.</p>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is an EV always cheaper than a gas car?</strong><br>No. An EV is usually cheaper to fuel and maintain, but a higher purchase price, expensive public charging, higher insurance or low yearly miles can make the gas car cheaper overall. In the worked example the EV saves $2,685.14 over 8 years at $3.50 a gallon, but at $2.50 a gallon the gas car wins by $314.86.</p>
+<p><strong>How many miles do I need to drive for an EV to pay off?</strong><br>It depends on the price difference and your fuel and electricity prices. The more miles you drive, the more fuel saving you collect each year, so high-mileage drivers pay back the EV premium fastest. Enter your real yearly miles and watch the payback years change; then try 2,000 miles less to see how safe the result is.</p>
+<p><strong>What does miles per kWh mean, and where do I find it?</strong><br>It is the EV version of MPG: how far the car travels on one kilowatt-hour of electricity. EPA listings often show kWh per 100 miles instead; divide 100 by that figure. A car rated at 28 kWh per 100 miles does about 3.57 miles per kWh. The U.S. Department of Energy site fueleconomy.gov lists ratings by model.</p>
+<p><strong>Why is my public charging cost per mile close to gasoline?</strong><br>Public DC fast charging is priced for speed and convenience, often two to four times the home electricity rate. At $0.45 per kWh and 3.5 miles per kWh, charging costs about $0.1286 per mile, which is more than the $0.1094 per mile of the 32 MPG gas car at $3.50 a gallon in the example. Home charging at $0.17 per kWh costs about $0.0486 per mile, which is where the big saving comes from.</p>
+<p><strong>Should I include insurance and resale value?</strong><br>Yes, if you have real quotes and a reasonable resale guess, because both can be large enough to change a close answer. If you do not know them, set insurance equal for both cars and resale to 0, and read the result as a purchase-plus-running-cost comparison only. Then test one hopeful and one pessimistic resale value.</p>
+<p><strong>Does this calculator include tax credits, loan interest or charger installation?</strong><br>Not as separate boxes. Put any credit or discount you are certain of, and any charger installation cost, inside the out-the-door purchase price. Loan interest depends on your rate, term and down payment, so price the loan separately with a car payment calculator and add the interest difference if the two cars would be financed differently.</p>
+</div>
+
+<h2 class="sec">Sources and last updated</h2>
+<p>Fuel-economy and EV efficiency rating methods follow the U.S. Department of Energy and EPA listings at <strong>fueleconomy.gov</strong> (DOE), which publishes MPG and kWh-per-100-miles figures by model and explains how the ratings are measured. Gasoline and electricity price context follows the U.S. Energy Information Administration (<strong>EIA</strong>), which publishes weekly retail gasoline prices and monthly average residential electricity prices by state. The starting numbers in the calculator are a labelled example chosen for clear math, not values copied from either source, and they are not a guarantee of any price you will pay. Last updated: December 15, 2026.</p>
+<div class="warn"><strong>Estimate only, not financial advice.</strong> This tool is a planning estimate based on the numbers you enter. Real costs vary with driving style, weather, repairs, insurance quotes, taxes, fees, incentives and future fuel and electricity prices. Check current prices, get insurance quotes for both cars, and confirm any tax credit eligibility before you buy.</div>
+
+<script>
+//PURE START
+function evVsGas(o){
+  function num(x){x=parseFloat(x);return isFinite(x)?x:NaN;}
+  var years=num(o.years),milesYr=num(o.milesYr);
+  var gasPriceCar=num(o.gasPriceCar),mpg=num(o.mpg),gasGal=num(o.gasGal),gasMaint=num(o.gasMaint),gasIns=num(o.gasIns),gasResale=num(o.gasResale);
+  var evPriceCar=num(o.evPriceCar),miKwh=num(o.miKwh),homeKwh=num(o.homeKwh),publicKwh=num(o.publicKwh),homeShare=num(o.homeShare),evMaint=num(o.evMaint),evIns=num(o.evIns),evResale=num(o.evResale);
+  var errors=[];
+  if(!(years>0)||years>20||Math.floor(years)!==years)errors.push("Years must be a whole number from 1 to 20.");
+  if(!(milesYr>0))errors.push("Miles per year must be more than 0.");
+  if(!(mpg>0))errors.push("MPG must be more than 0.");
+  if(!(miKwh>0))errors.push("EV miles per kWh must be more than 0.");
+  if(!(homeShare>=0&&homeShare<=100))errors.push("Home charging share must be from 0 to 100 percent.");
+  var nonNeg=[["Gas car price",gasPriceCar],["Gasoline price",gasGal],["Gas maintenance",gasMaint],["Gas insurance",gasIns],["Gas resale",gasResale],["EV price",evPriceCar],["Home electricity price",homeKwh],["Public charging price",publicKwh],["EV maintenance",evMaint],["EV insurance",evIns],["EV resale",evResale]];
+  for(var i=0;i<nonNeg.length;i++){if(!(nonNeg[i][1]>=0))errors.push(nonNeg[i][0]+" cannot be empty or negative.");}
+  if(errors.length)return {errors:errors};
+  var gallonsYr=milesYr/mpg;
+  var gasFuelYr=gallonsYr*gasGal;
+  var kwhYr=milesYr/miKwh;
+  var blended=homeShare/100*homeKwh+(1-homeShare/100)*publicKwh;
+  var evFuelYr=kwhYr*blended;
+  var gasRunYr=gasFuelYr+gasMaint+gasIns;
+  var evRunYr=evFuelYr+evMaint+evIns;
+  var gasTotal=gasPriceCar+gasRunYr*years-gasResale;
+  var evTotal=evPriceCar+evRunYr*years-evResale;
+  var savings=gasTotal-evTotal;
+  var annualSaving=gasRunYr-evRunYr;
+  var priceDiff=evPriceCar-gasPriceCar;
+  var resaleDiff=evResale-gasResale;
+  var netDiff=priceDiff-resaleDiff;
+  var paybackYears=null,paybackMonths=null,netPaybackYears=null,netPaybackMonths=null;
+  if(priceDiff<=0){paybackYears=0;paybackMonths=0;}
+  else if(annualSaving>0){paybackYears=priceDiff/annualSaving;paybackMonths=paybackYears*12;}
+  if(netDiff<=0){netPaybackYears=0;netPaybackMonths=0;}
+  else if(annualSaving>0){netPaybackYears=netDiff/annualSaving;netPaybackMonths=netPaybackYears*12;}
+  var totalMiles=milesYr*years;
+  var yearly=[];
+  for(var y=1;y<=years;y++){
+    var g=gasPriceCar+gasRunYr*y-(y===years?gasResale:0);
+    var e=evPriceCar+evRunYr*y-(y===years?evResale:0);
+    yearly.push({year:y,gas:g,ev:e,diff:e-g});
+  }
+  var sensPrices=[2.50,3.00,3.50,4.00,4.50,5.00];
+  var sensitivity=[];
+  for(var s=0;s<sensPrices.length;s++){
+    var gf=gallonsYr*sensPrices[s];
+    var gt=gasPriceCar+(gf+gasMaint+gasIns)*years-gasResale;
+    sensitivity.push({gasPrice:sensPrices[s],gasFuelYr:gf,gasTotal:gt,evSaving:gt-evTotal});
+  }
+  return {errors:[],years:years,milesYr:milesYr,totalMiles:totalMiles,gallonsYr:gallonsYr,gasFuelYr:gasFuelYr,kwhYr:kwhYr,blended:blended,evFuelYr:evFuelYr,gasRunYr:gasRunYr,evRunYr:evRunYr,gasTotal:gasTotal,evTotal:evTotal,savings:savings,annualSaving:annualSaving,priceDiff:priceDiff,resaleDiff:resaleDiff,netDiff:netDiff,paybackYears:paybackYears,paybackMonths:paybackMonths,netPaybackYears:netPaybackYears,netPaybackMonths:netPaybackMonths,gasCpm:gasTotal/totalMiles,evCpm:evTotal/totalMiles,gasFuelCpm:gasFuelYr/milesYr,evFuelCpm:evFuelYr/milesYr,yearly:yearly,sensitivity:sensitivity};
+}
+//PURE END
+(function(){
+  var ids=["years","milesYr","gasPriceCar","mpg","gasGal","gasMaint","gasIns","gasResale","evPriceCar","miKwh","homeKwh","publicKwh","homeShare","evMaint","evIns","evResale"];
+  function money(x){var neg=x<0;var v=Math.abs(x).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");return (neg?"-$":"$")+v;}
+  function calc(){
+    var o={};
+    for(var i=0;i<ids.length;i++){o[ids[i]]=document.getElementById(ids[i]).value;}
+    var r=evVsGas(o);
+    var out=document.getElementById("out");
+    if(r.errors.length){out.innerHTML="<strong>Please fix:</strong> "+r.errors.join(" ");return;}
+    var verdict;
+    if(r.savings>0)verdict="The EV saves "+money(r.savings)+" over "+r.years+" years.";
+    else if(r.savings<0)verdict="The gas car saves "+money(-r.savings)+" over "+r.years+" years.";
+    else verdict="Both cars cost the same over "+r.years+" years.";
+    var paybackText;
+    if(r.paybackYears===0)paybackText="No payback needed - the EV does not cost more to buy.";
+    else if(r.paybackYears===null)paybackText="Never on running costs - the EV does not save money per year with these numbers.";
+    else paybackText=r.paybackYears.toFixed(2)+" years (about "+r.paybackMonths.toFixed(1)+" months) of running savings to repay the "+money(r.priceDiff)+" extra purchase price.";
+    var netText;
+    if(r.netPaybackYears===0)netText="No net premium after resale.";
+    else if(r.netPaybackYears===null)netText="Never - yearly running savings are not positive.";
+    else netText=r.netPaybackYears.toFixed(2)+" years (about "+r.netPaybackMonths.toFixed(1)+" months) after counting the resale difference.";
+    var maxTotal=Math.max(r.gasTotal,r.evTotal,1);
+    var gasW=Math.max(2,Math.min(100,r.gasTotal/maxTotal*100));
+    var evW=Math.max(2,Math.min(100,r.evTotal/maxTotal*100));
+    var html='<div class="big">'+verdict+'</div>';
+    html+='<div class="barrow"><span>Gas total</span><div class="bartrack"><div class="barfill gas" style="width:'+gasW.toFixed(1)+'%"></div></div><strong>'+money(r.gasTotal)+'</strong></div>';
+    html+='<div class="barrow"><span>EV total</span><div class="bartrack"><div class="barfill" style="width:'+evW.toFixed(1)+'%"></div></div><strong>'+money(r.evTotal)+'</strong></div>';
+    html+="<table>";
+    html+="<tr><td>Gas fuel per year ("+r.gallonsYr.toFixed(1)+" gallons)</td><td>"+money(r.gasFuelYr)+"</td></tr>";
+    html+="<tr><td>EV charging per year ("+Math.round(r.kwhYr).toLocaleString("en-US")+" kWh at "+money(r.blended)+" blended)</td><td>"+money(r.evFuelYr)+"</td></tr>";
+    html+="<tr><td>Running cost per year - gas / EV</td><td>"+money(r.gasRunYr)+" / "+money(r.evRunYr)+"</td></tr>";
+    html+="<tr><td>Yearly running saving with EV</td><td>"+money(r.annualSaving)+"</td></tr>";
+    html+="<tr><td>Total cost over "+r.years+" years - gas</td><td>"+money(r.gasTotal)+"</td></tr>";
+    html+="<tr><td>Total cost over "+r.years+" years - EV</td><td>"+money(r.evTotal)+"</td></tr>";
+    html+="<tr><td>Cost per mile, all-in - gas / EV</td><td>$"+r.gasCpm.toFixed(4)+" / $"+r.evCpm.toFixed(4)+"</td></tr>";
+    html+="<tr><td>Fuel cost per mile - gas / EV</td><td>$"+r.gasFuelCpm.toFixed(4)+" / $"+r.evFuelCpm.toFixed(4)+"</td></tr>";
+    html+="<tr><td>Break-even, running-cost payback</td><td>"+paybackText+"</td></tr>";
+    html+="<tr><td>Break-even, net of resale difference</td><td>"+netText+"</td></tr>";
+    html+="</table>";
+    html+="<h3>Year by year cumulative cost</h3>";
+    html+='<div class="tblwrap"><table class="sched"><tr><th>Year</th><th>Gas cumulative</th><th>EV cumulative</th><th>EV minus gas</th></tr>';
+    for(var y=0;y<r.yearly.length;y++){
+      var row=r.yearly[y];
+      var label="Year "+row.year+(row.year===r.years?" (after resale)":"");
+      html+="<tr><td>"+label+"</td><td"+(row.gas<row.ev?' class="best"':"")+">"+money(row.gas)+"</td><td"+(row.ev<row.gas?' class="best"':"")+">"+money(row.ev)+"</td><td>"+money(row.diff)+"</td></tr>";
+    }
+    html+="</table></div>";
+    html+="<h3>If the gas price is different</h3>";
+    html+='<div class="tblwrap"><table class="sched"><tr><th>Gas price / gallon</th><th>Gas fuel / year</th><th>Gas total cost</th><th>EV saving vs gas</th></tr>';
+    for(var s=0;s<r.sensitivity.length;s++){
+      var sr=r.sensitivity[s];
+      html+="<tr><td>"+money(sr.gasPrice)+"</td><td>"+money(sr.gasFuelYr)+"</td><td>"+money(sr.gasTotal)+"</td><td"+(sr.evSaving>0?' class="best"':"")+">"+money(sr.evSaving)+"</td></tr>";
+    }
+    html+="</table></div>";
+    html+='<p class="note">A negative EV saving means the gas car is cheaper at that gas price. Resale is subtracted only in the final year of the year-by-year table, because that is when you would receive it.</p>';
+    out.innerHTML=html;
+  }
+  for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).addEventListener("input",calc);}
+  calc();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"EV vs Gas Car Cost Calculator","url":"https://www.freetoolspedia.com/p/ev-vs-gas-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare EV vs gas car total cost over 8 years: fuel, charging, maintenance, insurance, resale, savings, break-even and cost per mile."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is an EV always cheaper than a gas car?","acceptedAnswer":{"@type":"Answer","text":"No. An EV is usually cheaper to fuel and maintain, but a higher purchase price, expensive public charging, higher insurance or low yearly miles can make the gas car cheaper overall. In the worked example the EV saves $2,685.14 over 8 years at $3.50 a gallon, but at $2.50 a gallon the gas car wins by $314.86."}},{"@type":"Question","name":"How many miles do I need to drive for an EV to pay off?","acceptedAnswer":{"@type":"Answer","text":"It depends on the price difference and your fuel and electricity prices. The more miles you drive, the more fuel saving you collect each year, so high-mileage drivers pay back the EV premium fastest. Enter your real yearly miles and watch the payback years change; then try 2,000 miles less to see how safe the result is."}},{"@type":"Question","name":"What does miles per kWh mean, and where do I find it?","acceptedAnswer":{"@type":"Answer","text":"It is the EV version of MPG: how far the car travels on one kilowatt-hour of electricity. EPA listings often show kWh per 100 miles instead; divide 100 by that figure. A car rated at 28 kWh per 100 miles does about 3.57 miles per kWh. The U.S. Department of Energy site fueleconomy.gov lists ratings by model."}},{"@type":"Question","name":"Why is my public charging cost per mile close to gasoline?","acceptedAnswer":{"@type":"Answer","text":"Public DC fast charging is priced for speed and convenience, often two to four times the home electricity rate. At $0.45 per kWh and 3.5 miles per kWh, charging costs about $0.1286 per mile, which is more than the $0.1094 per mile of the 32 MPG gas car at $3.50 a gallon in the example. Home charging at $0.17 per kWh costs about $0.0486 per mile, which is where the big saving comes from."}},{"@type":"Question","name":"Should I include insurance and resale value?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you have real quotes and a reasonable resale guess, because both can be large enough to change a close answer. If you do not know them, set insurance equal for both cars and resale to 0, and read the result as a purchase-plus-running-cost comparison only. Then test one hopeful and one pessimistic resale value."}},{"@type":"Question","name":"Does this calculator include tax credits, loan interest or charger installation?","acceptedAnswer":{"@type":"Answer","text":"Not as separate boxes. Put any credit or discount you are certain of, and any charger installation cost, inside the out-the-door purchase price. Loan interest depends on your rate, term and down payment, so price the loan separately with a car payment calculator and add the interest difference if the two cars would be financed differently."}}]}
+</script>

@@ -1,0 +1,186 @@
+<!-- Suggested title: Carbon Footprint Calculator (EPA Factors) | FreeToolsPedia -->
+<!-- Search description: Free carbon footprint calculator using EPA factors for electricity, natural gas, driving and flights. See kg and metric tons CO2e by source. -->
+<!-- Slug: carbon-footprint-calculator | data-cat: everyday -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3{font-size:17px;margin:18px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.btn{display:inline-block;padding:12px 20px;font-size:16px;font-weight:700;border:none;border-radius:10px;background:#14532d;color:#fff;cursor:pointer;margin:6px 8px 6px 0}.btn:hover{background:#1b6b3a}.btn.secondary{background:#fff;color:#14532d;border:1.5px solid #14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result strong{font-size:17px}.err{background:#fdecec;border:1px solid #f0b4b4;border-radius:12px;padding:12px 16px;margin:14px 0;color:#7a1f1f;line-height:1.6;display:none}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}th{background:#eaf7ee;color:#14532d}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;line-height:1.7}.scroll{overflow-x:auto}.barwrap{background:#eef3ee;border-radius:8px;height:14px;margin:4px 0 10px;overflow:hidden}.bar{height:14px;background:#14532d;border-radius:8px}@media(max-width:760px){.controls{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}}
+</style>
+<p class="sub">How much carbon dioxide does your home and travel produce in a month and a year? This free carbon footprint calculator turns the numbers you already have - kilowatt-hours on your electric bill, therms on your gas bill, miles and miles per gallon for your car, and flights per year - into kilograms and metric tons of CO2e, split by source so you can see which part is biggest. Every emission factor comes from the U.S. Environmental Protection Agency (EPA) and is shown on this page, so you can check the math yourself. No sign-up, no limit, no watermark.</p>
+<div class="privacy"><strong>Private and free:</strong> everything runs in your browser. Your bill numbers are never uploaded, stored, or sent anywhere.</div>
+<div class="card">
+<h2>Carbon Footprint Calculator</h2>
+<p>Enter a typical month for home energy and driving, and a typical year for flights. If your bills swing with the seasons - more gas in winter, more electricity in summer - add up 12 months and divide by 12 for a fair monthly average. The starting numbers below are the worked example explained further down the page, so you can see exactly how a result is built before you change anything.</p>
+<h3>1. Home electricity</h3>
+<div class="controls">
+<div><label for="kwh">Electricity used (kWh per month)</label><input id="kwh" type="number" min="0" step="1" value="900"></div>
+<div><label for="gridFactor">Grid factor (kg CO2 per kWh)</label><input id="gridFactor" type="number" min="0" step="0.001" value="0.350"></div>
+</div>
+<p class="note">The grid factor starts at 0.350 kg CO2 per kWh, the U.S. average total output rate of 771.5 lb CO2 per MWh from EPA eGRID2023, as published in Table 6 of the EPA GHG Emission Factors Hub (2025 edition, January 15, 2025). Your local grid can be much cleaner or much dirtier than the national average - coal-heavy regions can be roughly double, hydro and nuclear regions far lower - so if you know your eGRID subregion rate, replace 0.350 with your own figure (lb per MWh x 0.4536 / 1,000 = kg per kWh).</p>
+<h3>2. Home natural gas</h3>
+<div class="controls">
+<div><label for="therms">Natural gas used (therms per month)</label><input id="therms" type="number" min="0" step="0.1" value="40"></div>
+</div>
+<p class="note">Enter 0 if your home is all-electric. If your bill shows ccf (hundreds of cubic feet) instead of therms, multiply ccf by about 1.036 to get therms. The factor used is 5.306 kg CO2 per therm: the EPA Hub Table 1 factor of 53.06 kg CO2 per million Btu, and one therm is 0.1 million Btu, so 53.06 x 0.1 = 5.306.</p>
+<h3>3. Driving</h3>
+<div class="controls">
+<div><label for="miles">Miles driven (per month, all cars combined)</label><input id="miles" type="number" min="0" step="1" value="1000"></div>
+<div><label for="mpg">Fuel economy (miles per gallon, mpg)</label><input id="mpg" type="number" min="0" step="0.1" value="25"></div>
+<div><label for="fuelType">Fuel type</label><select id="fuelType"><option value="gasoline" selected>Gasoline - 8.78 kg CO2 per gallon</option><option value="diesel">Diesel - 10.21 kg CO2 per gallon</option></select></div>
+<div><label for="gallons">Or gallons used per month (optional override)</label><input id="gallons" type="number" min="0" step="0.1" value="0"></div>
+</div>
+<p class="note">Gallons are worked out as miles divided by mpg. If you track fuel purchases instead, enter gallons per month and that figure is used instead of miles and mpg; leave it at 0 to use miles and mpg. Factors are EPA Hub Table 2 mobile combustion: motor gasoline 8.78 kg CO2 per gallon, diesel fuel 10.21 kg CO2 per gallon. For an electric car, enter 0 miles here and add its charging kWh to your electricity above, so it is counted at your grid factor.</p>
+<h3>4. Flights (optional, per year)</h3>
+<div class="controls">
+<div><label for="shortTrips">Short round trips per year (under 300 miles each way)</label><input id="shortTrips" type="number" min="0" step="1" value="0"></div>
+<div><label for="shortMiles">Short trip distance (miles each way)</label><input id="shortMiles" type="number" min="0" step="1" value="250"></div>
+<div><label for="medTrips">Medium round trips per year (300 to 2,299 miles each way)</label><input id="medTrips" type="number" min="0" step="1" value="0"></div>
+<div><label for="medMiles">Medium trip distance (miles each way)</label><input id="medMiles" type="number" min="0" step="1" value="1200"></div>
+<div><label for="longTrips">Long round trips per year (2,300 miles or more each way)</label><input id="longTrips" type="number" min="0" step="1" value="1"></div>
+<div><label for="longMiles">Long trip distance (miles each way)</label><input id="longMiles" type="number" min="0" step="1" value="3000"></div>
+</div>
+<p class="note">Count round trips for one person; if two people fly together, count the trips twice. Flight factors are EPA Hub Table 10 air travel, in kg CO2 per passenger-mile: short haul 0.207, medium haul 0.129, long haul 0.163. Short flights are highest per mile because take-off and landing burn a fixed amount of fuel whatever the distance. Leave all trips at 0 if you do not fly.</p>
+<div class="err" id="err" role="alert"></div>
+<div class="result" id="result" aria-live="polite"></div>
+<div id="breakdown"></div>
+<p id="tips"></p>
+<button type="button" class="btn secondary" id="copyBtn">Copy my result summary</button>
+<p class="note" id="copyStatus" aria-live="polite"></p>
+</div>
+<noscript><div class="warn"><strong>JavaScript is off.</strong> The calculator needs JavaScript to run in your browser, but you can still do the math by hand with the formula and worked example below: electricity kWh x 0.350, plus gas therms x 5.306, plus gallons x 8.78, plus flight passenger-miles x 0.207, 0.129 or 0.163, all in kg CO2 per month or year as labelled.</div></noscript>
+<h2 class="sec">How the calculation works</h2>
+<p>Every line of a carbon footprint is the same simple product: an amount of activity multiplied by an emission factor, which is the kilograms of CO2 released per unit of that activity. Add the lines together and you have the total. This calculator adds four sources - grid electricity, natural gas, driving fuel, and flights - because those are the four most households can read off a bill, an odometer, or a boarding pass.</p>
+<div class="formula">Electricity kg/month = kWh per month x grid factor (default 0.350)<br>Natural gas kg/month = therms per month x 5.306<br>Driving kg/month = (miles per month / mpg) x 8.78 gasoline (or 10.21 diesel)<br>Flights kg/year = round trips x 2 x miles each way x factor (0.207 short / 0.129 medium / 0.163 long)<br>Total kg/month = electricity + gas + driving + flights kg/year / 12<br>Total metric tons/year = total kg/month x 12 / 1,000</div>
+<p>One metric ton is 1,000 kg (about 2,205 lb). Results are labelled CO2e, carbon dioxide equivalent, because that is the unit footprints are normally reported in. Be aware of one honest detail: the EPA factors used here are mostly CO2 from combustion, plus the CO2 in grid electricity. The small methane and nitrous oxide amounts that would turn a pure CO2 figure into a full CO2e figure are not added for fuel burning, so treat the total as a close, slightly low estimate of CO2e rather than an audited inventory number. EPA itself says equivalency-style estimates are approximate and should not be used for formal emission inventories.</p>
+<h2 class="sec">Emission factors used, and where they come from</h2>
+<div class="scroll"><table>
+<tr><th>Source</th><th>Factor used</th><th>EPA source</th></tr>
+<tr><td>Grid electricity (U.S. average)</td><td>0.350 kg CO2 per kWh</td><td>EPA GHG Emission Factors Hub 2025, Table 6 (eGRID2023): 771.5 lb CO2 per MWh total output; 771.5 x 0.4536 / 1,000 = 0.350</td></tr>
+<tr><td>Natural gas</td><td>5.306 kg CO2 per therm</td><td>EPA GHG Emission Factors Hub 2025, Table 1: 53.06 kg CO2 per million Btu; 1 therm = 0.1 million Btu</td></tr>
+<tr><td>Motor gasoline</td><td>8.78 kg CO2 per gallon</td><td>EPA GHG Emission Factors Hub 2025, Table 2 (mobile combustion)</td></tr>
+<tr><td>Diesel fuel</td><td>10.21 kg CO2 per gallon</td><td>EPA GHG Emission Factors Hub 2025, Table 2 (mobile combustion)</td></tr>
+<tr><td>Flight, short haul (under 300 miles)</td><td>0.207 kg CO2 per passenger-mile</td><td>EPA GHG Emission Factors Hub 2025, Table 10 (air travel; originally UK DEFRA 2022 factors via EPA)</td></tr>
+<tr><td>Flight, medium haul (300 to 2,299 miles)</td><td>0.129 kg CO2 per passenger-mile</td><td>EPA GHG Emission Factors Hub 2025, Table 10</td></tr>
+<tr><td>Flight, long haul (2,300 miles or more)</td><td>0.163 kg CO2 per passenger-mile</td><td>EPA GHG Emission Factors Hub 2025, Table 10</td></tr>
+<tr><td>Tree seedlings equivalent</td><td>0.060 metric tons CO2 per urban tree per year</td><td>EPA Greenhouse Gas Equivalencies Calculator, calculations and references: medium-growth urban tree grown for 10 years, annual average</td></tr>
+</table></div>
+<p>Last updated: December 15, 2026. Factors checked against the EPA GHG Emission Factors Hub 2025 edition (last modified January 15, 2025) and the EPA Greenhouse Gas Equivalencies Calculator calculations page. One naming note so the numbers do not look like a mistake if you compare sources: EPA's Equivalencies page uses 8.887 kg CO2 per gallon of gasoline and 0.0053 metric tons (5.3 kg) per therm of natural gas, while the Emission Factors Hub uses 8.78 kg per gallon and 53.06 kg per million Btu for gas. Both are EPA figures from slightly different methods; this calculator uses the Hub set consistently for every source, which is why gasoline here is 8.78, not 8.89. The difference is about 1 percent and does not change any decision you would make from the result.</p>
+<h2 class="sec">Worked example (the starting numbers)</h2>
+<p>The calculator opens with a household that uses 900 kWh of electricity and 40 therms of natural gas a month, drives 1,000 miles a month in a car that does 25 mpg on gasoline, and takes one long round-trip flight a year of 3,000 miles each way. Step by step:</p>
+<div class="formula">Electricity: 900 kWh x 0.350 = 315.0 kg per month<br>Natural gas: 40 therms x 5.306 = 212.2 kg per month<br>Driving: 1,000 miles / 25 mpg = 40 gallons; 40 x 8.78 = 351.2 kg per month<br>Flights: 1 round trip x 2 x 3,000 miles x 0.163 = 978 kg per year = 81.5 kg per month<br>Total: 315.0 + 212.2 + 351.2 + 81.5 = 959.9 kg per month<br>Per year: 959.9 x 12 = 11,519 kg = 11.52 metric tons CO2e</div>
+<p>In that example driving is the biggest source at about 36.6 percent of the total, electricity is 32.8 percent, natural gas 22.1 percent, and the single long flight 8.5 percent. The tree-seedling equivalent uses the EPA factor of 0.060 metric tons of CO2 sequestered per urban tree per year (a medium-growth tree grown for 10 years, averaged over those years): 11.52 / 0.060 = about 192 trees. That is a way to picture the size of the number, not an offset - a tree stores carbon slowly over years, can release it again if it dies or burns, and planting 192 seedlings does not cancel this year's emissions. The calculator shows the same equivalent for your own result, labelled the same way.</p>
+<h2 class="sec">What this estimate includes - and what it leaves out</h2>
+<p>Included: CO2 from the electricity you use at the U.S. average grid rate (or your own rate if you enter one), CO2 from burning natural gas at home, CO2 from burning gasoline or diesel in your car, and CO2 from your share of flight fuel. That is the energy core of a household footprint, and for many homes it is the part they can actually change.</p>
+<p>Left out, honestly: food and diet, the goods and services you buy, deliveries, waste and recycling, water heating fuel other than gas (oil or propane), methane that leaks before gas reaches your home, emissions from refining and transporting fuel (the EPA factors are combustion-only, sometimes called tank-to-wheel), and the extra warming effects of flying beyond CO2, such as contrails. A full life-cycle footprint including food and shopping would be noticeably higher. Use this result to compare your own sources against each other and to track whether changes you make move the number down - that is what it is good for - rather than as a complete account of everything you cause.</p>
+<p>Two more limits matter. First, the electricity factor is a national average output rate: it describes the average mix of power generated, not the specific plant that responds when you switch something on, and it does not add transmission losses. Your real figure depends on your region, which is why the grid factor box is editable. Second, monthly inputs assume every month looks like the one you entered. A January gas bill multiplied by 12 will overstate a year; a 12-month average will not. If you only have one bill, the result is still useful, just read it as "a month like this one, repeated."</p>
+<h2 class="sec">Finding your numbers</h2>
+<p>Electricity and gas: both are printed on your utility bills, usually with a 12-month history graph or table in the online account. Use kWh for electricity and therms for gas; if gas is billed in ccf, multiply by about 1.036 to get therms. Driving: check the odometer a month apart, or divide your yearly miles by 12; mpg is on the window sticker, in the car manual, or from your own fill-up records (miles between fill-ups divided by gallons bought). Flights: count round trips in a typical year and estimate the one-way distance - most booking sites show it, and the exact figure matters less than putting the trip in the right band: under 300 miles, 300 to 2,299, or 2,300 and over.</p>
+<h2 class="sec">Cutting the biggest source first</h2>
+<p>The percentage share column is the most useful part of the result, because a 20 percent cut in your biggest source beats a 50 percent cut in a small one. If driving is biggest, the levers are fewer miles (combine trips, carpool, transit, walk short trips), a more efficient next car, and keeping tires inflated and loads light; every gallon not burned is 8.78 kg not emitted. If electricity is biggest, look at heating and cooling first, then water heating, lighting, and always-on devices, and consider whether your utility offers a cleaner power plan. If natural gas is biggest, insulation, air sealing, a smart thermostat schedule, and eventually a heat pump attack the same therms from different sides. If flights are biggest, one fewer long round trip, a direct flight instead of connections, or replacing a short flight with a train or drive usually outweighs small savings elsewhere. The calculator names your biggest source and shows matching tips under your result, and you can change one input at a time to see what a change would be worth before you spend anything.</p>
+<p>More free tools: <a href="/p/everyday-tools.html">Everyday Tools</a> and <a href="/p/home-diy-tools.html">Home and DIY Tools</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much CO2 does one gallon of gasoline produce?</strong><br>About 8.78 kg of CO2 when burned, using the EPA GHG Emission Factors Hub 2025 Table 2 factor for motor gasoline. EPA's Equivalencies Calculator uses a slightly different figure, 8.887 kg per gallon; both are EPA numbers from different methods, about 1 percent apart. Diesel is higher per gallon, 10.21 kg, because a gallon of diesel contains more energy and carbon.</p>
+<p><strong>How much CO2 does 1 kWh of electricity produce?</strong><br>On the U.S. grid as a whole, about 0.350 kg of CO2 per kWh, from the EPA eGRID2023 average of 771.5 lb CO2 per MWh in the Emission Factors Hub 2025. Your region can be far from that average, so the calculator lets you replace the grid factor with your local eGRID subregion rate if you know it.</p>
+<p><strong>What is a therm, and how much CO2 is in one?</strong><br>A therm is a unit of heat energy equal to 100,000 Btu, and it is how most U.S. gas bills measure use. Burning one therm of natural gas produces 5.306 kg of CO2 by the EPA Hub factor of 53.06 kg per million Btu. If your bill shows ccf instead, multiply by about 1.036 to get therms.</p>
+<p><strong>Does this calculator count food, shopping, and waste?</strong><br>No. It counts home electricity, home natural gas, driving fuel, and flights - the energy sources you can read off bills. Food, goods, deliveries, waste, fuel refining, and methane leaks are left out, so a full life-cycle footprint would be higher. The result is best for comparing your own sources and tracking changes over time.</p>
+<p><strong>How are flights counted?</strong><br>By passenger-miles in three distance bands from EPA Hub Table 10: 0.207 kg CO2 per passenger-mile under 300 miles each way, 0.129 kg from 300 to 2,299 miles, and 0.163 kg at 2,300 miles or more. A round trip counts both directions, and two people flying together count as two sets of trips. Non-CO2 flight effects such as contrails are not included.</p>
+<p><strong>What does the tree seedlings number mean?</strong><br>It divides your annual metric tons by 0.060, the EPA Equivalencies factor for CO2 sequestered per urban tree per year for a medium-growth tree grown 10 years. It is a size comparison only, not an offset: trees absorb carbon slowly, survival is not guaranteed, and stored carbon can be released again.</p>
+<p><strong>Is my data uploaded anywhere?</strong><br>No. The calculator runs entirely in your browser with no sign-up and no server. Nothing you type is sent, stored, or tracked by this tool.</p>
+</div>
+<p class="note">Sources: U.S. EPA, GHG Emission Factors Hub, 2025 edition (last modified January 15, 2025), Tables 1, 2, 6 and 10, with electricity from EPA eGRID2023; U.S. EPA, Greenhouse Gas Equivalencies Calculator - Calculations and References (tree seedlings factor, 0.060 metric tons CO2 per urban tree per year). Last updated: December 15, 2026. This is an educational estimate, not a formal emissions inventory.</p>
+<script>
+(function(){
+"use strict";
+var FACTORS={gasTherm:5.306,gasoline:8.78,diesel:10.21,shortFlight:0.207,medFlight:0.129,longFlight:0.163,treeTons:0.060};
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?NaN:v;}
+function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function calcCarbon(inp){
+  var elecKgMo=inp.kwh*inp.gridFactor;
+  var gasKgMo=inp.therms*FACTORS.gasTherm;
+  var gallonsMo=inp.gallons>0?inp.gallons:(inp.mpg>0?inp.miles/inp.mpg:0);
+  var fuelFactor=inp.fuelType==="diesel"?FACTORS.diesel:FACTORS.gasoline;
+  var driveKgMo=gallonsMo*fuelFactor;
+  var flightKgYr=inp.shortTrips*2*inp.shortMiles*FACTORS.shortFlight+inp.medTrips*2*inp.medMiles*FACTORS.medFlight+inp.longTrips*2*inp.longMiles*FACTORS.longFlight;
+  var flightKgMo=flightKgYr/12;
+  var totalKgMo=elecKgMo+gasKgMo+driveKgMo+flightKgMo;
+  var totalKgYr=totalKgMo*12;
+  var parts=[
+    {key:"electricity",label:"Electricity",kgMo:elecKgMo},
+    {key:"gas",label:"Natural gas",kgMo:gasKgMo},
+    {key:"driving",label:"Driving",kgMo:driveKgMo},
+    {key:"flights",label:"Flights",kgMo:flightKgMo}
+  ];
+  var biggest=parts[0];
+  for(var i=0;i<parts.length;i++){
+    parts[i].kgYr=parts[i].kgMo*12;
+    parts[i].tonsYr=parts[i].kgYr/1000;
+    parts[i].share=totalKgMo>0?parts[i].kgMo/totalKgMo*100:0;
+    if(parts[i].kgMo>biggest.kgMo){biggest=parts[i];}
+  }
+  return {parts:parts,gallonsMo:gallonsMo,flightKgYr:flightKgYr,totalKgMo:totalKgMo,totalKgYr:totalKgYr,totalTonsYr:totalKgYr/1000,totalTonsMo:totalKgMo/1000,biggest:biggest,trees:totalKgYr/1000/FACTORS.treeTons};
+}
+function validate(inp){
+  var fields=[["kwh","Electricity kWh per month",100000],["gridFactor","Grid factor",5],["therms","Natural gas therms per month",10000],["miles","Miles driven per month",100000],["mpg","Miles per gallon",200],["gallons","Gallons per month",10000],["shortTrips","Short round trips per year",365],["shortMiles","Short trip miles each way",20000],["medTrips","Medium round trips per year",365],["medMiles","Medium trip miles each way",20000],["longTrips","Long round trips per year",365],["longMiles","Long trip miles each way",20000]];
+  for(var i=0;i<fields.length;i++){
+    var v=inp[fields[i][0]];
+    if(isNaN(v)){return fields[i][1]+" must be a number.";}
+    if(v<0){return fields[i][1]+" cannot be negative. Enter 0 if it does not apply.";}
+    if(v>fields[i][2]){return fields[i][1]+" looks too large. Please check the number and try again.";}
+  }
+  if(inp.miles>0&&inp.gallons<=0&&inp.mpg<=0){return "Miles per gallon must be above 0 when miles driven is above 0, or enter gallons per month instead.";}
+  if(inp.shortTrips>0&&(inp.shortMiles<=0||inp.shortMiles>=300)){return "Short trips are under 300 miles each way. For a longer trip, use the medium or long flight rows.";}
+  if(inp.medTrips>0&&(inp.medMiles<300||inp.medMiles>=2300)){return "Medium trips are 300 to 2,299 miles each way. Please move this trip to the short or long row.";}
+  if(inp.longTrips>0&&inp.longMiles<2300){return "Long trips are 2,300 miles or more each way. Please move this trip to the short or medium row.";}
+  return "";
+}
+var TIPS={
+  electricity:"Your biggest source is electricity. Heating, cooling and water heating usually dominate a power bill, so thermostat settings, insulation and efficient appliances move this number most. Every 100 kWh a month you save is about 35 kg CO2 a month at the U.S. average grid factor.",
+  gas:"Your biggest source is natural gas. Insulation, air sealing and a thermostat schedule cut therms directly, and a heat pump can replace gas heat with electricity over time. Every 10 therms a month you save is about 53 kg CO2 a month.",
+  driving:"Your biggest source is driving. Combining trips, carpooling, transit and walking short trips cut gallons directly, and your next car's mpg matters for years. Every gallon not burned is 8.78 kg CO2 not emitted (10.21 kg for diesel).",
+  flights:"Your biggest source is flights. One fewer long round trip, a direct flight instead of connections, or replacing a short flight with a train or drive usually beats small savings elsewhere. Try setting one trip to 0 above to see what it is worth."
+};
+var lastSummary="";
+function calc(){
+  var inp={kwh:num("kwh"),gridFactor:num("gridFactor"),therms:num("therms"),miles:num("miles"),mpg:num("mpg"),gallons:num("gallons"),fuelType:document.getElementById("fuelType").value,shortTrips:num("shortTrips"),shortMiles:num("shortMiles"),medTrips:num("medTrips"),medMiles:num("medMiles"),longTrips:num("longTrips"),longMiles:num("longMiles")};
+  var err=document.getElementById("err");
+  var msg=validate(inp);
+  if(msg){err.textContent=msg;err.style.display="block";document.getElementById("result").innerHTML="";document.getElementById("breakdown").innerHTML="";document.getElementById("tips").textContent="";lastSummary="";return;}
+  err.style.display="none";
+  var r=calcCarbon(inp);
+  document.getElementById("result").innerHTML="<strong>Your carbon footprint: "+fmt(r.totalKgMo,1)+" kg CO2e per month ("+fmt(r.totalTonsMo,2)+" metric tons), "+fmt(r.totalKgYr,0)+" kg per year ("+fmt(r.totalTonsYr,2)+" metric tons).</strong><br>Biggest source: "+r.biggest.label+" at "+fmt(r.biggest.share,1)+"% of the total. That annual total equals the CO2 sequestered by about "+fmt(r.trees,0)+" urban tree seedlings grown for 10 years (EPA factor 0.060 metric tons per tree per year) - a size comparison, not an offset.";
+  var html="<div class=\"scroll\"><table><tr><th>Source</th><th>kg CO2e / month</th><th>kg CO2e / year</th><th>Metric tons / year</th><th>Share</th></tr>";
+  for(var i=0;i<r.parts.length;i++){
+    var p=r.parts[i];
+    html+="<tr><td>"+p.label+"</td><td>"+fmt(p.kgMo,1)+"</td><td>"+fmt(p.kgYr,0)+"</td><td>"+fmt(p.tonsYr,2)+"</td><td>"+fmt(p.share,1)+"%</td></tr>";
+  }
+  html+="<tr><td><strong>Total</strong></td><td><strong>"+fmt(r.totalKgMo,1)+"</strong></td><td><strong>"+fmt(r.totalKgYr,0)+"</strong></td><td><strong>"+fmt(r.totalTonsYr,2)+"</strong></td><td><strong>100%</strong></td></tr></table></div>";
+  for(var j=0;j<r.parts.length;j++){
+    var q=r.parts[j];
+    html+="<p class=\"note\" style=\"margin:2px 0\">"+q.label+" - "+fmt(q.share,1)+"%</p><div class=\"barwrap\"><div class=\"bar\" style=\"width:"+Math.min(100,q.share).toFixed(1)+"%\" ></div></div>";
+  }
+  html+="<p class=\"note\">Driving uses "+fmt(r.gallonsMo,1)+" gallons per month. Flights total "+fmt(r.flightKgYr,0)+" kg CO2 per year, shown above spread over 12 months.</p>";
+  document.getElementById("breakdown").innerHTML=html;
+  document.getElementById("tips").textContent=r.totalKgMo>0?TIPS[r.biggest.key]:"All inputs are 0, so the footprint is 0. Enter your bill and driving numbers above to see your breakdown.";
+  lastSummary="My carbon footprint (FreeToolsPedia, EPA factors): "+fmt(r.totalKgMo,1)+" kg CO2e/month, "+fmt(r.totalTonsYr,2)+" metric tons/year. Electricity "+fmt(r.parts[0].share,1)+"%, natural gas "+fmt(r.parts[1].share,1)+"%, driving "+fmt(r.parts[2].share,1)+"%, flights "+fmt(r.parts[3].share,1)+"%. Biggest source: "+r.biggest.label+".";
+}
+var ids=["kwh","gridFactor","therms","miles","mpg","gallons","fuelType","shortTrips","shortMiles","medTrips","medMiles","longTrips","longMiles"];
+for(var i=0;i<ids.length;i++){
+  document.getElementById(ids[i]).addEventListener("input",calc);
+  document.getElementById(ids[i]).addEventListener("change",calc);
+}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var status=document.getElementById("copyStatus");
+  if(!lastSummary){status.textContent="Fix the input above first, then copy your summary.";return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummary).then(function(){status.textContent="Copied. Paste it anywhere you like.";},function(){status.textContent=lastSummary;});
+  }else{status.textContent=lastSummary;}
+});
+calc();
+if(typeof module!=="undefined"&&module.exports){module.exports={calcCarbon:calcCarbon,validate:validate,FACTORS:FACTORS};}
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Carbon Footprint Calculator","url":"https://www.freetoolspedia.com/p/carbon-footprint-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free carbon footprint calculator using EPA factors for electricity, natural gas, driving and flights. See kg and metric tons CO2e by source."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much CO2 does one gallon of gasoline produce?","acceptedAnswer":{"@type":"Answer","text":"About 8.78 kg of CO2 when burned, using the EPA GHG Emission Factors Hub 2025 Table 2 factor for motor gasoline. EPA Equivalencies uses 8.887 kg per gallon; both are EPA figures about 1 percent apart. Diesel is 10.21 kg per gallon."}},{"@type":"Question","name":"How much CO2 does 1 kWh of electricity produce?","acceptedAnswer":{"@type":"Answer","text":"On the U.S. grid as a whole, about 0.350 kg of CO2 per kWh, from the EPA eGRID2023 average of 771.5 lb CO2 per MWh in the Emission Factors Hub 2025. Your region can differ a lot, so the calculator lets you enter your local grid factor."}},{"@type":"Question","name":"What is a therm, and how much CO2 is in one?","acceptedAnswer":{"@type":"Answer","text":"A therm is 100,000 Btu of heat energy, the unit on most U.S. gas bills. Burning one therm of natural gas produces 5.306 kg of CO2 by the EPA Hub factor of 53.06 kg per million Btu. If your bill shows ccf, multiply by about 1.036 to get therms."}},{"@type":"Question","name":"Does this calculator count food, shopping, and waste?","acceptedAnswer":{"@type":"Answer","text":"No. It counts home electricity, home natural gas, driving fuel, and flights. Food, goods, deliveries, waste, fuel refining, and methane leaks are left out, so a full life-cycle footprint would be higher."}},{"@type":"Question","name":"How are flights counted?","acceptedAnswer":{"@type":"Answer","text":"By passenger-miles in three bands from EPA Hub Table 10: 0.207 kg CO2 per passenger-mile under 300 miles each way, 0.129 kg from 300 to 2,299 miles, and 0.163 kg at 2,300 miles or more. A round trip counts both directions."}},{"@type":"Question","name":"What does the tree seedlings number mean?","acceptedAnswer":{"@type":"Answer","text":"It divides annual metric tons by 0.060, the EPA Equivalencies factor for CO2 sequestered per urban tree per year for a medium-growth tree grown 10 years. It is a size comparison only, not an offset."}}]}
+</script>

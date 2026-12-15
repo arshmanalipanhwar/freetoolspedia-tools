@@ -1,0 +1,225 @@
+<!-- Suggested title: Skill Gap Calculator and Learning Plan | FreeToolsPedia -->
+<!-- Search description: Free skill gap calculator: rate 8 skills, find gap and readiness scores, rank priorities, and plan learning weeks. No sign-up. -->
+<!-- Slug: skill-gap-calculator | data-cat: everyday -->
+<style>*{box-sizing:border-box}.sg-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.sg-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.sg-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sg-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sg-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.sg-card p,p.sg-p{margin:8px 0;line-height:1.6}.sg-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.sg-card input,.sg-card select{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.sg-card input:focus,.sg-card select:focus{outline:2px solid #22a35a;border-color:#22a35a}.sg-note{font-size:13px;color:#6b7a6b;line-height:1.55}.sg-faq p{margin:4px 0 14px;line-height:1.6}.sg-faq strong{color:#14532d}.sg-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.sg-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.sg-privacy strong{color:#14532d}.sg-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.sg-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.sg-btn:hover,.sg-btn2:hover{opacity:.88}.sg-row{display:flex;flex-wrap:wrap;gap:2px;align-items:center}.sg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.sg-stat{background:#f4f7f4;border:1px solid #dce5dc;border-radius:12px;padding:14px;text-align:center}.sg-stat b{display:block;font-size:26px;color:#14532d;line-height:1.2}.sg-stat span{font-size:13px;color:#4b5b4b}.sg-skill{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid #e3ece3}.sg-skill label{margin-top:0}.sg-head{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:10px;font-weight:700;font-size:13px;color:#14532d;padding-bottom:6px}.sg-tablewrap{overflow-x:auto;margin:12px 0}.sg-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}.sg-table th,.sg-table td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}.sg-table th{background:#14532d;color:#fff}.sg-table tr:nth-child(even) td{background:#f4f7f4}.sg-bar{height:10px;background:#e3ece3;border-radius:6px;overflow:hidden;min-width:90px}.sg-bar i{display:block;height:100%;background:#14532d}.sg-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap;line-height:1.6}.sg-err{background:#fdecea;border:1px solid #f2b8b5;color:#7a1a16;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}.sg-card a,p.sg-p a,.sg-more a{color:#14532d}.sg-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.sg-card{padding:16px}.sg-skill{grid-template-columns:1fr 1fr}.sg-skill .sg-name{grid-column:1/-1}.sg-head{display:none}.sg-two{grid-template-columns:1fr}.sg-btn,.sg-btn2{padding:10px 12px;font-size:14px}}</style>
+<p class="sg-sub"><strong>See exactly which skills to learn first for your next job, promotion, or career change.</strong> List up to 8 skills, rate your current level and the level your target role needs, and mark how important each skill is. This calculator turns those ratings into a weighted gap score, a readiness percentage, a priority ranking, and a week-by-week learning plan based on the study time you actually have.</p>
+<div class="sg-privacy"><strong>Private and free:</strong> no sign-up, no account, no watermark. Everything is calculated in your browser and nothing you type is uploaded. The result is a planning estimate based on your own honest ratings, not a test score and not a hiring decision.</div>
+<div class="sg-card"><h2>Skill Gap Calculator</h2>
+<p class="sg-p">The example below is for someone moving toward a data analyst role. Replace the skill names and ratings with your own target role. Leave a skill name blank to ignore that row. Levels run from 0 (no experience) to 5 (expert who can teach others); half levels such as 2.5 are allowed. Importance runs from 1 (nice to have) to 5 (essential for the role).</p>
+<div class="sg-head" aria-hidden="true"><span>Skill</span><span>Current level (0-5)</span><span>Target level (0-5)</span><span>Importance (1-5)</span></div>
+<div id="sgSkills">
+<div class="sg-skill"><div class="sg-name"><label for="sgName0">Skill 1</label><input id="sgName0" type="text" value="Excel / Spreadsheets" maxlength="60"></div><div><label for="sgCur0">Current</label><input id="sgCur0" type="number" min="0" max="5" step="0.5" value="3" inputmode="decimal"></div><div><label for="sgTar0">Target</label><input id="sgTar0" type="number" min="0" max="5" step="0.5" value="4" inputmode="decimal"></div><div><label for="sgW0">Importance</label><select id="sgW0"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div></div>
+<div class="sg-skill"><div class="sg-name"><label for="sgName1">Skill 2</label><input id="sgName1" type="text" value="SQL" maxlength="60"></div><div><label for="sgCur1">Current</label><input id="sgCur1" type="number" min="0" max="5" step="0.5" value="2" inputmode="decimal"></div><div><label for="sgTar1">Target</label><input id="sgTar1" type="number" min="0" max="5" step="0.5" value="4" inputmode="decimal"></div><div><label for="sgW1">Importance</label><select id="sgW1"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div></div>
+<div class="sg-skill"><div class="sg-name"><label for="sgName2">Skill 3</label><input id="sgName2" type="text" value="Python" maxlength="60"></div><div><label for="sgCur2">Current</label><input id="sgCur2" type="number" min="0" max="5" step="0.5" value="1" inputmode="decimal"></div><div><label for="sgTar2">Target</label><input id="sgTar2" type="number" min="0" max="5" step="0.5" value="3" inputmode="decimal"></div><div><label for="sgW2">Importance</label><select id="sgW2"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div></div>
+<div class="sg-skill"><div class="sg-name"><label for="sgName3">Skill 4</label><input id="sgName3" type="text" value="Statistics" maxlength="60"></div><div><label for="sgCur3">Current</label><input id="sgCur3" type="number" min="0" max="5" step="0.5" value="2" inputmode="decimal"></div><div><label for="sgTar3">Target</label><input id="sgTar3" type="number" min="0" max="5" step="0.5" value="4" inputmode="decimal"></div><div><label for="sgW3">Importance</label><select id="sgW3"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div></div>
+<div class="sg-skill"><div class="sg-name"><label for="sgName4">Skill 5</label><input id="sgName4" type="text" value="Data Visualization" maxlength="60"></div><div><label for="sgCur4">Current</label><input id="sgCur4" type="number" min="0" max="5" step="0.5" value="2" inputmode="decimal"></div><div><label for="sgTar4">Target</label><input id="sgTar4" type="number" min="0" max="5" step="0.5" value="4" inputmode="decimal"></div><div><label for="sgW4">Importance</label><select id="sgW4"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div></div>
+<div class="sg-skill"><div class="sg-name"><label for="sgName5">Skill 6</label><input id="sgName5" type="text" value="Communication" maxlength="60"></div><div><label for="sgCur5">Current</label><input id="sgCur5" type="number" min="0" max="5" step="0.5" value="3" inputmode="decimal"></div><div><label for="sgTar5">Target</label><input id="sgTar5" type="number" min="0" max="5" step="0.5" value="4" inputmode="decimal"></div><div><label for="sgW5">Importance</label><select id="sgW5"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div></div>
+<div class="sg-skill"><div class="sg-name"><label for="sgName6">Skill 7</label><input id="sgName6" type="text" value="Business Analysis" maxlength="60"></div><div><label for="sgCur6">Current</label><input id="sgCur6" type="number" min="0" max="5" step="0.5" value="2" inputmode="decimal"></div><div><label for="sgTar6">Target</label><input id="sgTar6" type="number" min="0" max="5" step="0.5" value="3" inputmode="decimal"></div><div><label for="sgW6">Importance</label><select id="sgW6"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
+<div class="sg-skill"><div class="sg-name"><label for="sgName7">Skill 8</label><input id="sgName7" type="text" value="Problem Solving" maxlength="60"></div><div><label for="sgCur7">Current</label><input id="sgCur7" type="number" min="0" max="5" step="0.5" value="3" inputmode="decimal"></div><div><label for="sgTar7">Target</label><input id="sgTar7" type="number" min="0" max="5" step="0.5" value="4" inputmode="decimal"></div><div><label for="sgW7">Importance</label><select id="sgW7"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div></div>
+</div>
+<div class="sg-two">
+<div><label for="sgHoursWeek">Learning time available (hours per week)</label><input id="sgHoursWeek" type="number" min="0.5" max="40" step="0.5" value="6" inputmode="decimal"><p class="sg-note">Be realistic. Six focused hours every week beat a planned twenty that never happens.</p></div>
+<div><label for="sgHoursLevel">Estimated hours to gain one full level</label><input id="sgHoursLevel" type="number" min="5" max="200" step="5" value="30" inputmode="numeric"><p class="sg-note">A planning assumption you control. Use about 15-20 for a familiar tool, 30 for a typical work skill, and 50 or more for a deep technical skill.</p></div>
+</div>
+<div id="sgMsg" aria-live="polite"></div>
+<div id="sgResults" aria-live="polite"></div>
+<div class="sg-row">
+<button type="button" class="sg-btn" id="sgCalc">Calculate my skill gap</button>
+<button type="button" class="sg-btn2" id="sgCopy">Copy summary</button>
+<button type="button" class="sg-btn2" id="sgReset">Reset to example</button>
+</div>
+<p class="sg-note">Results update as you type. The learning plan studies one priority skill at a time using all of your weekly hours, which is usually faster and less frustrating than splitting attention across eight skills at once. If you prefer parallel study, keep the same priority order and split your hours in that proportion.</p>
+</div>
+<noscript><div class="sg-warn">This calculator needs JavaScript for the live scores and learning plan. The level guide, method, and worked example below still show how to do the same calculation by hand.</div></noscript>
+
+<h2 class="sg-sec">How to rate your levels honestly</h2>
+<p class="sg-p">A skill gap analysis is only as good as the ratings you put in, so rate what you can do today without help, not what you once studied or could probably figure out. Use the same scale for every skill. Level 0 means no experience at all. Level 1 means basic awareness: you know the vocabulary and can follow a tutorial. Level 2 means you can do simple, familiar tasks with occasional help. Level 3 means you work independently on normal tasks and solve common problems yourself. Level 4 means advanced: you handle difficult or unusual cases, choose between approaches, and your work needs little review. Level 5 means expert: other people come to you, and you can teach, design standards, or set strategy in that skill.</p>
+<p class="sg-p">Set the target level from the role you want, not from perfection. Most jobs do not need level 5 in everything; a working target of 3 or 4 is common, with 5 reserved for the one or two skills that define a senior role. If you set every target to 5, the gap score will look frightening and the plan will stretch for years, which usually says more about the targets than about you. Likewise, reserve importance 5 for skills the role truly cannot be done without. If everything is importance 5, the weighting stops helping you choose what to learn first.</p>
+<p class="sg-p">A useful honesty check is evidence. For each current rating, name one recent task you completed at that level: a report you built, a presentation you gave, a system you fixed. If you cannot name one, lower the rating by half a level. For each target, point to where the requirement comes from, such as a job posting, a promotion rubric, or a manager's feedback. Evidence-based ratings make the priority list far more trustworthy than gut feeling alone.</p>
+
+<h2 class="sg-sec">Method: how the scores are calculated</h2>
+<p class="sg-p">For each skill, the gap is the target level minus the current level, never below zero. If you already exceed a target, that skill has no gap and does not cancel out gaps elsewhere, because being excellent at spreadsheets does not make up for missing SQL in a data role. The per-skill gap percentage shows the gap as a share of the target, so going from 1 to 3 is a 66.7 percent gap for that skill even though it is "only" two levels.</p>
+<div class="sg-formula">Gap per skill        = max(0, target level - current level)
+Gap % per skill      = gap / target level x 100
+Priority score       = gap x importance weight
+Overall gap score %  = sum(gap x weight) / sum(target x weight) x 100
+Readiness %          = 100 - overall gap score %
+Total gap levels     = sum of all skill gaps
+Learning hours       = total gap levels x hours per level
+Weeks to close       = learning hours / hours per week (rounded up)</div>
+<p class="sg-p">The overall gap score is weighted, which is the most important design choice in this tool. A two-level gap in an essential skill (importance 5) counts far more than a two-level gap in a nice-to-have skill (importance 1). Readiness is simply the other side of that weighted score: if the weighted gap is 40.9 percent, readiness is 59.1 percent. Readiness is not a probability of getting hired. It is a snapshot of how much of the weighted target you already cover, useful for tracking progress over months as your current levels rise.</p>
+<p class="sg-p">Priority ranking sorts skills by priority score, which is gap multiplied by importance. Ties are broken by higher importance first, then by the larger raw gap, then by the order you entered them. This puts urgent, role-critical gaps at the top even when a less important skill has a bigger raw gap. The learning plan then walks down that ranking: each skill needs its gap multiplied by your hours-per-level estimate, and the weeks column shows when you would finish it if you studied that skill alone with all your weekly hours. The final cumulative week is your estimated finish line for the whole gap.</p>
+<p class="sg-p">The hours-per-level figure is deliberately yours to set, because no universal constant exists. Moving from level 1 to 2 in a familiar software tool might take a focused weekend, while moving from level 3 to 4 in statistics or a programming language can take months of practice with real problems. The default of 30 hours per level is a middle planning value for typical workplace skills. If a past course or project taught you your own pace, use that instead; your personal history beats any default.</p>
+
+<h2 class="sg-sec">Worked example (the default values above)</h2>
+<p class="sg-p">The calculator opens with a data-analyst example so you can check the math. Excel / Spreadsheets is current 3, target 4, importance 5. SQL is 2 to 4, importance 5. Python is 1 to 3, importance 4. Statistics is 2 to 4, importance 4. Data Visualization is 2 to 4, importance 3. Communication is 3 to 4, importance 3. Business Analysis is 2 to 3, importance 2. Problem Solving is 3 to 4, importance 3. Learning time is 6 hours per week and the estimate is 30 hours per level.</p>
+<p class="sg-p">The gaps are 1, 2, 2, 2, 2, 1, 1, and 1 levels, which add up to 12 total gap levels. Multiplying each gap by its importance gives priority scores of 5 for Excel, 10 for SQL, 8 for Python, 8 for Statistics, 6 for Data Visualization, 3 for Communication, 2 for Business Analysis, and 3 for Problem Solving. Those add to 45 weighted gap points. The weighted target, each target level times its importance, adds to 110. The overall gap score is therefore 45 / 110 x 100 = 40.9 percent, and readiness is 59.1 percent.</p>
+<p class="sg-p">The priority order is SQL first (score 10), then Python and Statistics (8 each), then Data Visualization (6), Excel (5), Communication and Problem Solving (3 each), and Business Analysis last (2). Notice that Excel, although essential, ranks fifth because the gap there is only one level; SQL is both essential and two levels away, so it deserves the first study block. At 30 hours per level, 12 gap levels need 360 learning hours. At 6 hours per week that is 60 weeks, about 13.8 months, studying one skill at a time: SQL finishes around week 10, Python around week 20, Statistics around week 30, Data Visualization around week 40, Excel around week 45, Communication around week 50, Problem Solving around week 55, and Business Analysis around week 60.</p>
+<p class="sg-p">That timeline often surprises people, and it is useful precisely because it forces a choice. You could raise weekly hours, lower some targets to the level the role really needs, accept a longer runway, or apply for roles once readiness passes roughly 75 to 85 percent and keep learning on the job. Many people are hired before closing 100 percent of a self-defined gap, especially when the top two or three priority skills are strong and evidenced with projects. Use the plan to sequence effort, not as a gate that forbids applying.</p>
+
+<h2 class="sg-sec">Choosing the right skills for your target role</h2>
+<p class="sg-p">Start from real requirements rather than guessing. Read five to ten current job postings for the role you want and note the skills that repeat; repeated skills are usually the true importance 4 and 5 items, while a skill mentioned once by one employer is probably a 2 or 3. For a promotion, use your company's level rubric or ask your manager which two skills would most change your next review. For a career change, compare your current role with the target role side by side and keep transferable skills, such as communication and problem solving, on the list with honest current ratings, because they often raise readiness more than beginners expect.</p>
+<p class="sg-p">Two official United States sources help ground this step. O*NET OnLine, sponsored by the U.S. Department of Labor, describes occupations with skills rated by both importance and level, and its help pages explain that importance says how much a skill matters to an occupation while level says how much of it the occupation requires. That is the same distinction this calculator uses with its importance weight and target level. The U.S. Bureau of Labor Statistics Occupational Outlook Handbook describes typical duties, education, training, and important qualities for hundreds of occupations, which helps you sanity-check target levels and whether formal training or certification is normally expected. Neither source rates you personally; they describe the occupation, and you supply the current levels.</p>
+<p class="sg-p">Keep the list to eight skills or fewer on purpose. A list of twenty skills produces a precise-looking score and an unusable plan. Eight forces you to name the skills that actually decide success in the role. If a ninth skill matters, it probably belongs in the next quarter's analysis after the first priorities move. Re-run the calculator every four to eight weeks with updated current levels; watching readiness climb and priorities reorder is a strong motivator, and it catches stalls early while there is still time to change approach, find a mentor, or pick a better course.</p>
+
+<h2 class="sg-sec">Turning the plan into weekly progress</h2>
+<p class="sg-p">Treat each priority skill as a small project with a visible output, not just hours consumed. For SQL, the output might be ten queries against a practice database that answer real business questions. For communication, it might be a monthly written update your manager actually reads. Outputs give you evidence for interviews and reviews, and they make your next self-rating honest because you can point to finished work. Study methods matter too: short sessions with practice problems and feedback usually beat long passive video watching, so spend most of your weekly hours doing the skill, with reference material open beside you.</p>
+<p class="sg-p">Protect the weekly hours like an appointment. Six hours can be three two-hour sessions, or one hour on six days; the best pattern is the one that survives your real schedule. If a week collapses, do not double the next week to punish yourself; simply let the finish date move and keep the streak of returning. The calculator's weeks assume steady effort with no breaks, so add buffer for holidays, busy seasons at work, and the simple fact that some topics take longer than estimated. A plan you follow at 80 percent for a year beats a perfect plan abandoned in February.</p>
+<div class="sg-warn"><strong>Estimate, not a promise:</strong> levels are self-rated, hours per level is an assumption, and employers weigh experience, evidence, and fit beyond any score. Use this tool to prioritize learning and track progress. For regulated or licensed work, check the official education and certification requirements for that occupation before relying on a self-study plan.</div>
+
+<h2 class="sg-sec">Frequently asked questions</h2>
+<div class="sg-faq">
+<p><strong>What is a skill gap?</strong><br>A skill gap is the difference between the level a role needs and the level you have today. This calculator measures it skill by skill, weights it by importance, and combines it into one gap score and one readiness percentage.</p>
+<p><strong>What readiness percentage should I aim for before applying?</strong><br>There is no universal threshold, but many people apply successfully around 75 to 85 percent readiness when the highest-priority skills are strong. Waiting for a perfect 100 percent often means waiting too long, because some growth normally happens in the role itself.</p>
+<p><strong>Why does an essential skill sometimes rank below a less important one?</strong><br>Priority is gap multiplied by importance. An essential skill with a one-level gap scores 5, while an importance 3 skill with a two-level gap scores 6, so the second ranks first. The ranking balances urgency and size instead of using either one alone.</p>
+<p><strong>How many hours does it take to gain one skill level?</strong><br>It varies widely by skill and starting point. The default here is 30 hours per level, which suits many workplace skills. Use 15 to 20 for familiar tools and 50 or more for deep technical subjects, or enter your own pace from past learning.</p>
+<p><strong>Can I use this for a team or for a promotion?</strong><br>Yes. For a promotion, take target levels from the next level's rubric. For a team, run it per person or rate the team's average current level against what upcoming work requires, then use the priority list to plan training. Keep individual results supportive, not punitive.</p>
+<p><strong>What if my current level is above the target?</strong><br>That skill shows a gap of zero and needs no study time in the plan. Extra strength does not offset other gaps in the score, which keeps the result honest about what still needs work.</p>
+</div>
+
+<h2 class="sg-sec">Sources and last updated</h2>
+<p class="sg-p">Occupational skill framing follows O*NET OnLine (U.S. Department of Labor, Employment and Training Administration), including its explanation of importance versus level ratings: <a href="https://www.onetonline.org/help/online/scales" rel="nofollow noopener" target="_blank">onetonline.org/help/online/scales</a>. Occupation duties, education, and training context follows the U.S. Bureau of Labor Statistics Occupational Outlook Handbook: <a href="https://www.bls.gov/ooh/About/Occupational-Information-Included-in-the-OOH.htm" rel="nofollow noopener" target="_blank">bls.gov/ooh</a>. The 0-5 scale, weighting, and hours-per-level planning estimate are this tool's own simplified method, explained above, not official ratings. Last updated December 15, 2026.</p>
+<p class="sg-p sg-more"><strong>More free tools:</strong> <a href="/p/ats-keyword-checker.html">ATS Keyword Checker</a> - <a href="/p/study-planner.html">Study Planner</a> - <a href="/p/flashcard-maker.html">Flashcard Maker</a> - <a href="/p/job-worth-calculator.html">Job Worth Calculator</a> - <a href="/p/salary-calculator.html">Salary Calculator</a></p>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Skill Gap Calculator","url":"https://www.freetoolspedia.com/p/skill-gap-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Rate up to 8 skills by current level, target level, and importance to get a weighted gap score, readiness percentage, priority ranking, and a weekly learning plan."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a skill gap?","acceptedAnswer":{"@type":"Answer","text":"A skill gap is the difference between the level a role needs and the level you have today. This calculator measures it skill by skill, weights it by importance, and combines it into one gap score and one readiness percentage."}},{"@type":"Question","name":"What readiness percentage should I aim for before applying?","acceptedAnswer":{"@type":"Answer","text":"There is no universal threshold, but many people apply successfully around 75 to 85 percent readiness when the highest-priority skills are strong. Waiting for a perfect 100 percent often means waiting too long, because some growth normally happens in the role itself."}},{"@type":"Question","name":"Why does an essential skill sometimes rank below a less important one?","acceptedAnswer":{"@type":"Answer","text":"Priority is gap multiplied by importance. An essential skill with a one-level gap scores 5, while an importance 3 skill with a two-level gap scores 6, so the second ranks first."}},{"@type":"Question","name":"How many hours does it take to gain one skill level?","acceptedAnswer":{"@type":"Answer","text":"It varies widely by skill and starting point. The default here is 30 hours per level, which suits many workplace skills. Use 15 to 20 for familiar tools and 50 or more for deep technical subjects, or enter your own pace from past learning."}},{"@type":"Question","name":"Can I use this for a team or for a promotion?","acceptedAnswer":{"@type":"Answer","text":"Yes. For a promotion, take target levels from the next level rubric. For a team, run it per person or rate the team average current level against what upcoming work requires, then use the priority list to plan training."}},{"@type":"Question","name":"What if my current level is above the target?","acceptedAnswer":{"@type":"Answer","text":"That skill shows a gap of zero and needs no study time in the plan. Extra strength does not offset other gaps in the score, which keeps the result honest about what still needs work."}}]}
+</script>
+<script>
+//PURE START
+function sgCompute(skills, hoursPerWeek, hoursPerLevel){
+  var errors=[], rows=[], i, s, name, cur, tar, w;
+  if(!(hoursPerWeek>0)||hoursPerWeek>40){errors.push("Hours per week must be between 0.5 and 40.");}
+  if(!(hoursPerLevel>=5)||hoursPerLevel>200){errors.push("Hours per level must be between 5 and 200.");}
+  for(i=0;i<skills.length;i++){
+    s=skills[i]; name=String(s.name||"").trim();
+    if(!name){continue;}
+    cur=Number(s.current); tar=Number(s.target); w=Number(s.weight);
+    if(!isFinite(cur)||cur<0||cur>5){errors.push(name+": current level must be between 0 and 5.");continue;}
+    if(!isFinite(tar)||tar<0||tar>5){errors.push(name+": target level must be between 0 and 5.");continue;}
+    if(!isFinite(w)||w<1||w>5||Math.floor(w)!==w){errors.push(name+": importance must be a whole number from 1 to 5.");continue;}
+    var gap=Math.max(0,tar-cur);
+    rows.push({name:name,current:cur,target:tar,weight:w,gap:gap,
+      gapPct:tar>0?gap/tar*100:0,priority:gap*w,order:i,
+      hours:gap*hoursPerLevel});
+  }
+  if(!rows.length&&!errors.length){errors.push("Enter at least one skill name.");}
+  var weightedGap=0,weightedTarget=0,totalGap=0;
+  for(i=0;i<rows.length;i++){
+    weightedGap+=rows[i].gap*rows[i].weight;
+    weightedTarget+=rows[i].target*rows[i].weight;
+    totalGap+=rows[i].gap;
+  }
+  if(rows.length&&weightedTarget<=0){errors.push("At least one skill needs a target level above 0.");}
+  if(errors.length){return {ok:false,errors:errors,rows:rows};}
+  var ranked=rows.slice().sort(function(a,b){
+    if(b.priority!==a.priority){return b.priority-a.priority;}
+    if(b.weight!==a.weight){return b.weight-a.weight;}
+    if(b.gap!==a.gap){return b.gap-a.gap;}
+    return a.order-b.order;
+  });
+  var cumHours=0;
+  for(i=0;i<ranked.length;i++){
+    cumHours+=ranked[i].hours;
+    ranked[i].rank=i+1;
+    ranked[i].weeks=ranked[i].hours/hoursPerWeek;
+    ranked[i].cumWeeks=cumHours/hoursPerWeek;
+  }
+  var gapScore=weightedGap/weightedTarget*100;
+  var totalHours=totalGap*hoursPerLevel;
+  var weeks=totalHours/hoursPerWeek;
+  return {ok:true,errors:[],rows:rows,ranked:ranked,
+    weightedGap:weightedGap,weightedTarget:weightedTarget,
+    gapScore:gapScore,readiness:100-gapScore,totalGap:totalGap,
+    totalHours:totalHours,weeks:weeks,weeksCeil:Math.ceil(weeks),
+    months:weeks*12/52.1775,hoursPerWeek:hoursPerWeek,hoursPerLevel:hoursPerLevel};
+}
+//PURE END
+(function(){
+  var DEFAULTS=[
+    ["Excel / Spreadsheets",3,4,5],["SQL",2,4,5],["Python",1,3,4],
+    ["Statistics",2,4,4],["Data Visualization",2,4,3],["Communication",3,4,3],
+    ["Business Analysis",2,3,2],["Problem Solving",3,4,3]];
+  var lastSummary="";
+  function el(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function fmt(n,d){return Number(n).toFixed(d===undefined?1:d);}
+  function readSkills(){
+    var out=[],i;
+    for(i=0;i<8;i++){
+      out.push({name:el("sgName"+i).value,current:el("sgCur"+i).value,
+        target:el("sgTar"+i).value,weight:el("sgW"+i).value});
+    }
+    return out;
+  }
+  function render(){
+    var r=sgCompute(readSkills(),parseFloat(el("sgHoursWeek").value),parseFloat(el("sgHoursLevel").value));
+    var msg=el("sgMsg"),box=el("sgResults"),i,row,html;
+    if(!r.ok){
+      msg.innerHTML='<div class="sg-err"><strong>Please fix:</strong><br>'+r.errors.map(esc).join("<br>")+"</div>";
+      box.innerHTML="";lastSummary="";return;
+    }
+    msg.innerHTML="";
+    var top=r.ranked.filter(function(x){return x.gap>0;})[0];
+    html='<div class="sg-grid">'
+      +'<div class="sg-stat"><b>'+fmt(r.gapScore)+'%</b><span>Overall gap score (weighted)</span></div>'
+      +'<div class="sg-stat"><b>'+fmt(r.readiness)+'%</b><span>Readiness for target role</span></div>'
+      +'<div class="sg-stat"><b>'+fmt(r.totalGap,1)+'</b><span>Total gap levels</span></div>'
+      +'<div class="sg-stat"><b>'+fmt(r.totalHours,0)+' hrs</b><span>Estimated learning time</span></div>'
+      +'<div class="sg-stat"><b>'+r.weeksCeil+' weeks</b><span>At '+fmt(r.hoursPerWeek,1)+' hrs/week (about '+fmt(r.months)+' months)</span></div>'
+      +'<div class="sg-stat"><b>'+(top?esc(top.name):"None")+'</b><span>Learn first (top priority)</span></div>'
+      +"</div>";
+    if(r.totalGap===0){
+      html+='<div class="sg-privacy"><strong>No gap:</strong> every skill already meets its target. Consider raising targets, adding a stretch skill, or applying now.</div>';
+    }
+    html+='<h3 class="sg-sec">Priority ranking and learning plan</h3>'
+      +'<div class="sg-tablewrap"><table class="sg-table"><thead><tr><th>Priority</th><th>Skill</th><th>Current to target</th><th>Gap</th><th>Gap %</th><th>Importance</th><th>Priority score</th><th>Study hours</th><th>Finish by week</th></tr></thead><tbody>';
+    for(i=0;i<r.ranked.length;i++){
+      row=r.ranked[i];
+      html+="<tr><td>"+row.rank+"</td><td><strong>"+esc(row.name)+"</strong>"
+        +(row.current>row.target?' <span class="sg-note">(above target)</span>':"")
+        +'</td><td>'+fmt(row.current,1)+" to "+fmt(row.target,1)+"</td><td>"+fmt(row.gap,1)
+        +'</td><td><div class="sg-bar"><i style="width:'+Math.min(100,row.gapPct)+'%"></i></div>'+fmt(row.gapPct)+"%</td><td>"
+        +row.weight+"</td><td>"+fmt(row.priority,1)+"</td><td>"+fmt(row.hours,0)+"</td><td>"
+        +(row.gap>0?fmt(Math.ceil(row.cumWeeks),0):"Done")+"</td></tr>";
+    }
+    html+="</tbody></table></div>";
+    html+='<p class="sg-note">Plan order: study one skill at a time with all '+fmt(r.hoursPerWeek,1)
+      +' weekly hours, at '+fmt(r.hoursPerLevel,0)+' estimated hours per level. Weighted gap '
+      +fmt(r.weightedGap,1)+" of "+fmt(r.weightedTarget,1)+" weighted target points.</p>";
+    box.innerHTML=html;
+    lastSummary="Skill gap summary\nGap score: "+fmt(r.gapScore)+"%\nReadiness: "+fmt(r.readiness)
+      +"%\nTotal gap: "+fmt(r.totalGap,1)+" levels, about "+fmt(r.totalHours,0)+" learning hours\nPlan: "
+      +r.weeksCeil+" weeks at "+fmt(r.hoursPerWeek,1)+" hours/week\nPriority order: "
+      +r.ranked.map(function(x){return x.rank+". "+x.name+" (gap "+fmt(x.gap,1)+", score "+fmt(x.priority,1)+")";}).join("; ");
+  }
+  function reset(){
+    var i;
+    for(i=0;i<8;i++){
+      el("sgName"+i).value=DEFAULTS[i][0];el("sgCur"+i).value=DEFAULTS[i][1];
+      el("sgTar"+i).value=DEFAULTS[i][2];el("sgW"+i).value=String(DEFAULTS[i][3]);
+    }
+    el("sgHoursWeek").value="6";el("sgHoursLevel").value="30";render();
+  }
+  var ids=[],i;
+  for(i=0;i<8;i++){ids.push("sgName"+i,"sgCur"+i,"sgTar"+i,"sgW"+i);}
+  ids.push("sgHoursWeek","sgHoursLevel");
+  ids.forEach(function(id){
+    el(id).addEventListener("input",render);
+    el(id).addEventListener("change",render);
+  });
+  el("sgCalc").addEventListener("click",render);
+  el("sgReset").addEventListener("click",reset);
+  el("sgCopy").addEventListener("click",function(){
+    if(!lastSummary){render();}
+    if(!lastSummary){return;}
+    var done=function(){el("sgCopy").textContent="Copied";setTimeout(function(){el("sgCopy").textContent="Copy summary";},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done,function(){window.prompt("Copy your summary:",lastSummary);});
+    }else{window.prompt("Copy your summary:",lastSummary);}
+  });
+  render();
+})();
+</script>

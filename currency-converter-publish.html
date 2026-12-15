@@ -1,0 +1,200 @@
+<!-- Suggested title: Currency Converter With Bank Fee and Spread | FreeToolsPedia -->
+<!-- Search description: Free currency converter with editable rate, bank/card fee and spread, inverse rate, conversion table and popular pairs. No sign-up. -->
+<!-- Slug: currency-converter | data-cat: everyday -->
+<!-- Verified test: 250 USD at example rate 0.92 EUR per USD = 230.00 EUR gross; 2% fee/spread gives effective rate 0.9016, net 225.40 EUR, fee cost 4.60 EUR; inverse 1.086957 USD per EUR. Example rates only, NOT live rates. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:480px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sched th{background:#14532d;color:#fff}table.sched th:first-child,table.sched td:first-child{text-align:left}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.preset{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}button.preset:hover{background:#eaf7ee}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>Converting money for a trip, an online order or a payment from abroad?</strong> Enter the amount, the exchange rate you were quoted, and any bank or card fee. This converter shows the amount before fees, the amount you actually receive after the fee or spread, the inverse rate, and a quick conversion table.</p>
+<div class="warn"><strong>Please read first: the rates on this page are examples, not live rates.</strong> Every rate here, including the popular-pair presets, is a round example number that you can edit. This tool does not fetch a live market rate, so it never pretends to. Before you rely on a result, replace the example rate with the rate your bank, card or money-transfer service actually quoted you, or with a reference rate from the Federal Reserve or the European Central Bank (explained below), and set the rate date to the date of that quote. The maths is exact for whatever rate you enter; the rate itself is only as current as the number you type in.</div>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your amounts are not uploaded, and it works the same with no internet connection once the page has loaded.</div>
+<div class="card"><h2>Currency Converter</h2>
+<h3 class="sec">Popular pairs (example rates - edit them)</h3>
+<p class="note">Tap a pair to load it with an example rate, then replace that rate with your real quote. The example rates are rounded illustrations, not today's market rates.</p>
+<div id="presets"></div>
+<h3 class="sec">Your conversion</h3>
+<div class="controls">
+<div><label for="amount">Amount to convert</label><input id="amount" type="number" min="0" step="0.01" value="250"></div>
+<div><label for="feePct">Bank/card fee or spread (%)</label><input id="feePct" type="number" min="0" max="50" step="0.1" value="2"></div>
+<div><label for="fromCur">From currency</label><select id="fromCur"></select></div>
+<div><label for="toCur">To currency</label><select id="toCur"></select></div>
+<div><label for="rate">Exchange rate (units of "to" currency per 1 unit of "from") - editable example</label><input id="rate" type="number" min="0" step="0.000001" value="0.92"></div>
+<div><label for="rateDate">Rate date (date of your quote)</label><input id="rateDate" type="date" value="2026-12-15"></div>
+</div>
+<p>
+<button class="act" type="button" id="swapBtn">Swap currencies</button>
+<button class="act" type="button" id="copyBtn">Copy result</button>
+<span class="note" id="copyMsg"></span>
+</p>
+<div id="out"></div>
+<p class="note">Swap also inverts the rate for you (new rate = 1 / old rate), so 0.92 EUR per USD becomes about 1.086957 USD per EUR. The fee percentage stays as you set it. If your provider quotes a rate that already includes its spread, set the fee to 0% so you do not count the cost twice.</p>
+</div>
+<noscript><div class="warn">This converter needs JavaScript. The worked example below shows the full method by hand, so you can still convert any amount with a calculator.</div></noscript>
+<script>
+//PURE START
+function convertCurrency(amount,rate,feePct){
+  var gross=amount*rate;
+  var effectiveRate=rate*(1-feePct/100);
+  var net=amount*effectiveRate;
+  var feeCost=gross-net;
+  var inverse=rate>0?1/rate:null;
+  var effectiveInverse=effectiveRate>0?1/effectiveRate:null;
+  var tableAmounts=[1,5,10,50,100,500,1000];
+  var table=tableAmounts.map(function(a){
+    return{amount:a,gross:a*rate,net:a*effectiveRate};
+  });
+  return{gross:gross,effectiveRate:effectiveRate,net:net,feeCost:feeCost,
+    inverse:inverse,effectiveInverse:effectiveInverse,table:table};
+}
+//PURE END
+var CURRENCIES=[
+["USD","US dollar"],["EUR","Euro"],["GBP","British pound"],["CAD","Canadian dollar"],
+["AUD","Australian dollar"],["NZD","New Zealand dollar"],["JPY","Japanese yen"],
+["CHF","Swiss franc"],["CNY","Chinese yuan"],["INR","Indian rupee"],
+["MXN","Mexican peso"],["BRL","Brazilian real"],["ZAR","South African rand"],
+["KRW","South Korean won"],["SGD","Singapore dollar"],["HKD","Hong Kong dollar"],
+["SEK","Swedish krona"],["NOK","Norwegian krone"],["DKK","Danish krone"],
+["PLN","Polish zloty"],["TRY","Turkish lira"],["AED","UAE dirham"],
+["SAR","Saudi riyal"],["PKR","Pakistani rupee"],["PHP","Philippine peso"],
+["THB","Thai baht"],["IDR","Indonesian rupiah"],["VND","Vietnamese dong"]
+];
+var PRESETS=[
+{from:"USD",to:"EUR",rate:0.92},{from:"USD",to:"GBP",rate:0.79},
+{from:"USD",to:"CAD",rate:1.36},{from:"USD",to:"AUD",rate:1.52},
+{from:"USD",to:"JPY",rate:155},{from:"USD",to:"MXN",rate:17},
+{from:"EUR",to:"USD",rate:1.09},{from:"GBP",to:"USD",rate:1.27},
+{from:"USD",to:"INR",rate:84},{from:"USD",to:"CHF",rate:0.88}
+];
+function fmt(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtRate(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:6});}
+function el(id){return document.getElementById(id);}
+function fillSelect(id,selected){
+  var s=el(id),html="";
+  CURRENCIES.forEach(function(c){
+    html+="<option value='"+c[0]+"'"+(c[0]===selected?" selected":"")+">"+c[0]+" - "+c[1]+"</option>";
+  });
+  s.innerHTML=html;
+}
+fillSelect("fromCur","USD");
+fillSelect("toCur","EUR");
+var presetHtml="";
+PRESETS.forEach(function(p,i){
+  presetHtml+="<button class='preset' type='button' data-i='"+i+"'>"+p.from+" to "+p.to+" ("+p.rate+")</button>";
+});
+el("presets").innerHTML=presetHtml;
+el("presets").addEventListener("click",function(e){
+  var b=e.target;
+  if(!b.getAttribute||b.getAttribute("data-i")===null){return;}
+  var p=PRESETS[+b.getAttribute("data-i")];
+  el("fromCur").value=p.from;
+  el("toCur").value=p.to;
+  el("rate").value=p.rate;
+  calc();
+});
+var lastResultText="";
+function calc(){
+  var out=el("out");
+  var amount=+el("amount").value,rate=+el("rate").value,feePct=+el("feePct").value;
+  var from=el("fromCur").value,to=el("toCur").value,dateVal=el("rateDate").value;
+  el("copyMsg").textContent="";
+  if(!(amount>0)||amount>1000000000000||!(rate>0)||rate>1000000000||!(feePct>=0)||feePct>50){
+    out.innerHTML="<div class='warn'>Enter an amount above zero, an exchange rate above zero, and a fee or spread between 0% and 50%. Check the rate direction too: it is units of the \"to\" currency for 1 unit of the \"from\" currency.</div>";
+    lastResultText="";
+    return;
+  }
+  var r=convertCurrency(amount,rate,feePct);
+  var rows="";
+  r.table.forEach(function(t){
+    rows+="<tr><td>"+fmt(t.amount)+" "+from+"</td><td>"+fmt(t.gross)+" "+to+"</td><td>"+fmt(t.net)+" "+to+"</td></tr>";
+  });
+  var dateText=dateVal?"Rate date you entered: "+dateVal+". ":"No rate date entered. ";
+  out.innerHTML="<div class='result'><div class='big'>"+fmt(amount)+" "+from+" = "+fmt(r.net)+" "+to+" after a "+feePct+"% fee</div>"+
+  "At your rate of "+fmtRate(rate)+" "+to+" per 1 "+from+", the amount before fees is "+fmt(r.gross)+" "+to+
+  ". After a "+feePct+"% bank/card fee or spread you receive "+fmt(r.net)+" "+to+
+  ", so the fee costs you "+fmt(r.feeCost)+" "+to+". "+dateText+
+  "Remember: this uses the rate you entered, which is an example until you replace it with a real quote."+
+  "<table>"+
+  "<tr><td>Amount before fees ("+fmt(amount)+" x "+fmtRate(rate)+")</td><td>"+fmt(r.gross)+" "+to+"</td></tr>"+
+  "<tr><td>Effective rate after "+feePct+"% fee</td><td>"+fmtRate(r.effectiveRate)+" "+to+" per 1 "+from+"</td></tr>"+
+  "<tr><td>Fee / spread cost</td><td>"+fmt(r.feeCost)+" "+to+"</td></tr>"+
+  "<tr><td>You receive (net)</td><td>"+fmt(r.net)+" "+to+"</td></tr>"+
+  "<tr><td>Inverse rate (before fees)</td><td>"+fmtRate(r.inverse)+" "+from+" per 1 "+to+"</td></tr>"+
+  "<tr><td>Inverse of effective rate</td><td>"+fmtRate(r.effectiveInverse)+" "+from+" per 1 "+to+"</td></tr>"+
+  "</table>"+
+  "<strong>Conversion table</strong> at your rate of "+fmtRate(rate)+" "+to+" per 1 "+from+
+  " - before fees, and after the "+feePct+"% fee. Handy for prices you meet while travelling."+
+  "<div class='tblwrap'><table class='sched'><tr><th>"+from+"</th><th>"+to+" before fees</th><th>"+to+" after "+feePct+"% fee</th></tr>"+rows+"</table></div>"+
+  "</div>";
+  lastResultText=fmt(amount)+" "+from+" = "+fmt(r.net)+" "+to+" after a "+feePct+"% fee (rate "+fmtRate(rate)+" "+to+" per 1 "+from+
+    (dateVal?", rate date "+dateVal:"")+", before fees "+fmt(r.gross)+" "+to+", fee cost "+fmt(r.feeCost)+" "+to+
+    ", inverse "+fmtRate(r.inverse)+" "+from+" per 1 "+to+"). Rate entered by user - check it is current before relying on it.";
+}
+el("swapBtn").addEventListener("click",function(){
+  var from=el("fromCur").value,to=el("toCur").value,rate=+el("rate").value;
+  el("fromCur").value=to;
+  el("toCur").value=from;
+  if(rate>0){el("rate").value=(1/rate).toFixed(6);}
+  calc();
+});
+el("copyBtn").addEventListener("click",function(){
+  if(!lastResultText){el("copyMsg").textContent="Enter valid numbers first, then copy.";return;}
+  function done(){el("copyMsg").textContent="Copied.";}
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=lastResultText;
+    document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand("copy");done();}
+    catch(e){el("copyMsg").textContent="Copy failed - select the result text manually.";}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastResultText).then(done,fallback);
+  }else{fallback();}
+});
+["amount","rate","feePct","fromCur","toCur","rateDate"].forEach(function(id){
+  el(id).addEventListener("input",calc);
+  el(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">Why the rate is editable instead of "live"</h2>
+<p>Many converter pages show a rate and call it live, but the number you actually get from a bank, card or airport desk is almost never that headline rate. Providers earn money on the spread: the gap between the mid-market rate (the midpoint between buy and sell prices in the wholesale market) and the rate they offer you, often plus a separate fee. A converter that only multiplies by a mid-market rate therefore overstates what lands in your pocket. This tool takes the opposite approach. It makes no live-rate claim at all, shows you a clearly labelled example rate, and asks you to type in the rate you were really quoted. Add the fee or spread percentage and you see the honest net amount, which is the number that matters when you compare two providers: compare net amounts received, not headline rates or "zero fee" slogans, because a zero-fee offer with a poor rate can cost more than a small fee with a good rate.</p>
+<h2 class="sec">Where to get a real rate to type in</h2>
+<p>For a fair reference rate, two official sources publish daily figures. The <strong>Federal Reserve Statistical Release H.10</strong> publishes daily noon buying rates in New York for major currencies against the US dollar; these are the rates the Federal Reserve itself uses for reporting, and they are a good neutral benchmark for USD pairs. The <strong>European Central Bank (ECB) euro foreign exchange reference rates</strong> are published each working day for the euro against a basket of currencies, based on a daily concertation procedure with central banks; the ECB states they are for information purposes and not for transaction purposes, which is exactly how you should use them here: as a benchmark to judge a quote against. Neither source is a rate you can transact at, and both are once-a-day reference points, not tick-by-tick market prices. Your bank or card quote will normally be worse than the reference rate by the spread. A practical method: look up the reference rate, enter it here with a fee percentage equal to the gap your provider charges (commonly around 1% to 3% for cards, and often more for cash exchange), and you get a realistic net figure. Or simpler still, enter your provider's quoted rate directly and set the fee to 0%, because that quote already has the spread baked in.</p>
+<h2 class="sec">How to use it</h2>
+<p>Pick a popular pair or choose the two currencies yourself, then check the rate direction in the label: the rate is always units of the "to" currency for one unit of the "from" currency, so converting dollars to euros at 0.92 means each dollar buys 0.92 euros. Enter your amount, replace the example rate with your real quote, set the rate date to when that quote was given so an old screenshot does not mislead you later, and add the fee or spread percentage if it is charged on top of the rate. The swap button reverses the pair and inverts the rate, which is the safe way to check a price quoted the other way round. The conversion table then gives you 1, 5, 10, 50, 100, 500 and 1,000 units at the same rate, before and after fees, which is handy for menu prices, taxi fares and hotel bills. Use Copy result to paste the full calculation, including the rate and its date, into a note or message. For other travel maths, our <a href="https://www.freetoolspedia.com/p/gas-trip-cost-calculator.html">gas trip cost calculator</a> splits fuel costs, and the <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">percentage calculator</a> helps you work out what percentage spread a provider is charging.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Amount before fees = amount x exchange rate
+Effective rate = exchange rate x (1 - fee % / 100)
+Amount you receive (net) = amount x effective rate
+Fee / spread cost = amount before fees - amount you receive
+Inverse rate = 1 / exchange rate
+Table row = table amount x rate (and x effective rate after fees)</div>
+<p>The fee is applied as a percentage of the converted amount, which is how card foreign-transaction fees and most spreads work. If your provider also charges a fixed fee per transfer, subtract that fixed amount from the net figure yourself, or convert a slightly smaller amount. Results are rounded to two decimal places for display; the underlying calculation keeps full precision, so a table row may differ by a cent from multiplying the rounded numbers by hand.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults convert <strong>250 USD to EUR</strong> at an example rate of <strong>0.92 EUR per USD</strong> with a <strong>2% bank/card fee</strong>. Before fees, 250 x 0.92 = <strong>230.00 EUR</strong>. The effective rate after the fee is 0.92 x (1 - 2/100) = 0.92 x 0.98 = <strong>0.9016 EUR per USD</strong>. You receive 250 x 0.9016 = <strong>225.40 EUR</strong>, so the 2% fee costs 230.00 - 225.40 = <strong>4.60 EUR</strong>. The inverse rate is 1 / 0.92 = <strong>1.086957 USD per EUR</strong>, which is the rate the swap button would load if you reversed the pair; the inverse of the effective rate is 1.109139 USD per EUR, showing what each euro effectively cost you after the fee. In the conversion table at this rate, 100 USD is 92.00 EUR before fees and 90.16 EUR after the 2% fee, and 1,000 USD is 920.00 EUR before fees and 901.60 EUR after. Remember that 0.92 here is an example for the arithmetic, not a claim about today's dollar-euro rate: type in your own quote and the same steps apply.</p>
+<h2 class="sec">Watch out for these traps</h2>
+<p>Dynamic currency conversion is the classic one: a foreign ATM or card terminal offers to charge you in your home currency "for convenience", usually at a poor rate set by the machine operator. Choosing to pay in the local currency and letting your own bank convert is normally cheaper. Airport and hotel cash desks typically have the widest spreads, sometimes 5% to 10% or more away from the reference rate, so compare the net amount here before handing over cash. Also check the rate direction before trusting any quote: a rate above 1 and a rate below 1 can both be correct for the same pair depending on which currency is the base, and mixing them up is the most common conversion mistake. Finally, rates move every day, so a rate from last month's trip is only a rough guide; the rate date field exists so you can see at a glance how old the number you entered is.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Is the exchange rate on this page live?</strong><br>No, and the page says so plainly. The rates shown, including the popular-pair presets, are rounded examples that you edit. This tool does not fetch a market rate, so replace the example with the rate your bank, card or transfer service quoted you, or with a Federal Reserve H.10 or ECB reference rate, and set the rate date to match.</p>
+<p><strong>What is the difference between the mid-market rate and the rate I get?</strong><br>The mid-market rate is the midpoint between wholesale buy and sell prices and is the fairest benchmark, but retail customers rarely receive it. Banks and exchange desks offer a worse rate and keep the difference, called the spread, sometimes plus a fee. Entering the spread as the fee percentage here shows the amount you actually receive.</p>
+<p><strong>What is an inverse rate?</strong><br>It is the same exchange rate expressed the other way round: 1 divided by the rate. If 1 USD buys 0.92 EUR, the inverse is 1 / 0.92 = 1.086957 USD per EUR. The swap button loads the inverse automatically so you do not have to calculate it or risk using the wrong direction.</p>
+<p><strong>My provider says "zero fees". Should I set the fee to 0%?</strong><br>Only if you enter the exact rate they quoted, because their cost is then already inside that rate. To compare a zero-fee provider against a reference rate, enter the Federal Reserve or ECB reference rate instead and set the fee percentage to the gap between the reference rate and their quote.</p>
+<p><strong>Where can I check a fair reference rate?</strong><br>The Federal Reserve Statistical Release H.10 publishes daily noon buying rates against the US dollar, and the European Central Bank publishes daily euro reference rates. Both are information benchmarks, not transaction rates, so expect your provider's quote to be somewhat worse; the size of that gap is the true cost of the exchange.</p>
+<p><strong>Why does the conversion table show two columns?</strong><br>So you can see both the headline conversion and what you keep after the fee or spread. The after-fee column is the realistic one for budgeting travel spending, because it matches the effective rate your card or bank actually applies.</p>
+</div>
+<p class="note">Sources: Federal Reserve Statistical Release H.10, Daily Nominal Broad and currency noon buying rates, federalreserve.gov; European Central Bank, Euro foreign exchange reference rates, ecb.europa.eu (published for information purposes, not transaction purposes). Example rates on this page are illustrations only, not market data. Last updated: December 15, 2026. Estimates only, not financial advice.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/unit-converter.html">Unit Converter</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/gas-trip-cost-calculator.html">Gas Trip Cost Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Converter With Bank Fee and Spread","url":"https://www.freetoolspedia.com/p/currency-converter.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free currency converter with editable rate, bank/card fee and spread, inverse rate, conversion table and popular pairs. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the exchange rate on this page live?","acceptedAnswer":{"@type":"Answer","text":"No, and the page says so plainly. The rates shown, including the popular-pair presets, are rounded examples that you edit. This tool does not fetch a market rate, so replace the example with the rate your bank, card or transfer service quoted you, or with a Federal Reserve H.10 or ECB reference rate, and set the rate date to match."}},
+{"@type":"Question","name":"What is the difference between the mid-market rate and the rate I get?","acceptedAnswer":{"@type":"Answer","text":"The mid-market rate is the midpoint between wholesale buy and sell prices and is the fairest benchmark, but retail customers rarely receive it. Banks and exchange desks offer a worse rate and keep the difference, called the spread, sometimes plus a fee. Entering the spread as the fee percentage here shows the amount you actually receive."}},
+{"@type":"Question","name":"What is an inverse rate?","acceptedAnswer":{"@type":"Answer","text":"It is the same exchange rate expressed the other way round: 1 divided by the rate. If 1 USD buys 0.92 EUR, the inverse is 1 / 0.92 = 1.086957 USD per EUR. The swap button loads the inverse automatically so you do not have to calculate it or risk using the wrong direction."}},
+{"@type":"Question","name":"My provider says \"zero fees\". Should I set the fee to 0%?","acceptedAnswer":{"@type":"Answer","text":"Only if you enter the exact rate they quoted, because their cost is then already inside that rate. To compare a zero-fee provider against a reference rate, enter the Federal Reserve or ECB reference rate instead and set the fee percentage to the gap between the reference rate and their quote."}},
+{"@type":"Question","name":"Where can I check a fair reference rate?","acceptedAnswer":{"@type":"Answer","text":"The Federal Reserve Statistical Release H.10 publishes daily noon buying rates against the US dollar, and the European Central Bank publishes daily euro reference rates. Both are information benchmarks, not transaction rates, so expect your provider's quote to be somewhat worse; the size of that gap is the true cost of the exchange."}},
+{"@type":"Question","name":"Why does the conversion table show two columns?","acceptedAnswer":{"@type":"Answer","text":"So you can see both the headline conversion and what you keep after the fee or spread. The after-fee column is the realistic one for budgeting travel spending, because it matches the effective rate your card or bank actually applies."}}
+]}
+</script>

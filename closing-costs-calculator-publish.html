@@ -1,0 +1,229 @@
+<!-- Suggested title: Closing Costs Calculator - Cash to Close | FreeToolsPedia -->
+<!-- Search description: Free closing costs calculator: itemized lender, title, tax and prepaid fees, total as % of price, seller credits and cash to close. No sign-up. -->
+<!-- Slug: closing-costs-calculator | data-cat: money -->
+<!-- Defaults (worked example): price $400,000, down 20% = $80,000, loan $320,000. Lender: origination 0.5% of loan $1,600 + underwriting $1,000 + processing $500 = $3,100. Third-party/title: appraisal $550 + credit report $75 + owner title $1,400 + lender title $900 + escrow/settlement $1,200 = $4,125. Government: recording $125 + transfer tax 0.5% of price $2,000 = $2,125. Prepaids/escrow: property tax 3 months of $4,800/yr $1,200 + insurance 12 months of $1,800/yr $1,800 + prepaid interest 15 days at 6.5% $854.79 + escrow cushion 2 months $1,100 = $4,954.79. Total closing costs $14,304.79 = 3.58% of price. Seller credits $0. Cash to close $80,000 + $14,304.79 - $0 = $94,304.79. CFPB typical range 2%-5% of price = $8,000-$20,000. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.controls input[readonly]{background:#f4f7f4;color:#14532d;font-weight:700}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.result table{width:100%;border-collapse:collapse;margin:10px 0;color:#1c2b1c}.result td{padding:6px 4px;border-bottom:1px solid #cfe3d2}.result td:last-child{text-align:right;font-weight:700;white-space:nowrap}.result tr.subtotal td{font-weight:800;color:#14532d;background:#d9f2e0}.result tr.head td{font-weight:800;color:#14532d;padding-top:12px}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>How much cash do you really need on closing day, beyond the down payment?</strong> Enter the home price and down payment, then adjust the lender, title, government and prepaid fees. You get an itemized closing-cost estimate, the total as a percentage of the price, and your cash to close after seller credits.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your numbers are not uploaded.</div>
+<div class="card"><h2>Closing Costs Calculator</h2>
+<h3 class="sec">Home and loan</h3>
+<div class="controls">
+<div><label for="price">Home price ($)</label><input id="price" type="number" min="0" step="1000" value="400000"></div>
+<div><label for="downPct">Down payment (% of price)</label><input id="downPct" type="number" min="0" max="100" step="0.5" value="20"></div>
+<div><label for="downAmt">Down payment ($)</label><input id="downAmt" type="number" min="0" step="1000" value="80000"></div>
+<div><label for="loanAmt">Loan amount ($, automatic)</label><input id="loanAmt" type="text" value="$320,000" readonly></div>
+<div><label for="sellerCredits">Seller credits toward closing costs ($)</label><input id="sellerCredits" type="number" min="0" step="100" value="0"></div>
+</div>
+<p class="note">Edit the down payment as a percentage or as dollars - the other box updates to match. If you change the home price, the down-payment percentage is kept and the dollar amount is recalculated.</p>
+<h3 class="sec">Lender fees</h3>
+<div class="controls">
+<div><label for="origPct">Origination fee / points (% of loan; 1 point = 1%)</label><input id="origPct" type="number" min="0" step="0.125" value="0.5"></div>
+<div><label for="underwriting">Underwriting fee ($)</label><input id="underwriting" type="number" min="0" step="10" value="1000"></div>
+<div><label for="processing">Processing fee ($)</label><input id="processing" type="number" min="0" step="10" value="500"></div>
+</div>
+<h3 class="sec">Third-party and title fees</h3>
+<div class="controls">
+<div><label for="appraisal">Appraisal ($)</label><input id="appraisal" type="number" min="0" step="10" value="550"></div>
+<div><label for="creditReport">Credit report ($)</label><input id="creditReport" type="number" min="0" step="5" value="75"></div>
+<div><label for="titleOwner">Title insurance - owner policy ($)</label><input id="titleOwner" type="number" min="0" step="10" value="1400"></div>
+<div><label for="titleLender">Title insurance - lender policy ($)</label><input id="titleLender" type="number" min="0" step="10" value="900"></div>
+<div><label for="escrowFee">Escrow / settlement fee ($)</label><input id="escrowFee" type="number" min="0" step="10" value="1200"></div>
+</div>
+<h3 class="sec">Government fees and taxes</h3>
+<div class="controls">
+<div><label for="recording">Recording fees ($)</label><input id="recording" type="number" min="0" step="5" value="125"></div>
+<div><label for="transferPct">Transfer tax (% of price)</label><input id="transferPct" type="number" min="0" step="0.05" value="0.5"></div>
+</div>
+<p class="note">Transfer tax varies a lot by state and county, and in some places the seller pays it or there is none at all. Set it to 0 if it does not apply to you as the buyer.</p>
+<h3 class="sec">Prepaid items and escrow</h3>
+<div class="controls">
+<div><label for="taxAnnual">Property tax per year ($)</label><input id="taxAnnual" type="number" min="0" step="100" value="4800"></div>
+<div><label for="taxMonths">Property tax prepaid (months)</label><input id="taxMonths" type="number" min="0" max="24" step="1" value="3"></div>
+<div><label for="insAnnual">Homeowners insurance per year ($)</label><input id="insAnnual" type="number" min="0" step="50" value="1800"></div>
+<div><label for="insMonths">Insurance prepaid (months)</label><input id="insMonths" type="number" min="0" max="24" step="1" value="12"></div>
+<div><label for="rate">Mortgage interest rate (% per year)</label><input id="rate" type="number" min="0" step="0.125" value="6.5"></div>
+<div><label for="interestDays">Prepaid interest (days)</label><input id="interestDays" type="number" min="0" max="62" step="1" value="15"></div>
+<div><label for="cushionMonths">Escrow cushion (months of tax + insurance)</label><input id="cushionMonths" type="number" min="0" max="12" step="0.5" value="2"></div>
+</div>
+<p class="note">Prepaid interest covers the days from closing to the end of that month, so closing later in the month usually means fewer days. The escrow cushion is the extra buffer the lender holds in your escrow account; it is commonly capped at 2 months of tax and insurance payments.</p>
+<div id="out"></div>
+</div>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the full method by hand, so you can still check your own numbers.</div></noscript>
+<script>
+//PURE START
+function closingCosts(o){
+  var loan=o.price-o.down;
+  var origination=loan*o.origPct/100;
+  var lenderTotal=origination+o.underwriting+o.processing;
+  var thirdTotal=o.appraisal+o.creditReport+o.titleOwner+o.titleLender+o.escrowFee;
+  var transferTax=o.price*o.transferPct/100;
+  var govTotal=o.recording+transferTax;
+  var taxPrepaid=o.taxAnnual/12*o.taxMonths;
+  var insPrepaid=o.insAnnual/12*o.insMonths;
+  var prepaidInterest=loan*o.rate/100/365*o.interestDays;
+  var cushion=(o.taxAnnual+o.insAnnual)/12*o.cushionMonths;
+  var prepaidTotal=taxPrepaid+insPrepaid+prepaidInterest+cushion;
+  var total=lenderTotal+thirdTotal+govTotal+prepaidTotal;
+  return{loan:loan,origination:origination,lenderTotal:lenderTotal,
+    thirdTotal:thirdTotal,transferTax:transferTax,govTotal:govTotal,
+    taxPrepaid:taxPrepaid,insPrepaid:insPrepaid,prepaidInterest:prepaidInterest,
+    cushion:cushion,prepaidTotal:prepaidTotal,total:total,
+    pctOfPrice:o.price>0?total/o.price*100:null,
+    cashToClose:o.down+total-o.sellerCredits,
+    rangeLow:o.price*0.02,rangeHigh:o.price*0.05};
+}
+//PURE END
+function fmt(n){var s=n<0?"-$":"$";return s+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt0(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function num(id){return +document.getElementById(id).value;}
+function calc(){
+  var out=document.getElementById("out");
+  var o={price:num("price"),down:num("downAmt"),sellerCredits:num("sellerCredits"),
+    origPct:num("origPct"),underwriting:num("underwriting"),processing:num("processing"),
+    appraisal:num("appraisal"),creditReport:num("creditReport"),
+    titleOwner:num("titleOwner"),titleLender:num("titleLender"),escrowFee:num("escrowFee"),
+    recording:num("recording"),transferPct:num("transferPct"),
+    taxAnnual:num("taxAnnual"),taxMonths:num("taxMonths"),
+    insAnnual:num("insAnnual"),insMonths:num("insMonths"),
+    rate:num("rate"),interestDays:num("interestDays"),cushionMonths:num("cushionMonths")};
+  var keys=Object.keys(o);
+  for(var i=0;i<keys.length;i++){
+    if(!isFinite(o[keys[i]])||o[keys[i]]<0){
+      out.innerHTML="<div class='warn'>Enter $0 or more in every field. Use 0 for any fee that does not apply to you.</div>";
+      return;
+    }
+  }
+  if(o.price<=0||o.price>100000000){
+    out.innerHTML="<div class='warn'>Enter a home price above $0.</div>";
+    return;
+  }
+  if(o.down>o.price){
+    out.innerHTML="<div class='warn'>The down payment cannot be more than the home price. Lower the down payment or raise the price.</div>";
+    return;
+  }
+  if(o.origPct>10||o.transferPct>10||o.rate>30||o.taxMonths>24||o.insMonths>24||o.interestDays>62||o.cushionMonths>12){
+    out.innerHTML="<div class='warn'>Check the percentages and months: origination and transfer tax up to 10%, interest rate up to 30%, prepaid tax and insurance up to 24 months, prepaid interest up to 62 days, and escrow cushion up to 12 months.</div>";
+    return;
+  }
+  var r=closingCosts(o);
+  document.getElementById("loanAmt").value=fmt0(r.loan);
+  var rangeText;
+  if(r.total<r.rangeLow){
+    rangeText="That is <strong>below</strong> the typical range the Consumer Financial Protection Bureau (CFPB) gives for closing costs, 2% to 5% of the purchase price, which on this home is "+fmt(r.rangeLow)+" to "+fmt(r.rangeHigh)+". A low total can be real, for example with lender credits or no transfer tax, but check that no fee has been left at $0 by mistake.";
+  }else if(r.total>r.rangeHigh){
+    rangeText="That is <strong>above</strong> the typical range the Consumer Financial Protection Bureau (CFPB) gives for closing costs, 2% to 5% of the purchase price, which on this home is "+fmt(r.rangeLow)+" to "+fmt(r.rangeHigh)+". High transfer taxes, discount points or large prepaid escrows can push a total above the range, so check each line against your Loan Estimate.";
+  }else{
+    rangeText="That sits <strong>inside</strong> the typical range the Consumer Financial Protection Bureau (CFPB) gives for closing costs, 2% to 5% of the purchase price, which on this home is "+fmt(r.rangeLow)+" to "+fmt(r.rangeHigh)+".";
+  }
+  var creditNote="";
+  if(r.cashToClose<0){
+    creditNote="<p><strong>Note:</strong> the seller credits entered are larger than the down payment plus closing costs. Lenders usually cap credits at your actual costs, so in practice cash to close would not go below $0 - check the credit amount in your contract.</p>";
+  }
+  out.innerHTML="<div class='result'><div class='big'>Cash to close: "+fmt(r.cashToClose)+"</div>"+
+  "Down payment "+fmt(o.down)+" + closing costs <strong>"+fmt(r.total)+"</strong> ("+r.pctOfPrice.toFixed(2)+"% of the "+fmt0(o.price)+" price) - seller credits "+fmt(o.sellerCredits)+". Loan amount: "+fmt0(r.loan)+"."+
+  "<table>"+
+  "<tr class='head'><td>Lender fees</td><td></td></tr>"+
+  "<tr><td>Origination fee / points ("+o.origPct+"% of loan)</td><td>"+fmt(r.origination)+"</td></tr>"+
+  "<tr><td>Underwriting fee</td><td>"+fmt(o.underwriting)+"</td></tr>"+
+  "<tr><td>Processing fee</td><td>"+fmt(o.processing)+"</td></tr>"+
+  "<tr class='subtotal'><td>Lender fees subtotal</td><td>"+fmt(r.lenderTotal)+"</td></tr>"+
+  "<tr class='head'><td>Third-party and title fees</td><td></td></tr>"+
+  "<tr><td>Appraisal</td><td>"+fmt(o.appraisal)+"</td></tr>"+
+  "<tr><td>Credit report</td><td>"+fmt(o.creditReport)+"</td></tr>"+
+  "<tr><td>Title insurance - owner policy</td><td>"+fmt(o.titleOwner)+"</td></tr>"+
+  "<tr><td>Title insurance - lender policy</td><td>"+fmt(o.titleLender)+"</td></tr>"+
+  "<tr><td>Escrow / settlement fee</td><td>"+fmt(o.escrowFee)+"</td></tr>"+
+  "<tr class='subtotal'><td>Third-party and title subtotal</td><td>"+fmt(r.thirdTotal)+"</td></tr>"+
+  "<tr class='head'><td>Government fees and taxes</td><td></td></tr>"+
+  "<tr><td>Recording fees</td><td>"+fmt(o.recording)+"</td></tr>"+
+  "<tr><td>Transfer tax ("+o.transferPct+"% of price)</td><td>"+fmt(r.transferTax)+"</td></tr>"+
+  "<tr class='subtotal'><td>Government subtotal</td><td>"+fmt(r.govTotal)+"</td></tr>"+
+  "<tr class='head'><td>Prepaid items and escrow</td><td></td></tr>"+
+  "<tr><td>Property tax prepaid ("+o.taxMonths+" months)</td><td>"+fmt(r.taxPrepaid)+"</td></tr>"+
+  "<tr><td>Homeowners insurance prepaid ("+o.insMonths+" months)</td><td>"+fmt(r.insPrepaid)+"</td></tr>"+
+  "<tr><td>Prepaid interest ("+o.interestDays+" days at "+o.rate+"%)</td><td>"+fmt(r.prepaidInterest)+"</td></tr>"+
+  "<tr><td>Escrow cushion ("+o.cushionMonths+" months)</td><td>"+fmt(r.cushion)+"</td></tr>"+
+  "<tr class='subtotal'><td>Prepaids and escrow subtotal</td><td>"+fmt(r.prepaidTotal)+"</td></tr>"+
+  "<tr class='subtotal'><td>Total closing costs</td><td>"+fmt(r.total)+"</td></tr>"+
+  "<tr><td>Total as % of home price</td><td>"+r.pctOfPrice.toFixed(2)+"%</td></tr>"+
+  "<tr><td>Down payment</td><td>"+fmt(o.down)+"</td></tr>"+
+  "<tr><td>Less seller credits</td><td>-"+fmt(o.sellerCredits)+"</td></tr>"+
+  "<tr class='subtotal'><td>Cash to close</td><td>"+fmt(r.cashToClose)+"</td></tr>"+
+  "</table>"+
+  "<p>"+rangeText+"</p>"+creditNote+
+  "<p>Cash to close here does not subtract any earnest money deposit you already paid. If you already put down a deposit, subtract it from this figure to get the extra cash still needed at the closing table.</p>"+
+  "</div>";
+}
+var syncing=false;
+function syncDown(fromPct){
+  if(syncing){return;}
+  syncing=true;
+  var price=num("price");
+  if(isFinite(price)&&price>0){
+    if(fromPct){
+      var pct=num("downPct");
+      if(isFinite(pct)){document.getElementById("downAmt").value=Math.round(price*pct/100);}
+    }else{
+      var amt=num("downAmt");
+      if(isFinite(amt)){document.getElementById("downPct").value=Math.round(amt/price*10000)/100;}
+    }
+  }
+  syncing=false;
+}
+document.getElementById("downPct").addEventListener("input",function(){syncDown(true);calc();});
+document.getElementById("downAmt").addEventListener("input",function(){syncDown(false);calc();});
+document.getElementById("price").addEventListener("input",function(){syncDown(true);calc();});
+["sellerCredits","origPct","underwriting","processing","appraisal","creditReport","titleOwner","titleLender","escrowFee","recording","transferPct","taxAnnual","taxMonths","insAnnual","insMonths","rate","interestDays","cushionMonths"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calc);
+  document.getElementById(id).addEventListener("change",calc);
+});
+calc();
+</script>
+<h2 class="sec">The down payment is not the whole cash bill</h2>
+<p>Many first-time buyers save carefully for the down payment and then get a shock a few days before closing, when the cash-to-close figure turns out to be thousands of dollars higher. The gap is closing costs: the lender charges for making the loan, third-party fees such as the appraisal and title insurance, government recording fees and transfer taxes, and prepaid items like property tax, homeowners insurance and interest that the lender collects up front. The Consumer Financial Protection Bureau (CFPB) says closing costs, not counting the down payment, typically range from 2% to 5% of the home purchase price. On a $400,000 home that is $8,000 to $20,000 on top of whatever you put down, which is why this calculator itemizes every line instead of giving one vague percentage. Some lines scale with the loan, like origination points, where one point equals 1% of the loan amount. Some scale with the price, like transfer tax. Others are flat fees that vary by lender and by state, and several of them, including title and settlement services, can be shopped for. Seeing the parts separately shows you where negotiation or shopping can actually save money. To check whether the home itself fits your budget first, try our <a href="https://www.freetoolspedia.com/p/home-affordability-calculator.html">home affordability calculator</a>.</p>
+<h2 class="sec">How to use it</h2>
+<p>Start with the home price and your down payment, entered either as a percentage or as dollars; the loan amount is worked out for you. If the seller has agreed to pay part of your closing costs, enter that as seller credits. Then go through the fee groups. Lender fees cover the origination charge or discount points as a percentage of the loan, plus underwriting and processing. Third-party and title fees cover the appraisal, credit report, owner and lender title insurance policies, and the escrow or settlement fee. Government charges are the recording fee and the transfer tax as a percentage of the price - set the transfer tax to 0 if your state has none or the seller pays it. Finally, prepaid items: how many months of property tax and homeowners insurance are collected up front, how many days of prepaid interest at your mortgage rate, and the escrow cushion in months of tax plus insurance. The defaults are a realistic starting point, but the right move is to replace them with the figures from your Loan Estimate as soon as a lender gives you one, because that document lists your actual charges line by line. Set any fee that does not apply to you to $0.</p>
+<h2 class="sec">Formula and method</h2>
+<div class="formula">Loan amount = home price - down payment
+Origination fee = loan amount x origination % / 100   (1 point = 1% of loan)
+Transfer tax = home price x transfer tax % / 100
+Property tax prepaid = annual property tax / 12 x months prepaid
+Insurance prepaid = annual insurance / 12 x months prepaid
+Prepaid interest = loan amount x rate % / 100 / 365 x days
+Escrow cushion = (annual tax + annual insurance) / 12 x cushion months
+Total closing costs = lender fees + third-party/title fees
+                    + government fees + prepaids and escrow
+Closing costs % of price = total closing costs / home price x 100
+Cash to close = down payment + total closing costs - seller credits
+Typical range check (CFPB) = 2% to 5% of the home purchase price</div>
+<p>This follows the way costs are grouped on the Loan Estimate and Closing Disclosure forms described by the CFPB: lender charges, services you can shop for, taxes and government fees, and prepaid and escrow amounts. Prepaid interest uses a 365-day year, which is the convention most lenders use for the per-day interest charge between closing and the first payment period.</p>
+<h2 class="sec">Worked example</h2>
+<p>The defaults price a $400,000 home with 20% down. The down payment is $80,000, so the loan amount is $400,000 - $80,000 = <strong>$320,000</strong>. Lender fees: an origination charge of 0.5% of the loan is $320,000 x 0.5% = $1,600, plus $1,000 underwriting and $500 processing, a subtotal of <strong>$3,100</strong>. Third-party and title fees: appraisal $550, credit report $75, owner title policy $1,400, lender title policy $900 and escrow or settlement $1,200, a subtotal of <strong>$4,125</strong>. Government charges: recording $125 plus transfer tax at 0.5% of the price, $400,000 x 0.5% = $2,000, a subtotal of <strong>$2,125</strong>.</p>
+<p>Prepaid items and escrow are the part buyers most often forget. Property tax of $4,800 a year prepaid for 3 months is $4,800 / 12 x 3 = $1,200. Homeowners insurance of $1,800 a year prepaid for 12 months is $1,800. Prepaid interest for 15 days at 6.5% on a $320,000 loan is $320,000 x 6.5% / 365 x 15 = $854.79. The escrow cushion of 2 months of tax plus insurance is ($4,800 + $1,800) / 12 x 2 = $1,100. That group totals <strong>$4,954.79</strong>, almost a third of the whole bill, even though none of it is a fee - it is your own tax, insurance and interest collected early.</p>
+<p>Adding the groups: $3,100 + $4,125 + $2,125 + $4,954.79 = <strong>$14,304.79</strong> in total closing costs, which is $14,304.79 / $400,000 x 100 = <strong>3.58% of the price</strong>, inside the CFPB typical range of 2% to 5% ($8,000 to $20,000 on this home). With no seller credits, cash to close is $80,000 + $14,304.79 - $0 = <strong>$94,304.79</strong>. If the seller agreed to a $5,000 credit toward closing costs, cash to close would fall to $89,304.79, and any earnest money deposit already paid would come off that figure as well. That is the number to have saved and seasoned in your account before closing day, not just the $80,000 down payment.</p>
+<h2 class="sec">Limits to keep in mind</h2>
+<p>This is an estimate for planning, not a quote. Actual closing costs depend on your state and county, your lender, your loan type and the closing date. Transfer taxes range from nothing in some states to well over 1% in others, and who pays them is set by local custom and your contract. Title insurance pricing is regulated in some states and shoppable in others, and in some places the seller customarily pays for the owner policy, in which case set that line to $0. The prepaid and escrow amounts are simplified: in reality they depend on when tax and insurance bills fall due relative to your closing date, so your lender's escrow setup may collect more or fewer months than the defaults here. Costs this calculator does not include: prepaid mortgage insurance or an upfront FHA, VA or USDA fee if your loan has one, homeowners association dues or transfer fees, a home inspection, moving costs, and any buyer-agent compensation you agreed to pay. Seller credits are usually capped by loan rules and cannot exceed your actual costs. Your Loan Estimate, which a lender must give you after you apply, and the Closing Disclosure before signing, are the documents that control. Compare them line by line against this estimate and ask about any charge you do not recognize. General information only, not financial advice.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>How much are closing costs on a house?</strong><br>The Consumer Financial Protection Bureau (CFPB) says closing costs, not including the down payment, typically range from 2% to 5% of the home purchase price. On a $400,000 home that is $8,000 to $20,000. The worked example on this page totals $14,304.79, or 3.58% of the price.</p>
+<p><strong>What is included in closing costs?</strong><br>Lender fees such as origination, underwriting and processing; third-party fees such as the appraisal, credit report, title insurance and settlement; government recording fees and transfer taxes; and prepaid items such as property tax, homeowners insurance, prepaid interest and the escrow cushion.</p>
+<p><strong>What is cash to close?</strong><br>Cash to close is the money you need at closing: down payment plus total closing costs, minus seller credits. In the example that is $80,000 + $14,304.79 - $0 = $94,304.79. Any earnest money deposit you already paid also comes off the amount still due.</p>
+<p><strong>What are origination fees and points?</strong><br>An origination fee is what the lender charges to make the loan, often quoted as a percentage of the loan amount. One point equals 1% of the loan, so 0.5 points on a $320,000 loan is $1,600. Discount points are paid up front to lower the interest rate.</p>
+<p><strong>Why do I prepay tax, insurance and interest at closing?</strong><br>The lender collects property tax and homeowners insurance in advance so the escrow account can pay those bills when they come due, plus a cushion commonly capped at 2 months. Prepaid interest covers the days from closing to the end of that month, before your first regular payment.</p>
+<p><strong>Can the seller pay my closing costs?</strong><br>Yes, if it is written into the contract as seller credits or concessions, which this calculator subtracts from cash to close. Loan programs cap how much the seller can contribute, and credits usually cannot exceed your actual closing costs.</p>
+</div>
+<p class="note">Sources: Consumer Financial Protection Bureau (CFPB), consumerfinance.gov - guidance on closing costs, the Loan Estimate and Closing Disclosure forms, and the typical range of 2% to 5% of the home purchase price not including the down payment; one discount point equals 1% of the loan amount. Fee defaults on this page are illustrative estimates, not quotes - replace them with your Loan Estimate figures. Last updated: December 15, 2026. Estimates only, not financial advice.</p>
+<div class="more"><h2 class="sec">More free tools</h2><p><a href="https://www.freetoolspedia.com/p/home-affordability-calculator.html">Home Affordability Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/mortgage-refinance-break-even-calculator.html">Mortgage Refinance Break-Even Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/roi-calculator.html">ROI Calculator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Closing Costs Calculator - Cash to Close","url":"https://www.freetoolspedia.com/p/closing-costs-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free closing costs calculator: itemized lender, title, tax and prepaid fees, total as % of price, seller credits and cash to close. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much are closing costs on a house?","acceptedAnswer":{"@type":"Answer","text":"The Consumer Financial Protection Bureau (CFPB) says closing costs, not including the down payment, typically range from 2% to 5% of the home purchase price. On a $400,000 home that is $8,000 to $20,000. The worked example on this page totals $14,304.79, or 3.58% of the price."}},
+{"@type":"Question","name":"What is included in closing costs?","acceptedAnswer":{"@type":"Answer","text":"Lender fees such as origination, underwriting and processing; third-party fees such as the appraisal, credit report, title insurance and settlement; government recording fees and transfer taxes; and prepaid items such as property tax, homeowners insurance, prepaid interest and the escrow cushion."}},
+{"@type":"Question","name":"What is cash to close?","acceptedAnswer":{"@type":"Answer","text":"Cash to close is the money you need at closing: down payment plus total closing costs, minus seller credits. In the example that is $80,000 + $14,304.79 - $0 = $94,304.79. Any earnest money deposit you already paid also comes off the amount still due."}},
+{"@type":"Question","name":"What are origination fees and points?","acceptedAnswer":{"@type":"Answer","text":"An origination fee is what the lender charges to make the loan, often quoted as a percentage of the loan amount. One point equals 1% of the loan, so 0.5 points on a $320,000 loan is $1,600. Discount points are paid up front to lower the interest rate."}},
+{"@type":"Question","name":"Why do I prepay tax, insurance and interest at closing?","acceptedAnswer":{"@type":"Answer","text":"The lender collects property tax and homeowners insurance in advance so the escrow account can pay those bills when they come due, plus a cushion commonly capped at 2 months. Prepaid interest covers the days from closing to the end of that month, before your first regular payment."}},
+{"@type":"Question","name":"Can the seller pay my closing costs?","acceptedAnswer":{"@type":"Answer","text":"Yes, if it is written into the contract as seller credits or concessions, which this calculator subtracts from cash to close. Loan programs cap how much the seller can contribute, and credits usually cannot exceed your actual closing costs."}}
+]}
+</script>
