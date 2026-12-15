@@ -1,0 +1,499 @@
+<!-- Suggested title: Quiz Maker - Create and Take Practice Tests Free -->
+<!-- Search description: Free quiz maker: paste questions, add a timer, shuffle, take the test, see topic scores and retry only the wrong questions. No sign-up. -->
+<!-- Slug: quiz-maker | data-cat: everyday -->
+<!-- Verified defaults test: sample quiz parses to 6 questions (3 MCQ, 2 True/False, 1 short answer); worked example answers score 4/6 = 66.7%, Geography 2/2, Science 1/2, Math 1/2, retry-wrong set = 2 questions. Node test results reported in build summary. -->
+<style>
+*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sec{font-size:17px;margin:20px 0 6px;color:#14532d}p{margin:8px 0;line-height:1.6}a{color:#14532d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff}
+textarea.qm{width:100%;min-height:340px;padding:12px;font-size:15px;line-height:1.55;border:1.5px solid #b9c9b9;border-radius:9px;font-family:ui-monospace,Menlo,Consolas,monospace}
+textarea.qm:focus,.controls input:focus{outline:2px solid #22a35a;border-color:#22a35a}
+.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}
+.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}
+.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}
+.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2b1c;line-height:1.7}
+button.qmbtn{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.qmbtn:hover{background:#1d6b3c}button.qmbtn.alt{background:#fff;color:#14532d;border:1.5px solid #14532d}
+.checks label{display:block;font-weight:600;font-size:15px;margin:8px 0}.checks input{width:auto;margin-right:8px}
+.qbox{border:1px solid #dce5dc;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}.qbox .topic{font-size:12px;font-weight:700;color:#14532d;text-transform:uppercase;letter-spacing:.04em}
+.qbox label.opt{display:block;padding:8px 10px;border:1px solid #e3ece3;border-radius:8px;margin:6px 0;cursor:pointer}.qbox label.opt:hover{background:#f2f8f2}
+.qbox input[type=text]{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px}
+.err{background:#fdf0f0;border:1px solid #e8b4b4;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.6}
+.good{color:#14532d;font-weight:700}.bad{color:#a11;font-weight:700}
+table.qmt{border-collapse:collapse;width:100%;margin:10px 0}table.qmt th,table.qmt td{border:1px solid #cfe3d2;padding:8px 10px;text-align:left}table.qmt th{background:#14532d;color:#fff}
+.timer{font-size:22px;font-weight:800;color:#14532d}
+pre.fmt{background:#f2f8f2;border:1px solid #cfe3d2;border-radius:10px;padding:12px;overflow-x:auto;font-size:14px;line-height:1.55}
+#qm-print{display:none}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}textarea.qm{min-height:300px}}
+@media print{.qm-noprint{display:none!important}#qm-print{display:block;color:#000}#qm-print h2{color:#000}}
+</style>
+<div class="qm-noprint">
+<p class="sub"><strong>Turn your own notes into a practice test in about a minute.</strong> Paste questions in bulk, set a timer, shuffle, and take the quiz here. You get your score, a topic-by-topic breakdown, explanations, and a one-click retry of only the questions you got wrong. Multiple choice, true/false and short answer are supported, with a printable paper and separate answer key.</p>
+<div class="privacy"><strong>Private, free, practice only:</strong> no sign-up, no limit, no watermark. Everything runs in your browser - your questions are never uploaded to a server. A draft is saved only in this browser so you do not lose your work if the page reloads; clear it any time with the button below. Use it to practise from your own notes and class material, not during a real exam.</div>
+
+<div class="card">
+<h2>Quiz Maker</h2>
+<div class="controls">
+<div><label for="qm-title">Quiz title</label><input id="qm-title" type="text" value="Sample Practice Quiz" maxlength="120"></div>
+<div><label for="qm-minutes">Timer (minutes, 0 = no timer)</label><input id="qm-minutes" type="number" min="0" max="180" step="1" value="5"></div>
+</div>
+<p><label for="qm-input" style="font-weight:600;font-size:14px">Your questions (one blank line between questions)</label></p>
+<textarea class="qm" id="qm-input" spellcheck="false">Q: What is the capital of France?
+A) London
+B) Paris
+C) Rome
+D) Berlin
+Answer: B
+Topic: Geography
+Why: Paris is the capital and largest city of France.
+
+Q: The Amazon rainforest is mostly in South America.
+Answer: True
+Topic: Geography
+Why: Most of the Amazon basin lies in Brazil and neighboring South American countries.
+
+Q: What is the chemical formula for water?
+A) H2O
+B) CO2
+C) O2
+D) NaCl
+Answer: A
+Topic: Science
+Why: Each water molecule has two hydrogen atoms and one oxygen atom.
+
+Q: Which gas do plants absorb from the air for photosynthesis?
+Answer: carbon dioxide | CO2
+Topic: Science
+Why: Plants take in carbon dioxide and release oxygen during photosynthesis.
+
+Q: What is 15% of 200?
+A) 15
+B) 20
+C) 30
+D) 45
+Answer: C
+Topic: Math
+Why: 10% of 200 is 20 and 5% is 10, so 15% is 20 + 10 = 30.
+
+Q: 7 x 8 = 54.
+Answer: False
+Topic: Math
+Why: 7 x 8 = 56, not 54.</textarea>
+<div class="checks">
+<label><input type="checkbox" id="qm-shuffle-q"> Shuffle question order</label>
+<label><input type="checkbox" id="qm-shuffle-o"> Shuffle answer options (multiple choice)</label>
+</div>
+<p>
+<button class="qmbtn" type="button" id="qm-check">Check questions</button>
+<button class="qmbtn" type="button" id="qm-start">Start quiz</button>
+<button class="qmbtn alt" type="button" id="qm-print-paper">Print paper</button>
+<button class="qmbtn alt" type="button" id="qm-print-key">Print answer key</button>
+</p>
+<p>
+<button class="qmbtn alt" type="button" id="qm-export">Export JSON</button>
+<label class="qmbtn alt" style="display:inline-block" for="qm-import-file">Import JSON</label>
+<input type="file" id="qm-import-file" accept=".json,application/json" style="display:none">
+<button class="qmbtn alt" type="button" id="qm-clear">Clear saved draft</button>
+</p>
+<div id="qm-status" aria-live="polite"></div>
+</div>
+
+<div class="card" id="qm-quiz-card" style="display:none">
+<h2 id="qm-quiz-title">Your quiz</h2>
+<p class="timer" id="qm-timer" aria-live="polite"></p>
+<p class="note" id="qm-progress"></p>
+<div id="qm-questions"></div>
+<p><button class="qmbtn" type="button" id="qm-submit">Submit answers</button></p>
+<div id="qm-results" aria-live="polite"></div>
+</div>
+
+<h2 class="sec">How to write your questions</h2>
+<p>Each question is a small block of lines, with one blank line between blocks. Start the question with <strong>Q:</strong>, list options as <strong>A)</strong>, <strong>B)</strong>, <strong>C)</strong> and so on (two to six options), then give the correct answer. The <strong>Topic:</strong> and <strong>Why:</strong> lines are optional but powerful: the topic line powers your topic-wise score, and the why line is shown as the explanation after you submit, so a wrong answer becomes a quick lesson instead of just a red mark.</p>
+<pre class="fmt">Q: Which planet is known as the Red Planet?
+A) Venus
+B) Mars
+C) Jupiter
+Answer: B
+Topic: Science
+Why: Iron oxide on its surface gives Mars a reddish color.
+
+Q: The Great Wall of China is visible from the Moon with the naked eye.
+Answer: False
+Topic: History
+Why: It is too narrow to be seen from the Moon without aid.
+
+Q: What is the largest ocean on Earth?
+Answer: Pacific Ocean | Pacific
+Topic: Geography
+Why: The Pacific covers about a third of Earth's surface.</pre>
+<p>Question types are detected for you. With options it is multiple choice, and the answer can be the letter (<strong>Answer: B</strong>) or the exact option text. With no options and an answer of True or False it is true/false. Anything else is short answer; accept several spellings with a vertical bar, as in <strong>Answer: Pacific Ocean | Pacific</strong>. Short answers ignore extra spaces, capitals and a final full stop, but are not checked for meaning, so list the variants you accept. For a short answer that is the word True, add <strong>Type: short</strong>.</p>
+<p>Press <strong>Check questions</strong> first. It counts each type and lists any block it could not use, with the block number and reason - a missing answer, fewer than two options, or an answer letter matching no option. Fix those blocks: a silently dropped question is a topic you never practise.</p>
+
+<h2 class="sec">How scoring works</h2>
+<p>Every question is worth one point and there is no negative marking. Your percentage is:</p>
+<p><strong>Score % = (correct answers / total questions) x 100</strong>, rounded to one decimal place.</p>
+<p>Unanswered questions count as wrong but are reported separately, so you can tell "I did not know" from "I ran out of time". Topic scores use the same formula within each topic; questions with no topic line group under General. At zero, the timer submits whatever you have answered.</p>
+
+<h2 class="sec">Worked example (the sample quiz above)</h2>
+<p>The sample quiz loaded on this page has <strong>6 questions</strong> - 3 multiple choice, 2 true/false and 1 short answer - across Geography, Science and Math, with a <strong>5-minute</strong> timer. Suppose you answer Paris (correct), True (correct), H2O (correct), leave the photosynthesis gas blank or type "oxygen" (wrong), 30 (correct), and True for "7 x 8 = 54" (wrong, it is 56). That is <strong>4 correct out of 6</strong>, so your score is 4 / 6 x 100 = <strong>66.7%</strong>. Topic-wise you would see Geography 2/2 (100%), Science 1/2 (50%) and Math 1/2 (50%), which tells you exactly where to study next. Pressing <strong>Retry only wrong questions</strong> then builds a new 2-question quiz from just the photosynthesis and multiplication questions, so your second attempt targets your weak spots instead of repeating what you already know.</p>
+
+<h2 class="sec">Why self-testing works</h2>
+<p>This tool is built around retrieval practice: recalling an answer, then checking it, strengthens memory more than re-reading notes. Dunlosky and colleagues (2013), in <em>Psychological Science in the Public Interest</em>, rated practice testing among the highest-utility study techniques, and Karpicke and Roediger (2008), in <em>Science</em>, found repeated retrieval beat repeated studying for long-term retention. Two habits help: always write the Why line, since feedback turns a wrong guess into learning, and shuffle on repeat attempts so you learn the material, not that "question 3 is B". Short quizzes spaced over days beat one cram session - export the JSON and re-import it later in the week.</p>
+
+<h2 class="sec">Printing, saving and sharing</h2>
+<p><strong>Print paper</strong> makes a clean question sheet with blank lines for short answers and no answers on it. <strong>Print answer key</strong> prints the correct answer and explanation under each question - keep it face down until you finish. <strong>Export JSON</strong> downloads your quiz to back up or share; <strong>Import JSON</strong> loads it back into the editor. Your draft also autosaves in this browser only, so a reload does not wipe a long set.</p>
+
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Forgetting the blank line.</strong> Without a blank line between blocks, two questions merge into one and the second question line is treated as part of the first. The checker will usually flag the result, so read its messages.</p>
+<p><strong>Answer letter that matches nothing.</strong> If you delete an option while editing, Answer: D may point past the end of the list. That block is reported as an error and left out until you fix the letter.</p>
+<p><strong>Short answers that are too strict.</strong> If the accepted answer is "carbon dioxide" and you type "CO2", it is marked wrong unless you listed both. Add variants with the vertical bar for abbreviations, units and common spellings.</p>
+<p><strong>Only practising what you know.</strong> A quiz made only of easy questions feels good and teaches little. Mix in questions from the topics your topic-wise score says are weakest, and use retry-wrong until those questions are boring.</p>
+
+<div class="warn"><strong>Honest limits.</strong> This tool does not write questions for you and does not check whether your answers are actually correct - it trusts the answer key you paste, so double-check it against your notes or textbook. Short-answer marking is exact-text matching after basic cleanup, not understanding: a correct idea in different words can be marked wrong, and you should judge those yourself. The timer is a practice aid in your browser tab, not a proctored exam. This page is for studying and self-testing from your own material; do not use it to cheat in a real test. Study-method claims above follow Dunlosky et al. (2013), <em>Improving Students' Learning With Effective Learning Techniques</em>, Psychological Science in the Public Interest, and Karpicke and Roediger (2008), <em>Science</em>. Last updated: December 15, 2026.</div>
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Do I need an account, and are my questions uploaded?</strong><br>No account, and no upload. Parsing, timing, scoring, printing and JSON export all run in your browser. The only storage is a draft autosaved in this browser, which you can clear with the Clear saved draft button.</p>
+<p><strong>How many questions can I add?</strong><br>There is no set limit in the tool; very long quizzes are limited only by your browser. In practice, 10 to 40 questions per sitting keeps a practice test focused, and you can keep separate JSON files per chapter or topic.</p>
+<p><strong>How does retry only wrong questions work?</strong><br>After you submit, the button builds a new quiz from just the questions you answered wrongly or left blank, keeping their topics and explanations. You can repeat it until that set is empty, which is a simple way to drill weak spots.</p>
+<p><strong>Can I shuffle questions and answers?</strong><br>Yes. Tick shuffle question order, shuffle answer options, or both before starting. The correct answer is tracked through the shuffle, and the printed paper and answer key always use the order currently in the editor.</p>
+<p><strong>What happens when the timer runs out?</strong><br>The quiz submits automatically with the answers you have entered so far. Unanswered questions count as wrong but are counted separately in your results. Set the timer to 0 if you want an untimed quiz.</p>
+<p><strong>How are short answers marked?</strong><br>Your text is trimmed, extra spaces are collapsed, capitals and a final full stop are ignored, and it must match one of the accepted variants you listed after Answer:, separated by a vertical bar. Anything else is marked wrong, so add abbreviations you want to accept.</p>
+</div>
+<noscript><p><strong>Without JavaScript:</strong> write each question, cover the answers, say your answer out loud, then check. Score % = correct / total x 100. Enable JavaScript to paste questions in bulk, use the timer, shuffle, topic scores and retry-wrong.</p></noscript>
+
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a> - score you need on the final exam.</p>
+<p><a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> - weighted and unweighted GPA.</p>
+<p><a href="https://www.freetoolspedia.com/p/citation-generator.html">Citation Generator</a> - APA 7 and MLA 9 references.</p>
+<p><a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a> - estimate your Student Aid Index.</p>
+<p><a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> - count words, sentences and reading time.</p>
+</div>
+</div>
+<div id="qm-print"></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+/*PURE-START*/
+function trim(s){return String(s==null?'':s).replace(/^\s+|\s+$/g,'');}
+function normalizeAnswer(s){return trim(String(s==null?'':s).toLowerCase().replace(/\s+/g,' ')).replace(/\.$/,'');}
+function shuffleArray(arr,rand){
+  var a=arr.slice(),r=rand||Math.random,i,j,t;
+  for(i=a.length-1;i>0;i--){j=Math.floor(r()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function parseQuiz(text){
+  var questions=[],errors=[];
+  var blocks=String(text||'').replace(/\r\n?/g,'\n').split(/\n\s*\n/);
+  blocks.forEach(function(block,bi){
+    var lines=block.split('\n').map(trim).filter(function(l){return l.length>0;});
+    if(!lines.length)return;
+    var q='',options=[],answerRaw='',topic='General',why='',typeHint='',starred=-1;
+    lines.forEach(function(line){
+      var m;
+      if(m=line.match(/^Q\s*[:.)]\s*(.*)$/i)){q=m[1];}
+      else if(m=line.match(/^(\*?)\s*([A-Fa-f])\s*[).]\s*(.*)$/)){if(m[1]==='*')starred=options.length;options.push(trim(m[3]));}
+      else if(m=line.match(/^(?:Answer|Correct|Ans)\s*:\s*(.*)$/i)){answerRaw=trim(m[1]);}
+      else if(m=line.match(/^(?:Topic|Tag)\s*:\s*(.*)$/i)){topic=trim(m[1])||'General';}
+      else if(m=line.match(/^(?:Why|Explanation|Explain)\s*:\s*(.*)$/i)){why=trim(m[1]);}
+      else if(m=line.match(/^Type\s*:\s*(.*)$/i)){typeHint=normalizeAnswer(m[1]);}
+      else if(!q){q=line.replace(/^\d+\s*[.)]\s*/,'');}
+      else{q=q+' '+line;}
+    });
+    var label='Question block '+(bi+1);
+    if(!trim(q)){errors.push(label+': missing question text.');return;}
+    if(!answerRaw&&starred>=0)answerRaw=String.fromCharCode(65+starred);
+    if(!answerRaw){errors.push(label+': missing Answer line.');return;}
+    var type,answerIndex=-1,alternatives=[];
+    if(options.length>0){
+      type='mcq';
+      if(options.length<2){errors.push(label+': multiple choice needs at least 2 options.');return;}
+      if(options.some(function(o){return !o;})){errors.push(label+': an option is empty.');return;}
+      if(/^[A-Fa-f]$/.test(answerRaw)){
+        answerIndex=answerRaw.toUpperCase().charCodeAt(0)-65;
+        if(answerIndex>=options.length){errors.push(label+': Answer '+answerRaw.toUpperCase()+' does not match any option (only '+options.length+' options).');return;}
+      }else{
+        var na=normalizeAnswer(answerRaw);
+        for(var i=0;i<options.length;i++){if(normalizeAnswer(options[i])===na){answerIndex=i;break;}}
+        if(answerIndex<0){errors.push(label+': answer text does not match any option. Use the option letter.');return;}
+      }
+    }else if(typeHint!=='short'&&/^(true|false)$/i.test(answerRaw)){
+      type='tf';options=['True','False'];
+      answerIndex=/^true$/i.test(answerRaw)?0:1;
+    }else{
+      type='short';
+      alternatives=answerRaw.split('|').map(trim).filter(function(s){return s.length>0;});
+      if(!alternatives.length){errors.push(label+': short answer is empty.');return;}
+    }
+    questions.push({type:type,question:trim(q),options:options,answerIndex:answerIndex,alternatives:alternatives,topic:topic,explanation:why});
+  });
+  return {questions:questions,errors:errors};
+}
+function isAnswered(q,given){
+  if(q.type==='short')return normalizeAnswer(given).length>0;
+  return given!==null&&given!==undefined&&given!==''&&!isNaN(Number(given));
+}
+function isCorrect(q,given){
+  if(!isAnswered(q,given))return false;
+  if(q.type==='short'){
+    var g=normalizeAnswer(given);
+    return q.alternatives.some(function(a){return normalizeAnswer(a)===g;});
+  }
+  return Number(given)===q.answerIndex;
+}
+function correctText(q){
+  if(q.type==='short')return q.alternatives.join(' / ');
+  return q.options[q.answerIndex];
+}
+function scoreQuiz(questions,answers){
+  var correct=0,unanswered=0,wrongIndices=[],byTopic={};
+  questions.forEach(function(q,i){
+    var given=answers[i];
+    if(!byTopic[q.topic])byTopic[q.topic]={correct:0,total:0,percent:0};
+    byTopic[q.topic].total++;
+    if(!isAnswered(q,given))unanswered++;
+    if(isCorrect(q,given)){correct++;byTopic[q.topic].correct++;}
+    else wrongIndices.push(i);
+  });
+  Object.keys(byTopic).forEach(function(t){
+    var b=byTopic[t];b.percent=b.total?Math.round(b.correct/b.total*1000)/10:0;
+  });
+  var total=questions.length;
+  return {correct:correct,total:total,percent:total?Math.round(correct/total*1000)/10:0,
+    wrong:total-correct,unanswered:unanswered,wrongIndices:wrongIndices,byTopic:byTopic};
+}
+function retrySet(questions,result){
+  return result.wrongIndices.map(function(i){return questions[i];});
+}
+function shuffledQuestion(q,rand){
+  if(q.type!=='mcq'||q.options.length<2)return q;
+  var order=shuffleArray(q.options.map(function(_,i){return i;}),rand);
+  var copy={type:q.type,question:q.question,topic:q.topic,explanation:q.explanation,
+    alternatives:q.alternatives.slice(),options:order.map(function(i){return q.options[i];}),
+    answerIndex:order.indexOf(q.answerIndex)};
+  return copy;
+}
+function formatTime(sec){
+  sec=Math.max(0,Math.floor(sec));
+  var m=Math.floor(sec/60),s=sec%60;
+  return m+':'+(s<10?'0':'')+s;
+}
+function quizToText(title,questions){
+  var out=[];
+  questions.forEach(function(q){
+    var lines=['Q: '+q.question];
+    if(q.type==='mcq')q.options.forEach(function(o,i){lines.push(String.fromCharCode(65+i)+') '+o);});
+    if(q.type==='short')lines.push('Answer: '+q.alternatives.join(' | '));
+    else if(q.type==='tf')lines.push('Answer: '+q.options[q.answerIndex]);
+    else lines.push('Answer: '+String.fromCharCode(65+q.answerIndex));
+    if(q.topic&&q.topic!=='General')lines.push('Topic: '+q.topic);
+    if(q.explanation)lines.push('Why: '+q.explanation);
+    out.push(lines.join('\n'));
+  });
+  return out.join('\n\n');
+}
+/*PURE-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var active=[],timerId=null,secondsLeft=0,submitted=false;
+function statusHtml(parsed){
+  var counts={mcq:0,tf:0,short:0};
+  parsed.questions.forEach(function(q){counts[q.type]++;});
+  var h='';
+  if(parsed.questions.length){
+    h+='<div class="result"><strong>'+parsed.questions.length+' question'+(parsed.questions.length===1?'':'s')+' ready:</strong> '+
+      counts.mcq+' multiple choice, '+counts.tf+' true/false, '+counts.short+' short answer.</div>';
+  }
+  if(parsed.errors.length){
+    h+='<div class="err"><strong>'+parsed.errors.length+' block'+(parsed.errors.length===1?'':'s')+' could not be used:</strong><br>'+
+      parsed.errors.map(esc).join('<br>')+'</div>';
+  }
+  if(!parsed.questions.length&&!parsed.errors.length){
+    h+='<div class="err">No questions found. Paste at least one question block, then check again.</div>';
+  }
+  return h;
+}
+function parseCurrent(){
+  var parsed=parseQuiz($('qm-input').value);
+  $('qm-status').innerHTML=statusHtml(parsed);
+  return parsed;
+}
+function saveDraft(){
+  try{localStorage.setItem('freetoolspedia-quiz-draft',JSON.stringify({title:$('qm-title').value,text:$('qm-input').value,minutes:$('qm-minutes').value}));}catch(e){}
+}
+function loadDraft(){
+  try{
+    var raw=localStorage.getItem('freetoolspedia-quiz-draft');
+    if(!raw)return;
+    var d=JSON.parse(raw);
+    if(d&&d.text){$('qm-input').value=d.text;if(d.title)$('qm-title').value=d.title;if(d.minutes)$('qm-minutes').value=d.minutes;}
+  }catch(e){}
+}
+function renderQuiz(questions){
+  active=questions;submitted=false;
+  $('qm-quiz-card').style.display='block';
+  $('qm-quiz-title').textContent=trim($('qm-title').value)||'Your quiz';
+  $('qm-results').innerHTML='';
+  var h='';
+  active.forEach(function(q,i){
+    h+='<div class="qbox"><div class="topic">'+esc(q.topic)+' - Question '+(i+1)+' of '+active.length+'</div>'+
+       '<p><strong>'+esc(q.question)+'</strong></p>';
+    if(q.type==='short'){
+      h+='<input type="text" id="qm-a-'+i+'" autocomplete="off" placeholder="Type your answer">';
+    }else{
+      q.options.forEach(function(o,j){
+        h+='<label class="opt"><input type="radio" name="qm-a-'+i+'" value="'+j+'"> '+
+           (q.type==='mcq'?String.fromCharCode(65+j)+') ':'')+esc(o)+'</label>';
+      });
+    }
+    h+='</div>';
+  });
+  $('qm-questions').innerHTML=h;
+  $('qm-progress').textContent=active.length+' questions. Answer them all, then submit.';
+  $('qm-quiz-card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function collectAnswers(){
+  return active.map(function(q,i){
+    if(q.type==='short'){var el=$('qm-a-'+i);return el?el.value:'';}
+    var sel=document.querySelector('input[name="qm-a-'+i+'"]:checked');
+    return sel?Number(sel.value):null;
+  });
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function startTimer(minutes){
+  stopTimer();
+  if(!minutes||minutes<=0){$('qm-timer').textContent='No timer - take your time.';return;}
+  secondsLeft=Math.round(minutes*60);
+  $('qm-timer').textContent='Time left: '+formatTime(secondsLeft);
+  timerId=setInterval(function(){
+    secondsLeft--;
+    $('qm-timer').textContent='Time left: '+formatTime(secondsLeft);
+    if(secondsLeft<=0){stopTimer();$('qm-timer').textContent='Time is up - answers submitted.';submitQuiz();}
+  },1000);
+}
+function beginQuiz(questions){
+  var qs=questions.slice();
+  if($('qm-shuffle-q').checked)qs=shuffleArray(qs);
+  if($('qm-shuffle-o').checked)qs=qs.map(function(q){return shuffledQuestion(q);});
+  renderQuiz(qs);
+  var minutes=Number($('qm-minutes').value);
+  if(isNaN(minutes)||minutes<0||minutes>180){
+    $('qm-status').innerHTML='<div class="err">Timer must be between 0 and 180 minutes. It was reset to 5.</div>';
+    minutes=5;$('qm-minutes').value='5';
+  }
+  startTimer(minutes);
+}
+function submitQuiz(){
+  if(submitted||!active.length)return;
+  submitted=true;stopTimer();
+  var answers=collectAnswers();
+  var r=scoreQuiz(active,answers);
+  var h='<div class="result"><h3 style="color:#14532d;margin:0 0 6px">Score: '+r.correct+' / '+r.total+' ('+r.percent+'%)</h3>'+
+    '<p>'+r.wrong+' wrong'+(r.unanswered?' (including '+r.unanswered+' unanswered)':'')+'.</p>';
+  h+='<table class="qmt"><tr><th>Topic</th><th>Score</th><th>Percent</th></tr>';
+  Object.keys(r.byTopic).forEach(function(t){
+    var b=r.byTopic[t];
+    h+='<tr><td>'+esc(t)+'</td><td>'+b.correct+' / '+b.total+'</td><td>'+b.percent+'%</td></tr>';
+  });
+  h+='</table>';
+  if(r.wrongIndices.length)h+='<p><button class="qmbtn" type="button" id="qm-retry">Retry only wrong questions ('+r.wrongIndices.length+')</button></p>';
+  else h+='<p class="good">Perfect score - every question correct.</p>';
+  h+='</div>';
+  active.forEach(function(q,i){
+    var ok=isCorrect(q,answers[i]);
+    var yours=isAnswered(q,answers[i])?(q.type==='short'?answers[i]:q.options[Number(answers[i])]):'(no answer)';
+    h+='<div class="qbox"><p><strong>'+(i+1)+'. '+esc(q.question)+'</strong></p>'+
+       '<p class="'+(ok?'good':'bad')+'">'+(ok?'Correct':'Wrong')+'</p>'+
+       '<p>Your answer: '+esc(yours)+'<br>Correct answer: '+esc(correctText(q))+'</p>'+
+       (q.explanation?'<p class="note">Why: '+esc(q.explanation)+'</p>':'')+'</div>';
+  });
+  $('qm-results').innerHTML=h;
+  var retry=$('qm-retry');
+  if(retry)retry.addEventListener('click',function(){beginQuiz(retrySet(active,r));});
+  $('qm-results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function printSheet(withKey){
+  var parsed=parseCurrent();
+  if(!parsed.questions.length)return;
+  var title=trim($('qm-title').value)||'Practice Quiz';
+  var h='<h2>'+esc(title)+(withKey?' - Answer Key':'')+'</h2>';
+  parsed.questions.forEach(function(q,i){
+    h+='<p><strong>'+(i+1)+'. '+esc(q.question)+'</strong>'+(q.topic!=='General'?' ('+esc(q.topic)+')':'')+'</p>';
+    if(q.type==='mcq')q.options.forEach(function(o,j){h+='<p style="margin-left:24px">'+String.fromCharCode(65+j)+') '+esc(o)+'</p>';});
+    if(q.type==='tf')h+='<p style="margin-left:24px">True / False</p>';
+    if(q.type==='short'&&!withKey)h+='<p style="margin-left:24px">Answer: ________________________________</p>';
+    if(withKey){
+      h+='<p style="margin-left:24px"><strong>Answer: '+esc(correctText(q))+'</strong></p>';
+      if(q.explanation)h+='<p style="margin-left:24px">Why: '+esc(q.explanation)+'</p>';
+    }
+  });
+  $('qm-print').innerHTML=h;
+  window.print();
+}
+$('qm-check').addEventListener('click',function(){parseCurrent();saveDraft();});
+$('qm-start').addEventListener('click',function(){
+  var parsed=parseCurrent();saveDraft();
+  if(!parsed.questions.length)return;
+  beginQuiz(parsed.questions);
+});
+$('qm-submit').addEventListener('click',submitQuiz);
+$('qm-print-paper').addEventListener('click',function(){printSheet(false);});
+$('qm-print-key').addEventListener('click',function(){printSheet(true);});
+$('qm-export').addEventListener('click',function(){
+  var parsed=parseCurrent();
+  if(!parsed.questions.length)return;
+  var data={title:trim($('qm-title').value)||'Practice Quiz',exportedFrom:'FreeToolsPedia Quiz Maker',questions:parsed.questions};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='quiz.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+});
+$('qm-import-file').addEventListener('change',function(ev){
+  var file=ev.target.files&&ev.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(String(reader.result||''));
+      var qs=Array.isArray(data)?data:data.questions;
+      if(!Array.isArray(qs)||!qs.length)throw new Error('no questions');
+      var clean=qs.filter(function(q){return q&&q.question&&q.type;}).map(function(q){
+        return {type:q.type,question:String(q.question),options:Array.isArray(q.options)?q.options.map(String):[],
+          answerIndex:typeof q.answerIndex==='number'?q.answerIndex:-1,
+          alternatives:Array.isArray(q.alternatives)?q.alternatives.map(String):[],
+          topic:q.topic?String(q.topic):'General',explanation:q.explanation?String(q.explanation):''};
+      });
+      if(!clean.length)throw new Error('no valid questions');
+      if(data.title)$('qm-title').value=String(data.title);
+      $('qm-input').value=quizToText(data.title,clean);
+      saveDraft();parseCurrent();
+    }catch(e){
+      $('qm-status').innerHTML='<div class="err">That file could not be imported. Use a JSON file exported from this quiz maker.</div>';
+    }
+    ev.target.value='';
+  };
+  reader.readAsText(file);
+});
+$('qm-clear').addEventListener('click',function(){
+  try{localStorage.removeItem('freetoolspedia-quiz-draft');}catch(e){}
+  $('qm-status').innerHTML='<div class="result">Saved draft cleared from this browser. The questions in the editor were left as they are.</div>';
+});
+['qm-input','qm-title','qm-minutes'].forEach(function(id){
+  $(id).addEventListener('input',saveDraft);
+});
+loadDraft();
+parseCurrent();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Quiz Maker","url":"https://www.freetoolspedia.com/p/quiz-maker.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free quiz maker: paste multiple choice, true/false and short-answer questions, add a timer, shuffle, take the test, see topic-wise scores and retry only the wrong questions. No sign-up, runs in your browser.","dateModified":"2026-12-15"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need an account, and are my questions uploaded?","acceptedAnswer":{"@type":"Answer","text":"No account, and no upload. Parsing, timing, scoring, printing and JSON export all run in your browser. The only storage is a draft autosaved in this browser, which you can clear with the Clear saved draft button."}},
+{"@type":"Question","name":"How many questions can I add?","acceptedAnswer":{"@type":"Answer","text":"There is no set limit in the tool; very long quizzes are limited only by your browser. In practice, 10 to 40 questions per sitting keeps a practice test focused, and you can keep separate JSON files per chapter or topic."}},
+{"@type":"Question","name":"How does retry only wrong questions work?","acceptedAnswer":{"@type":"Answer","text":"After you submit, the button builds a new quiz from just the questions you answered wrongly or left blank, keeping their topics and explanations. You can repeat it until that set is empty, which is a simple way to drill weak spots."}},
+{"@type":"Question","name":"Can I shuffle questions and answers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick shuffle question order, shuffle answer options, or both before starting. The correct answer is tracked through the shuffle, and the printed paper and answer key always use the order currently in the editor."}},
+{"@type":"Question","name":"What happens when the timer runs out?","acceptedAnswer":{"@type":"Answer","text":"The quiz submits automatically with the answers you have entered so far. Unanswered questions count as wrong but are counted separately in your results. Set the timer to 0 if you want an untimed quiz."}},
+{"@type":"Question","name":"How are short answers marked?","acceptedAnswer":{"@type":"Answer","text":"Your text is trimmed, extra spaces are collapsed, capitals and a final full stop are ignored, and it must match one of the accepted variants you listed after Answer:, separated by a vertical bar. Anything else is marked wrong, so add abbreviations you want to accept."}}
+]}
+</script>

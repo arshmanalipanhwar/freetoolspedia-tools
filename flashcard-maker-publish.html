@@ -1,0 +1,552 @@
+<!-- Suggested title: Flashcard Maker With Anki Export | FreeToolsPedia -->
+<!-- Search description: Free flashcard maker: paste a list, flip and shuffle cards, Leitner boxes, quiz mode, print double-sided, export Anki TSV, CSV or JSON. No sign-up. -->
+<!-- Slug: flashcard-maker | data-cat: everyday -->
+<!-- Verified test: defaults parse to 8 cards, 0 invalid lines. Mixed-format sample (tab, ::, space-dash-space, comma) parses 4 valid + 1 invalid line reported with line number; a definition containing commas stays intact when dash separator is used. Leitner: Know moves Box 1 to Box 2 and Box 5 stays Box 5; Still learning sends Box 4 back to Box 1. Quiz from 8 defaults: 8 questions, 4 options each, exactly one correct option each. Print: 8 cards = 1 front page + 1 mirrored back page (row reversed for long-edge duplex). Anki TSV starts with #separator:tab and #html:false headers, tabs/newlines inside fields replaced with spaces. CSV and JSON export re-import to the same 8 cards with boxes preserved. -->
+<style>*{box-sizing:border-box}.fm-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.fm-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.fm-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.fm-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.fm-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.fm-card p,p.fm-p{margin:8px 0;line-height:1.6}.fm-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.fm-card textarea,.fm-card input[type=text]{width:100%;padding:10px 12px;font-size:15px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.fm-card textarea{min-height:190px;line-height:1.55;resize:vertical}.fm-card textarea:focus,.fm-card input:focus{outline:2px solid #22a35a;border-color:#22a35a}.fm-note{font-size:13px;color:#6b7a6b;line-height:1.55}.fm-faq p{margin:4px 0 14px;line-height:1.6}.fm-faq strong{color:#14532d}.fm-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.fm-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.fm-privacy strong{color:#14532d}.fm-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.fm-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit}.fm-btn:hover,.fm-btn2:hover{opacity:.88}.fm-btn:disabled,.fm-btn2:disabled{opacity:.45;cursor:not-allowed}.fm-row{display:flex;flex-wrap:wrap;align-items:center;gap:2px}.fm-stats{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;line-height:1.7}.fm-boxes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.fm-box{background:#eaf7ee;border:1px solid #bfe6c8;color:#14532d;border-radius:9px;padding:6px 12px;font-size:14px;font-weight:700}.fm-flip{width:100%;min-height:210px;background:#14532d;color:#fff;border:0;border-radius:16px;padding:28px 22px;margin:14px 0;cursor:pointer;font-family:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.fm-flip .fm-side{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.85}.fm-flip .fm-text{font-size:26px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.fm-flip .fm-hint{font-size:13px;opacity:.85}.fm-flip.fm-back{background:#fff;color:#14532d;border:2px solid #14532d}.fm-flip:focus{outline:3px solid #22a35a;outline-offset:2px}.fm-quizopt{display:block;width:100%;text-align:left;background:#fff;color:#1c2b1c;border:1.5px solid #b9c9b9;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;margin:8px 0;font-family:inherit;line-height:1.5}.fm-quizopt:hover{border-color:#14532d}.fm-quizopt.fm-right{background:#eaf7ee;border-color:#14532d;color:#14532d;font-weight:700}.fm-quizopt.fm-wrong{background:#fdecea;border-color:#b3261e;color:#b3261e;font-weight:700}.fm-quizopt:disabled{cursor:default}.fm-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap;line-height:1.6}.fm-card a,p.fm-p a,.fm-more a{color:#14532d}.fm-print{display:none}@media(max-width:640px){.fm-card{padding:16px}.fm-flip .fm-text{font-size:21px}.fm-flip{min-height:180px}.fm-btn,.fm-btn2{padding:10px 12px;font-size:14px}}
+@media print{body *{visibility:hidden}.fm-print{display:block;visibility:visible;position:absolute;left:0;top:0;width:100%}.fm-print *{visibility:visible}.fm-sheet{page-break-after:always}.fm-sheet:last-child{page-break-after:auto}.fm-sheet h3{font-size:12px;color:#555;margin:0 0 6px;font-family:sans-serif}.fm-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}.fm-cell{border:1px dashed #999;height:2.32in;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:sans-serif;font-size:16px;line-height:1.45;overflow:hidden;overflow-wrap:anywhere}}</style>
+<p class="fm-sub"><strong>Turn your own notes into flashcards in under a minute.</strong> Paste a list of terms and definitions, then flip through the cards, sort them into Leitner boxes so hard cards come back more often, test yourself in quiz mode, print a double-sided paper deck, or export the whole deck to Anki. It is built for practice with your own study material: vocabulary, science terms, history dates, language words, or anything else you need to memorize.</p>
+<div class="fm-privacy"><strong>Private and free:</strong> no sign-up, no account, no watermark. This tool runs in your browser and your cards are not uploaded. If you use the save feature, the deck is stored only in this browser on this device (details below), so export a backup file for anything important.</div>
+<div class="fm-card"><h2>Flashcard Maker</h2>
+<label for="fmName">Deck name (used for export file names)</label>
+<input id="fmName" type="text" value="Biology basics" maxlength="80">
+<label for="fmInput">Your cards, one per line</label>
+<textarea id="fmInput" spellcheck="false">Photosynthesis - Process plants use to make food from sunlight, water, and carbon dioxide
+Mitochondria - Organelle that releases energy from glucose in the cell
+Nucleus - Control center of the cell that holds DNA
+Ribosome - Small structure where proteins are built
+Chlorophyll - Green pigment that captures light for photosynthesis
+Cell membrane - Thin layer that controls what enters and leaves the cell
+Cytoplasm - Jelly-like fluid inside the cell where organelles sit
+Vacuole - Storage sac that holds water, food, and waste</textarea>
+<p class="fm-note">Accepted formats, one card per line: <strong>term - definition</strong>, a <strong>tab</strong> between front and back (pasting two spreadsheet columns works), <strong>term :: definition</strong>, or <strong>term, definition</strong>. Lines starting with # are ignored. Up to 500 cards. Editing the list keeps each card's Leitner box as long as its front and back stay the same.</p>
+<div id="fmStats" class="fm-stats" aria-live="polite"></div>
+<div id="fmMsg"></div>
+<div class="fm-boxes" id="fmBoxes" aria-label="Cards in each Leitner box"></div>
+<div class="fm-row">
+<button type="button" class="fm-btn2" id="fmShuffle">Shuffle deck</button>
+<button type="button" class="fm-btn2" id="fmWeakest">Weakest first (by box)</button>
+<button type="button" class="fm-btn2" id="fmResetBoxes">Reset all to Box 1</button>
+</div>
+<button type="button" class="fm-flip" id="fmFlip" aria-label="Flashcard. Activate to flip.">
+<span class="fm-side" id="fmSide">Front</span>
+<span class="fm-text" id="fmText"></span>
+<span class="fm-hint" id="fmHint">Tap the card or press Flip to see the answer</span>
+</button>
+<div id="fmProgress" class="fm-note" aria-live="polite"></div>
+<div class="fm-row">
+<button type="button" class="fm-btn2" id="fmPrev">Previous</button>
+<button type="button" class="fm-btn" id="fmFlipBtn">Flip card</button>
+<button type="button" class="fm-btn2" id="fmNext">Next</button>
+</div>
+<div class="fm-row">
+<button type="button" class="fm-btn" id="fmKnow">I knew it (move up a box)</button>
+<button type="button" class="fm-btn2" id="fmDontKnow">Still learning (back to Box 1)</button>
+</div>
+<h3 class="fm-sec">Quiz mode</h3>
+<p class="fm-p">Quiz mode turns your deck into multiple-choice questions: the front of a card is the question and the correct back is mixed with three wrong answers taken from other cards in the same deck. You need at least 4 cards with different backs. Because the wrong options come from your own deck, the quiz works best when the cards cover one topic.</p>
+<div class="fm-row"><button type="button" class="fm-btn" id="fmQuizStart">Start quiz</button></div>
+<div id="fmQuiz"></div>
+<h3 class="fm-sec">Print, export, and import</h3>
+<div class="fm-row">
+<button type="button" class="fm-btn" id="fmPrintBtn">Print double-sided cards</button>
+<button type="button" class="fm-btn" id="fmAnki">Export for Anki (.tsv)</button>
+<button type="button" class="fm-btn2" id="fmCsv">Export CSV</button>
+<button type="button" class="fm-btn2" id="fmJson">Export JSON</button>
+</div>
+<label for="fmFile">Import a deck file (CSV, JSON, TSV, or TXT)</label>
+<input id="fmFile" type="file" accept=".csv,.json,.tsv,.txt,text/csv,application/json,text/plain">
+<p class="fm-note">CSV and JSON files exported here re-import with Leitner boxes intact. A plain text or TSV file is read with the same line formats as the paste box above. Importing replaces the current deck, so export first if you want to keep it.</p>
+<div class="fm-row">
+<button type="button" class="fm-btn2" id="fmExample">Load example deck</button>
+<button type="button" class="fm-btn2" id="fmClearSave">Clear saved deck</button>
+</div>
+<p class="fm-note" id="fmSaveNote">Your deck auto-saves in this browser only (localStorage). It is not synced to an account or another device, and clearing this site's browser data deletes it. Export CSV or JSON to keep a real backup.</p>
+</div>
+<div class="fm-print" id="fmPrint" aria-hidden="true"></div>
+<noscript><div class="fm-warn">This flashcard maker needs JavaScript to flip cards, run the quiz, and export files. The method and worked example below still show how to build and study a deck by hand.</div></noscript>
+<script>
+//PURE START
+function fmClampBox(b){b=parseInt(b,10);if(!(b>=1)){return 1;}return b>5?5:b;}
+function fmNorm(s){return String(s).trim().toLowerCase().replace(/\s+/g," ");}
+function fmParseCSVText(text){
+  var rows=[],row=[],field="",inQ=false,i,c;
+  text=String(text).replace(/^\uFEFF/,"");
+  for(i=0;i<text.length;i++){
+    c=text.charAt(i);
+    if(inQ){
+      if(c==='"'){
+        if(text.charAt(i+1)==='"'){field+='"';i++;}
+        else{inQ=false;}
+      }else{field+=c;}
+    }else if(c==='"'&&field===""){inQ=true;}
+    else if(c===","){row.push(field);field="";}
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r"&&text.charAt(i+1)==="\n"){i++;}
+      row.push(field);field="";rows.push(row);row=[];
+    }else{field+=c;}
+  }
+  if(field!==""||row.length){row.push(field);rows.push(row);}
+  return rows;
+}
+function fmStripQuotes(s){
+  s=String(s).trim();
+  if(s.length>=2&&s.charAt(0)==='"'&&s.charAt(s.length-1)==='"'){
+    s=s.slice(1,-1).replace(/""/g,'"').trim();
+  }
+  return s;
+}
+function fmParseList(text){
+  var lines=String(text).split(/\r\n|\r|\n/),cards=[],invalid=[],i,line,front,back,idx,m;
+  for(i=0;i<lines.length;i++){
+    line=lines[i].trim();
+    if(!line||line.charAt(0)==="#"){continue;}
+    front=null;back=null;
+    if(line.indexOf("\t")>=0){
+      idx=line.indexOf("\t");
+      front=line.slice(0,idx);back=line.slice(idx+1).replace(/\t/g," ");
+    }else if(line.indexOf("::")>=0){
+      idx=line.indexOf("::");
+      front=line.slice(0,idx);back=line.slice(idx+2);
+    }else if((m=line.match(/\s+[-\u2013\u2014]\s+/))){
+      idx=line.indexOf(m[0]);
+      front=line.slice(0,idx);back=line.slice(idx+m[0].length);
+    }else if(line.indexOf(",")>=0){
+      if(line.charAt(0)==='"'){
+        var fields=fmParseCSVText(line)[0]||[];
+        front=fields[0]||"";back=fields.slice(1).join(", ");
+      }else{
+        idx=line.indexOf(",");
+        front=line.slice(0,idx);back=line.slice(idx+1);
+      }
+    }
+    if(front===null){invalid.push({line:i+1,text:line,reason:"no separator found"});continue;}
+    front=fmStripQuotes(front);back=fmStripQuotes(back);
+    if(!front||!back){invalid.push({line:i+1,text:line,reason:"front or back is empty"});continue;}
+    if(front.length>1000||back.length>1000){invalid.push({line:i+1,text:line.slice(0,80)+"...",reason:"front or back over 1000 characters"});continue;}
+    cards.push({front:front,back:back,box:1});
+  }
+  var seen={},dups=0;
+  cards.forEach(function(card){
+    var k=fmNorm(card.front);
+    if(seen[k]){dups++;}else{seen[k]=true;}
+  });
+  return{cards:cards,invalid:invalid,duplicates:dups};
+}
+function fmCardsFromRows(rows){
+  var cards=[],invalid=0,start=0,boxCol=-1,i;
+  if(rows.length){
+    var head=rows[0].map(function(c){return fmNorm(c);});
+    var frontNames=["front","term","question"],backNames=["back","definition","answer"];
+    if(frontNames.indexOf(head[0])>=0&&backNames.indexOf(head[1])>=0){
+      start=1;boxCol=head.indexOf("box");
+    }
+  }
+  for(i=start;i<rows.length;i++){
+    var r=rows[i];
+    if(!r.length||(r.length===1&&!String(r[0]).trim())){continue;}
+    var front=String(r[0]||"").trim();
+    var back=boxCol>=0?String(r[1]||"").trim():r.slice(1).join(", ").trim();
+    if(!front||!back){invalid++;continue;}
+    cards.push({front:front,back:back,box:boxCol>=0?fmClampBox(r[boxCol]):1});
+  }
+  return{cards:cards,invalid:invalid};
+}
+function fmParseJSONDeck(text){
+  var data;
+  try{data=JSON.parse(text);}catch(e){return{error:"That file is not valid JSON."};}
+  var list=Array.isArray(data)?data:(data&&Array.isArray(data.cards)?data.cards:null);
+  if(!list){return{error:"JSON must be a list of cards, or an object with a cards list."};}
+  var cards=[],invalid=0;
+  list.forEach(function(item){
+    if(!item||typeof item!=="object"){invalid++;return;}
+    var front=String(item.front||item.term||item.question||"").trim();
+    var back=String(item.back||item.definition||item.answer||"").trim();
+    if(!front||!back){invalid++;return;}
+    cards.push({front:front,back:back,box:fmClampBox(item.box)});
+  });
+  return{cards:cards,invalid:invalid};
+}
+function fmCleanField(s){
+  return String(s).replace(/[\t\r\n]+/g," ").replace(/\s+/g," ").trim();
+}
+function fmToAnkiTSV(cards){
+  var out=["#separator:tab","#html:false","#columns:Front\tBack"];
+  cards.forEach(function(card){
+    var front=fmCleanField(card.front),back=fmCleanField(card.back);
+    if(front.charAt(0)==="#"){front=" "+front;}
+    out.push(front+"\t"+back);
+  });
+  return out.join("\n")+"\n";
+}
+function fmCsvCell(s){return '"'+String(s).replace(/"/g,'""')+'"';}
+function fmToCSV(cards){
+  var out=["front,back,box"];
+  cards.forEach(function(card){
+    out.push(fmCsvCell(card.front)+","+fmCsvCell(card.back)+","+fmClampBox(card.box));
+  });
+  return out.join("\r\n")+"\r\n";
+}
+function fmToJSONDeck(cards,name){
+  return JSON.stringify({tool:"FreeToolsPedia Flashcard Maker",version:1,
+    name:name||"Flashcards",
+    cards:cards.map(function(c){return{front:c.front,back:c.back,box:fmClampBox(c.box)};})},null,2)+"\n";
+}
+function fmShuffleCopy(arr,rng){
+  var a=arr.slice(),i,j,t;
+  rng=rng||Math.random;
+  for(i=a.length-1;i>0;i--){
+    j=Math.floor(rng()*(i+1));
+    t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+function fmBuildQuiz(cards,rng){
+  var backs=[],seen={};
+  cards.forEach(function(c){
+    var k=fmNorm(c.back);
+    if(!seen[k]){seen[k]=true;backs.push(c.back);}
+  });
+  if(!cards.length||backs.length<4){return null;}
+  return cards.map(function(card){
+    var pool=backs.filter(function(b){return fmNorm(b)!==fmNorm(card.back);});
+    var wrong=fmShuffleCopy(pool,rng).slice(0,3);
+    var options=fmShuffleCopy(wrong.concat([card.back]),rng);
+    return{question:card.front,options:options,answer:options.indexOf(card.back)};
+  });
+}
+function fmLeitnerMove(box,know){
+  box=fmClampBox(box);
+  return know?Math.min(5,box+1):1;
+}
+function fmPrintPages(cards,cols,rows){
+  cols=cols||2;rows=rows||4;
+  var per=cols*rows,pages=[],i,r;
+  for(i=0;i<cards.length;i+=per){
+    var fronts=[],backs=[];
+    for(r=0;r<per;r++){fronts.push(i+r<cards.length?i+r:null);}
+    for(r=0;r<rows;r++){
+      var rowIdx=fronts.slice(r*cols,(r+1)*cols).reverse();
+      backs=backs.concat(rowIdx);
+    }
+    pages.push({fronts:fronts,backs:backs});
+  }
+  return pages;
+}
+function fmSanitizeFilename(name,fallback){
+  var s=String(name||"").trim().toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
+  return s||fallback||"flashcards";
+}
+//PURE END
+(function(){
+  var MAX=500,KEY="freetoolspedia-flashcards-v1";
+  var input=document.getElementById("fmInput"),nameEl=document.getElementById("fmName");
+  var stats=document.getElementById("fmStats"),msg=document.getElementById("fmMsg");
+  var boxesEl=document.getElementById("fmBoxes"),flipEl=document.getElementById("fmFlip");
+  var sideEl=document.getElementById("fmSide"),textEl=document.getElementById("fmText");
+  var hintEl=document.getElementById("fmHint"),progEl=document.getElementById("fmProgress");
+  var quizEl=document.getElementById("fmQuiz"),saveNote=document.getElementById("fmSaveNote");
+  var exampleText=input.value,exampleName=nameEl.value;
+  var cards=[],order=[],pos=0,flipped=false,invalid=[],duplicates=0,overLimit=false;
+  var quiz=null,quizPos=0,quizScore=0,quizAnswered=false;
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function boxMap(list){
+    var map={};
+    list.forEach(function(c){map[fmNorm(c.front)+"\n"+fmNorm(c.back)]=c.box;});
+    return map;
+  }
+  function applyParsed(parsed,keepBoxes){
+    var old=keepBoxes?boxMap(cards):{};
+    invalid=parsed.invalid||[];duplicates=parsed.duplicates||0;
+    overLimit=parsed.cards.length>MAX;
+    cards=parsed.cards.slice(0,MAX);
+    cards.forEach(function(c){
+      var k=fmNorm(c.front)+"\n"+fmNorm(c.back);
+      if(old[k]){c.box=old[k];}
+      c.box=fmClampBox(c.box);
+    });
+    order=cards.map(function(_,i){return i;});
+    pos=0;flipped=false;quiz=null;quizEl.innerHTML="";
+    render();save();
+  }
+  function reparse(){
+    applyParsed(fmParseList(input.value),true);
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY,JSON.stringify({name:nameEl.value,text:input.value,
+        cards:cards}));
+      saveNote.textContent="Saved in this browser only (localStorage) - not synced to an account or another device. Clearing this site's browser data deletes it, so export CSV or JSON to keep a real backup.";
+    }catch(e){
+      saveNote.textContent="This browser would not save the deck (storage may be full or blocked). Export CSV or JSON to keep a backup.";
+    }
+  }
+  function render(){
+    var counts=[0,0,0,0,0];
+    cards.forEach(function(c){counts[c.box-1]++;});
+    stats.innerHTML="<strong>"+cards.length+"</strong> card"+(cards.length===1?"":"s")+" ready"+
+      (duplicates?" &middot; "+duplicates+" duplicate front"+(duplicates===1?"":"s")+" (kept, check for repeats)":"")+
+      (invalid.length?" &middot; <strong>"+invalid.length+" line"+(invalid.length===1?"":"s")+" skipped</strong>":"");
+    var warn="";
+    if(overLimit){
+      warn+="<div class='fm-warn'>That list has more than "+MAX+" cards. Only the first "+MAX+" are loaded - split the rest into a second deck.</div>";
+    }
+    if(invalid.length){
+      var items=invalid.slice(0,5).map(function(x){
+        return "Line "+x.line+": "+esc(x.text)+" ("+esc(x.reason)+")";
+      }).join("<br>");
+      warn+="<div class='fm-warn'><strong>Skipped lines</strong> - add a separator ( - , tab, :: or comma) and a back to each:<br>"+items+
+        (invalid.length>5?"<br>and "+(invalid.length-5)+" more":"")+"</div>";
+    }
+    if(!cards.length){
+      warn+="<div class='fm-warn'>No valid cards yet. Paste one card per line, for example: <strong>Water - H2O</strong></div>";
+    }
+    msg.innerHTML=warn;
+    boxesEl.innerHTML=counts.map(function(n,i){
+      return "<span class='fm-box'>Box "+(i+1)+": "+n+"</span>";
+    }).join("");
+    renderCard();
+    var has=cards.length>0;
+    ["fmShuffle","fmWeakest","fmResetBoxes","fmPrev","fmNext","fmFlipBtn","fmKnow",
+     "fmDontKnow","fmPrintBtn","fmAnki","fmCsv","fmJson"].forEach(function(id){
+      document.getElementById(id).disabled=!has;
+    });
+  }
+  function current(){return cards.length?cards[order[pos]]:null;}
+  function renderCard(){
+    var card=current();
+    if(!card){
+      sideEl.textContent="No cards";textEl.textContent="Paste a list above to begin";
+      hintEl.textContent="";progEl.textContent="";flipEl.className="fm-flip";
+      return;
+    }
+    sideEl.textContent=(flipped?"Back":"Front")+" - Box "+card.box+" of 5";
+    textEl.textContent=flipped?card.back:card.front;
+    hintEl.textContent=flipped?"Say it back in your own words, then mark how you did":"Answer in your head first, then flip";
+    flipEl.className="fm-flip"+(flipped?" fm-back":"");
+    progEl.textContent="Card "+(pos+1)+" of "+cards.length+" in the current order";
+  }
+  function flip(){if(cards.length){flipped=!flipped;renderCard();}}
+  function step(d){
+    if(!cards.length){return;}
+    pos=(pos+d+cards.length)%cards.length;flipped=false;renderCard();
+  }
+  function mark(know){
+    var card=current();if(!card){return;}
+    card.box=fmLeitnerMove(card.box,know);
+    flipped=false;
+    if(cards.length>1){pos=(pos+1)%cards.length;}
+    render();save();
+  }
+  flipEl.addEventListener("click",flip);
+  document.getElementById("fmFlipBtn").addEventListener("click",flip);
+  document.getElementById("fmPrev").addEventListener("click",function(){step(-1);});
+  document.getElementById("fmNext").addEventListener("click",function(){step(1);});
+  document.getElementById("fmKnow").addEventListener("click",function(){mark(true);});
+  document.getElementById("fmDontKnow").addEventListener("click",function(){mark(false);});
+  document.getElementById("fmShuffle").addEventListener("click",function(){
+    order=fmShuffleCopy(order);pos=0;flipped=false;renderCard();
+  });
+  document.getElementById("fmWeakest").addEventListener("click",function(){
+    order=order.slice().sort(function(a,b){return cards[a].box-cards[b].box;});
+    pos=0;flipped=false;renderCard();
+  });
+  document.getElementById("fmResetBoxes").addEventListener("click",function(){
+    cards.forEach(function(c){c.box=1;});render();save();
+  });
+  input.addEventListener("input",reparse);
+  nameEl.addEventListener("input",save);
+  function download(filename,content,type){
+    var blob=new Blob([content],{type:type});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},500);
+  }
+  function baseName(){return fmSanitizeFilename(nameEl.value,"flashcards");}
+  document.getElementById("fmAnki").addEventListener("click",function(){
+    if(cards.length){download(baseName()+"-anki.tsv",fmToAnkiTSV(cards),"text/tab-separated-values;charset=utf-8");}
+  });
+  document.getElementById("fmCsv").addEventListener("click",function(){
+    if(cards.length){download(baseName()+".csv",fmToCSV(cards),"text/csv;charset=utf-8");}
+  });
+  document.getElementById("fmJson").addEventListener("click",function(){
+    if(cards.length){download(baseName()+".json",fmToJSONDeck(cards,nameEl.value),"application/json;charset=utf-8");}
+  });
+  document.getElementById("fmPrintBtn").addEventListener("click",function(){
+    if(!cards.length){return;}
+    var pages=fmPrintPages(cards,2,4),html="";
+    pages.forEach(function(page,p){
+      html+="<div class='fm-sheet'><h3>Fronts - sheet "+(p+1)+" of "+pages.length+
+        " (print double-sided, flip on long edge)</h3><div class='fm-grid'>";
+      page.fronts.forEach(function(idx){
+        html+="<div class='fm-cell'>"+(idx===null?"":esc(cards[idx].front))+"</div>";
+      });
+      html+="</div></div><div class='fm-sheet'><h3>Backs - sheet "+(p+1)+
+        " (mirrored so each back lands behind its front)</h3><div class='fm-grid'>";
+      page.backs.forEach(function(idx){
+        html+="<div class='fm-cell'>"+(idx===null?"":esc(cards[idx].back))+"</div>";
+      });
+      html+="</div></div>";
+    });
+    document.getElementById("fmPrint").innerHTML=html;
+    window.print();
+  });
+  document.getElementById("fmFile").addEventListener("change",function(ev){
+    var file=ev.target.files&&ev.target.files[0];
+    if(!file){return;}
+    var reader=new FileReader();
+    reader.onload=function(){
+      var text=String(reader.result||""),lower=file.name.toLowerCase(),parsed;
+      if(lower.slice(-5)===".json"||/^\s*[\[{]/.test(text)){
+        parsed=fmParseJSONDeck(text);
+        if(parsed.error){msg.innerHTML="<div class='fm-warn'>"+esc(parsed.error)+"</div>";return;}
+        parsed.invalid=parsed.invalid?[{line:0,text:parsed.invalid+" item(s) without a front and back",reason:"skipped"}]:[];
+      }else if(lower.slice(-4)===".csv"){
+        parsed=fmCardsFromRows(fmParseCSVText(text));
+        parsed.invalid=parsed.invalid?[{line:0,text:parsed.invalid+" row(s) without a front and back",reason:"skipped"}]:[];
+      }else{
+        parsed=fmParseList(text);
+      }
+      if(!parsed.cards.length){
+        msg.innerHTML="<div class='fm-warn'>No valid cards found in that file. Check the format and try again - your current deck was not changed.</div>";
+        return;
+      }
+      input.value=parsed.cards.map(function(c){return c.front+"\t"+c.back;}).join("\n");
+      if(!nameEl.value.trim()){nameEl.value=file.name.replace(/\.[^.]+$/,"");}
+      applyParsed(parsed,false);
+    };
+    reader.onerror=function(){
+      msg.innerHTML="<div class='fm-warn'>That file could not be read. Your current deck was not changed.</div>";
+    };
+    reader.readAsText(file);
+    ev.target.value="";
+  });
+  document.getElementById("fmExample").addEventListener("click",function(){
+    nameEl.value=exampleName;input.value=exampleText;
+    applyParsed(fmParseList(exampleText),false);
+  });
+  document.getElementById("fmClearSave").addEventListener("click",function(){
+    try{localStorage.removeItem(KEY);}catch(e){}
+    nameEl.value=exampleName;input.value=exampleText;
+    applyParsed(fmParseList(exampleText),false);
+    try{localStorage.removeItem(KEY);}catch(e){}
+    saveNote.textContent="Saved deck cleared from this browser. The example deck is shown; editing it will auto-save again in this browser only.";
+  });
+  function renderQuiz(){
+    if(!quiz){quizEl.innerHTML="";return;}
+    if(quizPos>=quiz.length){
+      quizEl.innerHTML="<div class='fm-stats'><strong>Quiz finished: "+quizScore+" of "+
+        quiz.length+" correct ("+Math.round(quizScore/quiz.length*100)+"%).</strong> "+
+        "Cards you missed are worth another round in the flip view - mark them Still learning so they return to Box 1.</div>"+
+        "<button type='button' class='fm-btn' id='fmQuizAgain'>Restart quiz</button>"+
+        "<button type='button' class='fm-btn2' id='fmQuizExit'>Exit quiz</button>";
+      document.getElementById("fmQuizAgain").addEventListener("click",startQuiz);
+      document.getElementById("fmQuizExit").addEventListener("click",function(){
+        quiz=null;quizEl.innerHTML="";
+      });
+      return;
+    }
+    var q=quiz[quizPos];
+    var html="<div class='fm-stats'>Question "+(quizPos+1)+" of "+quiz.length+
+      " &middot; Score so far: "+quizScore+"</div>"+
+      "<p class='fm-p'><strong>"+esc(q.question)+"</strong></p>";
+    q.options.forEach(function(opt,i){
+      html+="<button type='button' class='fm-quizopt' data-i='"+i+"'>"+esc(opt)+"</button>";
+    });
+    html+="<div id='fmQuizFeed' aria-live='polite'></div>";
+    quizEl.innerHTML=html;
+    quizAnswered=false;
+    var btns=quizEl.querySelectorAll(".fm-quizopt");
+    btns.forEach(function(btn){
+      btn.addEventListener("click",function(){
+        if(quizAnswered){return;}
+        quizAnswered=true;
+        var picked=+btn.getAttribute("data-i"),right=picked===q.answer;
+        if(right){quizScore++;}
+        btns.forEach(function(b,i){
+          b.disabled=true;
+          if(i===q.answer){b.className+=" fm-right";}
+          else if(i===picked){b.className+=" fm-wrong";}
+        });
+        document.getElementById("fmQuizFeed").innerHTML=
+          "<p class='fm-p'>"+(right?"<strong>Correct.</strong>":"<strong>Not quite.</strong> The correct answer is highlighted above.")+"</p>"+
+          "<button type='button' class='fm-btn' id='fmQuizNext'>"+
+          (quizPos+1>=quiz.length?"See result":"Next question")+"</button>";
+        document.getElementById("fmQuizNext").addEventListener("click",function(){
+          quizPos++;renderQuiz();
+        });
+      });
+    });
+  }
+  function startQuiz(){
+    quiz=fmBuildQuiz(cards);
+    if(!quiz){
+      quizEl.innerHTML="<div class='fm-warn'>Quiz mode needs at least 4 cards with different backs, so each question can offer 3 wrong options from your own deck. Add more cards and try again.</div>";
+      return;
+    }
+    quiz=fmShuffleCopy(quiz);
+    quizPos=0;quizScore=0;renderQuiz();
+    quizEl.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  document.getElementById("fmQuizStart").addEventListener("click",startQuiz);
+  var restored=false;
+  try{
+    var saved=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(saved&&saved.text&&Array.isArray(saved.cards)&&saved.cards.length){
+      nameEl.value=saved.name||nameEl.value;
+      input.value=saved.text;
+      var parsedSaved=fmParseList(saved.text);
+      var savedMap=boxMap(saved.cards);
+      parsedSaved.cards.forEach(function(c){
+        var k=fmNorm(c.front)+"\n"+fmNorm(c.back);
+        if(savedMap[k]){c.box=savedMap[k];}
+      });
+      applyParsed(parsedSaved,false);
+      restored=cards.length>0;
+    }
+  }catch(e){restored=false;}
+  if(!restored){reparse();}
+})();
+</script>
+<h2 class="fm-sec">How the paste formats work</h2>
+<p class="fm-p">One card per line, prompt first and answer second. The simplest format is <strong>term - definition</strong> with spaces around the dash. Copying two spreadsheet columns also works: the tab between the columns becomes the split. <strong>Term :: definition</strong> and <strong>term, definition</strong> are accepted too. Each line is checked in that order - tab, then ::, then the spaced dash, then the first comma - so a definition containing commas, like the Photosynthesis card above, stays in one piece. A line with no separator or an empty side is skipped and reported by line number, never guessed. Duplicate fronts are kept but counted. Keep one idea per card; a paragraph-long back is hard to grade honestly when you flip it.</p>
+<h2 class="fm-sec">The Leitner box method</h2>
+<p class="fm-p">The five boxes follow the Leitner system, described by Sebastian Leitner in 1972 as a paper version of spaced repetition. Every card starts in Box 1. If you knew the answer before flipping, mark <strong>I knew it</strong> and it moves up one box, so it returns less often. If you missed it, mark <strong>Still learning</strong> and it returns to Box 1, however far it had climbed. A common rhythm is Box 1 daily, Box 2 every two days, Box 3 every four days, Box 4 about weekly, and Box 5 every two weeks; the gaps are a convention, and a shorter cycle suits an exam next week. Known cards drift upward and stop taking your time, while missed cards stay in Box 1 and get the repetitions. Use <strong>Weakest first</strong> to sort by box, or <strong>Shuffle</strong> so order stops giving clues. Be strict: "almost had it" counts as still learning.</p>
+<h2 class="fm-sec">Worked example with the example deck</h2>
+<p class="fm-p">The deck above is the worked example: eight biology cards, all in Box 1, so the counts read Box 1: 8, Boxes 2 to 5: 0. Study the first four and suppose you know Photosynthesis, Mitochondria, and Nucleus but miss Ribosome. The three known cards move to Box 2; Ribosome stays in Box 1. Counts now read Box 1: 5 (Ribosome plus the four unstudied cards) and Box 2: 3. Tomorrow you review Box 1 again, Box 2 the day after. If Nucleus then comes up and you miss it, it drops straight back to Box 1 - deliberate, because one miss after one hit usually means recognition, not learning. The same eight cards make an eight-question quiz and fit on one printed sheet, fronts on one side and mirrored backs on the other.</p>
+<h2 class="fm-sec">Quiz mode, printing, and Anki export</h2>
+<p class="fm-p">Quiz mode is a check, not a replacement for flipping: picking the right definition from four options is easier than producing it from memory, so use the quiz to find weak spots, then send those cards back to Box 1. For paper, printing puts eight cards on a sheet (two columns by four rows), then the backs in mirrored order so each back lands behind its front. Choose double-sided, <strong>flip on long edge</strong>, and test one sheet first, because printer drivers differ. The Anki export is a tab-separated file with headers that tell Anki how to read it:</p>
+<div class="fm-formula">#separator:tab
+#html:false
+#columns:Front	Back
+Photosynthesis	Process plants use to make food from sunlight, water, and carbon dioxide</div>
+<p class="fm-p">In Anki, choose File, then Import, select the .tsv file, and check the preview splits fronts and backs into two columns. Tabs and line breaks inside a card become spaces in this export, since a tab inside a field would break the columns; CSV and JSON keep your text as typed and also carry each card's box, which the Anki file does not. Re-importing an edited deck into Anki can create duplicates, so treat the export as a one-way move or check Anki's duplicate options. Our <a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">final grade calculator</a> and <a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">high school GPA calculator</a> help with the grade side of studying.</p>
+<h2 class="fm-sec">Honest limits</h2>
+<p class="fm-p">This tool studies material you supply; it does not check whether your definitions are correct and cannot generate cards from a textbook or photo. The boxes are a simple schedule, not the adaptive per-card timing of a full spaced-repetition app - for hundreds of cards daily over months, Anki schedules better, which is why the export exists. Saving is this browser's localStorage only: no account, no sync, no recovery if site data is cleared, so keep a CSV or JSON backup. Decks are capped at 500 cards and 1,000 characters per side. Use it for practice with your own notes, not for answers during a test.</p>
+<h2 class="fm-sec">Frequently asked questions</h2>
+<div class="fm-faq">
+<p><strong>Do I need an account to make flashcards?</strong><br>No. No sign-up, no watermark. Paste your list and study, print, or export straight away; cards stay in your browser.</p>
+<p><strong>What formats can I paste?</strong><br>Term - definition, a tab between front and back (two spreadsheet columns), term :: definition, or term, definition. Lines that cannot be split are reported by line number.</p>
+<p><strong>How do the Leitner boxes decide what I see?</strong><br>Cards start in Box 1. I knew it moves a card up one box so it returns less often; Still learning sends it back to Box 1. Review Box 1 daily, higher boxes at longer gaps.</p>
+<p><strong>How do I get my deck into Anki?</strong><br>Export the Anki .tsv file, then in Anki choose File and Import and confirm the preview shows two columns. Boxes do not transfer; Anki starts its own scheduling.</p>
+<p><strong>Where is my deck saved?</strong><br>Only in this browser on this device (localStorage), with no sync or backup by us. Export CSV or JSON for a backup you can re-import, boxes included.</p>
+</div>
+<p class="fm-note">Sources: Anki Manual, "Text Files" importing guide, docs.ankiweb.net - plain-text import with comma, semicolon or tab separators, UTF-8, and #separator / #html / #columns file headers (Anki 2.1.54 and later). Sebastian Leitner, So lernt man lernen (1972) - correct cards advance to a less frequent box, missed cards return to the first box. Last updated: December 15, 2026.</p>
+<div class="fm-more"><h2 class="fm-sec">More free tools</h2><p class="fm-p"><a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/citation-generator.html">Citation Generator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Flashcard Maker With Anki Export","url":"https://www.freetoolspedia.com/p/flashcard-maker.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free flashcard maker: paste a list, flip and shuffle cards, Leitner boxes, quiz mode, print double-sided, export Anki TSV, CSV or JSON. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need an account to make flashcards?","acceptedAnswer":{"@type":"Answer","text":"No. No sign-up, no watermark. Paste your list and study, print, or export straight away; cards stay in your browser."}},
+{"@type":"Question","name":"What formats can I paste?","acceptedAnswer":{"@type":"Answer","text":"Term - definition, a tab between front and back (two spreadsheet columns), term :: definition, or term, definition. Lines that cannot be split are reported by line number."}},
+{"@type":"Question","name":"How do the Leitner boxes decide what I see?","acceptedAnswer":{"@type":"Answer","text":"Cards start in Box 1. I knew it moves a card up one box so it returns less often; Still learning sends it back to Box 1. Review Box 1 daily, higher boxes at longer gaps."}},
+{"@type":"Question","name":"How do I get my deck into Anki?","acceptedAnswer":{"@type":"Answer","text":"Export the Anki .tsv file, then in Anki choose File and Import and confirm the preview shows two columns. Boxes do not transfer; Anki starts its own scheduling."}},
+{"@type":"Question","name":"Where is my deck saved?","acceptedAnswer":{"@type":"Answer","text":"Only in this browser on this device (localStorage), with no sync or backup by us. Export CSV or JSON for a backup you can re-import, boxes included."}}
+]}
+</script>

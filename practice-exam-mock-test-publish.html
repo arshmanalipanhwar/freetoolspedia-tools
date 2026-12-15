@@ -1,0 +1,556 @@
+<!-- Suggested title: Practice Exam / Mock Test Maker - Free, Timed | FreeToolsPedia -->
+<!-- Search description: Take a free timed practice exam from your own questions or a sample set. Sections, flagging, negative marking, topic scores and answer review. -->
+<!-- Slug: practice-exam-mock-test | data-cat: everyday -->
+<!-- Verified test (node, Dec 15 2026): sample set parses to 12 questions in 3 sections (Math, English, Science); worked example 9 correct, 2 wrong, 1 blank at -0.25 per wrong = 8.5/12 = 70.8%; Science section 1 correct, 2 wrong, 1 blank = 0.5/4; formatClock(720)=12:00, formatClock(3723)=1:02:03; remainingSec at deadline = 0 so auto-submit fires; parse errors caught for missing answer and answer letter beyond options. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:20px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus,textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}.check input{width:20px;height:20px;margin-top:2px;accent-color:#14532d;flex:none}textarea.qbox{width:100%;min-height:340px;padding:12px;font-size:14px;line-height:1.55;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;background:#fbfdfb}button.act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin:8px 8px 8px 0}button.act:hover{background:#1d6b3c}button.ghost{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin:8px 8px 8px 0}button:disabled{opacity:.45;cursor:not-allowed}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.err{background:#fdecec;border:1px solid #f2b8b8;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6;color:#7a1f1f}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:26px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:440px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}table.sched th{background:#14532d;color:#fff}table.sched td.num{text-align:right;font-weight:700;white-space:nowrap}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}.timerbar{position:sticky;top:0;background:#14532d;color:#fff;border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;z-index:5}.timerbar .clock{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.timerbar.low{background:#9a3412}.sectabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.sectabs button{border:1.5px solid #14532d;background:#fff;color:#14532d;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}.sectabs button.on{background:#14532d;color:#fff}.sectabs button.locked{opacity:.5}.qtext{font-size:18px;font-weight:700;color:#1c2b1c;margin:10px 0 14px}.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #b9c9b9;border-radius:10px;padding:12px 14px;font-size:16px;margin:8px 0;cursor:pointer;font-family:inherit;line-height:1.5}.opt:hover{border-color:#14532d}.opt.sel{background:#eaf7ee;border-color:#14532d;font-weight:700}.opt .let{display:inline-block;min-width:26px;font-weight:800;color:#14532d}.palette{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px}.palette button{width:42px;height:42px;border-radius:9px;border:1.5px solid #b9c9b9;background:#f4f7f4;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;position:relative}.palette button.done{background:#14532d;color:#fff;border-color:#14532d}.palette button.flagged{box-shadow:inset 0 0 0 3px #f59e0b}.palette button.cur{outline:3px solid #22a35a;outline-offset:1px}.palette button.locked{opacity:.45}.legend{font-size:13px;color:#4b5b4b}.rev{border:1px solid #dce5dc;border-left:6px solid #b9c9b9;border-radius:10px;padding:12px 16px;margin:12px 0;line-height:1.6}.rev.ok{border-left-color:#22a35a}.rev.bad{border-left-color:#dc2626}.rev.blank{border-left-color:#f59e0b}.bar{height:14px;background:#e3eee3;border-radius:999px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:#22a35a}@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:16px}.timerbar .clock{font-size:22px}.palette button{width:38px;height:38px}}</style>
+<p class="sub"><strong>Want to sit a proper mock test before the real exam, without creating an account or downloading an app?</strong> Paste your own multiple-choice questions below - from your notes, a textbook, or a teacher's practice set - or start straight away with the built-in sample paper. You get sections, a total or per-section timer, flag-for-review, a question palette, optional negative marking, and a full answer review with explanations and scores by section and topic when you submit.</p>
+<div class="privacy"><strong>Practice only, private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your questions are not uploaded. It is for practising with your own material, not for use during a real exam, and it cannot give you real exam answers.</div>
+<div class="card" id="setupCard"><h2>Practice Exam / Mock Test</h2>
+<h3>1. Your questions</h3>
+<p>The box is pre-filled with a 12-question sample paper (Math, English and Science) so you can try the test immediately and see the format. Replace it with your own questions whenever you are ready. The sample is general practice only - it is not from any real exam or syllabus.</p>
+<textarea id="qbox" class="qbox" aria-label="Questions in paste format" spellcheck="false">Section: Math
+Topic: Arithmetic
+Q: What is 15% of 200?
+A: 20
+B: 30
+C: 35
+D: 45
+Answer: B
+Why: 10% of 200 is 20 and 5% is 10, so 15% is 20 + 10 = 30.
+
+Topic: Algebra
+Q: If x + 7 = 15, what is x?
+A: 6
+B: 7
+C: 8
+D: 9
+Answer: C
+Why: Subtract 7 from both sides: x = 15 - 7 = 8.
+
+Topic: Arithmetic
+Q: What is 3/4 + 1/4?
+A: 1/2
+B: 3/8
+C: 1
+D: 4/8
+Answer: C
+Why: The denominators are the same, so add the numerators: 4/4 = 1.
+
+Topic: Geometry
+Q: A square has sides of 6 cm. What is its perimeter?
+A: 12 cm
+B: 18 cm
+C: 24 cm
+D: 36 cm
+Answer: C
+Why: Perimeter is 4 x side = 4 x 6 = 24 cm. 36 would be the area.
+
+Section: English
+Topic: Vocabulary
+Q: Which word is closest in meaning to "rapid"?
+A: Slow
+B: Fast
+C: Quiet
+D: Weak
+Answer: B
+Why: Rapid means happening quickly, so fast is the closest match.
+
+Topic: Grammar
+Q: She ___ to school every day.
+A: go
+B: goes
+C: going
+D: gone
+Answer: B
+Why: With she/he/it in the present simple, the verb takes an -s: she goes.
+
+Topic: Vocabulary
+Q: What is the plural of "child"?
+A: Childs
+B: Childes
+C: Children
+D: Childrens
+Answer: C
+Why: Child has an irregular plural: children.
+
+Topic: Grammar
+Q: Which sentence is punctuated correctly?
+A: After lunch we, went home.
+B: After lunch, we went home.
+C: After, lunch we went home.
+D: After lunch we went, home.
+Answer: B
+Why: A comma after an opening phrase like "After lunch" separates it from the main clause.
+
+Section: Science
+Topic: Biology
+Q: Which part of the cell is known as its powerhouse?
+A: Nucleus
+B: Ribosome
+C: Mitochondrion
+D: Cell wall
+Answer: C
+Why: Mitochondria release energy from food through respiration.
+
+Topic: Chemistry
+Q: Water (H2O) is made of hydrogen and which other element?
+A: Carbon
+B: Oxygen
+C: Nitrogen
+D: Helium
+Answer: B
+Why: H2O means two hydrogen atoms joined to one oxygen atom.
+
+Topic: Physics
+Q: What is the standard unit of force?
+A: Joule
+B: Watt
+C: Newton
+D: Pascal
+Answer: C
+Why: Force is measured in newtons. Joules measure energy and watts measure power.
+
+Topic: Earth Science
+Q: Which planet is closest to the Sun?
+A: Venus
+B: Earth
+C: Mars
+D: Mercury
+Answer: D
+Why: Mercury is the first planet from the Sun, before Venus and Earth.</textarea>
+<p class="note" id="qCount"></p>
+<button type="button" class="ghost" id="sampleBtn">Restore sample paper</button>
+<label class="check"><input id="saveBox" type="checkbox" checked><span>Save my questions and settings in this browser (on this device only), so they are still here when I come back.</span></label>
+<h3>2. Exam settings</h3>
+<div class="controls">
+<div><label for="timerMode">Timer</label><select id="timerMode">
+<option value="total" selected>Total timer for the whole paper</option>
+<option value="section">Timer per section (sections lock when time runs out)</option>
+<option value="none">No timer - untimed practice</option>
+</select></div>
+<div><label for="totalMins">Total time (minutes)</label><input id="totalMins" type="number" min="1" max="600" step="1" value="12"></div>
+<div><label for="sectionMins">Time per section (minutes)</label><input id="sectionMins" type="number" min="1" max="180" step="1" value="4"></div>
+<div><label for="negMarks">Negative marks per wrong answer (0 = off)</label><input id="negMarks" type="number" min="0" max="10" step="0.25" value="0.25"></div>
+</div>
+<label class="check"><input id="shuffleBox" type="checkbox"><span>Shuffle questions within each section (sections stay in order).</span></label>
+<div id="setupErr"></div>
+<button type="button" class="act" id="startBtn">Start practice exam</button>
+<p class="note">When the timer reaches zero the paper submits itself automatically, exactly as set. Unanswered questions score 0 and are never penalised, even with negative marking on.</p>
+</div>
+<div class="card" id="examCard" style="display:none"><h2 id="examTitle">Practice exam in progress</h2>
+<div class="timerbar" id="timerBar"><span id="timerLabel">Time left</span><span class="clock" id="clock" role="timer">12:00</span><span id="progressLabel"></span></div>
+<div class="sectabs" id="secTabs"></div>
+<p class="note" id="qMeta"></p>
+<div class="qtext" id="qText"></div>
+<div id="optBox"></div>
+<div>
+<button type="button" class="ghost" id="prevBtn">Previous</button>
+<button type="button" class="ghost" id="nextBtn">Next</button>
+<button type="button" class="ghost" id="flagBtn">Flag for review</button>
+<button type="button" class="ghost" id="clearBtn">Clear answer</button>
+<button type="button" class="ghost" id="finishSecBtn" style="display:none">Finish section (locks it)</button>
+</div>
+<h3>Question palette</h3>
+<div id="paletteBox"></div>
+<p class="legend">Green = answered. Amber ring = flagged for review. Bright outline = current question. Tap any number to jump to that question.</p>
+<div id="submitBox"></div>
+<button type="button" class="act" id="submitBtn">Submit paper</button>
+<button type="button" class="ghost" id="quitBtn">Abandon and edit questions</button>
+</div>
+<div class="card" id="resultCard" style="display:none"><h2>Your result</h2>
+<div id="resultBox"></div>
+<div>
+<button type="button" class="act" id="retryBtn">Retry wrong questions</button>
+<button type="button" class="ghost" id="retakeBtn">Retake full paper</button>
+<button type="button" class="ghost" id="editBtn">Edit questions</button>
+</div>
+<h3>Review every answer</h3>
+<div id="reviewBox"></div>
+</div>
+<noscript><div class="warn">This practice exam needs JavaScript for the timer, palette and scoring. The paste format, scoring method and worked example below still show how to run and mark a mock test by hand.</div></noscript>
+<h2 class="sec">How to use it</h2>
+<p><strong>Step 1 - add questions.</strong> Keep the sample for a first run, or paste your own set in the format below. The counter under the box reports how many valid questions were found and flags problems, such as a missing answer, before you start.</p>
+<p><strong>Step 2 - set the conditions.</strong> Choose a total timer, a per-section timer if your real exam locks sections, or no timer. Set negative marking if your exam uses it, or leave it at 0. Roughly one minute per question is a sensible starting pace; match your real paper when you know it.</p>
+<p><strong>Step 3 - sit the test like the real thing.</strong> Answer in any order, flag questions you want to revisit, and use the palette to see what is answered, flagged or still blank. When time runs out the paper auto-submits, so pace yourself rather than polishing one hard question.</p>
+<p><strong>Step 4 - review, then retry.</strong> Scores by section and topic show exactly where marks were lost. Read each wrong answer's explanation, then use <em>Retry wrong questions</em> to re-sit only the ones you missed - that repetition is where most learning happens.</p>
+<h2 class="sec">Paste format for your own questions</h2>
+<p>One block per question, with a blank line between blocks. Only the question, at least two options and the answer are required; section, topic, explanation and points are optional but recommended, because they power the section and topic scores.</p>
+<div class="formula">Section: Math
+Topic: Algebra
+Q: If x + 7 = 15, what is x?
+A: 6
+B: 7
+C: 8
+D: 9
+Answer: C
+Why: Subtract 7 from both sides: x = 15 - 7 = 8.
+Points: 1</div>
+<p>A <em>Section:</em> line applies to every question after it until the next section; a <em>Topic:</em> line labels what follows. Options run A to F, so true/false works as two options. <em>Points:</em> defaults to 1. Long questions may wrap onto the next line. Malformed blocks - a missing answer, an answer letter beyond the options, fewer than two options - are listed as errors instead of starting a broken paper.</p>
+<h2 class="sec">Scoring method</h2>
+<div class="formula">Score = (points for correct answers) - (negative marks x wrong answers)
+Blank answers always score 0. Percentage = score / maximum points x 100.</div>
+<p>Negative marking is a flat deduction per wrong answer, not scaled by points, as most papers apply it. The raw score is shown as calculated, so heavy guessing can take it below zero; only the percentage bar is clamped at 0. Section and topic tables use the same rule, exposing a weak topic even when the total looks fine.</p>
+<h2 class="sec">Worked example: the sample paper</h2>
+<p>The default settings match this example: the 12-question sample, 12 minutes total, 0.25 negative marks per wrong answer, 1 point per question. Suppose you answer 9 questions correctly, 2 wrongly and leave 1 blank. Your score is 9 - (2 x 0.25) = <strong>8.5 out of 12, which is 70.8%</strong>. If both wrong answers were in Science, that section scores 1 - 0.5 = 0.5 out of 4, while Math and English sit at 4 out of 4 - a clear signal to revise Science first, and exactly what the topic table is for. Note the guessing lesson too: leaving those 2 questions blank would have scored 9 out of 12, so with negative marking, only guess when you can rule out at least one or two options.</p>
+<h2 class="sec">Why timed practice tests work</h2>
+<p>Testing yourself does not just measure learning; it causes it. Dunlosky and colleagues (2013, <em>Psychological Science in the Public Interest</em>) rated practice testing as high utility, ahead of re-reading and highlighting. A timer adds pacing: many students know the material but lose marks spending five minutes on one question, and a timed paper with flags and a palette teaches you to move on and come back. Reviewing explanations, then retrying wrong questions, closes the loop while mistakes are fresh.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Practising without a timer, then panicking in the real paper.</strong> Untimed practice has its place early on, but at least your last few mocks should use realistic timing, including section locks if your exam has them.</p>
+<p><strong>Checking answers as you go.</strong> That turns a test into reading. Submit first, review second.</p>
+<p><strong>Guessing everything under negative marking.</strong> As the worked example shows, random guessing can score less than leaving blanks. Guess only when you can eliminate options.</p>
+<p><strong>Never retrying the wrong ones.</strong> A mock test you do not review is mostly wasted. The retry button exists because re-answering missed questions is where weak topics actually get fixed.</p>
+<h2 class="sec">Limits of this tool</h2>
+<p>This is a practice aid, not an exam board product. The sample is original general questions; it follows no board's syllabus or marking scheme, and a good sample score does not predict a real grade. The tool trusts the answer key you paste, so double-check it against your source. There is no proctoring or certificate, and an attempt in progress is not saved - closing or refreshing the tab ends it (question text and settings are saved in this browser if that box stays ticked). Multiple-choice only; essays still need a human marker. Never use any tool during a real supervised exam: that is cheating and can cost you the qualification.</p>
+<h2 class="sec">More student tools</h2>
+<p>Work out the grade you need with the <a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a>, check your average with the <a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a>, format references with the <a href="https://www.freetoolspedia.com/p/citation-generator.html">Citation Generator</a>, and estimate aid with the <a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>Can I use my own questions instead of the sample?</strong><br>Yes - that is the main purpose. Paste questions in the format shown on this page, grouped into sections with topics, and the tool builds a timed paper from them. Your questions stay in your browser and are not uploaded.</p>
+<p><strong>What happens when the timer runs out?</strong><br>The paper submits itself automatically and your result and answer review appear straight away. With a per-section timer, the current section locks and the next section begins; when the last section's time ends, the whole paper auto-submits.</p>
+<p><strong>How does negative marking work here?</strong><br>You set a flat deduction per wrong answer, such as 0.25 marks. Correct answers earn their points, wrong answers lose the deduction, and blank answers always score 0. Set it to 0 to switch negative marking off.</p>
+<p><strong>Can I redo only the questions I got wrong?</strong><br>Yes. After submitting, the Retry wrong questions button starts a fresh timed attempt containing only the questions you answered incorrectly, so you can check whether the explanations actually stuck.</p>
+<p><strong>Is the sample paper from a real exam?</strong><br>No. The 12 sample questions are original general Math, English and Science questions written for this page, included so you can try the timer, palette and scoring immediately. They do not follow any exam board's syllabus.</p>
+</div>
+<p class="note">Sources: Dunlosky, J. et al. (2013), "Improving Students' Learning With Effective Learning Techniques", Psychological Science in the Public Interest, 14(1) - practice testing rated high utility. Scoring and timer rules are this tool's own, stated in full above so you can check them against your exam's rules. Last updated: December 15, 2026. Practice aid only - not an official exam, score or grade prediction.</p>
+<script>
+//PURE START
+function parseQuestions(text){
+  var errors=[],questions=[],section="General",topic="",cur=null,lastField=null;
+  function finish(){if(cur)questions.push(cur);cur=null;lastField=null;}
+  var lines=String(text||"").split(/\r?\n/);
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim(),m;
+    if(!line)continue;
+    if((m=line.match(/^section\s*:\s*(.+)$/i))){finish();section=m[1].trim();topic="";continue;}
+    if((m=line.match(/^topic\s*:\s*(.+)$/i))){
+      if(cur&&!cur.topicExplicit&&cur.options.length===0&&cur.answer<0){cur.topic=m[1].trim();cur.topicExplicit=true;}
+      else topic=m[1].trim();
+      continue;
+    }
+    if((m=line.match(/^(?:q|question)\s*[:.)]\s*(.+)$/i))||((!cur||cur.answer>=0)&&(m=line.match(/^\d+\s*[.)]\s+(.+)$/)))){
+      finish();
+      cur={section:section,topic:topic||section,topicExplicit:!!topic,q:m[1].trim(),options:[],answer:-1,why:"",points:1};
+      lastField="q";continue;
+    }
+    if(cur&&(m=line.match(/^([A-F])\s*[.):]\s*(.+)$/i))){
+      var idx=m[1].toUpperCase().charCodeAt(0)-65;
+      if(idx!==cur.options.length)errors.push("Question "+(questions.length+1)+": option "+m[1].toUpperCase()+" is out of order (expected "+String.fromCharCode(65+cur.options.length)+").");
+      cur.options.push(m[2].trim());lastField="opt";continue;
+    }
+    if(cur&&(m=line.match(/^answer\s*:\s*(.+)$/i))){
+      var val=m[1].trim(),lm=val.match(/^([A-F])\b/i);
+      if(lm)cur.answer=lm[1].toUpperCase().charCodeAt(0)-65;
+      else{
+        cur.answer=-1;
+        for(var j=0;j<cur.options.length;j++){if(cur.options[j].toLowerCase()===val.toLowerCase())cur.answer=j;}
+        if(cur.answer<0)errors.push("Question "+(questions.length+1)+": answer \""+val+"\" does not match any option. Use a letter like Answer: B.");
+      }
+      lastField=null;continue;
+    }
+    if(cur&&(m=line.match(/^(?:why|explanation)\s*:\s*(.*)$/i))){cur.why=m[1].trim();lastField="why";continue;}
+    if(cur&&(m=line.match(/^points?\s*:\s*([0-9]*\.?[0-9]+)$/i))){
+      var p=parseFloat(m[1]);
+      if(!(p>0&&p<=100))errors.push("Question "+(questions.length+1)+": points must be above 0 and at most 100.");
+      else cur.points=p;
+      lastField=null;continue;
+    }
+    if(cur&&lastField==="q"){cur.q+=" "+line;continue;}
+    if(cur&&lastField==="opt"&&cur.options.length){cur.options[cur.options.length-1]+=" "+line;continue;}
+    if(cur&&lastField==="why"){cur.why=(cur.why?cur.why+" ":"")+line;continue;}
+    errors.push("Line "+(i+1)+" was not understood: \""+line.slice(0,60)+"\". Start questions with Q: and options with A:, B:, C:.");
+  }
+  finish();
+  questions.forEach(function(q,n){
+    if(!q.q)errors.push("Question "+(n+1)+": the question text is empty.");
+    if(q.options.length<2)errors.push("Question "+(n+1)+" (\""+q.q.slice(0,40)+"\") needs at least 2 options.");
+    if(q.answer<0)errors.push("Question "+(n+1)+" (\""+q.q.slice(0,40)+"\") has no Answer: line.");
+    else if(q.answer>=q.options.length)errors.push("Question "+(n+1)+": answer "+String.fromCharCode(65+q.answer)+" but there are only "+q.options.length+" options.");
+  });
+  if(questions.length>500)errors.push("That is "+questions.length+" questions; the limit is 500 per paper. Split it into two papers.");
+  return{questions:questions,errors:errors};
+}
+function scoreExam(questions,answers,negPerWrong){
+  var neg=Math.max(0,negPerWrong||0);
+  var out={score:0,max:0,correct:0,wrong:0,blank:0,percent:0,percentClamped:0,bySection:{},byTopic:{},details:[]};
+  function bucket(map,key){if(!map[key])map[key]={correct:0,wrong:0,blank:0,score:0,max:0,total:0};return map[key];}
+  questions.forEach(function(q,i){
+    var a=(answers&&answers[i]!==undefined)?answers[i]:null;
+    var status=(a===null||a===undefined)?"blank":(a===q.answer?"correct":"wrong");
+    var earned=status==="correct"?q.points:(status==="wrong"?-neg:0);
+    out.score+=earned;out.max+=q.points;out[status]++;
+    [bucket(out.bySection,q.section),bucket(out.byTopic,q.topic)].forEach(function(b){
+      b[status]++;b.score+=earned;b.max+=q.points;b.total++;
+    });
+    out.details.push({index:i,status:status,earned:earned,given:(a===undefined?null:a)});
+  });
+  out.percent=out.max>0?out.score/out.max*100:0;
+  out.percentClamped=Math.max(0,Math.min(100,out.percent));
+  return out;
+}
+function formatClock(totalSec){
+  var s=Math.max(0,Math.round(totalSec));
+  var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;
+  function pad(n){return (n<10?"0":"")+n;}
+  return h>0?h+":"+pad(m)+":"+pad(r):m+":"+pad(r);
+}
+function remainingSec(deadlineMs,nowMs){return Math.max(0,Math.ceil((deadlineMs-nowMs)/1000));}
+function sectionList(questions){
+  var seen=[],map={};
+  questions.forEach(function(q){if(!map[q.section]){map[q.section]=true;seen.push(q.section);}});
+  return seen;
+}
+function nextUnlockedSection(sections,locked,fromIdx){
+  for(var i=fromIdx+1;i<sections.length;i++){if(!locked[sections[i]])return i;}
+  return -1;
+}
+function shuffleWithinSections(questions,rand){
+  rand=rand||Math.random;
+  var out=[];
+  sectionList(questions).forEach(function(sec){
+    var group=questions.filter(function(q){return q.section===sec;});
+    for(var i=group.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var t=group[i];group[i]=group[j];group[j]=t;}
+    out=out.concat(group);
+  });
+  return out;
+}
+//PURE END
+(function(){
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function fmt(n){return (Math.round(n*100)/100).toString();}
+  var sampleText=$("qbox").value;
+  var exam=null,tick=null;
+  var SAVE_KEY="ftpMockTestSetupV1";
+  function saveSetup(){
+    try{
+      if($("saveBox").checked)localStorage.setItem(SAVE_KEY,JSON.stringify({text:$("qbox").value,mode:$("timerMode").value,total:$("totalMins").value,section:$("sectionMins").value,neg:$("negMarks").value,shuffle:$("shuffleBox").checked}));
+      else localStorage.removeItem(SAVE_KEY);
+    }catch(e){}
+  }
+  function restoreSetup(){
+    try{
+      var raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
+      var s=JSON.parse(raw);
+      if(s.text)$("qbox").value=s.text;
+      if(s.mode)$("timerMode").value=s.mode;
+      if(s.total)$("totalMins").value=s.total;
+      if(s.section)$("sectionMins").value=s.section;
+      if(s.neg!==undefined)$("negMarks").value=s.neg;
+      $("shuffleBox").checked=!!s.shuffle;
+    }catch(e){}
+  }
+  function updateCount(){
+    var r=parseQuestions($("qbox").value);
+    var secs=sectionList(r.questions);
+    $("qCount").textContent=r.questions.length?("Found "+r.questions.length+" question"+(r.questions.length===1?"":"s")+" in "+secs.length+" section"+(secs.length===1?"":"s")+": "+secs.join(", ")+"."+(r.errors.length?" "+r.errors.length+" problem(s) to fix before starting.":" Ready to start.")):"No questions found yet. Use the format shown below the tool.";
+    var mode=$("timerMode").value;
+    $("totalMins").disabled=mode!=="total";
+    $("sectionMins").disabled=mode!=="section";
+  }
+  function showErrors(errors){
+    $("setupErr").innerHTML=errors.length?("<div class=\"err\"><strong>Fix these first:</strong><ul>"+errors.map(function(e){return "<li>"+esc(e)+"</li>";}).join("")+"</ul></div>"):"";
+  }
+  function settings(){
+    var mode=$("timerMode").value;
+    var total=parseInt($("totalMins").value,10),section=parseInt($("sectionMins").value,10),neg=parseFloat($("negMarks").value);
+    var errors=[];
+    if(mode==="total"&&!(total>=1&&total<=600))errors.push("Total time must be between 1 and 600 minutes.");
+    if(mode==="section"&&!(section>=1&&section<=180))errors.push("Time per section must be between 1 and 180 minutes.");
+    if(!(neg>=0&&neg<=10))errors.push("Negative marks must be between 0 and 10 (use 0 to switch them off).");
+    return{mode:mode,totalMins:total,sectionMins:section,neg:neg,errors:errors};
+  }
+  function startExam(questions,cfg,title){
+    exam={questions:questions,answers:questions.map(function(){return null;}),flags:questions.map(function(){return false;}),
+      current:0,mode:cfg.mode,neg:cfg.neg,totalMins:cfg.totalMins,sectionMins:cfg.sectionMins,
+      sections:sectionList(questions),sectionIdx:0,locked:{},startedAt:Date.now(),deadline:null,submitted:false};
+    if(cfg.mode==="total")exam.deadline=Date.now()+cfg.totalMins*60000;
+    if(cfg.mode==="section")exam.deadline=Date.now()+cfg.sectionMins*60000;
+    $("setupCard").style.display="none";$("resultCard").style.display="none";$("examCard").style.display="";
+    $("examTitle").textContent=title||"Practice exam in progress";
+    $("submitBox").innerHTML="";
+    $("finishSecBtn").style.display=cfg.mode==="section"?"":"none";
+    clearInterval(tick);tick=setInterval(onTick,250);
+    renderAll();onTick();
+    $("examCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function currentSection(){return exam.questions[exam.current].section;}
+  function isLocked(i){return !!exam.locked[exam.questions[i].section];}
+  function renderAll(){renderTabs();renderQuestion();renderPalette();updateProgress();}
+  function renderTabs(){
+    $("secTabs").innerHTML=exam.sections.map(function(sec,i){
+      var cls=(sec===currentSection()?"on":"")+(exam.locked[sec]?" locked":"");
+      return "<button type=\"button\" data-sec=\""+i+"\" class=\""+cls+"\">"+esc(sec)+(exam.locked[sec]?" (locked)":"")+"</button>";
+    }).join("");
+    Array.prototype.forEach.call($("secTabs").querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){
+        var sec=exam.sections[+b.getAttribute("data-sec")];
+        if(exam.mode==="section"&&sec!==exam.sections[exam.sectionIdx])return;
+        for(var i=0;i<exam.questions.length;i++){if(exam.questions[i].section===sec){exam.current=i;break;}}
+        renderAll();
+      });
+    });
+  }
+  function renderQuestion(){
+    var q=exam.questions[exam.current];
+    $("qMeta").textContent="Question "+(exam.current+1)+" of "+exam.questions.length+" - "+q.section+" - "+q.topic+" - "+fmt(q.points)+" point"+(q.points===1?"":"s")+(exam.flags[exam.current]?" - flagged for review":"");
+    $("qText").textContent=q.q;
+    $("optBox").innerHTML=q.options.map(function(opt,i){
+      return "<button type=\"button\" class=\"opt"+(exam.answers[exam.current]===i?" sel":"")+"\" data-opt=\""+i+"\" aria-pressed=\""+(exam.answers[exam.current]===i)+"\"><span class=\"let\">"+String.fromCharCode(65+i)+"</span>"+esc(opt)+"</button>";
+    }).join("");
+    Array.prototype.forEach.call($("optBox").querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){exam.answers[exam.current]=+b.getAttribute("data-opt");renderAll();});
+    });
+    $("flagBtn").textContent=exam.flags[exam.current]?"Unflag question":"Flag for review";
+    $("prevBtn").disabled=exam.current===0||(exam.mode==="section"&&isLocked(exam.current-1));
+    $("nextBtn").disabled=exam.current===exam.questions.length-1||(exam.mode==="section"&&exam.questions[exam.current+1].section!==exam.sections[exam.sectionIdx]);
+  }
+  function renderPalette(){
+    var html="";
+    exam.sections.forEach(function(sec){
+      html+="<p class=\"note\" style=\"margin:10px 0 2px\"><strong>"+esc(sec)+"</strong>"+(exam.locked[sec]?" (locked)":"")+"</p><div class=\"palette\">";
+      exam.questions.forEach(function(q,i){
+        if(q.section!==sec)return;
+        var cls=(exam.answers[i]!==null?"done":"")+(exam.flags[i]?" flagged":"")+(i===exam.current?" cur":"")+(exam.locked[sec]?" locked":"");
+        html+="<button type=\"button\" data-q=\""+i+"\" class=\""+cls+"\" aria-label=\"Question "+(i+1)+(exam.answers[i]!==null?", answered":", unanswered")+(exam.flags[i]?", flagged":"")+"\">"+(i+1)+"</button>";
+      });
+      html+="</div>";
+    });
+    $("paletteBox").innerHTML=html;
+    Array.prototype.forEach.call($("paletteBox").querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){
+        var i=+b.getAttribute("data-q");
+        if(exam.mode==="section"&&exam.questions[i].section!==exam.sections[exam.sectionIdx])return;
+        exam.current=i;renderAll();
+      });
+    });
+  }
+  function updateProgress(){
+    var done=exam.answers.filter(function(a){return a!==null;}).length;
+    var flagged=exam.flags.filter(Boolean).length;
+    $("progressLabel").textContent=done+" of "+exam.questions.length+" answered"+(flagged?" - "+flagged+" flagged":"");
+  }
+  function onTick(){
+    if(!exam||exam.submitted)return;
+    if(exam.mode==="none"){
+      $("timerLabel").textContent="Time used (untimed)";
+      $("clock").textContent=formatClock(Math.floor((Date.now()-exam.startedAt)/1000));
+      $("timerBar").classList.remove("low");return;
+    }
+    var left=remainingSec(exam.deadline,Date.now());
+    $("timerLabel").textContent=exam.mode==="section"?("Time left in "+exam.sections[exam.sectionIdx]):"Time left";
+    $("clock").textContent=formatClock(left);
+    $("timerBar").classList.toggle("low",left<=60);
+    if(left<=0){
+      if(exam.mode==="total"){submitExam(true);return;}
+      lockSectionAndAdvance(true);
+    }
+  }
+  function lockSectionAndAdvance(auto){
+    exam.locked[exam.sections[exam.sectionIdx]]=true;
+    var nxt=nextUnlockedSection(exam.sections,exam.locked,exam.sectionIdx);
+    if(nxt<0){submitExam(auto);return;}
+    exam.sectionIdx=nxt;
+    exam.deadline=Date.now()+exam.sectionMins*60000;
+    for(var i=0;i<exam.questions.length;i++){if(exam.questions[i].section===exam.sections[nxt]){exam.current=i;break;}}
+    $("submitBox").innerHTML="";
+    renderAll();onTick();
+  }
+  function submitExam(auto){
+    if(!exam||exam.submitted)return;
+    exam.submitted=true;clearInterval(tick);
+    var usedSec=Math.round((Date.now()-exam.startedAt)/1000);
+    var r=scoreExam(exam.questions,exam.answers,exam.neg);
+    exam.result=r;
+    $("examCard").style.display="none";$("resultCard").style.display="";
+    function table(title,map){
+      var rows=Object.keys(map).map(function(k){var b=map[k];
+        return "<tr><td>"+esc(k)+"</td><td class=\"num\">"+b.correct+"</td><td class=\"num\">"+b.wrong+"</td><td class=\"num\">"+b.blank+"</td><td class=\"num\">"+fmt(b.score)+" / "+fmt(b.max)+"</td></tr>";}).join("");
+      return "<h3>"+title+"</h3><div class=\"tblwrap\"><table class=\"sched\"><tr><th>Name</th><th>Correct</th><th>Wrong</th><th>Blank</th><th>Score</th></tr>"+rows+"</table></div>";
+    }
+    $("resultBox").innerHTML=
+      (auto?"<div class=\"warn\">Time ran out, so the paper was submitted automatically.</div>":"")+
+      "<div class=\"result\"><span class=\"big\">"+fmt(r.score)+" / "+fmt(r.max)+" ("+fmt(r.percent)+"%)</span><br>"+
+      r.correct+" correct, "+r.wrong+" wrong, "+r.blank+" blank"+
+      (exam.neg>0?" - negative marking: -"+fmt(exam.neg)+" per wrong answer":" - no negative marking")+
+      "<br>Time used: "+formatClock(usedSec)+"</div>"+
+      "<div class=\"bar\" aria-hidden=\"true\"><div style=\"width:"+fmt(r.percentClamped)+"%\" ></div></div>"+
+      table("Score by section",r.bySection)+table("Score by topic",r.byTopic)+
+      "<p class=\"note\">Weakest area first: revise the section or topic with the lowest score, read its explanations below, then retry the wrong questions.</p>";
+    $("reviewBox").innerHTML=exam.questions.map(function(q,i){
+      var d=r.details[i];
+      var given=d.given===null?"No answer (blank)":(String.fromCharCode(65+d.given)+". "+q.options[d.given]);
+      var right=String.fromCharCode(65+q.answer)+". "+q.options[q.answer];
+      var head=d.status==="correct"?"Correct":(d.status==="wrong"?"Wrong":"Blank");
+      return "<div class=\"rev "+(d.status==="correct"?"ok":d.status==="wrong"?"bad":"blank")+"\">"+
+        "<strong>Q"+(i+1)+" - "+head+" ("+(d.earned>0?"+":"")+fmt(d.earned)+")</strong> <span class=\"note\">"+esc(q.section)+" - "+esc(q.topic)+(exam.flags[i]?" - was flagged":"")+"</span><br>"+
+        esc(q.q)+"<br>Your answer: "+esc(given)+"<br>Correct answer: <strong>"+esc(right)+"</strong>"+
+        (q.why?"<br>Why: "+esc(q.why):"<br><span class=\"note\">No explanation was included for this question.</span>")+"</div>";
+    }).join("");
+    var wrongCount=r.wrong;
+    $("retryBtn").disabled=wrongCount===0;
+    $("retryBtn").textContent=wrongCount?("Retry wrong questions ("+wrongCount+")"):"No wrong questions to retry";
+    $("resultCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("startBtn").addEventListener("click",function(){
+    var parsed=parseQuestions($("qbox").value);
+    var cfg=settings();
+    var errors=parsed.errors.concat(cfg.errors);
+    if(!parsed.questions.length)errors.push("Add at least one question before starting.");
+    showErrors(errors);
+    if(errors.length){$("setupErr").scrollIntoView({behavior:"smooth",block:"center"});return;}
+    saveSetup();
+    var qs=$("shuffleBox").checked?shuffleWithinSections(parsed.questions):parsed.questions;
+    startExam(qs,cfg,"Practice exam in progress");
+  });
+  $("sampleBtn").addEventListener("click",function(){$("qbox").value=sampleText;showErrors([]);updateCount();saveSetup();});
+  ["qbox","timerMode","totalMins","sectionMins","negMarks","shuffleBox","saveBox"].forEach(function(id){
+    $(id).addEventListener("input",function(){updateCount();saveSetup();});
+    $(id).addEventListener("change",function(){updateCount();saveSetup();});
+  });
+  $("prevBtn").addEventListener("click",function(){if(exam.current>0){exam.current--;renderAll();}});
+  $("nextBtn").addEventListener("click",function(){if(exam.current<exam.questions.length-1){exam.current++;renderAll();}});
+  $("flagBtn").addEventListener("click",function(){exam.flags[exam.current]=!exam.flags[exam.current];renderAll();});
+  $("clearBtn").addEventListener("click",function(){exam.answers[exam.current]=null;renderAll();});
+  $("submitBtn").addEventListener("click",function(){
+    var blank=exam.answers.filter(function(a){return a===null;}).length;
+    var flagged=exam.flags.filter(Boolean).length;
+    $("submitBox").innerHTML="<div class=\"warn\"><strong>Submit now?</strong> "+blank+" question(s) are still blank and "+flagged+" are flagged. Once submitted you cannot change answers. "+
+      "<button type=\"button\" class=\"act\" id=\"confirmSubmit\">Yes, submit</button>"+
+      "<button type=\"button\" class=\"ghost\" id=\"cancelSubmit\">Keep working</button></div>";
+    $("confirmSubmit").addEventListener("click",function(){submitExam(false);});
+    $("cancelSubmit").addEventListener("click",function(){$("submitBox").innerHTML="";
+    $("finishSecBtn").style.display=cfg.mode==="section"?"":"none";});
+  });
+  function backToSetup(){
+    clearInterval(tick);exam=null;
+    $("examCard").style.display="none";$("resultCard").style.display="none";$("setupCard").style.display="";
+    updateCount();$("setupCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("finishSecBtn").addEventListener("click",function(){
+    if(!exam||exam.mode!=="section")return;
+    var sec=exam.sections[exam.sectionIdx];
+    var blank=exam.questions.filter(function(q,i){return q.section===sec&&exam.answers[i]===null;}).length;
+    $("submitBox").innerHTML="<div class=\"warn\"><strong>Finish "+esc(sec)+" now?</strong> "+blank+" question(s) in this section are blank, and the section locks - you cannot return to it. "+
+      "<button type=\"button\" class=\"act\" id=\"confirmSec\">Yes, lock section</button>"+
+      "<button type=\"button\" class=\"ghost\" id=\"cancelSec\">Keep working</button></div>";
+    $("confirmSec").addEventListener("click",function(){lockSectionAndAdvance(false);});
+    $("cancelSec").addEventListener("click",function(){$("submitBox").innerHTML="";});
+  });
+  $("quitBtn").addEventListener("click",backToSetup);
+  $("editBtn").addEventListener("click",backToSetup);
+  $("retakeBtn").addEventListener("click",function(){
+    var qs=exam.questions,cfg={mode:exam.mode,totalMins:exam.totalMins,sectionMins:exam.sectionMins,neg:exam.neg};
+    startExam(qs,cfg,"Retake - full paper");
+  });
+  $("retryBtn").addEventListener("click",function(){
+    var wrong=exam.questions.filter(function(q,i){return exam.result.details[i].status==="wrong";});
+    if(!wrong.length)return;
+    var scaledTotal=Math.max(1,Math.round(exam.totalMins*wrong.length/exam.questions.length));
+    startExam(wrong,{mode:exam.mode,totalMins:scaledTotal,sectionMins:exam.sectionMins,neg:exam.neg},"Retry - wrong questions only");
+  });
+  restoreSetup();
+  updateCount();
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Practice Exam / Mock Test Maker", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use my own questions instead of the sample?", "acceptedAnswer": {"@type": "Answer", "text": "Yes - that is the main purpose. Paste questions in the format shown on this page, grouped into sections with topics, and the tool builds a timed paper from them. Your questions stay in your browser and are not uploaded."}}, {"@type": "Question", "name": "What happens when the timer runs out?", "acceptedAnswer": {"@type": "Answer", "text": "The paper submits itself automatically and your result and answer review appear straight away. With a per-section timer, the current section locks and the next section begins; when the last section's time ends, the whole paper auto-submits."}}, {"@type": "Question", "name": "How does negative marking work here?", "acceptedAnswer": {"@type": "Answer", "text": "You set a flat deduction per wrong answer, such as 0.25 marks. Correct answers earn their points, wrong answers lose the deduction, and blank answers always score 0. Set it to 0 to switch negative marking off."}}, {"@type": "Question", "name": "Can I redo only the questions I got wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After submitting, the Retry wrong questions button starts a fresh timed attempt containing only the questions you answered incorrectly, so you can check whether the explanations actually stuck."}}, {"@type": "Question", "name": "Is the sample paper from a real exam?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 12 sample questions are original general Math, English and Science questions written for this page, included so you can try the timer, palette and scoring immediately. They do not follow any exam board's syllabus."}}]}</script>

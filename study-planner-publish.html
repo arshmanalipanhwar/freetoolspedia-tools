@@ -1,0 +1,418 @@
+<!-- Suggested title: Free Study Planner and Pomodoro Timer | FreeToolsPedia -->
+<!-- Search description: Free study planner: exam countdown, subjects by weight and difficulty, daily checklist, revision days and a Pomodoro timer. No sign-up. -->
+<!-- Slug: study-planner | data-cat: everyday -->
+<!-- Verified test: start Dec 15, 2026, exam Jan 12, 2027 (28 calendar days, 4 Sundays off, 24 study days, 21 learning + 3 revision), 3 hours/day, 25+5 minute blocks = 6 blocks/day, 144 blocks total. Biology 40x4, Chemistry 35x5, English 25x2: learning 53/57/16, revision 8/8/2, totals 61/65/18. Page defaults set start to today and exam 28 days later, so the same counts apply. -->
+<style>*{box-sizing:border-box}.sp-sub{color:#4b5b4b;font-size:16px;line-height:1.6}.sp-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.sp-card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sp-sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}h3.sp-sec{font-size:17px;margin:20px 0 6px;color:#14532d}.sp-card p,p.sp-p{margin:8px 0;line-height:1.6}.sp-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sp-controls label,.sp-subj label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.sp-controls input,.sp-controls select,.sp-subj input,.sp-subj select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.sp-controls input:focus,.sp-controls select:focus,.sp-subj input:focus,.sp-subj select:focus{outline:2px solid #22a35a;border-color:#22a35a}.sp-note{font-size:13px;color:#6b7a6b}.sp-faq p{margin:4px 0 14px;line-height:1.6}.sp-faq strong{color:#14532d}.sp-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.sp-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.sp-privacy strong{color:#14532d}.sp-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.sp-result .sp-big{font-size:24px;font-weight:800}.sp-tblwrap{overflow-x:auto;margin:10px 0}.sp-planwrap{overflow:auto;max-height:520px;margin:10px 0;border:1px solid #dce5dc;border-radius:10px}table.sp-tbl{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:560px}table.sp-tbl th,table.sp-tbl td{border:1px solid #cfe3d2;padding:7px 8px;text-align:right;white-space:nowrap}table.sp-tbl th{background:#14532d;color:#fff}table.sp-tbl th:first-child,table.sp-tbl td:first-child{text-align:left}table.sp-tbl td.sp-left{text-align:left;white-space:normal}tr.sp-rev td{background:#fff8e6}tr.sp-done td{opacity:.55;text-decoration:line-through}.sp-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap;line-height:1.6}button.sp-act{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.sp-ghost{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.sp-del{background:#fff;color:#b3261e;border:1px solid #e3b3b0;border-radius:8px;padding:9px 10px;font-size:14px;cursor:pointer;width:100%}.sp-subj{display:grid;grid-template-columns:2fr 1fr 1.4fr 44px;gap:10px;margin:10px 0;align-items:end}.sp-days{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sp-days label{border:1.5px solid #b9c9b9;border-radius:9px;padding:8px 12px;font-size:15px;cursor:pointer}.sp-days input{width:18px;height:18px;vertical-align:-3px}.sp-check{display:block;padding:9px 12px;border:1px solid #cfe3d2;border-radius:9px;margin:7px 0;background:#fff;color:#1c2b1c;cursor:pointer}.sp-check input{width:19px;height:19px;vertical-align:-4px;margin-right:8px}.sp-check input:checked+span{text-decoration:line-through;opacity:.6}.sp-timer{text-align:center}.sp-clock{font-size:56px;font-weight:800;color:#14532d;line-height:1.1;font-variant-numeric:tabular-nums}.sp-mode{font-size:17px;font-weight:700;color:#14532d}.sp-bar{height:12px;background:#dce5dc;border-radius:7px;overflow:hidden;margin:14px 0}.sp-bar div{height:100%;width:0;background:#22a35a;transition:width .3s linear}a{color:#14532d}@media(max-width:640px){.sp-controls{grid-template-columns:1fr}.sp-subj{grid-template-columns:1fr 1fr}.sp-result .sp-big{font-size:20px}.sp-card{padding:16px}.sp-clock{font-size:44px}}@media print{.sp-noprint{display:none!important}.sp-planwrap{max-height:none;overflow:visible}.sp-card{box-shadow:none;border:0;padding:0}}</style>
+<p class="sp-sub"><strong>How do you split the days before an exam between subjects, so the hardest and heaviest get the most time?</strong> Enter your exam date, subjects with weight and difficulty, daily hours and days off. Get a day-by-day plan, daily checklist, revision days and a built-in Pomodoro timer.</p>
+<div class="sp-privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This planner runs in your browser - your subjects and dates are not uploaded. It is for planning your own revision, not for use during an exam.</div>
+<div class="sp-card"><h2>Study Planner and Pomodoro Timer</h2>
+<div class="sp-controls sp-noprint">
+<div><label for="spStart">Start date</label><input id="spStart" type="date" value="2026-12-15"></div>
+<div><label for="spExam">Exam date</label><input id="spExam" type="date" value="2027-01-12"></div>
+<div><label for="spHours">Study hours per day (including breaks)</label><input id="spHours" type="number" min="0.5" max="12" step="0.5" value="3"></div>
+<div><label for="spRevision">Revision days before the exam</label><input id="spRevision" type="number" min="0" max="14" step="1" value="3"></div>
+<div><label for="spFocus">Focus block (minutes)</label><input id="spFocus" type="number" min="10" max="90" step="5" value="25"></div>
+<div><label for="spBreak">Break after each block (minutes)</label><input id="spBreak" type="number" min="0" max="30" step="1" value="5"></div>
+</div>
+<p class="sp-note sp-noprint">The start date defaults to today and the exam to 28 days later. Change both to your real dates. The exam day itself is never a study day in the plan.</p>
+<h3 class="sp-sec sp-noprint">Your subjects</h3>
+<p class="sp-note sp-noprint">Weight is how much of the exam the subject covers, or simply how important it is. Weights do not have to add up to 100. Difficulty runs from 1 (easy for you) to 5 (hardest for you). A heavy, hard subject gets more blocks than a light, easy one.</p>
+<div id="spSubjects" class="sp-noprint">
+<div class="sp-subj"><div><label>Subject</label><input class="sp-name" type="text" maxlength="40" value="Biology"></div><div><label>Weight</label><input class="sp-weight" type="number" min="1" max="100" step="1" value="40"></div><div><label>Difficulty</label><select class="sp-diff"><option value="1">1 - Easy</option><option value="2">2</option><option value="3">3 - Medium</option><option value="4" selected>4</option><option value="5">5 - Hardest</option></select></div><div><button type="button" class="sp-del" aria-label="Remove subject">X</button></div></div>
+<div class="sp-subj"><div><label>Subject</label><input class="sp-name" type="text" maxlength="40" value="Chemistry"></div><div><label>Weight</label><input class="sp-weight" type="number" min="1" max="100" step="1" value="35"></div><div><label>Difficulty</label><select class="sp-diff"><option value="1">1 - Easy</option><option value="2">2</option><option value="3">3 - Medium</option><option value="4">4</option><option value="5" selected>5 - Hardest</option></select></div><div><button type="button" class="sp-del" aria-label="Remove subject">X</button></div></div>
+<div class="sp-subj"><div><label>Subject</label><input class="sp-name" type="text" maxlength="40" value="English"></div><div><label>Weight</label><input class="sp-weight" type="number" min="1" max="100" step="1" value="25"></div><div><label>Difficulty</label><select class="sp-diff"><option value="1">1 - Easy</option><option value="2" selected>2</option><option value="3">3 - Medium</option><option value="4">4</option><option value="5">5 - Hardest</option></select></div><div><button type="button" class="sp-del" aria-label="Remove subject">X</button></div></div>
+</div>
+<button type="button" class="sp-ghost sp-noprint" id="spAdd">Add a subject</button>
+<h3 class="sp-sec sp-noprint">Days off every week</h3>
+<div class="sp-days sp-noprint" id="spDaysOff">
+<label><input type="checkbox" value="1"> Mon</label>
+<label><input type="checkbox" value="2"> Tue</label>
+<label><input type="checkbox" value="3"> Wed</label>
+<label><input type="checkbox" value="4"> Thu</label>
+<label><input type="checkbox" value="5"> Fri</label>
+<label><input type="checkbox" value="6"> Sat</label>
+<label><input type="checkbox" value="0" checked> Sun</label>
+</div>
+<div id="spOut" aria-live="polite"></div>
+<div class="sp-noprint">
+<button type="button" class="sp-act" id="spPrint">Print the plan</button>
+<button type="button" class="sp-ghost" id="spCopy">Copy plan as text</button>
+<span class="sp-note" id="spCopyMsg"></span>
+</div>
+</div>
+<div class="sp-card sp-timer sp-noprint"><h2>Pomodoro Timer</h2>
+<p class="sp-p">Work on one block from today's checklist until the timer rings, then take the break away from your desk. After four focus blocks the timer gives a longer 15-minute break.</p>
+<div class="sp-mode" id="spMode">Focus</div>
+<div class="sp-clock" id="spClock">25:00</div>
+<div class="sp-bar"><div id="spBarFill"></div></div>
+<p class="sp-note" id="spCycles">Focus blocks finished: 0</p>
+<button type="button" class="sp-act" id="spStartPause">Start</button>
+<button type="button" class="sp-ghost" id="spSkip">Skip to next</button>
+<button type="button" class="sp-ghost" id="spReset">Reset timer</button>
+</div>
+<noscript><div class="sp-warn">This planner needs JavaScript to build your day-by-day plan and run the timer. The worked example below shows the full method by hand, so you can still split your own days the same way.</div></noscript>
+<script>
+//PURE START
+function spParseDate(s){
+  if(typeof s!=="string")return null;
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if(!m)return null;
+  var y=+m[1],mo=+m[2],d=+m[3];
+  var ms=Date.UTC(y,mo-1,d);
+  var dt=new Date(ms);
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;
+  return ms;
+}
+function spIso(ms){
+  var dt=new Date(ms);
+  function p(n){return (n<10?"0":"")+n;}
+  return dt.getUTCFullYear()+"-"+p(dt.getUTCMonth()+1)+"-"+p(dt.getUTCDate());
+}
+function spFormatDate(ms){
+  var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var dt=new Date(ms);
+  return days[dt.getUTCDay()]+", "+months[dt.getUTCMonth()]+" "+dt.getUTCDate()+", "+dt.getUTCFullYear();
+}
+function spDiffDays(fromMs,toMs){return Math.round((toMs-fromMs)/86400000);}
+function spAllocate(total,scores){
+  var sum=0,i;
+  for(i=0;i<scores.length;i++)sum+=scores[i];
+  var exact=scores.map(function(s){return total*s/sum;});
+  var out=exact.map(function(x){return Math.floor(x);});
+  var used=0;
+  for(i=0;i<out.length;i++)used+=out[i];
+  var order=scores.map(function(s,i){return i;}).sort(function(a,b){
+    var ra=exact[a]-out[a],rb=exact[b]-out[b];
+    if(rb!==ra)return rb-ra;
+    if(scores[b]!==scores[a])return scores[b]-scores[a];
+    return a-b;
+  });
+  for(i=0;i<total-used;i++)out[order[i%order.length]]++;
+  return out;
+}
+function spSequence(alloc){
+  var total=0,i;
+  for(i=0;i<alloc.length;i++)total+=alloc[i];
+  var assigned=alloc.map(function(){return 0;});
+  var seq=[];
+  for(var pos=0;pos<total;pos++){
+    var best=-1,bestDef=-Infinity;
+    for(i=0;i<alloc.length;i++){
+      if(assigned[i]>=alloc[i])continue;
+      var def=alloc[i]*(pos+1)/total-assigned[i];
+      if(def>bestDef+1e-9||(Math.abs(def-bestDef)<=1e-9&&best>=0&&alloc[i]>alloc[best])){
+        bestDef=def;best=i;
+      }
+    }
+    seq.push(best);assigned[best]++;
+  }
+  return seq;
+}
+function spBuildPlan(o){
+  var startMs=spParseDate(o.start),examMs=spParseDate(o.exam);
+  if(startMs===null||examMs===null)return{error:"Enter a valid start date and exam date."};
+  var span=spDiffDays(startMs,examMs);
+  if(span<2)return{error:"The exam date must be at least 2 days after the start date, so there is time to study and revise."};
+  if(span>180)return{error:"This planner covers up to 180 days (about 6 months) at a time. For a longer course, plan the next 180 days now and rebuild the plan later."};
+  if(!(o.hours>=0.5&&o.hours<=12))return{error:"Study hours per day must be between 0.5 and 12."};
+  if(!(o.focus>=10&&o.focus<=90))return{error:"Focus block must be between 10 and 90 minutes."};
+  if(!(o.breakMin>=0&&o.breakMin<=30))return{error:"Break must be between 0 and 30 minutes."};
+  if(!(o.revisionDays>=0&&o.revisionDays<=14&&Math.floor(o.revisionDays)===o.revisionDays))return{error:"Revision days must be a whole number between 0 and 14."};
+  if(!o.subjects||o.subjects.length<1||o.subjects.length>10)return{error:"Add between 1 and 10 subjects."};
+  var i;
+  for(i=0;i<o.subjects.length;i++){
+    var s=o.subjects[i];
+    if(!s.name||!String(s.name).trim())return{error:"Every subject needs a name."};
+    if(!(s.weight>0&&s.weight<=100))return{error:"Every subject weight must be above 0 and at most 100."};
+    if(!(s.difficulty>=1&&s.difficulty<=5&&Math.floor(s.difficulty)===s.difficulty))return{error:"Difficulty must be a whole number from 1 to 5."};
+  }
+  if(!o.daysOff||o.daysOff.length>=7)return{error:"Keep at least one study day each week - untick a day off."};
+  var blocksPerDay=Math.floor(o.hours*60/(o.focus+o.breakMin));
+  if(blocksPerDay<1)return{error:"Your hours per day do not fit even one focus block plus break. Add hours or shorten the block."};
+  var offSet={};
+  o.daysOff.forEach(function(d){offSet[d]=true;});
+  var studyDates=[];
+  for(i=0;i<span;i++){
+    var ms=startMs+i*86400000;
+    if(!offSet[new Date(ms).getUTCDay()])studyDates.push(ms);
+  }
+  if(studyDates.length<1)return{error:"There are no study days between your start and exam dates with those days off."};
+  if(o.revisionDays>=studyDates.length)return{error:"Revision days ("+o.revisionDays+") must be fewer than your "+studyDates.length+" study days, so at least one day is left for learning new material."};
+  var learningDays=studyDates.length-o.revisionDays;
+  var scores=o.subjects.map(function(s){return s.weight*s.difficulty;});
+  var scoreSum=0;
+  scores.forEach(function(x){scoreSum+=x;});
+  var shares=scores.map(function(x){return x/scoreSum*100;});
+  var learningAlloc=spAllocate(learningDays*blocksPerDay,scores);
+  var revisionAlloc=spAllocate(o.revisionDays*blocksPerDay,scores);
+  var totalAlloc=learningAlloc.map(function(x,i){return x+revisionAlloc[i];});
+  var learnSeq=spSequence(learningAlloc),revSeq=spSequence(revisionAlloc);
+  var days=[];
+  for(i=0;i<studyDates.length;i++){
+    var isRev=i>=learningDays;
+    var seq=isRev?revSeq:learnSeq;
+    var offset=(isRev?i-learningDays:i)*blocksPerDay;
+    var blocks=seq.slice(offset,offset+blocksPerDay);
+    var counts=o.subjects.map(function(){return 0;});
+    blocks.forEach(function(b){counts[b]++;});
+    days.push({dateMs:studyDates[i],iso:spIso(studyDates[i]),phase:isRev?"Revision":"Learning",blocks:blocks,counts:counts});
+  }
+  return{startMs:startMs,examMs:examMs,span:span,offDays:span-studyDates.length,
+    studyDays:studyDates.length,learningDays:learningDays,revisionDays:o.revisionDays,
+    blocksPerDay:blocksPerDay,scores:scores,shares:shares,learningAlloc:learningAlloc,
+    revisionAlloc:revisionAlloc,totalAlloc:totalAlloc,totalBlocks:studyDates.length*blocksPerDay,
+    focusMinutes:studyDates.length*blocksPerDay*o.focus,days:days};
+}
+function spCountdown(todayMs,examMs){return spDiffDays(todayMs,examMs);}
+function spFormatClock(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  var m=Math.floor(sec/60),s=sec%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+//PURE END
+function spEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function spTodayMs(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());}
+var spPlan=null,spSubjectsCache=[];
+function spReadSubjects(){
+  var rows=document.querySelectorAll("#spSubjects .sp-subj"),out=[];
+  rows.forEach(function(r){
+    out.push({name:r.querySelector(".sp-name").value.trim(),
+      weight:+r.querySelector(".sp-weight").value,
+      difficulty:+r.querySelector(".sp-diff").value});
+  });
+  return out;
+}
+function spCalc(){
+  var out=document.getElementById("spOut");
+  var daysOff=[];
+  document.querySelectorAll("#spDaysOff input:checked").forEach(function(c){daysOff.push(+c.value);});
+  var subjects=spReadSubjects();
+  var plan=spBuildPlan({start:document.getElementById("spStart").value,
+    exam:document.getElementById("spExam").value,
+    hours:+document.getElementById("spHours").value,
+    revisionDays:+document.getElementById("spRevision").value,
+    focus:+document.getElementById("spFocus").value,
+    breakMin:+document.getElementById("spBreak").value,
+    subjects:subjects,daysOff:daysOff});
+  spPlan=plan.error?null:plan;spSubjectsCache=subjects;
+  if(plan.error){out.innerHTML="<div class='sp-warn'>"+spEsc(plan.error)+"</div>";return;}
+  var focus=+document.getElementById("spFocus").value;
+  var cd=spCountdown(spTodayMs(),plan.examMs);
+  var cdText=cd>0?cd+" day"+(cd===1?"":"s")+" until your exam":(cd===0?"Your exam is today":"That exam date has passed - pick a future date");
+  var weeks=Math.floor(Math.max(cd,0)/7),rem=Math.max(cd,0)%7;
+  var rows="";
+  subjects.forEach(function(s,i){
+    rows+="<tr><td>"+spEsc(s.name)+"</td><td>"+s.weight+"</td><td>"+s.difficulty+"</td><td>"+plan.scores[i]+"</td><td>"+plan.shares[i].toFixed(1)+"%</td><td>"+plan.learningAlloc[i]+"</td><td>"+plan.revisionAlloc[i]+"</td><td><strong>"+plan.totalAlloc[i]+"</strong></td><td>"+(plan.totalAlloc[i]*focus/60).toFixed(1)+"</td></tr>";
+  });
+  var todayIso=spIso(spTodayMs());
+  var todayDay=null,nextDay=null;
+  plan.days.forEach(function(d){
+    if(d.iso===todayIso)todayDay=d;
+    if(!nextDay&&d.dateMs>spTodayMs())nextDay=d;
+  });
+  var checkDay=todayDay||nextDay||plan.days[plan.days.length-1];
+  var checkTitle=todayDay?"Today's checklist - "+spFormatDate(checkDay.dateMs):
+    (nextDay?"Next study day checklist - "+spFormatDate(checkDay.dateMs)+" (today is a day off or outside the plan)":
+    "Last study day checklist - "+spFormatDate(checkDay.dateMs));
+  var checks="";
+  checkDay.blocks.forEach(function(b,i){
+    checks+="<label class='sp-check'><input type='checkbox' class='sp-tick'><span>Block "+(i+1)+": "+spEsc(subjects[b].name)+" ("+checkDay.phase.toLowerCase()+", "+focus+" min focus)</span></label>";
+  });
+  var planRows="";
+  plan.days.forEach(function(d){
+    var parts=[];
+    d.counts.forEach(function(c,i){if(c>0)parts.push(spEsc(subjects[i].name)+" x "+c);});
+    planRows+="<tr class='"+(d.phase==="Revision"?"sp-rev":"")+"'><td>"+spFormatDate(d.dateMs)+"</td><td>"+d.phase+"</td><td class='sp-left'>"+parts.join(", ")+"</td><td><input type='checkbox' class='sp-daydone' aria-label='Mark day done'></td></tr>";
+  });
+  out.innerHTML="<div class='sp-result'><div class='sp-big'>"+spEsc(cdText)+"</div>"+
+  (cd>0?"That is "+weeks+" week"+(weeks===1?"":"s")+" and "+rem+" day"+(rem===1?"":"s")+". ":"")+
+  "From "+spFormatDate(plan.startMs)+" to the day before your exam on "+spFormatDate(plan.examMs)+" there are "+plan.span+" calendar days. With "+plan.offDays+" day"+(plan.offDays===1?"":"s")+" off, you have <strong>"+plan.studyDays+" study days</strong>: "+plan.learningDays+" for learning and "+plan.revisionDays+" for revision. At "+plan.blocksPerDay+" blocks a day that is <strong>"+plan.totalBlocks+" focus blocks</strong>, about "+(plan.focusMinutes/60).toFixed(1)+" hours of focused study."+
+  "<div class='sp-tblwrap'><table class='sp-tbl'><tr><th>Subject</th><th>Weight</th><th>Difficulty</th><th>Score</th><th>Share</th><th>Learning blocks</th><th>Revision blocks</th><th>Total blocks</th><th>Focus hours</th></tr>"+rows+"</table></div>"+
+  "Score = weight x difficulty. Blocks are shared out by score, so a subject that is both heavy and hard gets the most time. Revision days (shaded in the plan) cover every subject again, in the same shares, closest to the exam."+
+  "</div>"+
+  "<h3 class='sp-sec'>"+spEsc(checkTitle)+"</h3><div id='spChecklist'>"+checks+"</div>"+
+  "<p class='sp-note' id='spCheckMsg'>0 of "+checkDay.blocks.length+" blocks ticked. Ticks are not saved - print the plan or copy it as text to keep it.</p>"+
+  "<h3 class='sp-sec'>Your day-by-day plan</h3>"+
+  "<div class='sp-planwrap'><table class='sp-tbl'><tr><th>Date</th><th>Phase</th><th>Blocks that day</th><th>Done</th></tr>"+planRows+"</table></div>"+
+  "<p class='sp-note'>Blocks are mixed through each phase rather than grouped subject by subject, so every subject keeps coming back - spreading practice out beats cramming one subject and dropping it. Swap blocks between days when life gets in the way; keep the weekly totals.</p>";
+  out.querySelectorAll(".sp-tick").forEach(function(c){
+    c.addEventListener("change",function(){
+      var done=out.querySelectorAll(".sp-tick:checked").length;
+      var total=out.querySelectorAll(".sp-tick").length;
+      document.getElementById("spCheckMsg").textContent=done+" of "+total+" blocks ticked."+(done===total?" All done - stop for today.":" Ticks are not saved - print the plan or copy it as text to keep it.");
+    });
+  });
+  out.querySelectorAll(".sp-daydone").forEach(function(c){
+    c.addEventListener("change",function(){c.closest("tr").classList.toggle("sp-done",c.checked);});
+  });
+}
+function spSubjectRow(){
+  var div=document.createElement("div");
+  div.className="sp-subj";
+  div.innerHTML="<div><label>Subject</label><input class='sp-name' type='text' maxlength='40' value=''></div>"+
+  "<div><label>Weight</label><input class='sp-weight' type='number' min='1' max='100' step='1' value='20'></div>"+
+  "<div><label>Difficulty</label><select class='sp-diff'><option value='1'>1 - Easy</option><option value='2'>2</option><option value='3' selected>3 - Medium</option><option value='4'>4</option><option value='5'>5 - Hardest</option></select></div>"+
+  "<div><button type='button' class='sp-del' aria-label='Remove subject'>X</button></div>";
+  return div;
+}
+document.getElementById("spAdd").addEventListener("click",function(){
+  var box=document.getElementById("spSubjects");
+  if(box.querySelectorAll(".sp-subj").length>=10){alert("This planner handles up to 10 subjects. Group small topics under one subject.");return;}
+  var row=spSubjectRow();box.appendChild(row);
+  row.querySelector(".sp-name").focus();spCalc();
+});
+document.getElementById("spSubjects").addEventListener("click",function(e){
+  if(!e.target.classList.contains("sp-del"))return;
+  var box=document.getElementById("spSubjects");
+  if(box.querySelectorAll(".sp-subj").length<=1){alert("Keep at least one subject.");return;}
+  e.target.closest(".sp-subj").remove();spCalc();
+});
+document.getElementById("spSubjects").addEventListener("input",spCalc);
+document.getElementById("spSubjects").addEventListener("change",spCalc);
+["spStart","spExam","spHours","spRevision","spFocus","spBreak"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",function(){spCalc();spTimerSettingsChanged();});
+  document.getElementById(id).addEventListener("change",function(){spCalc();spTimerSettingsChanged();});
+});
+document.querySelectorAll("#spDaysOff input").forEach(function(c){c.addEventListener("change",spCalc);});
+document.getElementById("spPrint").addEventListener("click",function(){window.print();});
+document.getElementById("spCopy").addEventListener("click",function(){
+  var msg=document.getElementById("spCopyMsg");
+  if(!spPlan){msg.textContent="Fix the plan first, then copy it.";return;}
+  var lines=["Study plan - exam "+spFormatDate(spPlan.examMs),
+    spPlan.studyDays+" study days, "+spPlan.blocksPerDay+" blocks a day, "+spPlan.totalBlocks+" blocks total",""];
+  spPlan.days.forEach(function(d){
+    var parts=[];
+    d.counts.forEach(function(c,i){if(c>0)parts.push(spSubjectsCache[i].name+" x "+c);});
+    lines.push(spFormatDate(d.dateMs)+" ["+d.phase+"] "+parts.join(", "));
+  });
+  var text=lines.join("\n");
+  function done(){msg.textContent="Plan copied - paste it into your notes.";}
+  function fail(){msg.textContent="Copy did not work in this browser - use Print the plan instead.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fail);}
+  else{
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){fail();}
+    document.body.removeChild(ta);
+  }
+});
+var spTimer={mode:"Focus",remaining:25*60,total:25*60,running:false,endAt:0,handle:null,cycles:0};
+function spTimerDurations(){
+  var focus=+document.getElementById("spFocus").value;
+  var brk=+document.getElementById("spBreak").value;
+  if(!(focus>=10&&focus<=90))focus=25;
+  if(!(brk>=0&&brk<=30))brk=5;
+  return{focus:focus*60,shortBreak:Math.max(brk,1)*60,longBreak:15*60};
+}
+function spTimerDraw(){
+  document.getElementById("spMode").textContent=spTimer.mode;
+  document.getElementById("spClock").textContent=spFormatClock(spTimer.remaining);
+  var pct=spTimer.total>0?(1-spTimer.remaining/spTimer.total)*100:0;
+  document.getElementById("spBarFill").style.width=Math.min(100,Math.max(0,pct))+"%";
+  document.getElementById("spCycles").textContent="Focus blocks finished: "+spTimer.cycles;
+  document.getElementById("spStartPause").textContent=spTimer.running?"Pause":"Start";
+}
+function spBeep(){
+  try{
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    var osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.frequency.value=880;gain.gain.value=0.15;
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.start();osc.stop(ctx.currentTime+0.5);
+  }catch(e){}
+}
+function spTimerNext(autoStart){
+  var d=spTimerDurations();
+  if(spTimer.mode==="Focus"){
+    spTimer.cycles++;
+    if(spTimer.cycles%4===0){spTimer.mode="Long break";spTimer.remaining=spTimer.total=d.longBreak;}
+    else{spTimer.mode="Break";spTimer.remaining=spTimer.total=d.shortBreak;}
+  }else{
+    spTimer.mode="Focus";spTimer.remaining=spTimer.total=d.focus;
+  }
+  spTimer.running=false;spTimer.endAt=0;
+  if(spTimer.handle){clearInterval(spTimer.handle);spTimer.handle=null;}
+  spTimerDraw();
+  if(autoStart)spTimerStart();
+}
+function spTimerTick(){
+  spTimer.remaining=(spTimer.endAt-Date.now())/1000;
+  if(spTimer.remaining<=0){spBeep();spTimerNext(true);return;}
+  spTimerDraw();
+}
+function spTimerStart(){
+  spTimer.running=true;
+  spTimer.endAt=Date.now()+spTimer.remaining*1000;
+  if(spTimer.handle)clearInterval(spTimer.handle);
+  spTimer.handle=setInterval(spTimerTick,250);
+  spTimerDraw();
+}
+function spTimerSettingsChanged(){
+  if(spTimer.running)return;
+  var d=spTimerDurations();
+  if(spTimer.mode==="Focus")spTimer.remaining=spTimer.total=d.focus;
+  else if(spTimer.mode==="Break")spTimer.remaining=spTimer.total=d.shortBreak;
+  spTimerDraw();
+}
+document.getElementById("spStartPause").addEventListener("click",function(){
+  if(spTimer.running){
+    spTimer.remaining=Math.max(0,(spTimer.endAt-Date.now())/1000);
+    spTimer.running=false;
+    if(spTimer.handle){clearInterval(spTimer.handle);spTimer.handle=null;}
+    spTimerDraw();
+  }else spTimerStart();
+});
+document.getElementById("spSkip").addEventListener("click",function(){spTimerNext(false);});
+document.getElementById("spReset").addEventListener("click",function(){
+  if(spTimer.handle){clearInterval(spTimer.handle);spTimer.handle=null;}
+  spTimer={mode:"Focus",remaining:spTimerDurations().focus,total:spTimerDurations().focus,running:false,endAt:0,handle:null,cycles:0};
+  spTimerDraw();
+});
+(function(){
+  var today=spTodayMs();
+  document.getElementById("spStart").value=spIso(today);
+  document.getElementById("spExam").value=spIso(today+28*86400000);
+  spCalc();spTimerDraw();
+})();
+</script>
+<h2 class="sp-sec">How to use it</h2>
+<p class="sp-p">Set your dates, then be honest about hours per day - the hours you will really sit down, breaks included. Add each subject with its weight (roughly how much of the exam it covers) and its difficulty for you, 1 to 5; the planner multiplies the two so both matter. Tick your weekly days off and choose how many final study days to protect for revision: three suit a month-long plan, a whole-course final may need more, a quiz next week just one.</p>
+<p class="sp-p">Work one block at a time: open the daily checklist, start the timer, tick blocks off. Print the plan or copy it as text, because ticks are not saved. If a day goes wrong, do not double up and burn out - move missed blocks forward, or rebuild from today with the same exam date. To see what grade you need in the exam, use our <a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">final grade calculator</a>; for your overall average, the <a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">high school GPA calculator</a>.</p>
+<h2 class="sp-sec">How the blocks are shared out</h2>
+<div class="sp-formula">Calendar days = exam date - start date (exam day is not a study day)
+Study days = calendar days - days off in that period
+Learning days = study days - revision days
+Blocks per day = hours per day x 60 / (focus minutes + break minutes), rounded DOWN
+Subject score = weight x difficulty
+Subject share = subject score / total of all scores
+Subject blocks = share x total blocks, rounded so the blocks add up exactly</div>
+<p class="sp-p">Blocks per day round down, so the plan never asks for more time than you have. Subject blocks use the largest-remainder method - whole blocks first, leftovers to the largest fractional parts - so totals always add up exactly. Within learning and again within revision, blocks are interleaved in proportion instead of grouped per subject, so every subject returns regularly. That is spaced, distributed practice: material revisited over days is remembered better than material crammed in one sitting.</p>
+<h2 class="sp-sec">Worked example</h2>
+<p class="sp-p">The defaults are a student starting on Tuesday, December 15, 2026, with an exam on Tuesday, January 12, 2027, studying 3 hours a day with Sundays off and 3 revision days. That is 28 calendar days before the exam. Four of them are Sundays, leaving <strong>24 study days</strong>: 21 for learning and 3 for revision. Each block is 25 minutes of focus plus a 5-minute break, so a 3-hour day fits 180 / 30 = <strong>6 blocks a day</strong>, and the whole plan holds 24 x 6 = <strong>144 blocks</strong>, which is 60 hours of focused study.</p>
+<p class="sp-p">The subjects are Biology (weight 40, difficulty 4, score 160), Chemistry (weight 35, difficulty 5, score 175) and English (weight 25, difficulty 2, score 50). Scores total 385, so the shares are about 41.6%, 45.5% and 13.0%. Notice Chemistry passes Biology: it is a little lighter in the exam but harder for this student, so it earns more time. Learning has 21 x 6 = 126 blocks. Exact shares are 52.36, 57.27 and 16.36 blocks; after largest-remainder rounding they become <strong>53 Biology, 57 Chemistry and 16 English</strong>. Revision has 18 blocks, shared as <strong>8, 8 and 2</strong>. In total: Biology 61 blocks, Chemistry 65 and English 18, which adds back to 144. When you open the page, the start date is set to today and the exam 28 days later, so you see these same counts with your own dates.</p>
+<h2 class="sp-sec">Limits to keep in mind</h2>
+<p class="sp-p">This shares out time; it is not a teacher. It cannot know which topics you have mastered or what your teacher emphasized - check the syllabus or past papers and adjust weights. Difficulty changes as you improve, so rebuild every week or two. Limits: 180 days, 10 subjects, and ticks are not saved, so print or copy the plan. A sleeping phone can pause the timer, so do not use it as an alarm. No schedule guarantees a grade: if you are far behind, add days or hours, or drop low-weight topics on purpose. For essays, our <a href="https://www.freetoolspedia.com/p/citation-generator.html">citation generator</a> formats references while you write.</p>
+<h2 class="sp-sec">Frequently asked questions</h2>
+<div class="sp-faq">
+<p><strong>How many hours a day should I study?</strong><br>Only as many as you can repeat every study day until the exam. A steady 2 or 3 focused hours beats a planned 8 hours that collapses after two days. Enter honest hours, breaks included, and let the blocks per day fall out of that.</p>
+<p><strong>What should I enter as subject weight and difficulty?</strong><br>Weight is roughly how much of the exam the subject covers, from the syllabus, mark scheme or past papers. Difficulty is how hard it is for you, 1 to 5. The planner multiplies them, so a hard subject gets extra time beyond its exam share.</p>
+<p><strong>Why does a harder subject get more blocks than a heavier one?</strong><br>Because score is weight times difficulty. In the worked example Chemistry (35 x 5 = 175) passes Biology (40 x 4 = 160), so Chemistry gets 65 blocks to Biology's 61. If you disagree, lower the difficulty and the plan rebalances.</p>
+<p><strong>What are the revision days for?</strong><br>The last study days before the exam are reserved for revisiting every subject instead of learning new material, shared in the same proportions. Use them for past papers, flashcards and your weakest topics, not for first-time reading.</p>
+<p><strong>Does the planner save my plan?</strong><br>No. Everything runs in your browser and nothing is uploaded, but ticks and dates are not stored either. Print the plan or copy it as text before closing the page, and rebuild it when your dates or subjects change.</p>
+<p><strong>What if I miss a day?</strong><br>Do not double the next day. Move the missed blocks across the following days, or set the start date to today, keep the exam date, and let the planner re-share the remaining blocks. Protect the revision days if you can.</p>
+</div>
+<p class="sp-note">Sources: Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest - distributed practice and practice testing rated high utility. Cepeda, Pashler, Vul, Wixted and Rohrer (2006), Distributed Practice in Verbal Recall Tasks, Psychological Bulletin. Pomodoro Technique by Francesco Cirillo - 25-minute focus intervals with short breaks, longer break after four. Last updated: December 15, 2026. A planning aid only, not a guarantee of any grade.</p>
+<div><h2 class="sp-sec">More free tools</h2><p class="sp-p"><a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/citation-generator.html">Citation Generator</a></p></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Study Planner and Pomodoro Timer","url":"https://www.freetoolspedia.com/p/study-planner.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free study planner: exam countdown, subjects by weight and difficulty, daily checklist, revision days and a Pomodoro timer. No sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many hours a day should I study?","acceptedAnswer":{"@type":"Answer","text":"Only as many as you can repeat every study day until the exam. A steady 2 or 3 focused hours beats a planned 8 hours that collapses after two days. Enter honest hours, breaks included, and let the blocks per day fall out of that."}},
+{"@type":"Question","name":"What should I enter as subject weight and difficulty?","acceptedAnswer":{"@type":"Answer","text":"Weight is roughly how much of the exam the subject covers, from the syllabus, mark scheme or past papers. Difficulty is how hard it is for you, 1 to 5. The planner multiplies them, so a hard subject gets extra time beyond its exam share."}},
+{"@type":"Question","name":"Why does a harder subject get more blocks than a heavier one?","acceptedAnswer":{"@type":"Answer","text":"Because score is weight times difficulty. In the worked example Chemistry (35 x 5 = 175) passes Biology (40 x 4 = 160), so Chemistry gets 65 blocks to Biology's 61. If you disagree, lower the difficulty and the plan rebalances."}},
+{"@type":"Question","name":"What are the revision days for?","acceptedAnswer":{"@type":"Answer","text":"The last study days before the exam are reserved for revisiting every subject instead of learning new material, shared in the same proportions. Use them for past papers, flashcards and your weakest topics, not for first-time reading."}},
+{"@type":"Question","name":"Does the planner save my plan?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and nothing is uploaded, but ticks and dates are not stored either. Print the plan or copy it as text before closing the page, and rebuild it when your dates or subjects change."}},
+{"@type":"Question","name":"What if I miss a day?","acceptedAnswer":{"@type":"Answer","text":"Do not double the next day. Move the missed blocks across the following days, or set the start date to today, keep the exam date, and let the planner re-share the remaining blocks. Protect the revision days if you can."}}
+]}
+</script>

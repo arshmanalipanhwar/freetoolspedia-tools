@@ -1,0 +1,235 @@
+<!-- Suggested title: Test Grade Calculator: Percent, Letter & Chart | FreeToolsPedia -->
+<!-- Search description: Free test grade calculator: correct answers to percent, letter grade and GPA points, grade chart, negative marking, weighted sections and A/B solver. -->
+<!-- Slug: test-grade-calculator | data-cat: everyday -->
+<!-- Verified defaults test (node, Dec 15 2026): 42/50 = 84.0% = B, 3.0 GPA points, 8 wrong, each question worth 2.0 percent points. Chart for 50: A needs 47 correct (max 3 wrong), A- 45 (5), B+ 44 (6), B 42 (8), B- 40 (10), C+ 39 (11), C 37 (13), C- 35 (15), D+ 34 (16), D 32 (18), D- 30 (20), F is 29 or fewer correct (21+ wrong). Negative marking 0.25 per wrong: 42 - 2 = 40 points = 80.0% = B-. Curve +5 points: 89.0% = B+; square-root curve: 91.7% = A-. Weighted sections 90% x 50 + 80% x 30 + 85% x 20 = 86.0% = B. Solver (35 answered, 32 correct, 50 total): A needs 47 total, so 15 more of the 15 remaining, can miss 0; B needs 42 total, so 10 more, can miss 5. Whole-letter scale check: 84% = B, A starts at 90% so 45/50. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}.card h3{font-size:17px;margin:22px 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d;line-height:1.3}p{margin:8px 0;line-height:1.6}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}.controls input,.controls select{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.controls input:focus,.controls select:focus{outline:2px solid #22a35a;border-color:#22a35a}.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px}.check input{width:20px;height:20px;margin-top:2px;accent-color:#14532d;flex:0 0 auto}.copybtn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px}.copybtn:hover{background:#1d6b3c}textarea.summary{width:100%;min-height:84px;padding:12px;font-size:14px;border:1.5px solid #b9c9b9;border-radius:9px;font-family:monospace;background:#fbfdfb}.note{font-size:13px;color:#6b7a6b}.faq p{margin:4px 0 14px}.faq strong{color:#14532d}.warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6}.privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0;line-height:1.6}.privacy strong{color:#14532d}.result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#14532d;line-height:1.7}.result .big{font-size:24px;font-weight:800}.tblwrap{overflow-x:auto;margin:10px 0}table.sched{width:100%;border-collapse:collapse;font-size:14px;color:#1c2b1c;min-width:520px}table.sched th,table.sched td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}table.sched th{background:#14532d;color:#fff}table.sched tr.hl td{background:#eaf7ee;font-weight:700}.formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}a{color:#14532d}@media(max-width:640px){.controls{grid-template-columns:1fr}.result .big{font-size:20px}.card{padding:16px}}</style>
+<p class="sub"><strong>42 right out of 50 - is that a B, and how many could you afford to miss for an A?</strong> This test grade calculator turns correct answers into a percent, a letter grade and GPA points, then shows the full grade chart for your test: how many correct each grade needs and how many wrong you can afford. It also handles the parts simple EZ graders skip - negative marking, weighted sections, a curve, and a solver that tells you how many more correct answers you need for an A or a B while the test is still in front of you.</p>
+<div class="privacy"><strong>Private and free:</strong> no sign-up, no limit, no watermark. This tool runs in your browser - your scores are not uploaded.</div>
+<div class="card"><h2>Test Grade Calculator</h2>
+<h3>1. Your score</h3>
+<div class="controls">
+<div><label for="totalQ">Total questions</label><input id="totalQ" type="number" min="1" max="10000" step="1" value="50"></div>
+<div><label for="correctQ">Correct answers</label><input id="correctQ" type="number" min="0" max="10000" step="1" value="42"></div>
+<div><label for="wrongQ">Wrong answers</label><input id="wrongQ" type="number" min="0" max="10000" step="1" value="8"></div>
+<div><label for="gradeScale">Grade scale</label><select id="gradeScale"><option value="plusminus" selected>Plus/minus (A = 93-100, B = 83-86)</option><option value="whole">Whole letter (A = 90-100, B = 80-89)</option></select></div>
+</div>
+<label class="check"><input id="negOn" type="checkbox"><span><strong>Negative marking:</strong> subtract points for each wrong answer (blank answers lose nothing).</span></label>
+<div class="controls">
+<div><label for="penalty">Points lost per wrong answer</label><input id="penalty" type="number" min="0" max="5" step="0.05" value="0.25"></div>
+<div><label for="curveType">Curve</label><select id="curveType"><option value="none" selected>No curve</option><option value="add">Add percent points</option><option value="sqrt">Square-root curve: 10 x sqrt(percent)</option></select></div>
+<div><label for="curvePts">Curve points to add</label><input id="curvePts" type="number" min="0" max="50" step="0.5" value="5"></div>
+</div>
+<div id="mainOut"></div>
+<h3>2. Grade chart for this test</h3>
+<p class="note" id="chartNote">How many correct answers each grade needs on this test, and the most you can get wrong and still earn it. Assumes every question you do not get right is wrong (no blanks) and no curve.</p>
+<div id="chartOut"></div>
+<h3>3. Solver: how many more correct do I need?</h3>
+<p>Still taking the test, or checking a practice run? Enter where you are now. The solver uses the total questions from section 1 and assumes questions you do not get right score zero (leave them blank if your test has negative marking).</p>
+<div class="controls">
+<div><label for="solverAnswered">Questions answered so far</label><input id="solverAnswered" type="number" min="0" max="10000" step="1" value="35"></div>
+<div><label for="solverCorrect">Correct so far</label><input id="solverCorrect" type="number" min="0" max="10000" step="1" value="32"></div>
+<div><label for="solverTarget">Target grade</label><select id="solverTarget"></select></div>
+</div>
+<div id="solverOut"></div>
+<h3>4. Weighted sections</h3>
+<p>Some tests weight sections differently - multiple choice might count 50% of the grade while the essay counts 20%, whatever the question counts are. Enter each section score and its weight. Leave the weight at 0 for a section you do not use.</p>
+<div class="controls">
+<div><label for="sName1">Section 1 name</label><input id="sName1" type="text" value="Multiple choice"></div>
+<div><label for="sWeight1">Section 1 weight (%)</label><input id="sWeight1" type="number" min="0" max="100" step="1" value="50"></div>
+<div><label for="sScore1">Section 1 score</label><input id="sScore1" type="number" min="0" max="10000" step="0.5" value="27"></div>
+<div><label for="sTotal1">Section 1 total</label><input id="sTotal1" type="number" min="1" max="10000" step="0.5" value="30"></div>
+<div><label for="sName2">Section 2 name</label><input id="sName2" type="text" value="Short answer"></div>
+<div><label for="sWeight2">Section 2 weight (%)</label><input id="sWeight2" type="number" min="0" max="100" step="1" value="30"></div>
+<div><label for="sScore2">Section 2 score</label><input id="sScore2" type="number" min="0" max="10000" step="0.5" value="16"></div>
+<div><label for="sTotal2">Section 2 total</label><input id="sTotal2" type="number" min="1" max="10000" step="0.5" value="20"></div>
+<div><label for="sName3">Section 3 name</label><input id="sName3" type="text" value="Essay"></div>
+<div><label for="sWeight3">Section 3 weight (%)</label><input id="sWeight3" type="number" min="0" max="100" step="1" value="20"></div>
+<div><label for="sScore3">Section 3 score</label><input id="sScore3" type="number" min="0" max="10000" step="0.5" value="17"></div>
+<div><label for="sTotal3">Section 3 total</label><input id="sTotal3" type="number" min="1" max="10000" step="0.5" value="20"></div>
+<div><label for="sName4">Section 4 name (optional)</label><input id="sName4" type="text" value="Section 4"></div>
+<div><label for="sWeight4">Section 4 weight (%)</label><input id="sWeight4" type="number" min="0" max="100" step="1" value="0"></div>
+<div><label for="sScore4">Section 4 score</label><input id="sScore4" type="number" min="0" max="10000" step="0.5" value="0"></div>
+<div><label for="sTotal4">Section 4 total</label><input id="sTotal4" type="number" min="1" max="10000" step="0.5" value="10"></div>
+</div>
+<div id="weightedOut"></div>
+<h3>Copy your result</h3>
+<textarea class="summary" id="summary" readonly></textarea>
+<button type="button" class="copybtn" id="copyBtn">Copy summary</button>
+<noscript><div class="warn">This calculator needs JavaScript. The worked example below shows the same calculations by hand: 42 out of 50 is 84%, a B.</div></noscript>
+</div>
+<script>
+(function(){
+"use strict";
+var SCALES={
+plusminus:[["A",93,4.0],["A-",90,3.7],["B+",87,3.3],["B",83,3.0],["B-",80,2.7],["C+",77,2.3],["C",73,2.0],["C-",70,1.7],["D+",67,1.3],["D",63,1.0],["D-",60,0.7],["F",0,0]],
+whole:[["A",90,4.0],["B",80,3.0],["C",70,2.0],["D",60,1.0],["F",0,0]]
+};
+function el(id){return document.getElementById(id);}
+function num(id){var v=parseFloat(el(id).value);return isNaN(v)?null:v;}
+function fmt(x,d){return x.toFixed(d===undefined?1:d);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function scale(){return SCALES[el("gradeScale").value]||SCALES.plusminus;}
+function gradeFor(pct){var s=scale();for(var i=0;i<s.length;i++){if(pct>=s[i][1]-1e-9)return{letter:s[i][0],cut:s[i][1],gpa:s[i][2]};}return{letter:"F",cut:0,gpa:0};}
+function needCorrect(cut,total,penalty){
+  if(cut<=0)return 0;
+  var c=Math.ceil((cut*total/100+penalty*total)/(1+penalty)-1e-9);
+  return c;
+}
+function buildTargets(){
+  var sel=el("solverTarget"),prev=sel.value,s=scale(),html="";
+  for(var i=0;i<s.length;i++){if(s[i][0]==="F")continue;html+='<option value="'+s[i][0]+'">'+s[i][0]+" ("+s[i][1]+"% or more)</option>";}
+  sel.innerHTML=html;
+  var ok=false;for(var j=0;j<sel.options.length;j++){if(sel.options[j].value===prev)ok=true;}
+  sel.value=ok?prev:"A";
+}
+function solverLine(letter,total,answered,correctSoFar){
+  var s=scale(),cut=null;
+  for(var i=0;i<s.length;i++){if(s[i][0]===letter)cut=s[i][1];}
+  if(cut===null)return "";
+  var need=needCorrect(cut,total,0),more=need-correctSoFar,remaining=total-answered;
+  if(more<=0)return "<strong>"+letter+":</strong> already secured - you needed "+need+" correct in total and already have "+correctSoFar+".";
+  if(more>remaining)return "<strong>"+letter+":</strong> no longer possible - you would need "+more+" more correct but only "+remaining+" question"+(remaining===1?"":"s")+" remain (target needs "+need+" of "+total+").";
+  return "<strong>"+letter+":</strong> get <strong>"+more+" more correct</strong> out of the "+remaining+" remaining (need "+need+" of "+total+" in total) - you can miss "+(remaining-more)+" more.";
+}
+function calc(){
+  var total=num("totalQ"),correct=num("correctQ"),wrong=num("wrongQ");
+  var negOn=el("negOn").checked,penalty=num("penalty");
+  var curveType=el("curveType").value,curvePts=num("curvePts");
+  var mainOut=el("mainOut"),chartOut=el("chartOut"),solverOut=el("solverOut"),summary=el("summary");
+  var valid=true,err="";
+  if(total===null||correct===null||wrong===null){valid=false;err="Enter the total, correct and wrong counts.";}
+  else if(total<1||total!==Math.floor(total)){valid=false;err="Total questions must be a whole number of 1 or more.";}
+  else if(correct<0||wrong<0||correct!==Math.floor(correct)||wrong!==Math.floor(wrong)){valid=false;err="Correct and wrong counts must be whole numbers of 0 or more.";}
+  else if(correct+wrong>total){valid=false;err="Correct plus wrong ("+(correct+wrong)+") is more than the total ("+total+"). Check the counts - the rest should be blank answers.";}
+  else if(negOn&&(penalty===null||penalty<0||penalty>5)){valid=false;err="Points lost per wrong answer must be between 0 and 5.";}
+  else if(curveType==="add"&&(curvePts===null||curvePts<0||curvePts>50)){valid=false;err="Curve points must be between 0 and 50.";}
+  if(!valid){
+    mainOut.innerHTML='<div class="warn">'+esc(err)+"</div>";
+    chartOut.innerHTML="";solverOut.innerHTML="";summary.value="";
+    calcWeighted();return;
+  }
+  var blank=total-correct-wrong;
+  var rawPct=correct/total*100;
+  var p=negOn?penalty:0;
+  var points=correct-p*wrong;
+  var adjPct=points/total*100;
+  var finalPct=adjPct,curveNote="No curve applied.";
+  if(curveType==="add"){finalPct=adjPct+curvePts;curveNote="Curve: +"+fmt(curvePts)+" percent points added.";}
+  else if(curveType==="sqrt"){finalPct=10*Math.sqrt(Math.max(0,adjPct));curveNote="Square-root curve: 10 x sqrt("+fmt(Math.max(0,adjPct))+") = "+fmt(finalPct)+"%. ";}
+  if(finalPct>100)finalPct=100;
+  if(finalPct<0)finalPct=0;
+  var g=gradeFor(finalPct),rawG=gradeFor(rawPct);
+  var html='<div class="result"><span class="big">'+fmt(finalPct)+"% - "+g.letter+"</span> ("+fmt(g.gpa)+" GPA points)<br>";
+  html+="Raw score: "+correct+" correct of "+total+" = "+fmt(rawPct)+"% ("+rawG.letter+"), "+wrong+" wrong, "+blank+" blank. Each question is worth "+fmt(100/total,2)+" percent points.<br>";
+  if(negOn){html+="Negative marking: "+correct+" - "+fmt(penalty,2)+" x "+wrong+" = "+fmt(points,2)+" points of "+total+" = "+fmt(adjPct)+"%.<br>";}
+  html+=esc(curveNote)+"</div>";
+  mainOut.innerHTML=html;
+  // Chart
+  var s=scale(),rows="";
+  for(var i=0;i<s.length;i++){
+    var letter=s[i][0],cut=s[i][1],gpa=s[i][2];
+    var band=cut===0?"below "+s[i-1][1]+"%":(i===0?cut+"-100%":cut+"-"+(s[i-1][1]-1)+"%");
+    var needTxt,wrongTxt;
+    if(letter==="F"){
+      var passNeed=needCorrect(s[i-1][1],total,p);
+      needTxt=(passNeed-1)+" or fewer";wrongTxt=(total-passNeed+1)+" or more";
+    }else{
+      var need=needCorrect(cut,total,p);
+      if(need>total){needTxt="not possible";wrongTxt="-";}
+      else{needTxt=String(need);wrongTxt=String(total-need);}
+    }
+    var hl=(letter===g.letter)?' class="hl"':"";
+    rows+="<tr"+hl+"><td><strong>"+letter+"</strong></td><td>"+band+"</td><td>"+fmt(gpa)+"</td><td>"+needTxt+"</td><td>"+wrongTxt+"</td></tr>";
+  }
+  chartOut.innerHTML='<div class="tblwrap"><table class="sched"><tr><th>Grade</th><th>Percent</th><th>GPA points</th><th>Correct needed (of '+total+")</th><th>Max wrong</th></tr>"+rows+"</table></div>"+
+  (negOn?'<p class="note">Chart includes your negative marking of '+fmt(penalty,2)+" points per wrong answer, assuming no blanks.</p>":"");
+  // Solver
+  var answered=num("solverAnswered"),correctSoFar=num("solverCorrect"),target=el("solverTarget").value;
+  if(answered===null||correctSoFar===null||answered<0||correctSoFar<0||answered!==Math.floor(answered)||correctSoFar!==Math.floor(correctSoFar)){
+    solverOut.innerHTML='<div class="warn">Enter whole numbers for questions answered so far and correct so far.</div>';
+  }else if(answered>total){
+    solverOut.innerHTML='<div class="warn">Questions answered so far ('+answered+") cannot be more than the total ("+total+").</div>";
+  }else if(correctSoFar>answered){
+    solverOut.innerHTML='<div class="warn">Correct so far ('+correctSoFar+") cannot be more than questions answered ("+answered+").</div>";
+  }else{
+    var lines=[solverLine(target,total,answered,correctSoFar)];
+    if(target!=="A")lines.push(solverLine("A",total,answered,correctSoFar));
+    var hasB=false;for(var k=0;k<s.length;k++){if(s[k][0]==="B")hasB=true;}
+    if(hasB&&target!=="B")lines.push(solverLine("B",total,answered,correctSoFar));
+    solverOut.innerHTML='<div class="result">'+lines.join("<br>")+"</div>";
+  }
+  summary.value="Test grade: "+correct+"/"+total+" correct = "+fmt(rawPct)+"% raw"+
+    (negOn?", "+fmt(adjPct)+"% after negative marking":"")+
+    (curveType!=="none"?", "+fmt(finalPct)+"% after curve":"")+
+    " - grade "+g.letter+" ("+fmt(g.gpa)+" GPA points). Wrong: "+wrong+", blank: "+blank+".";
+  calcWeighted();
+}
+function calcWeighted(){
+  var out=el("weightedOut"),totalWeight=0,weightedSum=0,lines=[],err="";
+  for(var i=1;i<=4;i++){
+    var name=el("sName"+i).value||("Section "+i);
+    var score=num("sScore"+i),tot=num("sTotal"+i),weight=num("sWeight"+i);
+    if(weight===null||weight<0||weight>100){err="Each section weight must be between 0 and 100.";break;}
+    if(weight===0)continue;
+    if(score===null||tot===null||tot<=0||score<0){err="Check the score and total for "+name+".";break;}
+    if(score>tot){err=name+": score ("+score+") is more than its total ("+tot+").";break;}
+    var pct=score/tot*100;
+    totalWeight+=weight;weightedSum+=pct*weight;
+    lines.push(esc(name)+": "+score+"/"+tot+" = "+fmt(pct)+"% x "+fmt(weight,0)+"% weight");
+  }
+  if(err){out.innerHTML='<div class="warn">'+esc(err)+"</div>";return;}
+  if(totalWeight<=0){out.innerHTML='<div class="warn">Give at least one section a weight above 0.</div>';return;}
+  var finalPct=weightedSum/totalWeight,g=gradeFor(finalPct);
+  var html='<div class="result"><span class="big">'+fmt(finalPct)+"% - "+g.letter+"</span> ("+fmt(g.gpa)+" GPA points)<br>"+lines.join("<br>");
+  if(Math.abs(totalWeight-100)>0.001){html+="<br>Note: your weights add up to "+fmt(totalWeight,0)+"%, not 100%, so the result is scaled to 100% (divided by "+fmt(totalWeight,0)+"). Check the weights on your syllabus.";}
+  html+="</div>";
+  out.innerHTML=html;
+}
+var ids=["totalQ","correctQ","wrongQ","gradeScale","negOn","penalty","curveType","curvePts","solverAnswered","solverCorrect","solverTarget",
+"sName1","sScore1","sTotal1","sWeight1","sName2","sScore2","sTotal2","sWeight2","sName3","sScore3","sTotal3","sWeight3","sName4","sScore4","sTotal4","sWeight4"];
+ids.forEach(function(id){
+  el(id).addEventListener("input",calc);
+  el(id).addEventListener("change",function(){if(id==="gradeScale")buildTargets();calc();});
+});
+el("copyBtn").addEventListener("click",function(){
+  var t=el("summary");t.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value);}
+  else{document.execCommand("copy");}
+  el("copyBtn").textContent="Copied";
+  setTimeout(function(){el("copyBtn").textContent="Copy summary";},1500);
+});
+buildTargets();
+calc();
+})();
+</script>
+<h2 class="sec">What this calculator does that a simple EZ grader does not</h2>
+<p>Most test grade calculators answer one question: you got X right out of Y, here is the percent. That is useful after the test, but students usually need three other answers as well. First, before or during the test: how many can I miss and still get an A? Second, on tests with negative marking: what does a wrong answer actually cost me, and is guessing worth it? Third, on tests with weighted sections: what is my grade when the essay counts more than the multiple choice? This page answers all four questions in one place - your percent, letter grade and GPA points; a full grade chart for your exact test length; a solver for the grade you are aiming at; and weighted sections - plus a curve option for the classes that use one.</p>
+<h2 class="sec">How to use it</h2>
+<p><strong>Section 1</strong> is your score. Enter the total questions, how many you got correct, and how many you got wrong; anything left over counts as blank. Pick the grade scale your class uses: plus/minus (an A starts at 93%) or whole letter (an A starts at 90%, a B at 80%). Tick negative marking if your test subtracts points for wrong answers and enter the penalty - 0.25 points per wrong answer is common on multiple-choice tests. If your teacher curves, choose adding percent points or the square-root curve. <strong>Section 2</strong> is the grade chart for a test of exactly your length. <strong>Section 3</strong> is the solver for mid-test or practice: how many you have answered, how many are correct, and the grade you want. <strong>Section 4</strong> handles weighted sections. Everything updates as you type, and the copy button gives you a one-line summary to paste into your notes.</p>
+<h2 class="sec">Method and formulas</h2>
+<div class="formula">Percent = correct / total x 100
+With negative marking: points = correct - penalty x wrong; percent = points / total x 100
+Correct needed for a grade = round up (cutoff percent x total / 100)
+Weighted grade = sum of (section percent x section weight) / sum of weights
+Square-root curve: curved percent = 10 x sqrt(percent)</div>
+<p>The letter grade comes from the percent using the scale you selected. On the plus/minus scale used by default here, an A is 93-100% (4.0 GPA points), A- is 90-92% (3.7), B+ is 87-89% (3.3), B is 83-86% (3.0), B- is 80-82% (2.7), and so on down to D- at 60-62% (0.7), with F below 60%. On the whole-letter scale, an A is 90-100% (4.0), B is 80-89% (3.0), C is 70-79% (2.0), D is 60-69% (1.0) and F is below 60%. The chart always rounds the correct answers needed <em>up</em>, because 46.5 correct answers do not exist: on a 50-question test an A needs 93% of 50, which is 46.5, so you need 47 correct - and 47 out of 50 is actually 94%.</p>
+<h2 class="sec">Worked example: 42 correct out of 50</h2>
+<p>The calculator opens with this example. A student answers 42 of 50 questions correctly and 8 wrong, with no blanks. The percent is 42 / 50 x 100 = <strong>84.0%</strong>, which is a <strong>B</strong> on the plus/minus scale, worth <strong>3.0 GPA points</strong>. Each question on this test is worth 2.0 percent points, so every extra correct answer moves the grade by 2 points. The chart shows what the other grades required: an A needed 47 correct (at most 3 wrong), an A- needed 45 (5 wrong), a B+ needed 44 (6 wrong), and this student's B allowed exactly the 8 wrong answers they had - one more wrong, 41 of 50, would be 82%, a B-.</p>
+<p>Now switch on negative marking at 0.25 points per wrong answer: the score becomes 42 - 0.25 x 8 = 40 points out of 50, which is <strong>80.0%, a B-</strong>. The 8 wrong answers cost 2 full points, the same as 2 extra questions wrong. That is the guessing maths in one line: with a 0.25 penalty, a blind guess among 4 options gains 1 point a quarter of the time and loses 0.25 three quarters of the time, which averages to zero - guessing only pays when you can rule out at least one option. If instead the teacher adds a 5-point curve, 84% becomes <strong>89.0%, a B+</strong>; under a square-root curve it becomes 10 x sqrt(84) = <strong>91.7%, an A-</strong>.</p>
+<p>The solver example: partway through a 50-question practice test you have answered 35 questions with 32 correct, so 15 remain. An A needs 47 correct in total, meaning <strong>15 more correct out of 15 remaining</strong> - you can miss none. A B needs 42 in total, meaning <strong>10 more correct</strong>, and you can miss 5. That difference is exactly what you want to know before deciding how long to spend on one hard question. The weighted-sections example combines multiple choice 27/30 (90%, weight 50%), short answer 16/20 (80%, weight 30%) and an essay 17/20 (85%, weight 20%): 90 x 0.50 + 80 x 0.30 + 85 x 0.20 = <strong>86.0%, a B</strong> - even though the raw total, 60 of 70, would be 85.7%.</p>
+<h2 class="sec">Common mistakes</h2>
+<p><strong>Assuming 90% is always an A worth 4.0.</strong> On a plus/minus scale 90-92% is an A-, worth 3.7 points; the full 4.0 starts at 93%. On a whole-letter scale 90% is a full A. Check your syllabus and pick the matching scale above. <strong>Forgetting to round up.</strong> If a grade needs 46.5 correct answers, 46 is not enough - the chart does this rounding for you. <strong>Counting blanks as wrong under negative marking.</strong> Blanks usually lose nothing while wrong answers lose points, so enter wrong and blank separately; the calculator treats whatever is left over as blank. <strong>Averaging section percents without weights.</strong> 90%, 80% and 85% average to 85%, but weighted 50/30/20 they give 86% - the weight is the whole point. <strong>Treating one test grade as your GPA.</strong> GPA points here are for this one grade; your GPA averages points across classes, weighted by credits. Use our <a href="/p/high-school-gpa-calculator.html">High School GPA Calculator</a> for that, and the <a href="/p/final-grade-calculator.html">Final Grade Calculator</a> to find what you need on a final exam to reach a target course grade.</p>
+<h2 class="sec">Limits of this tool - please read</h2>
+<p>Grade scales are set by your school or teacher, not by this page. The two scales offered are the common ones, but some schools start an A at 94%, some have no plus/minus grades at all, some use a 7-point scale, and some award A+ or different GPA points for the same letter. If your syllabus shows different cutoffs, the percent from this calculator is still right - read your letter off your own scale. The GPA points shown are unweighted 4.0-scale points for a single grade; Honors and AP weighting, credit hours and your school's own conversion can all change your real GPA. The chart assumes every question is worth the same and that questions you do not get right are wrong rather than blank; the solver assumes questions you do not get right score zero, so on a negative-marking test it describes the leave-it-blank strategy. A curve is whatever your teacher says it is - adding points and the square-root curve are two common types, not the only ones. Partial credit is not modelled: if your test awards half points, enter your points as the score in the weighted-sections tool instead. This calculator is for checking your own work and planning practice; your teacher's gradebook is the official record.</p>
+<p>Related tools: <a href="/p/high-school-gpa-calculator.html">High School GPA Calculator</a>, <a href="/p/final-grade-calculator.html">Final Grade Calculator</a>, <a href="/p/citation-generator.html">Citation Generator</a>, <a href="/p/fafsa-sai-calculator.html">FAFSA SAI Calculator</a>, <a href="/p/percentage-calculator.html">Percentage Calculator</a>.</p>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">
+<p><strong>What grade is 42 out of 50?</strong><br>42 / 50 = 84.0%, which is a B on the plus/minus scale (83-86%), worth 3.0 GPA points. On a whole-letter scale it is also a B (80-89%).</p>
+<p><strong>How many can I get wrong and still get an A?</strong><br>It depends on the test length and scale. On a 50-question test with the plus/minus scale (A = 93%+), you need 47 correct, so you can miss at most 3. On the whole-letter scale (A = 90%+), 45 correct is enough and you can miss 5. Enter your total above and the chart shows every grade.</p>
+<p><strong>How does negative marking change my grade?</strong><br>Each wrong answer subtracts the penalty from your points. At 0.25 points per wrong answer, 42 correct and 8 wrong on a 50-question test becomes 42 - 2 = 40 points, or 80.0% (a B-) instead of 84.0% (a B). Blank answers lose nothing, which is why the calculator asks for wrong answers separately.</p>
+<p><strong>How many more correct answers do I need for an A or a B?</strong><br>Use the solver in section 3. Example: 35 answered, 32 correct, 50 total. An A needs 47 correct in total, so you need all 15 remaining questions right. A B needs 42 in total, so you need 10 of the remaining 15 and can miss 5.</p>
+<p><strong>Is 90% an A?</strong><br>On a whole-letter scale, yes - 90-100% is an A worth 4.0 GPA points. On a plus/minus scale, 90-92% is an A- worth 3.7 points and an A starts at 93%. Schools set their own cutoffs, so check your syllabus and select the matching scale in the calculator.</p>
+</div>
+<p class="note">Last updated: December 15, 2026. Sources: College Board BigFuture, grade point average definition and the note that schools calculate GPA differently (<a href="https://bigfuture.collegeboard.org/plan-for-college/apply-to-college/college-admission-glossary-learn-the-lingo">bigfuture.collegeboard.org</a>), and its B+ band of 87-89% = 3.3 (<a href="https://bigfuture.collegeboard.org/help-center/does-gpa-need-be-weighted-or-unweighted">BigFuture help center</a>), checked December 15, 2026. The plus/minus and whole-letter bands shown are the common conventions; your school or teacher's scale is the one that counts.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Test Grade Calculator - Percent, Letter Grade and Chart", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What grade is 42 out of 50?", "acceptedAnswer": {"@type": "Answer", "text": "42 / 50 = 84.0%, which is a B on the plus/minus scale (83-86%), worth 3.0 GPA points. On a whole-letter scale it is also a B (80-89%)."}}, {"@type": "Question", "name": "How many can I get wrong and still get an A?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the test length and scale. On a 50-question test with the plus/minus scale (A = 93%+), you need 47 correct, so you can miss at most 3. On the whole-letter scale (A = 90%+), 45 correct is enough and you can miss 5. Enter your total above and the chart shows every grade."}}, {"@type": "Question", "name": "How does negative marking change my grade?", "acceptedAnswer": {"@type": "Answer", "text": "Each wrong answer subtracts the penalty from your points. At 0.25 points per wrong answer, 42 correct and 8 wrong on a 50-question test becomes 42 - 2 = 40 points, or 80.0% (a B-) instead of 84.0% (a B). Blank answers lose nothing, which is why the calculator asks for wrong answers separately."}}, {"@type": "Question", "name": "How many more correct answers do I need for an A or a B?", "acceptedAnswer": {"@type": "Answer", "text": "Use the solver in section 3. Example: 35 answered, 32 correct, 50 total. An A needs 47 correct in total, so you need all 15 remaining questions right. A B needs 42 in total, so you need 10 of the remaining 15 and can miss 5."}}, {"@type": "Question", "name": "Is 90% an A?", "acceptedAnswer": {"@type": "Answer", "text": "On a whole-letter scale, yes - 90-100% is an A worth 4.0 GPA points. On a plus/minus scale, 90-92% is an A- worth 3.7 points and an A starts at 93%. Schools set their own cutoffs, so check your syllabus and select the matching scale in the calculator."}}]}</script>

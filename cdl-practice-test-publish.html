@@ -1,0 +1,237 @@
+<!-- Suggested title: CDL General Knowledge Practice Test | FreeToolsPedia -->
+<!-- Search description: Free CDL general knowledge practice test: 50 original questions, quick 10, full mock, topic drills, explanations and retry-wrong. No sign-up. -->
+<!-- Slug: cdl-practice-test | data-cat: everyday -->
+<!-- Verified tests (node, Dec 15 2026): 50 original questions, 5 topics x 10, 4 unique options each; mock pass boundary 40/50=80 percent, 39/50=78 percent; DOM-stub run passed quick 10, retry-wrong, topic drill and mock 50 with localStorage save; desc 141 chars, ASCII, no H1, 2 JSON-LD parse. -->
+<style>*{box-sizing:border-box}.sub{color:#4b5b4b;font-size:16px;line-height:1.6}.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);line-height:1.6}.card h2{font-size:21px;margin:0 0 8px;color:#14532d}h2.sec{font-size:21px;margin:34px 0 8px;color:#14532d}p{margin:8px 0;line-height:1.6}.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.modes button,.bigbtn{padding:13px 8px;font-weight:800;font-size:15px;border:1.5px solid #14532d;background:#14532d;color:#fff;border-radius:10px;cursor:pointer;font-family:inherit}.modes button.alt{background:#fff;color:#14532d}.modes button:disabled{opacity:.45;cursor:not-allowed}.modes small{display:block;font-weight:600;font-size:12px;margin-top:2px}.topicrow{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.topicrow div{flex:1;min-width:200px}.topicrow label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}.topicrow select{width:100%;padding:10px 11px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit}.barwrap{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:99px;height:14px;overflow:hidden;margin:14px 0 6px}.bar{background:#14532d;height:100%;width:0%;transition:width .25s}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#4b5b4b}.qtext{font-size:19px;font-weight:700;color:#17351f;margin:14px 0}.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin:9px 0;font-size:16px;line-height:1.45;border:1.5px solid #b9c9b9;background:#fff;border-radius:10px;cursor:pointer;font-family:inherit}.opt:hover{border-color:#14532d}.opt.sel{background:#eaf7ee;border-color:#14532d;font-weight:700}.opt.right{background:#d9f2e0;border-color:#14532d;font-weight:700}.opt.wrong{background:#fde8e8;border-color:#b3261e}.opt:disabled{cursor:default;color:inherit}.feed{border-radius:10px;padding:13px 14px;margin:12px 0;display:none;line-height:1.55}.feed.ok{display:block;background:#eaf7ee;border:1px solid #bfe6c8}.feed.no{display:block;background:#fdf1f1;border:1px solid #f0c4c4}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px;text-align:center}.stat .num{font-size:27px;font-weight:800;color:#14532d}.stat .lbl{font-size:13px;color:#4b5b4b}.note{font-size:13px;color:#6b7a6b}.tblwrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:440px}th,td{border:1px solid #cfe3d2;padding:7px 8px;text-align:left}th{background:#14532d;color:#fff}.faq strong{color:#14532d}a{color:#14532d}.review{border-top:1px solid #dce5dc;padding:12px 0}.review p{margin:4px 0}.hidden{display:none}@media(max-width:640px){.modes{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr}}</style>
+<p class="sub">Studying for your commercial driver license? This free <strong>CDL general knowledge practice test</strong> gives you 50 original questions in the style of the real written exam. Tap Quick 10 for a fast check, take the full 50-question mock when you want exam pressure, or drill one topic at a time. No sign-up, no limit, and every question explains the answer.</p>
+<div class="card"><h2>Start your practice test</h2>
+<p>One tap starts the quiz. Quick and topic modes explain each answer right away. Mock mode works like the real test: 50 questions, no answers shown until the end, and <strong>80 percent (40 of 50) is the usual passing score</strong> for CDL general knowledge. Your best score, last score and wrong questions are saved on this device only.</p>
+<div class="modes">
+<button type="button" id="btnQuick">Quick 10<small>One tap, about 2 minutes</small></button>
+<button type="button" id="btnMock">Mock exam 50<small>Full test, 80% to pass</small></button>
+<button type="button" id="btnRetry" class="alt" disabled>Retry wrong<small id="retryNote">No wrong questions saved yet</small></button>
+<button type="button" id="btnReset" class="alt">Reset progress<small>Clear saved scores</small></button>
+</div>
+<div class="topicrow"><div><label for="topicSel">Or practice one topic (10 questions)</label>
+<select id="topicSel"><option value="Inspection">Vehicle inspection</option><option value="Braking">Braking and air brakes</option><option value="Cargo">Cargo securement</option><option value="Hazmat Basics">Hazmat basics</option><option value="Safe Driving">Safe driving</option></select></div>
+<button type="button" id="btnTopic" class="bigbtn">Start topic drill</button></div>
+<p class="note" id="savedLine">No saved score yet. Finish a test and it will appear here next visit.</p>
+<div id="quizBox" class="hidden">
+<div class="barwrap"><div class="bar" id="bar"></div></div>
+<div class="meta"><span id="qCount">Question 1 of 10</span><span id="qTopic"></span><span id="qScore"></span></div>
+<p class="qtext" id="qText"></p>
+<div id="opts"></div>
+<div class="feed" id="feed" aria-live="polite"></div>
+<button type="button" id="btnNext" class="bigbtn hidden">Next question</button>
+</div>
+<div id="resultBox" class="hidden">
+<div class="results"><div class="stat"><div class="num" id="resPct">-</div><div class="lbl" id="resVerdict">Score</div></div>
+<div class="stat"><div class="num" id="resRight">-</div><div class="lbl">Questions correct</div></div>
+<div class="stat"><div class="num" id="resWrong">-</div><div class="lbl">Questions to retry</div></div></div>
+<p id="resNote"></p>
+<h2 style="margin-top:18px">Score by topic</h2>
+<div class="tblwrap"><table><thead><tr><th>Topic</th><th>Correct</th><th>Score</th><th>Study tip</th></tr></thead><tbody id="topicRows"></tbody></table></div>
+<p style="margin-top:14px"><button type="button" id="btnRetry2" class="bigbtn">Retry my wrong questions</button></p>
+<h2 style="margin-top:18px">Review every answer</h2>
+<div id="reviewBox"></div>
+</div>
+<p class="note"><strong>Not an official test.</strong> These are original practice questions based on the federal CDL manual topics. Your state gives the real exam, sets its own rules and fees, and may word questions differently. Always confirm current requirements with your state licensing agency and study your state CDL manual before test day.</p>
+</div>
+<div class="card"><h2>What the general knowledge test covers</h2>
+<div class="tblwrap"><table><thead><tr><th>Topic in this practice test</th><th>Questions</th><th>Know this cold</th></tr></thead><tbody>
+<tr><td>Vehicle inspection</td><td>10</td><td>Pre-trip checks, tire tread, steering, lights, emergency equipment</td></tr>
+<tr><td>Braking and air brakes</td><td>10</td><td>Stopping distance, brake lag and fade, downhill braking, low-air warnings</td></tr>
+<tr><td>Cargo securement</td><td>10</td><td>GVWR and GCWR, tiedowns, load balance, rechecking cargo</td></tr>
+<tr><td>Hazmat basics</td><td>10</td><td>Placards, shipping papers, hazard classes, leak response</td></tr>
+<tr><td>Safe driving</td><td>10</td><td>Space management, speed, night and wet roads, fatigue, backing</td></tr>
+</tbody></table></div>
+<p class="note">The real general knowledge exam is commonly 50 multiple-choice questions and you generally need at least 80 percent to pass. Hazmat here is only the basics every CDL driver should know; hauling placarded hazardous materials needs a separate hazmat endorsement test, fingerprinting and a background check.</p></div>
+<h2 class="sec">How to use these four modes</h2>
+<p><strong>Quick 10</strong> is for a spare two minutes: ten mixed questions with an explanation after each one, so a wrong answer teaches you something immediately. <strong>Mock exam 50</strong> copies real test conditions more closely. You see no feedback until the end, your score is judged against the 80 percent pass mark, and then you can review every answer with its explanation. <strong>Topic drills</strong> fix a weak area: if braking questions keep costing you points, run that drill until it feels easy. <strong>Retry wrong</strong> is the most valuable button on this page. It rebuilds a test from only the questions you missed, saved in your browser, so you stop re-reading what you already know and attack the exact gaps.</p>
+<p>A simple study loop works well: take one mock, drill your weakest topic, then retry your wrong questions. Repeat on another day rather than cramming, because remembering a letter is not understanding the rule. Passing the mock twice in a row suggests you are ready to book.</p>
+<h2 class="sec">The ideas behind the questions</h2>
+<p><strong>Inspection comes first.</strong> A pre-trip inspection finds small problems, like a cracked rim or broken leaf spring, before they cause a breakdown or crash. Steering tires need at least 4/32 inch tread, other tires 2/32 inch, plus working lights and emergency equipment: fire extinguisher, spare fuses and three warning triangles.</p>
+<p><strong>Braking is physics.</strong> Stopping distance adds perception, reaction, brake lag (about half a second with air brakes) and braking distance. On downgrades, choose a low gear first, let the engine hold you back, and snub brake to drop about 5 mph, then release. Riding the brakes causes fade: pedal feels normal, stopping power gone.</p>
+<p><strong>Cargo must not move.</strong> Blocking, bracing and tiedowns stop freight shifting in a hard stop or curve. Combined tiedown working load limit must be at least half the cargo weight. Keep heavy freight low and balanced, and recheck securement within 50 miles, then every 150 miles or three hours.</p>
+<p><strong>Hazmat basics protect everyone.</strong> Diamond placards warn other road users; shipping papers name the material, identification number, hazard class and packing group, and stay within reach. If material leaks, park safely, keep people away, do not touch it and get help. Never smoke near placarded cargo.</p>
+<p><strong>Safe driving is space and speed.</strong> Look 12 to 15 seconds ahead, allow one second per 10 feet of length under 40 mph plus one extra above 40, and slow before curves. Fatigue is cured only by sleep. For CDL holders, 0.04 percent blood alcohol is disqualifying in a commercial vehicle.</p>
+<div class="faq"><h2 class="sec">Frequently asked questions</h2>
+<p><strong>How many questions are on the CDL general knowledge test?</strong><br>Commonly 50 multiple-choice questions. The mock mode on this page copies that length so you can feel the real pace.</p>
+<p><strong>What score do I need to pass?</strong><br>Generally at least 80 percent, which is 40 correct out of 50. Confirm the exact rule with your state, because the state runs the exam.</p>
+<p><strong>Are these the real exam questions?</strong><br>No. Every question here is original practice written from the federal manual topics. The real questions are not published, and memorizing letters will not help if the wording changes.</p>
+<p><strong>Do I need the hazmat questions for general knowledge?</strong><br>You need the basics: placards, shipping papers and what to do about a leak. Driving placarded loads needs a separate hazmat endorsement with its own test and background check.</p>
+<p><strong>Does this page save my scores?</strong><br>Yes, on your own device only, using browser local storage: best score, last score, attempts and your wrong questions for retry. Nothing is uploaded, and Reset progress clears it.</p>
+<p><strong>What should I study besides this test?</strong><br>Your state CDL manual, section by section, especially vehicle inspection, safe driving, cargo and air brakes. Then come back and prove it with a mock.</p></div>
+<div class="card"><h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/gas-trip-cost-calculator.html">Gas Trip Cost Calculator</a> - <a href="https://www.freetoolspedia.com/p/car-payment-calculator.html">Car Payment Calculator</a> - <a href="https://www.freetoolspedia.com/p/job-worth-calculator.html">Job Worth Calculator</a> - <a href="https://www.freetoolspedia.com/p/days-between-calculator.html">Days Between Calculator</a></p></div>
+<noscript><div class="card"><h2>Key facts to study (JavaScript is off)</h2>
+<p>Turn on JavaScript to take the interactive test. Meanwhile, these facts cover many questions: passing is generally 80 percent of 50 questions; steering tires need at least 4/32 inch tread; air brake lag is about half a second; tiedown working load limit must total at least half the cargo weight; recheck cargo within 50 miles, then every 150 miles or 3 hours; placards are diamond shaped; shipping papers stay within reach; fatigue is cured only by sleep. Last updated: December 15, 2026.</p></div></noscript>
+<p class="note">Sources: FMCSA Commercial Driver License standards and the federal CDL manual model topics (vehicle inspection, safe driving, cargo securement, air brakes, hazardous materials basics). This is a free study aid, not an official exam and not legal advice. Confirm test rules with your state licensing agency. Last updated: December 15, 2026.</p>
+<script>
+(function(){
+var Q=[
+{"t":"Inspection","q":"What is the main purpose of a pre-trip vehicle inspection?","o":["To warm up the engine before driving","To find problems that could cause a breakdown or crash","To check that the cab is clean","To record the odometer for your log"],"a":1,"e":"A pre-trip inspection finds defects while they are still small, before they cause a breakdown or crash on the road."},
+{"t":"Inspection","q":"What is the minimum tread depth for steering axle tires?","o":["2/32 inch","4/32 inch","6/32 inch","1/32 inch"],"a":1,"e":"Steering tires need at least 4/32 inch of tread. Other tires need at least 2/32 inch."},
+{"t":"Inspection","q":"During inspection you find a cracked wheel rim. What should you do?","o":["Drive slowly to the next town","Weld it yourself and continue","Do not drive on it; report it and have it replaced","Move it to a rear axle"],"a":2,"e":"A cracked rim can fail suddenly. Never drive on it; it must be replaced, and welding a rim is not allowed."},
+{"t":"Inspection","q":"Which emergency equipment must a commercial vehicle carry?","o":["Fire extinguisher, spare fuses and three warning triangles","A spare tire and a jack only","Jumper cables and a tow chain","A first aid kit and road flares only"],"a":0,"e":"Required emergency equipment includes a properly rated fire extinguisher, spare electrical fuses and three reflective warning triangles."},
+{"t":"Inspection","q":"An exhaust leak inside the cab area is dangerous mainly because it can cause:","o":["Loss of engine power","Carbon monoxide poisoning of the driver","Dirty windows","Higher fuel use"],"a":1,"e":"Exhaust contains carbon monoxide, which can make a driver drowsy or unconscious. Exhaust leaks must be repaired."},
+{"t":"Inspection","q":"After starting the engine, the oil pressure gauge should:","o":["Stay at zero until you drive","Rise to normal within seconds","Only be checked at fuel stops","Read the same as the air pressure"],"a":1,"e":"Oil pressure should rise to the normal range within seconds of starting. If it does not, shut the engine off and find the problem."},
+{"t":"Inspection","q":"A broken leaf in a leaf spring suspension means:","o":["The vehicle can carry more weight","Nothing, if only one leaf is broken","The vehicle is unsafe and must be repaired before driving","You should drive faster to smooth the ride"],"a":2,"e":"Broken suspension parts are out-of-service defects. The vehicle must be repaired before it is driven."},
+{"t":"Inspection","q":"When checking engine coolant level, the safest approach is to:","o":["Open the radiator cap while the engine is hot","Check the sight glass or overflow tank, or check when the engine is cool","Remove the cap quickly to release steam","Only check coolant once a year"],"a":1,"e":"Hot coolant under pressure can spray and burn you. Use the sight glass or overflow reservoir, or wait until the engine cools."},
+{"t":"Inspection","q":"Too much steering wheel play can mean:","o":["Better handling at highway speed","Worn steering parts that make the vehicle hard to control","The tires need more air","The power steering fluid is full"],"a":1,"e":"Excess play points to worn steering linkage or parts, which can make the vehicle wander and harder to control."},
+{"t":"Inspection","q":"Mirrors should be adjusted so that:","o":["You can see the side of your vehicle and the lanes beside it","They point mostly at the sky","You never need to move your head","They show only the rear tires"],"a":0,"e":"Adjust mirrors to see along the sides of the vehicle and into adjacent lanes, and keep them clean. Still check blind spots before moving."},
+{"t":"Braking","q":"Total stopping distance is made up of which parts?","o":["Perception, reaction, brake lag and braking distance","Only braking distance","Reaction distance and tire wear","Perception distance and fuel level"],"a":0,"e":"Stopping distance adds perception, reaction, brake lag and braking distance. At highway speed that total is hundreds of feet."},
+{"t":"Braking","q":"Brake lag in an air brake system is about:","o":["Half a second","Three seconds","No delay at all","Ten seconds"],"a":0,"e":"Air takes about half a second to flow through the lines and apply the brakes. That delay adds many feet at highway speed."},
+{"t":"Braking","q":"The low air pressure warning signal must come on before tank pressure falls below:","o":["100 psi","60 psi","30 psi","150 psi"],"a":1,"e":"The warning must activate before pressure drops below 60 psi, giving you time to stop safely before spring brakes apply."},
+{"t":"Braking","q":"Spring (parking) brakes will come on automatically when air pressure falls to about:","o":["100 to 120 psi","60 to 80 psi","20 to 45 psi","0 psi only"],"a":2,"e":"Spring brakes apply automatically when pressure falls into roughly the 20 to 45 psi range. Stop before that happens."},
+{"t":"Braking","q":"On a long steep downgrade, the safest way to control speed is to:","o":["Ride the brakes lightly the whole way down","Shift to a lower gear before descending and use engine braking with snub braking","Put the transmission in neutral","Turn off the engine to save fuel"],"a":1,"e":"Pick a low gear before the downgrade, let the engine hold the vehicle back, and snub brake firmly to drop about 5 mph, then release."},
+{"t":"Braking","q":"Brake fade is caused by:","o":["Cold weather","Brakes overheating from overuse","New brake linings","Too much air pressure"],"a":1,"e":"Overheated brakes lose stopping power even though the pedal may feel normal. Proper gear choice prevents fade on grades."},
+{"t":"Braking","q":"What does an anti-lock braking system (ABS) mainly help you do?","o":["Stop much shorter in every situation","Keep steering control by preventing wheel lockup","Avoid using the brake pedal","Drive faster on wet roads"],"a":1,"e":"ABS prevents wheels from locking so you can steer while braking hard. It does not let you drive faster or follow closer."},
+{"t":"Braking","q":"You drive a 60-foot vehicle at 50 mph. A safe following distance is at least:","o":["3 seconds","5 seconds","7 seconds","12 seconds"],"a":2,"e":"Allow one second per 10 feet of length under 40 mph, plus one extra second above 40 mph: 6 plus 1 equals 7 seconds."},
+{"t":"Braking","q":"After driving through deep water, your brakes may be wet. You should:","o":["Speed up to dry them","Apply light brake pressure while driving slowly to dry them","Pump the parking brake","Ignore it; wet brakes work better"],"a":1,"e":"Wet brakes grab unevenly or fail. Drive slowly and apply light pressure to dry them, then test them."},
+{"t":"Braking","q":"Brake retarders (engine, exhaust or hydraulic) should be turned off when:","o":["Driving on a dry highway","Roads are wet, icy or snow covered","Carrying a light load","Driving uphill"],"a":1,"e":"Retarders brake only the drive wheels and can cause a skid on slippery roads. Turn them off in wet or icy conditions."},
+{"t":"Cargo","q":"Gross Vehicle Weight Rating (GVWR) is:","o":["The weight of the cargo only","The maximum total weight the manufacturer allows for the vehicle, including load","The weight of the empty vehicle","The weight limit of the road"],"a":1,"e":"GVWR is the manufacturer maximum for the vehicle plus fuel, driver and cargo. Never exceed it."},
+{"t":"Cargo","q":"The combined working load limit of your tiedowns must be at least:","o":["Equal to the full cargo weight","Half the weight of the cargo","One quarter of the cargo weight","Any amount, if the load looks stable"],"a":1,"e":"Aggregate working load limit of tiedowns must be at least 50 percent of the cargo weight."},
+{"t":"Cargo","q":"Cargo securement must be rechecked:","o":["Only at the end of the trip","Within the first 50 miles, then every 150 miles or 3 hours","Once a week","Only if the load makes noise"],"a":1,"e":"Recheck within the first 50 miles after loading, then every 150 miles or three hours, and whenever duty status changes."},
+{"t":"Cargo","q":"A high center of gravity makes a vehicle:","o":["More stable in curves","More likely to roll over","Better at braking","Easier to steer"],"a":1,"e":"Weight carried high raises the center of gravity and makes rollover much more likely, especially in curves and sudden moves."},
+{"t":"Cargo","q":"Blocking and bracing cargo is used to:","o":["Make the load look neat","Prevent cargo from sliding or tipping","Add extra weight","Replace tiedowns completely"],"a":1,"e":"Blocking and bracing stop freight moving forward, backward or sideways. They work together with tiedowns."},
+{"t":"Cargo","q":"Too much weight on the steering axle can cause:","o":["Easier steering","Hard steering and possible steering tire or axle damage","Better fuel economy","Faster braking"],"a":1,"e":"Overloading the front axle makes steering heavy and can damage tires and axle parts. Balance the load across axles."},
+{"t":"Cargo","q":"Liquid loads in tanks are risky partly because of:","o":["Surge, where liquid waves push the vehicle when stopping or turning","Extra tire grip","Lower center of gravity","Quiet operation"],"a":0,"e":"Liquid surge can shove the vehicle forward at stops and push it sideways in curves. Baffles and bulkheads reduce surge."},
+{"t":"Cargo","q":"If a shipper seals the load and you cannot inspect it, you should:","o":["Break the seal anyway","Note on the shipping papers that you could not inspect the sealed load","Refuse every sealed load","Assume the weight is legal"],"a":1,"e":"If you cannot inspect a sealed load, note the exception on the bill of lading or shipping papers before signing."},
+{"t":"Cargo","q":"Covering a load with a tarp or net mainly helps to:","o":["Hide the cargo from inspectors","Protect cargo and keep loose items from falling or blowing off","Increase the legal weight","Replace all tiedowns"],"a":1,"e":"Covers protect freight from weather and stop loose material falling onto the road. Covers do not replace tiedowns."},
+{"t":"Cargo","q":"The best way to load heavy freight is:","o":["High and toward one side","Low, centered side to side, and balanced between axles","All at the very rear","On top of light fragile freight"],"a":1,"e":"Keep heavy items low, centered and balanced. That keeps the center of gravity down and axle weights legal."},
+{"t":"Hazmat Basics","q":"Hazardous materials placards are shaped like:","o":["Circles","Diamonds (squares turned on a corner)","Triangles","Rectangles"],"a":1,"e":"Placards are diamond shaped signs on the vehicle that warn others about the hazard class of the cargo."},
+{"t":"Hazmat Basics","q":"Hazmat shipping papers must be kept:","o":["In the trailer with the cargo","Within the driver reach while belted, tabbed or on top of other papers","At the home terminal","In a locked toolbox"],"a":1,"e":"Papers must be within reach with your seat belt fastened, clearly tabbed or on top, so responders can find them fast."},
+{"t":"Hazmat Basics","q":"Gasoline is an example of which hazard class?","o":["Class 2, gases","Class 3, flammable liquids","Class 8, corrosives","Class 9, miscellaneous"],"a":1,"e":"Flammable liquids such as gasoline are Class 3. Class 2 is gases and Class 8 is corrosive materials."},
+{"t":"Hazmat Basics","q":"To haul placarded hazardous materials, a driver needs:","o":["Only a regular car license","A CDL with a hazmat endorsement","A motorcycle endorsement","No special qualification"],"a":1,"e":"Placarded hazmat requires a hazmat endorsement, which means a separate test, fingerprinting and a background check."},
+{"t":"Hazmat Basics","q":"If hazardous material is leaking from your vehicle, you should:","o":["Touch it to identify it","Park safely, keep people away, avoid contact and get help","Drive faster to deliver it before it all leaks","Wash it into a storm drain"],"a":1,"e":"Park away from people, secure the area, do not touch the material, and notify emergency responders with the shipping papers."},
+{"t":"Hazmat Basics","q":"A hazmat shipping paper description includes:","o":["Driver name and truck color","Proper shipping name, identification number, hazard class and packing group","Fuel price and mileage","Shipper advertising"],"a":1,"e":"The basic description lists the proper shipping name, UN or NA identification number, hazard class and packing group."},
+{"t":"Hazmat Basics","q":"Near placarded flammable cargo, you must never:","o":["Use warning triangles","Smoke or allow open flames","Wear a seat belt","Check your tires"],"a":1,"e":"No smoking and no open flames near flammable or explosive cargo, including while fueling or checking the vehicle."},
+{"t":"Hazmat Basics","q":"Class 8 hazardous materials are:","o":["Explosives","Poisons","Corrosives that can burn skin and damage materials","Radioactive materials"],"a":2,"e":"Class 8 covers corrosives such as acids and caustics. Explosives are Class 1 and poisons are Class 6."},
+{"t":"Hazmat Basics","q":"The four-digit number on a placard or orange panel is:","o":["The truck number","The material identification (UN or NA) number","The driver license number","The delivery zip code"],"a":1,"e":"The identification number lets responders look up the exact material and its emergency response guidance."},
+{"t":"Hazmat Basics","q":"Incompatible hazardous materials, such as some acids and bases, must be:","o":["Loaded together to save space","Kept separated so they cannot mix if containers leak","Stacked with the heaviest on top","Carried without papers"],"a":1,"e":"Segregation rules keep materials that react dangerously apart, so a leak does not create a fire, gas or explosion."},
+{"t":"Safe Driving","q":"You should look ahead of your vehicle about:","o":["2 to 3 seconds","12 to 15 seconds","One full minute","Only at the vehicle in front"],"a":1,"e":"Looking 12 to 15 seconds ahead gives time to spot hazards and plan, instead of reacting at the last moment."},
+{"t":"Safe Driving","q":"The only real cure for driver fatigue is:","o":["Coffee","Fresh air from an open window","Sleep","Turning up the radio"],"a":2,"e":"Coffee and fresh air only mask fatigue briefly. Stop in a safe place and sleep."},
+{"t":"Safe Driving","q":"Hydroplaning, where tires ride on water and lose contact, can begin at speeds as low as about:","o":["10 mph","35 mph","70 mph","Hydroplaning cannot happen to trucks"],"a":1,"e":"In heavy rain, tires can lose contact around 35 mph, sooner with worn tread. Slow down and ease off the accelerator."},
+{"t":"Safe Driving","q":"Before entering a curve, you should:","o":["Speed up so the load settles","Slow to a safe speed before the curve","Brake hard in the middle of the curve","Shift gears in the curve"],"a":1,"e":"Slow down before the curve. Braking or shifting inside a curve can cause a skid or rollover, especially with a high load."},
+{"t":"Safe Driving","q":"A CDL holder driving a commercial vehicle is disqualified for a blood alcohol level of:","o":["0.08 percent only","0.04 percent","0.10 percent","There is no limit"],"a":1,"e":"The limit is stricter for CDL drivers: 0.04 percent in a commercial vehicle is disqualifying, and any detectable alcohol means 24 hours out of service."},
+{"t":"Safe Driving","q":"When backing a commercial vehicle, the safest practice is to:","o":["Back quickly before traffic arrives","Use a helper when possible and back slowly, checking mirrors","Rely only on the backup alarm","Open the door and lean out at speed"],"a":1,"e":"Backing causes many crashes. Use a helper, agree on signals, back slowly and stop if you lose sight of the helper."},
+{"t":"Safe Driving","q":"At a railroad crossing where a stop is required, stop between:","o":["5 and 10 feet from the nearest rail","15 and 50 feet from the nearest rail","On the tracks to see both ways","100 feet back"],"a":1,"e":"Stop 15 to 50 feet from the nearest rail, look and listen both ways, and never shift gears while crossing the tracks."},
+{"t":"Safe Driving","q":"Oncoming headlights at night are blinding you. You should:","o":["Stare at the lights to judge distance","Look toward the right edge of your lane","Turn on your high beams at the other driver","Close one eye and speed up"],"a":1,"e":"Glance toward the right edge line to keep your lane position without staring into glare."},
+{"t":"Safe Driving","q":"If a front tire blows out, you should:","o":["Brake hard immediately","Hold the steering wheel firmly, ease off the accelerator, then brake gently when slowed","Turn sharply to the shoulder","Speed up to regain control"],"a":1,"e":"Grip the wheel, stay off the brake until speed drops, then brake gently and pull off the road safely."},
+{"t":"Safe Driving","q":"Texting while driving a commercial vehicle is:","o":["Allowed at red lights only","Prohibited; handheld phone use is banned for CDL drivers","Allowed below 25 mph","Allowed if the message is short"],"a":1,"e":"Federal rules ban texting and handheld phone use while driving a commercial vehicle. Use hands-free only, or pull over safely."}
+];
+var TIPS={"Inspection":"Reread the vehicle inspection section and walk a real pre-trip in order.","Braking":"Review stopping distance, air brake warnings and downhill braking.","Cargo":"Review GVWR, tiedown rules and cargo recheck times.","Hazmat Basics":"Review placards, shipping papers and hazard classes.","Safe Driving":"Review space management, speed, fatigue and night driving."};
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function allIdx(){var a=[];for(var i=0;i<Q.length;i++)a.push(i);return a;}
+var list=[],pos=0,score=0,mode="quick",answered=false,selected=-1,optOrder=[],wrong=[],answers=[],stats={};
+function savedWrong(){try{var w=JSON.parse(localStorage.getItem("cdlWrong")||"[]");return Array.isArray(w)?w.filter(function(n){return n>=0&&n<Q.length;}):[];}catch(e){return[];}}
+function refreshSaved(){
+var best=localStorage.getItem("cdlBest"),last=localStorage.getItem("cdlLast"),att=localStorage.getItem("cdlAttempts");
+if(last)$("savedLine").textContent="Saved on this device: last score "+last+" | best score "+(best||last)+" | tests finished "+(att||"1")+".";
+var w=savedWrong();
+$("btnRetry").disabled=!w.length;
+$("retryNote").textContent=w.length?w.length+" wrong question"+(w.length===1?"":"s")+" saved":"No wrong questions saved yet";
+}
+function start(m,indices){
+mode=m;list=shuffle(indices);pos=0;score=0;wrong=[];answers=[];stats={};
+$("resultBox").className="hidden";$("quizBox").className="";
+render();
+$("quizBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function render(){
+answered=false;selected=-1;
+var qi=list[pos],item=Q[qi];
+$("qCount").textContent="Question "+(pos+1)+" of "+list.length+(mode==="mock"?" (mock exam)":mode==="quick"?" (quick 10)":mode==="topic"?" (topic drill)":" (retry wrong)");
+$("qTopic").textContent="Topic: "+item.t;
+$("qScore").textContent=mode==="mock"?"Answers shown at the end":"Score so far: "+score+" / "+pos;
+$("bar").style.width=Math.round(pos/list.length*100)+"%";
+$("qText").textContent=item.q;
+$("feed").className="feed";$("feed").textContent="";
+$("btnNext").className="bigbtn hidden";
+$("btnNext").textContent=pos===list.length-1?"See my results":"Next question";
+optOrder=shuffle([0,1,2,3]);
+var box=$("opts");box.innerHTML="";
+optOrder.forEach(function(oi,n){
+var b=document.createElement("button");b.type="button";b.className="opt";
+b.textContent="ABCD"[n]+". "+item.o[oi];
+b.onclick=function(){choose(oi,b);};
+box.appendChild(b);
+});
+}
+function record(qi,picked){
+var item=Q[qi],ok=picked===item.a;
+if(ok)score++;else wrong.push(qi);
+answers.push({qi:qi,picked:picked,ok:ok});
+if(!stats[item.t])stats[item.t]={right:0,total:0};
+stats[item.t].total++;if(ok)stats[item.t].right++;
+return ok;
+}
+function choose(oi,btn){
+if(answered)return;
+var qi=list[pos],item=Q[qi];
+selected=oi;
+var btns=$("opts").querySelectorAll("button");
+for(var i=0;i<btns.length;i++)btns[i].classList.remove("sel");
+btn.classList.add("sel");
+if(mode==="mock"){$("btnNext").className="bigbtn";return;}
+answered=true;
+var ok=record(qi,oi);
+for(var j=0;j<btns.length;j++){btns[j].disabled=true;if(optOrder[j]===item.a)btns[j].classList.add("right");}
+if(!ok)btn.classList.add("wrong");
+$("feed").className="feed "+(ok?"ok":"no");
+$("feed").textContent=(ok?"Correct. ":"Not quite. The correct answer is: "+item.o[item.a]+". ")+item.e;
+$("qScore").textContent="Score so far: "+score+" / "+(pos+1);
+$("btnNext").className="bigbtn";
+}
+function finish(){
+$("quizBox").className="hidden";$("resultBox").className="";
+var pct=Math.round(score/list.length*100);
+$("resPct").textContent=pct+"%";
+$("resRight").textContent=score+" / "+list.length;
+$("resWrong").textContent=wrong.length;
+$("resVerdict").textContent=mode==="mock"?(pct>=80?"Pass - at or above 80%":"Below the 80% pass mark"):(pct>=80?"At or above the 80% target":"Below the 80% target");
+$("resNote").textContent=mode==="mock"?(pct>=80?"That mock score would pass the usual 80 percent requirement. Keep it up with one more mock on a different day, and confirm your state rules before booking.":"The real test generally needs 80 percent, 40 of 50. Use the topic table below, drill your weakest topic, then retry your wrong questions."):
+"Practice target is 80 percent, the usual CDL pass mark. Retry your wrong questions now while the explanations are fresh.";
+var rows="";
+Object.keys(stats).forEach(function(t){var s=stats[t];var p=Math.round(s.right/s.total*100);
+rows+="<tr><td>"+t+"</td><td>"+s.right+" / "+s.total+"</td><td>"+p+"%</td><td>"+(p>=80?"Strong. Keep it warm with mixed mocks.":TIPS[t])+"</td></tr>";});
+$("topicRows").innerHTML=rows;
+$("btnRetry2").disabled=!wrong.length;
+$("btnRetry2").textContent=wrong.length?"Retry my "+wrong.length+" wrong question"+(wrong.length===1?"":"s"):"No wrong questions - perfect score";
+var rb=$("reviewBox");rb.innerHTML="";
+answers.forEach(function(an,n){var item=Q[an.qi];var d=document.createElement("div");d.className="review";
+var p1=document.createElement("p");p1.innerHTML="<strong>"+(n+1)+". ["+item.t+"] </strong>";p1.appendChild(document.createTextNode(item.q));
+var p2=document.createElement("p");p2.textContent=(an.ok?"Your answer (correct): ":"Your answer: ")+item.o[an.picked]+(an.ok?"":". Correct answer: "+item.o[item.a]+".");
+var p3=document.createElement("p");p3.className="note";p3.textContent=item.e;
+d.appendChild(p1);d.appendChild(p2);d.appendChild(p3);rb.appendChild(d);});
+try{
+var label=pct+"% ("+score+"/"+list.length+", "+mode+")";
+localStorage.setItem("cdlLast",label);
+var prevBest=parseInt(localStorage.getItem("cdlBestPct")||"-1",10);
+if(pct>prevBest){localStorage.setItem("cdlBestPct",String(pct));localStorage.setItem("cdlBest",label);}
+localStorage.setItem("cdlAttempts",String(parseInt(localStorage.getItem("cdlAttempts")||"0",10)+1));
+localStorage.setItem("cdlWrong",JSON.stringify(wrong));
+}catch(e){}
+refreshSaved();
+$("resultBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("btnNext").onclick=function(){
+if(mode==="mock"){if(selected<0)return;record(list[pos],selected);}
+pos++;
+if(pos>=list.length)finish();else render();
+};
+$("btnQuick").onclick=function(){start("quick",shuffle(allIdx()).slice(0,10));};
+$("btnMock").onclick=function(){start("mock",allIdx());};
+$("btnTopic").onclick=function(){var t=$("topicSel").value;start("topic",allIdx().filter(function(i){return Q[i].t===t;}));};
+function retry(){var w=wrong.length?wrong:savedWrong();if(w.length)start("retry",w);}
+$("btnRetry").onclick=retry;
+$("btnRetry2").onclick=retry;
+$("btnReset").onclick=function(){try{["cdlBest","cdlBestPct","cdlLast","cdlAttempts","cdlWrong"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+wrong=[];$("savedLine").textContent="Saved progress cleared. Finish a test and it will appear here next visit.";refreshSaved();};
+refreshSaved();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many questions are on the CDL general knowledge test?","acceptedAnswer":{"@type":"Answer","text":"Commonly 50 multiple-choice questions. The mock mode on this page copies that length."}},{"@type":"Question","name":"What score do I need to pass the CDL general knowledge test?","acceptedAnswer":{"@type":"Answer","text":"Generally at least 80 percent, which is 40 correct out of 50. Confirm the exact rule with your state."}},{"@type":"Question","name":"Are these the real CDL exam questions?","acceptedAnswer":{"@type":"Answer","text":"No. Every question is original practice written from the federal CDL manual topics. This is not an official test."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CDL General Knowledge Practice Test","url":"https://www.freetoolspedia.com/p/cdl-practice-test.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Free CDL general knowledge practice test with 50 original questions, quick and mock modes, topic drills and explanations."}</script>
