@@ -139,3 +139,29 @@ interest each period = balance x APR / 26 (26 periods a year)</div>
 <p class="note">Last updated: December 14, 2026. Estimates only, not financial advice. Check your own statements and contract for exact figures.</p>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Auto Loan Extra Payment Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does an extra $100 a month save on a car loan?", "acceptedAnswer": {"@type": "Answer", "text": "On a $25,000 loan at 8% APR over 60 months, an extra $100 of principal monthly saves about $1,089 in interest and ends the loan 11 months early, in 49 months instead of 60."}}, {"@type": "Question", "name": "Is a lump sum or extra monthly payments better?", "acceptedAnswer": {"@type": "Answer", "text": "Whichever gets more principal paid sooner. In the example, $100 every month saves about $1,089, while one $1,000 lump sum in month 12 saves about $368, because the monthly extra keeps working every month."}}, {"@type": "Question", "name": "Do biweekly payments really save interest?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, mainly because 26 half payments equal 13 monthly payments a year. In the example they save about $576, but only if your lender credits each half payment when received instead of holding it."}}, {"@type": "Question", "name": "What must I check before paying extra or refinancing?", "acceptedAnswer": {"@type": "Answer", "text": "Check for a prepayment penalty, tell the lender extra money goes to principal, and for refinancing compare total interest plus fees over the full new term, not just the monthly payment."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate with monthly interest and no fees. Your contract, payoff quote and lender statements control your actual figures."}}]}</script>
+
+<!-- ftp-currency-selector: symbol only, USD default, saved as ftp-currency -->
+<script>
+(function(){
+var SYM={"USD":"$","EUR":"€","GBP":"£","INR":"₹","PKR":"Rs","AUD":"A$","CAD":"C$","JPY":"¥","AED":"د.إ","SAR":"ر.س"};
+var card=document.querySelector(".card");
+if(!card){var h0=document.querySelector("h2");card=h0?h0.parentNode:null;}
+if(!card||document.querySelector(".ftp-cur-wrap")||document.querySelector("[id$=-cur]"))return;
+var stored="USD";try{stored=localStorage.getItem("ftp-currency")||"USD";}catch(e){}
+if(!/^[A-Z]{3,5}$/.test(stored))stored="USD";
+var cur=SYM[stored]||stored;
+var wrap=document.createElement("div");wrap.className="ftp-cur-wrap";wrap.setAttribute("style","margin:0 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap");
+wrap.innerHTML="<label style=font-weight:600>Currency <select id=ftp-cur-sel style=padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit><option value=USD>USD ($)</option><option value=EUR>EUR (€)</option><option value=GBP>GBP (£)</option><option value=INR>INR (₹)</option><option value=PKR>PKR (Rs)</option><option value=AUD>AUD (A$)</option><option value=CAD>CAD (C$)</option><option value=JPY>JPY (¥)</option><option value=AED>AED (د.إ)</option><option value=SAR>SAR (ر.س)</option><option value=custom>Custom code…</option></select></label><input id=ftp-cur-code maxlength=5 placeholder=\"Code e.g. BDT\" style=\"display:none;width:130px;padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit;text-transform:uppercase\"><span style=\"font-size:12px;color:#6b7a6b\">Symbol only — amounts are not converted. Your choice is saved on this device.</span>";
+var h=card.querySelector("h2");if(h&&h.parentNode===card){card.insertBefore(wrap,h.nextSibling);}else{card.insertBefore(wrap,card.firstChild);}
+var sel=wrap.querySelector("#ftp-cur-sel"),inp=wrap.querySelector("#ftp-cur-code");
+if(SYM[stored]){sel.value=stored;}else{sel.value="custom";inp.value=stored;inp.style.display="";}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function swap(from,to){if(!from||from===to)return;var dollar=(from==="$");var re=dollar?new RegExp("(^|[^A-Za-z])\\$(?=[0-9\\s).,:;/%-]|$)","g"):new RegExp(esc(from)+"(?=[0-9\\s).,:;/%-]|$)","g");function rep(s){return dollar?s.replace(re,function(m,p1){return p1+to;}):s.replace(re,to);}var w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode()){var n=w.currentNode;if(wrap.contains(n))continue;var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;if(n.nodeValue.indexOf(from)>-1)nodes.push(n);}nodes.forEach(function(n){n.nodeValue=rep(n.nodeValue);});card.querySelectorAll("input[placeholder]").forEach(function(el){if(el.placeholder.indexOf(from)>-1)el.placeholder=rep(el.placeholder);});}
+var obs=new MutationObserver(function(){if(cur==="$")return;obs.disconnect();swap("$",cur);obs.observe(card,{subtree:true,childList:true,characterData:true});});
+if(cur!=="$")swap("$",cur);
+obs.observe(card,{subtree:true,childList:true,characterData:true});
+function apply(code){var sym=SYM[code]||code;try{localStorage.setItem("ftp-currency",code);}catch(e){}swap(cur,sym);cur=sym;}
+sel.addEventListener("change",function(){if(sel.value==="custom"){inp.style.display="";inp.focus();var c=inp.value.trim().toUpperCase();if(/^[A-Z]{3,5}$/.test(c))apply(c);}else{inp.style.display="none";apply(sel.value);}});
+inp.addEventListener("change",function(){var c=inp.value.trim().toUpperCase();inp.value=c;if(/^[A-Z]{3,5}$/.test(c))apply(c);});
+})();
+</script>
