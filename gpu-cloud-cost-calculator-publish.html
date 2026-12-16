@@ -352,3 +352,29 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate monthly GPU cloud cost?","acceptedAnswer":{"@type":"Answer","text":"Multiply the effective hourly price per GPU by the number of GPUs, hours per day, days per month, and the share of scheduled time you actually pay for. Then add storage and data transfer out. This calculator does that for two setups at once."}},{"@type":"Question","name":"Are the pre-filled GPU prices real provider prices?","acceptedAnswer":{"@type":"Answer","text":"No. They are clearly labelled example rates so you can see the math. Enter the hourly price, storage rate, and egress rate from the cloud provider pricing page or quote you are actually considering, for your region and GPU model."}},{"@type":"Question","name":"What does paid utilization mean here?","acceptedAnswer":{"@type":"Answer","text":"It is the percentage of scheduled hours that are billed. Enter 100% if the instance stays on for the whole schedule. Enter a lower value only if auto-stop, scheduling, or manual shutdown really prevents billing during idle time."}},{"@type":"Question","name":"Is spot GPU capacity always cheaper?","acceptedAnswer":{"@type":"Answer","text":"The hourly price is usually lower, but the instance can be interrupted and may not be available when you need it. Spot works best for checkpointed training and flexible batch work. For a customer-facing service, compare the saving with the cost of downtime and retries."}},{"@type":"Question","name":"How is cost per 1,000 images or requests calculated?","acceptedAnswer":{"@type":"Answer","text":"Divide 1,000 by the throughput of one GPU in images or requests per hour, then multiply by the effective hourly price. You need a realistic throughput figure from your own workload for this number to mean anything."}},{"@type":"Question","name":"When does buying a GPU beat renting?","acceptedAnswer":{"@type":"Answer","text":"Buying tends to win when usage is high and steady for long enough to pass the break-even point, and when you can handle power, cooling, repairs, and upgrades. Renting tends to win for short projects, spiky demand, experiments, and when you may need a different GPU soon."}}]}
 </script>
 </div>
+
+<!-- ftp-currency-selector: symbol only, USD default, saved as ftp-currency -->
+<script>
+(function(){
+var SYM={"USD":"$","EUR":"€","GBP":"£","INR":"₹","PKR":"Rs","AUD":"A$","CAD":"C$","JPY":"¥","AED":"د.إ","SAR":"ر.س"};
+var card=document.querySelector(".card");
+if(!card){var h0=document.querySelector("h2");card=h0?h0.parentNode:null;}
+if(!card||document.querySelector(".ftp-cur-wrap")||document.querySelector("[id$=-cur]"))return;
+var stored="USD";try{stored=localStorage.getItem("ftp-currency")||"USD";}catch(e){}
+if(!/^[A-Z]{3,5}$/.test(stored))stored="USD";
+var cur=SYM[stored]||stored;
+var wrap=document.createElement("div");wrap.className="ftp-cur-wrap";wrap.setAttribute("style","margin:0 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap");
+wrap.innerHTML="<label style=font-weight:600>Currency <select id=ftp-cur-sel style=padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit><option value=USD>USD ($)</option><option value=EUR>EUR (€)</option><option value=GBP>GBP (£)</option><option value=INR>INR (₹)</option><option value=PKR>PKR (Rs)</option><option value=AUD>AUD (A$)</option><option value=CAD>CAD (C$)</option><option value=JPY>JPY (¥)</option><option value=AED>AED (د.إ)</option><option value=SAR>SAR (ر.س)</option><option value=custom>Custom code…</option></select></label><input id=ftp-cur-code maxlength=5 placeholder=\"Code e.g. BDT\" style=\"display:none;width:130px;padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit;text-transform:uppercase\"><span style=\"font-size:12px;color:#6b7a6b\">Symbol only — amounts are not converted. Your choice is saved on this device.</span>";
+var h=card.querySelector("h2");if(h&&h.parentNode===card){card.insertBefore(wrap,h.nextSibling);}else{card.insertBefore(wrap,card.firstChild);}
+var sel=wrap.querySelector("#ftp-cur-sel"),inp=wrap.querySelector("#ftp-cur-code");
+if(SYM[stored]){sel.value=stored;}else{sel.value="custom";inp.value=stored;inp.style.display="";}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function swap(from,to){if(!from||from===to)return;var dollar=(from==="$");var re=dollar?new RegExp("(^|[^A-Za-z])\\$(?=[0-9\\s).,:;/%-]|$)","g"):new RegExp(esc(from)+"(?=[0-9\\s).,:;/%-]|$)","g");function rep(s){return dollar?s.replace(re,function(m,p1){return p1+to;}):s.replace(re,to);}var w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode()){var n=w.currentNode;if(wrap.contains(n))continue;var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;if(n.nodeValue.indexOf(from)>-1)nodes.push(n);}nodes.forEach(function(n){n.nodeValue=rep(n.nodeValue);});card.querySelectorAll("input[placeholder]").forEach(function(el){if(el.placeholder.indexOf(from)>-1)el.placeholder=rep(el.placeholder);});}
+var obs=new MutationObserver(function(){if(cur==="$")return;obs.disconnect();swap("$",cur);obs.observe(card,{subtree:true,childList:true,characterData:true});});
+if(cur!=="$")swap("$",cur);
+obs.observe(card,{subtree:true,childList:true,characterData:true});
+function apply(code){var sym=SYM[code]||code;try{localStorage.setItem("ftp-currency",code);}catch(e){}swap(cur,sym);cur=sym;}
+sel.addEventListener("change",function(){if(sel.value==="custom"){inp.style.display="";inp.focus();var c=inp.value.trim().toUpperCase();if(/^[A-Z]{3,5}$/.test(c))apply(c);}else{inp.style.display="none";apply(sel.value);}});
+inp.addEventListener("change",function(){var c=inp.value.trim().toUpperCase();inp.value=c;if(/^[A-Z]{3,5}$/.test(c))apply(c);});
+})();
+</script>
