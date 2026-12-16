@@ -155,3 +155,29 @@ calc();
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much do I need to retire?","acceptedAnswer":{"@type":"Answer","text":"It depends on your spending. A common guideline is 25 times the yearly spending your savings must cover, which is the 4% rule turned around. For $36,000 a year from savings in today's dollars, the guideline target is $900,000 in today's dollars."}},{"@type":"Question","name":"Is the 4% rule guaranteed to make my money last?","acceptedAnswer":{"@type":"Answer","text":"No. It is a historical planning guideline for roughly 30-year retirements, not a guarantee. Early retirement, poor early returns, high fees or high inflation can break it."}},{"@type":"Question","name":"Should I enter Social Security in today's dollars or future dollars?","acceptedAnswer":{"@type":"Answer","text":"Today's dollars. Enter your estimated yearly benefit as if you were receiving it now, and the calculator inflates it along with your spending need."}},{"@type":"Question","name":"What return should I assume?","acceptedAnswer":{"@type":"Answer","text":"Test a range, for example 5%, 7% and 9% before retirement, and check whether the plan still works at the lower end. The 7% default is an assumption for illustration, not a prediction."}},{"@type":"Question","name":"Does this include taxes or an employer 401(k) match?","acceptedAnswer":{"@type":"Answer","text":"Taxes are not modelled. Include any employer match in your monthly contribution. For 2026 the IRS employee 401(k) deferral limit is $24,500 plus catch-ups, and the IRA limit is $7,500 plus a catch-up at 50 and older."}}]}
 </script>
+
+<!-- ftp-currency-selector: symbol only, USD default, saved as ftp-currency -->
+<script>
+(function(){
+var SYM={"USD":"$","EUR":"€","GBP":"£","INR":"₹","PKR":"Rs","AUD":"A$","CAD":"C$","JPY":"¥","AED":"د.إ","SAR":"ر.س"};
+var cards=Array.prototype.slice.call(document.querySelectorAll(".card"));var card=cards[0];
+if(!card){var h0=document.querySelector("h2");card=h0?h0.parentNode:null;cards=card?[card]:[];}
+if(!card||document.querySelector(".ftp-cur-wrap")||document.querySelector("[id$=-cur]"))return;
+var stored="USD";try{stored=localStorage.getItem("ftp-currency")||"USD";}catch(e){}
+if(!/^[A-Z]{3,5}$/.test(stored))stored="USD";
+var cur=SYM[stored]||stored;
+var wrap=document.createElement("div");wrap.className="ftp-cur-wrap";wrap.setAttribute("style","margin:0 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap");
+wrap.innerHTML="<label style=font-weight:600>Currency <select id=ftp-cur-sel style=padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit><option value=USD>USD ($)</option><option value=EUR>EUR (€)</option><option value=GBP>GBP (£)</option><option value=INR>INR (₹)</option><option value=PKR>PKR (Rs)</option><option value=AUD>AUD (A$)</option><option value=CAD>CAD (C$)</option><option value=JPY>JPY (¥)</option><option value=AED>AED (د.إ)</option><option value=SAR>SAR (ر.س)</option><option value=custom>Custom code…</option></select></label><input id=ftp-cur-code maxlength=5 placeholder=\"Code e.g. BDT\" style=\"display:none;width:130px;padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit;text-transform:uppercase\"><span style=\"font-size:12px;color:#6b7a6b\">Symbol only — amounts are not converted. Your choice is saved on this device.</span>";
+var h=card.querySelector("h2");if(h&&h.parentNode===card){card.insertBefore(wrap,h.nextSibling);}else{card.insertBefore(wrap,card.firstChild);}
+var sel=wrap.querySelector("#ftp-cur-sel"),inp=wrap.querySelector("#ftp-cur-code");
+if(SYM[stored]){sel.value=stored;}else{sel.value="custom";inp.value=stored;inp.style.display="";}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function swap(from,to){if(!from||from===to)return;var dollar=(from==="$");var re=dollar?new RegExp("(^|[^A-Za-z])\\$(?=[0-9\\s).,:;/%-]|$)","g"):new RegExp(esc(from)+"(?=[0-9\\s).,:;/%-]|$)","g");function rep(s){return dollar?s.replace(re,function(m,p1){return p1+to;}):s.replace(re,to);}cards.forEach(function(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode()){var n=w.currentNode;if(wrap.contains(n))continue;var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;if(n.nodeValue.indexOf(from)>-1)nodes.push(n);}nodes.forEach(function(n){n.nodeValue=rep(n.nodeValue);});root.querySelectorAll("input[placeholder]").forEach(function(el){if(el.placeholder.indexOf(from)>-1)el.placeholder=rep(el.placeholder);});});}
+var obs=new MutationObserver(function(){if(cur==="$")return;obs.disconnect();swap("$",cur);observeAll();});function observeAll(){cards.forEach(function(c){obs.observe(c,{subtree:true,childList:true,characterData:true});});}
+if(cur!=="$")swap("$",cur);
+observeAll();
+function apply(code){var sym=SYM[code]||code;try{localStorage.setItem("ftp-currency",code);}catch(e){}swap(cur,sym);cur=sym;}
+sel.addEventListener("change",function(){if(sel.value==="custom"){inp.style.display="";inp.focus();var c=inp.value.trim().toUpperCase();if(/^[A-Z]{3,5}$/.test(c))apply(c);}else{inp.style.display="none";apply(sel.value);}});
+inp.addEventListener("change",function(){var c=inp.value.trim().toUpperCase();inp.value=c;if(/^[A-Z]{3,5}$/.test(c))apply(c);});
+})();
+</script>
