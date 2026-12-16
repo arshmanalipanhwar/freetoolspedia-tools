@@ -155,8 +155,8 @@ calc();
 <script>
 (function(){
 var SYM={"USD":"$","EUR":"€","GBP":"£","INR":"₹","PKR":"Rs","AUD":"A$","CAD":"C$","JPY":"¥","AED":"د.إ","SAR":"ر.س"};
-var card=document.querySelector(".card");
-if(!card){var h0=document.querySelector("h2");card=h0?h0.parentNode:null;}
+var cards=Array.prototype.slice.call(document.querySelectorAll(".card"));var card=cards[0];
+if(!card){var h0=document.querySelector("h2");card=h0?h0.parentNode:null;cards=card?[card]:[];}
 if(!card||document.querySelector(".ftp-cur-wrap")||document.querySelector("[id$=-cur]"))return;
 var stored="USD";try{stored=localStorage.getItem("ftp-currency")||"USD";}catch(e){}
 if(!/^[A-Z]{3,5}$/.test(stored))stored="USD";
@@ -167,10 +167,10 @@ var h=card.querySelector("h2");if(h&&h.parentNode===card){card.insertBefore(wrap
 var sel=wrap.querySelector("#ftp-cur-sel"),inp=wrap.querySelector("#ftp-cur-code");
 if(SYM[stored]){sel.value=stored;}else{sel.value="custom";inp.value=stored;inp.style.display="";}
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
-function swap(from,to){if(!from||from===to)return;var dollar=(from==="$");var re=dollar?new RegExp("(^|[^A-Za-z])\\$(?=[0-9\\s).,:;/%-]|$)","g"):new RegExp(esc(from)+"(?=[0-9\\s).,:;/%-]|$)","g");function rep(s){return dollar?s.replace(re,function(m,p1){return p1+to;}):s.replace(re,to);}var w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode()){var n=w.currentNode;if(wrap.contains(n))continue;var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;if(n.nodeValue.indexOf(from)>-1)nodes.push(n);}nodes.forEach(function(n){n.nodeValue=rep(n.nodeValue);});card.querySelectorAll("input[placeholder]").forEach(function(el){if(el.placeholder.indexOf(from)>-1)el.placeholder=rep(el.placeholder);});}
-var obs=new MutationObserver(function(){if(cur==="$")return;obs.disconnect();swap("$",cur);obs.observe(card,{subtree:true,childList:true,characterData:true});});
+function swap(from,to){if(!from||from===to)return;var dollar=(from==="$");var re=dollar?new RegExp("(^|[^A-Za-z])\\$(?=[0-9\\s).,:;/%-]|$)","g"):new RegExp(esc(from)+"(?=[0-9\\s).,:;/%-]|$)","g");function rep(s){return dollar?s.replace(re,function(m,p1){return p1+to;}):s.replace(re,to);}cards.forEach(function(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode()){var n=w.currentNode;if(wrap.contains(n))continue;var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;if(n.nodeValue.indexOf(from)>-1)nodes.push(n);}nodes.forEach(function(n){n.nodeValue=rep(n.nodeValue);});root.querySelectorAll("input[placeholder]").forEach(function(el){if(el.placeholder.indexOf(from)>-1)el.placeholder=rep(el.placeholder);});});}
+var obs=new MutationObserver(function(){if(cur==="$")return;obs.disconnect();swap("$",cur);observeAll();});function observeAll(){cards.forEach(function(c){obs.observe(c,{subtree:true,childList:true,characterData:true});});}
 if(cur!=="$")swap("$",cur);
-obs.observe(card,{subtree:true,childList:true,characterData:true});
+observeAll();
 function apply(code){var sym=SYM[code]||code;try{localStorage.setItem("ftp-currency",code);}catch(e){}swap(cur,sym);cur=sym;}
 sel.addEventListener("change",function(){if(sel.value==="custom"){inp.style.display="";inp.focus();var c=inp.value.trim().toUpperCase();if(/^[A-Z]{3,5}$/.test(c))apply(c);}else{inp.style.display="none";apply(sel.value);}});
 inp.addEventListener("change",function(){var c=inp.value.trim().toUpperCase();inp.value=c;if(/^[A-Z]{3,5}$/.test(c))apply(c);});
