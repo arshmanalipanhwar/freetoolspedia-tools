@@ -128,3 +128,29 @@ Break-even share = (dorm year - non-rent year 1 costs) / lease months</div>
 <p class="note">Last updated: December 15, 2026. Estimates only, not financial advice.</p>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dorm vs Off-Campus Cost Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is off-campus housing always cheaper than a dorm?", "acceptedAnswer": {"@type": "Answer", "text": "No. It often wins with roommates and a 9-month lease, but a 12-month lease, high utilities, parking, food and transport can erase the saving. Use your real quotes."}}, {"@type": "Question", "name": "What is the 9 vs 12 month lease trap?", "acceptedAnswer": {"@type": "Answer", "text": "The dorm usually charges for the school year, while many apartments charge all 12 months. In the example, 3 extra months cost $2,055 before sublet income."}}, {"@type": "Question", "name": "How does break-even rent work?", "acceptedAnswer": {"@type": "Answer", "text": "It solves for the rent share that makes off-campus year 1 exactly equal the dorm year, holding your other costs fixed. In the example that is $792.50 per person, or $2,377.50 for the whole unit."}}, {"@type": "Question", "name": "Should the security deposit count as a cost?", "acceptedAnswer": {"@type": "Answer", "text": "Only the part you do not expect back is a true cost. The full deposit still counts as cash you need up front, so the calculator shows both."}}, {"@type": "Question", "name": "Does moving off campus affect financial aid?", "acceptedAnswer": {"@type": "Answer", "text": "It can. Colleges set a cost of attendance that may differ for on-campus and off-campus students, which can change aid. Ask your financial aid office before signing a lease."}}]}</script>
+
+<!-- ftp-currency-selector: symbol only, USD default, saved as ftp-currency -->
+<script>
+(function(){
+var SYM={"USD":"$","EUR":"€","GBP":"£","INR":"₹","PKR":"Rs","AUD":"A$","CAD":"C$","JPY":"¥","AED":"د.إ","SAR":"ر.س"};
+var card=document.querySelector(".card");
+if(!card){var h0=document.querySelector("h2");card=h0?h0.parentNode:null;}
+if(!card||document.querySelector(".ftp-cur-wrap")||document.querySelector("[id$=-cur]"))return;
+var stored="USD";try{stored=localStorage.getItem("ftp-currency")||"USD";}catch(e){}
+if(!/^[A-Z]{3,5}$/.test(stored))stored="USD";
+var cur=SYM[stored]||stored;
+var wrap=document.createElement("div");wrap.className="ftp-cur-wrap";wrap.setAttribute("style","margin:0 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap");
+wrap.innerHTML="<label style=font-weight:600>Currency <select id=ftp-cur-sel style=padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit><option value=USD>USD ($)</option><option value=EUR>EUR (€)</option><option value=GBP>GBP (£)</option><option value=INR>INR (₹)</option><option value=PKR>PKR (Rs)</option><option value=AUD>AUD (A$)</option><option value=CAD>CAD (C$)</option><option value=JPY>JPY (¥)</option><option value=AED>AED (د.إ)</option><option value=SAR>SAR (ر.س)</option><option value=custom>Custom code…</option></select></label><input id=ftp-cur-code maxlength=5 placeholder=\"Code e.g. BDT\" style=\"display:none;width:130px;padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit;text-transform:uppercase\"><span style=\"font-size:12px;color:#6b7a6b\">Symbol only — amounts are not converted. Your choice is saved on this device.</span>";
+var h=card.querySelector("h2");if(h&&h.parentNode===card){card.insertBefore(wrap,h.nextSibling);}else{card.insertBefore(wrap,card.firstChild);}
+var sel=wrap.querySelector("#ftp-cur-sel"),inp=wrap.querySelector("#ftp-cur-code");
+if(SYM[stored]){sel.value=stored;}else{sel.value="custom";inp.value=stored;inp.style.display="";}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function swap(from,to){if(!from||from===to)return;var dollar=(from==="$");var re=dollar?new RegExp("(^|[^A-Za-z])\\$(?=[0-9\\s).,:;/%-]|$)","g"):new RegExp(esc(from)+"(?=[0-9\\s).,:;/%-]|$)","g");function rep(s){return dollar?s.replace(re,function(m,p1){return p1+to;}):s.replace(re,to);}var w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode()){var n=w.currentNode;if(wrap.contains(n))continue;var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;if(n.nodeValue.indexOf(from)>-1)nodes.push(n);}nodes.forEach(function(n){n.nodeValue=rep(n.nodeValue);});card.querySelectorAll("input[placeholder]").forEach(function(el){if(el.placeholder.indexOf(from)>-1)el.placeholder=rep(el.placeholder);});}
+var obs=new MutationObserver(function(){if(cur==="$")return;obs.disconnect();swap("$",cur);obs.observe(card,{subtree:true,childList:true,characterData:true});});
+if(cur!=="$")swap("$",cur);
+obs.observe(card,{subtree:true,childList:true,characterData:true});
+function apply(code){var sym=SYM[code]||code;try{localStorage.setItem("ftp-currency",code);}catch(e){}swap(cur,sym);cur=sym;}
+sel.addEventListener("change",function(){if(sel.value==="custom"){inp.style.display="";inp.focus();var c=inp.value.trim().toUpperCase();if(/^[A-Z]{3,5}$/.test(c))apply(c);}else{inp.style.display="none";apply(sel.value);}});
+inp.addEventListener("change",function(){var c=inp.value.trim().toUpperCase();inp.value=c;if(/^[A-Z]{3,5}$/.test(c))apply(c);});
+})();
+</script>
