@@ -160,3 +160,29 @@
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Concrete Slab Cost Calculator", "url": "https://www.freetoolspedia.com/p/concrete-slab-cost-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free concrete slab cost calculator. Enter length, width and thickness for square feet, cubic yards with waste, 60 lb and 80 lb bags needed, and ready-mix or bag cost from your own local prices."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many cubic yards of concrete do I need for a 10 x 10 slab?", "acceptedAnswer": {"@type": "Answer", "text": "At 4 inches thick, a 10 x 10 ft slab is 100 square feet and about 1.23 cubic yards before waste, or about 1.36 cubic yards with a 10% allowance."}}, {"@type": "Question", "name": "How many 80 lb bags make a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "About 45 bags. QUIKRETE Concrete Mix No. 1101 lists an 80 lb bag yield of approximately 0.60 cubic feet, and 27 divided by 0.60 is 45. A 60 lb bag yields about 0.45 cubic feet, so about 60 bags make a cubic yard."}}, {"@type": "Question", "name": "Should I order ready-mix or buy bags?", "acceptedAnswer": {"@type": "Answer", "text": "Compare both totals using your real local prices. Bags suit small pads; ready-mix usually wins on larger slabs, but delivery and minimum-load fees can change the answer."}}, {"@type": "Question", "name": "How much extra concrete should I allow for waste?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator starts at 10%, a common planning allowance for spillage and uneven subgrade, and the field is editable."}}, {"@type": "Question", "name": "Does the total include labor, rebar and permits?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you enter them in the labor and other costs field. Subgrade work, reinforcement, forms, finishing, delivery fees and permits are not included unless you add their cost yourself."}}]}</script>
+
+<!-- ftp-currency-selector: symbol only, USD default, saved as ftp-currency -->
+<script>
+(function(){
+var SYM={"USD":"$","EUR":"€","GBP":"£","INR":"₹","PKR":"Rs","AUD":"A$","CAD":"C$","JPY":"¥","AED":"د.إ","SAR":"ر.س"};
+var card=document.querySelector(".card");
+if(!card){var h0=document.querySelector("h2");card=h0?h0.parentNode:null;}
+if(!card||document.querySelector(".ftp-cur-wrap")||document.querySelector("[id$=-cur]"))return;
+var stored="USD";try{stored=localStorage.getItem("ftp-currency")||"USD";}catch(e){}
+if(!/^[A-Z]{3,5}$/.test(stored))stored="USD";
+var cur=SYM[stored]||stored;
+var wrap=document.createElement("div");wrap.className="ftp-cur-wrap";wrap.setAttribute("style","margin:0 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap");
+wrap.innerHTML="<label style=font-weight:600>Currency <select id=ftp-cur-sel style=padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit><option value=USD>USD ($)</option><option value=EUR>EUR (€)</option><option value=GBP>GBP (£)</option><option value=INR>INR (₹)</option><option value=PKR>PKR (Rs)</option><option value=AUD>AUD (A$)</option><option value=CAD>CAD (C$)</option><option value=JPY>JPY (¥)</option><option value=AED>AED (د.إ)</option><option value=SAR>SAR (ر.س)</option><option value=custom>Custom code…</option></select></label><input id=ftp-cur-code maxlength=5 placeholder=\"Code e.g. BDT\" style=\"display:none;width:130px;padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit;text-transform:uppercase\"><span style=\"font-size:12px;color:#6b7a6b\">Symbol only — amounts are not converted. Your choice is saved on this device.</span>";
+var h=card.querySelector("h2");if(h&&h.parentNode===card){card.insertBefore(wrap,h.nextSibling);}else{card.insertBefore(wrap,card.firstChild);}
+var sel=wrap.querySelector("#ftp-cur-sel"),inp=wrap.querySelector("#ftp-cur-code");
+if(SYM[stored]){sel.value=stored;}else{sel.value="custom";inp.value=stored;inp.style.display="";}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function swap(from,to){if(!from||from===to)return;var dollar=(from==="$");var re=dollar?new RegExp("(^|[^A-Za-z])\\$(?=[0-9\\s).,:;/%-]|$)","g"):new RegExp(esc(from)+"(?=[0-9\\s).,:;/%-]|$)","g");function rep(s){return dollar?s.replace(re,function(m,p1){return p1+to;}):s.replace(re,to);}var w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode()){var n=w.currentNode;if(wrap.contains(n))continue;var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;if(n.nodeValue.indexOf(from)>-1)nodes.push(n);}nodes.forEach(function(n){n.nodeValue=rep(n.nodeValue);});card.querySelectorAll("input[placeholder]").forEach(function(el){if(el.placeholder.indexOf(from)>-1)el.placeholder=rep(el.placeholder);});}
+var obs=new MutationObserver(function(){if(cur==="$")return;obs.disconnect();swap("$",cur);obs.observe(card,{subtree:true,childList:true,characterData:true});});
+if(cur!=="$")swap("$",cur);
+obs.observe(card,{subtree:true,childList:true,characterData:true});
+function apply(code){var sym=SYM[code]||code;try{localStorage.setItem("ftp-currency",code);}catch(e){}swap(cur,sym);cur=sym;}
+sel.addEventListener("change",function(){if(sel.value==="custom"){inp.style.display="";inp.focus();var c=inp.value.trim().toUpperCase();if(/^[A-Z]{3,5}$/.test(c))apply(c);}else{inp.style.display="none";apply(sel.value);}});
+inp.addEventListener("change",function(){var c=inp.value.trim().toUpperCase();inp.value=c;if(/^[A-Z]{3,5}$/.test(c))apply(c);});
+})();
+</script>
