@@ -1,0 +1,221 @@
+<!-- Student Quest publish pack | Short title: Student Quest | Full title: Student Quest Game for Students | FreeToolsPedia | Search description: Play Student Quest free with math, English, science and logic questions for Class 1-12, stars, lives, hints and explanations. | Category: everyday -->
+<p><strong>Student Quest</strong> is a free learning game for school students. Choose Junior, Middle or Senior level, answer 10 questions, earn stars and reach the treasure. Every answer includes a short explanation, so students learn while they play.</p>
+<div id="sq-game">
+<style>#sq-game{box-sizing:border-box;font-family:Inter,ui-rounded,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#172033;max-width:560px;margin:0 auto;padding:8px 0 4px}
+#sq-game *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ #sq-game .wrap{width:min(520px,100%)} #sq-game .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px} #sq-game .brand{display:flex;align-items:center;gap:9px;font-weight:950} #sq-game .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#4ade80,#15803d);color:#fff;font-size:25px;box-shadow:0 10px 24px #15803d44} #sq-game .brand small{display:block;color:#15803d;font-size:10px;letter-spacing:.13em;text-transform:uppercase} #sq-game .sound{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 12px;font-weight:850;cursor:pointer} #sq-game .game{background:#fff;border:1px solid #dbeafe;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px #1e3a8a22} #sq-game .hero{position:relative;padding:20px 20px 14px;background:linear-gradient(135deg,#14532d,#16a34a 55%,#22c55e);color:#fff;overflow:hidden} #sq-game .hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff18;right:-70px;top:-90px} #sq-game .hero h2{position:relative;z-index:1;margin:0;font-size:38px;letter-spacing:-.04em} #sq-game .hero p{position:relative;z-index:1;margin:5px 0 0;color:#dcfce7} #sq-game .hud{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px} #sq-game .stat{background:#ffffff20;border:1px solid #ffffff30;border-radius:15px;padding:8px 3px;text-align:center} #sq-game .stat b{display:block;font-size:19px} #sq-game .stat span{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#dcfce7;font-weight:850} #sq-game .path{display:flex;align-items:center;gap:4px;padding:16px 18px 4px} #sq-game .dot{flex:1;height:10px;border-radius:99px;background:#e2e8f0;position:relative} #sq-game .dot.done{background:#22c55e} #sq-game .dot.now{background:#f59e0b;box-shadow:0 0 0 4px #fef3c7} #sq-game .content{padding:16px 18px 20px} #sq-game .kicker{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#64748b;font-weight:850;font-size:13px} #sq-game .subject{background:#fef3c7;color:#92400e;border-radius:999px;padding:6px 10px} #sq-game .timerbar{height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:12px 0 16px} #sq-game .timerfill{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);border-radius:99px;transition:width .2s linear} #sq-game .question{font-size:27px;line-height:1.25;font-weight:950;letter-spacing:-.025em;margin:0 0 18px;min-height:68px} #sq-game .answers{display:grid;gap:10px} #sq-game .answer{width:100%;text-align:left;border:2px solid #e2e8f0;background:#f8fafc;color:#172033;border-radius:17px;padding:15px 16px;font-size:17px;font-weight:850;cursor:pointer;display:flex;gap:12px;align-items:center} #sq-game .answer:hover{border-color:#86efac;background:#f0fdf4} #sq-game .answer:active{transform:scale(.985)} #sq-game .letter{width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;background:#dcfce7;color:#166534} #sq-game .answer.correct{border-color:#22c55e;background:#dcfce7} #sq-game .answer.wrong{border-color:#ef4444;background:#fee2e2} #sq-game .answer:disabled{cursor:default;opacity:.92} #sq-game .feedback{display:none;margin-top:14px;border-radius:17px;padding:14px 15px;line-height:1.45} #sq-game .feedback.show{display:block} #sq-game .feedback.good{background:#dcfce7;color:#14532d} #sq-game .feedback.bad{background:#fee2e2;color:#7f1d1d} #sq-game .actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px} #sq-game .btn{border:0;border-radius:16px;padding:14px;font-size:16px;font-weight:950;cursor:pointer} #sq-game .hintbtn{background:#fef3c7;color:#92400e} #sq-game .next{background:#16a34a;color:#fff} #sq-game .btn:disabled{opacity:.45;cursor:default} #sq-game .start{text-align:center;padding:8px 2px 2px} #sq-game .mascot{width:86px;height:86px;margin:2px auto 12px;border-radius:27px;display:grid;place-items:center;background:linear-gradient(145deg,#4ade80,#15803d);color:#fff;font-size:50px;font-weight:950;box-shadow:0 16px 34px #15803d44;animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}} #sq-game .start h2{font-size:31px;margin:0 0 8px;letter-spacing:-.03em} #sq-game .start p{color:#64748b;line-height:1.5;margin:0 auto 18px;max-width:410px} #sq-game .levels{display:grid;gap:10px;text-align:left} #sq-game .level{border:2px solid #e2e8f0;background:#f8fafc;border-radius:18px;padding:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:#172033} #sq-game .level:hover{border-color:#22c55e;background:#f0fdf4} #sq-game .level b{font-size:18px} #sq-game .level span{display:block;color:#64748b;margin-top:3px} #sq-game .level i{font-style:normal;font-size:27px} #sq-game .result{text-align:center} #sq-game .trophy{font-size:72px;line-height:1} #sq-game .result h2{font-size:34px;margin:10px 0 6px} #sq-game .result p{color:#64748b;line-height:1.55} #sq-game .scorebox{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0} #sq-game .scorebox div{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:13px 4px} #sq-game .scorebox b{display:block;font-size:23px;color:#15803d} #sq-game .scorebox span{font-size:11px;color:#64748b;font-weight:850;text-transform:uppercase} #sq-game .hidden{display:none!important} #sq-game .foot{text-align:center;color:#64748b;font-size:13px;margin:11px 0 0}
+@media(max-width:390px){.hero h1{font-size:33px} #sq-game .question{font-size:23px} #sq-game .stat b{font-size:16px} #sq-game .content{padding:14px}}
+</style>
+
+<main class="wrap" aria-label="Student Quest learning game">
+  <div class="top"><div class="brand"><div class="logo">F</div><div>Student Quest<small>FreeToolsPedia</small></div></div><button class="sound" id="sq-soundBtn" type="button">Sound On</button></div>
+  <section class="game">
+    <header class="hero">
+      <h2>Student Quest</h2><p>Learn, earn stars and reach the treasure.</p>
+      <div class="hud">
+        <div class="stat"><b id="sq-score">0</b><span>Score</span></div>
+        <div class="stat"><b id="sq-stars">★ 0</b><span>Stars</span></div>
+        <div class="stat"><b id="sq-lives">♥♥♥</b><span>Lives</span></div>
+        <div class="stat"><b id="sq-round">0/10</b><span>Quest</span></div>
+      </div>
+    </header>
+    <div class="path" id="sq-path" aria-hidden="true"></div>
+    <div class="content">
+      <section id="sq-startScreen" class="start">
+        <div class="mascot">F</div>
+        <h2>Choose your class level</h2>
+        <p>Answer 10 questions from Math, English, Science and Logic. Fast correct answers earn more points.</p>
+        <div class="levels">
+          <button class="level" data-level="junior" type="button"><div><b>Junior Quest</b><span>Class 1–5 • Easy and fun</span></div><i>🌱</i></button>
+          <button class="level" data-level="middle" type="button"><div><b>Middle Quest</b><span>Class 6–8 • A bigger challenge</span></div><i>🚀</i></button>
+          <button class="level" data-level="senior" type="button"><div><b>Senior Quest</b><span>Class 9–12 • Brain power</span></div><i>🏆</i></button>
+        </div>
+      </section>
+
+      <section id="sq-quizScreen" class="hidden">
+        <div class="kicker"><span class="subject" id="sq-subject">Math</span><span id="sq-timerText">20 seconds</span></div>
+        <div class="timerbar"><div class="timerfill" id="sq-timerFill"></div></div>
+        <p class="question" id="sq-question"></p>
+        <div class="answers" id="sq-answers"></div>
+        <div class="feedback" id="sq-feedback" aria-live="polite"></div>
+        <div class="actions">
+          <button class="btn hintbtn" id="sq-hintBtn" type="button">Hint −20</button>
+          <button class="btn next" id="sq-nextBtn" type="button" disabled>Next →</button>
+        </div>
+      </section>
+
+      <section id="sq-resultScreen" class="result hidden">
+        <div class="trophy" id="sq-trophy">🏆</div>
+        <h2 id="sq-resultTitle">Quest Complete!</h2>
+        <p id="sq-resultText"></p>
+        <div class="scorebox">
+          <div><b id="sq-finalScore">0</b><span>Score</span></div>
+          <div><b id="sq-finalCorrect">0/10</b><span>Correct</span></div>
+          <div><b id="sq-finalStars">★ 0</b><span>Stars</span></div>
+        </div>
+        <button class="btn next" id="sq-againBtn" type="button" style="width:100%">Play Again</button>
+      </section>
+    </div>
+  </section>
+  
+</main>
+
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const scoreEl=$('sq-score'),starsEl=$('sq-stars'),livesEl=$('sq-lives'),roundEl=$('sq-round'),pathEl=$('sq-path');
+const startScreen=$('sq-startScreen'),quizScreen=$('sq-quizScreen'),resultScreen=$('sq-resultScreen');
+const subjectEl=$('sq-subject'),questionEl=$('sq-question'),answersEl=$('sq-answers'),feedbackEl=$('sq-feedback'),timerText=$('sq-timerText'),timerFill=$('sq-timerFill'),hintBtn=$('sq-hintBtn'),nextBtn=$('sq-nextBtn');
+let level='junior',questions=[],index=0,score=0,stars=0,lives=3,correct=0,streak=0,time=20,timer=null,locked=false,hintUsed=false,soundOn=true,audio=null;
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function beep(f,d=.08,type='sine',g=.035){if(!soundOn)return;try{audio||=new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),v=audio.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,audio.currentTime);v.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(v).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(_){}}
+function choices(answer,spread=10){const set=new Set([answer]);while(set.size<4){let v=answer+rand(-spread,spread);if(v!==answer&&v>=0)set.add(v)}return shuffle([...set].map(String))}
+function q(subject,question,answer,options,why,hint){return{subject,question,answer:String(answer),options:shuffle(options.map(String)),why,hint}}
+
+const banks={
+junior:[
+q('English','What is the plural of “child”?','children',['childs','children','childes','childrens'],'The plural of child is children.','It is an irregular plural.'),
+q('English','Choose the opposite of “happy”.','sad',['glad','sad','kind','brave'],'Happy and sad are opposites.','Think of feelings.'),
+q('English','Which word is spelled correctly?','because',['becouse','because','becaus','beacuse'],'Because is the correct spelling.','It starts with “be”.'),
+q('Science','Which planet do we live on?','Earth',['Mars','Venus','Earth','Jupiter'],'We live on Earth.','It is called the Blue Planet.'),
+q('Science','What do plants need to make food?','Sunlight',['Plastic','Sunlight','Sand','Glass'],'Plants use sunlight to make food.','It comes from the Sun.'),
+q('Science','How many legs does a spider have?','8',['6','8','10','4'],'A spider has eight legs.','It has more legs than an insect.'),
+q('Logic','What comes next? 2, 4, 6, 8, ?','10',['9','10','11','12'],'The numbers increase by 2 each time.','Count by twos.'),
+q('Logic','A red, blue, red, blue pattern comes next with…','red',['blue','green','red','yellow'],'The colors repeat red, blue, red, blue.','Look at the repeating pattern.'),
+q('General','How many days are there in a week?','7',['5','6','7','8'],'There are seven days in a week.','Monday to Sunday.'),
+q('General','Which shape has three sides?','Triangle',['Square','Circle','Triangle','Rectangle'],'A triangle has three sides.','“Tri” means three.')
+],
+middle:[
+q('English','Choose the correct sentence.','She goes to school every day.',['She go to school every day.','She goes to school every day.','She going school every day.','She gone to school every day.'],'With she, the verb takes -es: goes.','Check the verb after “she”.'),
+q('English','What is a synonym for “rapid”?','fast',['slow','fast','weak','quiet'],'Rapid means fast.','It describes speed.'),
+q('English','Which word is an adjective?','beautiful',['run','beautiful','quickly','they'],'Beautiful describes a noun, so it is an adjective.','Adjectives describe things.'),
+q('Science','What gas do plants absorb from the air?','Carbon dioxide',['Oxygen','Carbon dioxide','Nitrogen','Helium'],'Plants absorb carbon dioxide for photosynthesis.','Humans breathe it out.'),
+q('Science','Which organ pumps blood around the body?','Heart',['Liver','Brain','Heart','Lung'],'The heart pumps blood around the body.','You can feel its beat.'),
+q('Science','What is H₂O commonly called?','Water',['Salt','Water','Oxygen','Hydrogen'],'H₂O is water.','You drink it every day.'),
+q('Logic','What comes next? 3, 6, 12, 24, ?','48',['30','36','48','60'],'Each number is multiplied by 2.','Look for doubling.'),
+q('Logic','If all roses are flowers and some flowers fade quickly, which is certain?','Roses are flowers',['All flowers are roses','Roses are flowers','Roses fade quickly','No flowers fade'],'Only “roses are flowers” is certain.','Do not assume more than given.'),
+q('General','Which is the largest ocean on Earth?','Pacific Ocean',['Atlantic Ocean','Indian Ocean','Arctic Ocean','Pacific Ocean'],'The Pacific is the largest ocean.','It lies between Asia and the Americas.'),
+q('General','How many minutes are in 2.5 hours?','150',['125','140','150','250'],'2.5 × 60 = 150 minutes.','One hour has 60 minutes.')
+],
+senior:[
+q('English','Choose the correctly punctuated sentence.','However, the plan worked.',['However the plan worked.','However, the plan worked.','However; the plan worked.','However the plan, worked.'],'A comma follows the introductory word “However”.','Check the opening word.'),
+q('English','What does “meticulous” mean?','very careful',['careless','very careful','angry','ordinary'],'Meticulous means showing great care and detail.','It is a positive quality in work.'),
+q('English','Which sentence is in passive voice?','The report was written by Ali.',['Ali wrote the report.','The report was written by Ali.','Ali is writing.','Write the report.'],'The subject receives the action in passive voice.','Look for “was written”.'),
+q('Science','What is the powerhouse of the cell?','Mitochondria',['Nucleus','Ribosome','Mitochondria','Golgi body'],'Mitochondria produce most of the cell’s energy.','It makes ATP.'),
+q('Science','Which particle has a negative charge?','Electron',['Proton','Neutron','Electron','Nucleus'],'Electrons have a negative charge.','They move around the nucleus.'),
+q('Science','What force keeps planets in orbit?','Gravity',['Magnetism','Friction','Gravity','Electricity'],'Gravity keeps planets in orbit around the Sun.','It pulls objects together.'),
+q('Logic','What comes next? 1, 1, 2, 3, 5, 8, ?','13',['11','12','13','15'],'Each term is the sum of the previous two.','This is the Fibonacci sequence.'),
+q('Logic','If A > B and B > C, then…','A > C',['A < C','A > C','A = C','Cannot tell'],'If A is greater than B and B is greater than C, A is greater than C.','Follow the chain.'),
+q('General','Which country has the largest population?','India',['China','India','United States','Indonesia'],'India has the world’s largest population.','It passed China in recent years.'),
+q('General','What does CPU stand for?','Central Processing Unit',['Computer Personal Unit','Central Processing Unit','Central Program Utility','Core Processing User'],'CPU means Central Processing Unit.','It is the computer’s main processor.')
+]};
+
+function mathQuestion(){
+  if(level==='junior'){
+    const type=rand(1,4);let a,b,ans,text,why;
+    if(type===1){a=rand(12,89);b=rand(9,69);ans=a+b;text=`What is ${a} + ${b}?`;why=`${a} + ${b} = ${ans}.`}
+    else if(type===2){a=rand(35,99);b=rand(8,a-5);ans=a-b;text=`What is ${a} − ${b}?`;why=`${a} − ${b} = ${ans}.`}
+    else if(type===3){a=rand(3,12);b=rand(3,9);ans=a*b;text=`What is ${a} × ${b}?`;why=`${a} groups of ${b} make ${ans}.`}
+    else{b=rand(3,9);ans=rand(3,12);a=b*ans;text=`What is ${a} ÷ ${b}?`;why=`${b} × ${ans} = ${a}, so ${a} ÷ ${b} = ${ans}.`}
+    return q('Math',text,ans,choices(ans,12),why,'Break the number into tens and ones.');
+  }
+  if(level==='middle'){
+    const type=rand(1,4);let ans,text,why;
+    if(type===1){const p=pick([10,20,25,50,75]);const n=pick([80,120,160,200,240,400]);ans=p*n/100;text=`What is ${p}% of ${n}?`;why=`${p}% means ${p}/100, so the answer is ${ans}.`}
+    else if(type===2){const x=rand(4,18),a=rand(3,9),b=rand(5,30);ans=x;text=`Solve: ${a}x + ${b} = ${a*x+b}. What is x?`;why=`Subtract ${b}, then divide by ${a}. x = ${x}.`}
+    else if(type===3){const a=rand(6,18),b=rand(4,15);ans=a*b/2;text=`A triangle has base ${a} cm and height ${b} cm. What is its area?`;why=`Area = ½ × base × height = ${ans} cm².`}
+    else{const a=rand(12,45),b=rand(3,9);ans=a/b;if(!Number.isInteger(ans))return mathQuestion();text=`What is ${a} ÷ ${b} + ${b}?`;why=`Divide first: ${a} ÷ ${b} = ${a/b}; then add ${b} to get ${ans}.`}
+    return q('Math',text,ans,choices(ans,15),why,'Use the correct order of operations.');
+  }
+  const type=rand(1,4);let ans,text,why;
+  if(type===1){const x=rand(5,20),a=rand(3,9),b=rand(4,25);ans=x;text=`Solve: ${a}(x − ${b}) = ${a*(x-b)}. What is x?`;why=`Divide by ${a}, then add ${b}. x = ${x}.`}
+  else if(type===2){const a=rand(6,16);ans=a*a;text=`What is ${a}²?`;why=`${a}² means ${a} × ${a} = ${ans}.`}
+  else if(type===3){const p=pick([15,20,25,30,40]);const n=pick([200,300,400,500,600]);ans=n-(p*n/100);text=`A $${n} item has a ${p}% discount. What is the sale price?`;why=`The discount is $${p*n/100}, so the sale price is $${ans}.`}
+  else{const a=rand(5,15),b=rand(6,18);ans=2*(a+b);text=`A rectangle is ${a} m by ${b} m. What is its perimeter?`;why=`Perimeter = 2 × (${a} + ${b}) = ${ans} m.`}
+  return q('Math',text,ans,choices(ans,20),why,'Write the formula first.');
+}
+function makeQuestions(){
+  const list=[];
+  for(let i=0;i<5;i++)list.push(mathQuestion());
+  list.push(...shuffle(banks[level]).slice(0,5));
+  return shuffle(list);
+}
+function sync(){
+  scoreEl.textContent=score;starsEl.textContent='★ '+stars;livesEl.textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives));roundEl.textContent=Math.min(index+1,10)+'/10';
+  pathEl.innerHTML=Array.from({length:10},(_,i)=>`<div class="dot ${i<index?'done':i===index?'now':''}"></div>`).join('');
+}
+function start(chosen){
+  level=chosen;questions=makeQuestions();index=0;score=0;stars=0;lives=3;correct=0;streak=0;
+  startScreen.classList.add('hidden');resultScreen.classList.add('hidden');quizScreen.classList.remove('hidden');
+  beep(660,.09,'triangle',.045);showQuestion();
+}
+function showQuestion(){
+  clearInterval(timer);locked=false;hintUsed=false;time=20;
+  const item=questions[index];subjectEl.textContent=item.subject;questionEl.textContent=item.question;
+  feedbackEl.className='feedback';feedbackEl.textContent='';nextBtn.disabled=true;nextBtn.textContent=index===9?'Finish →':'Next →';hintBtn.disabled=false;hintBtn.textContent='Hint −20';
+  answersEl.innerHTML='';
+  item.options.forEach((option,i)=>{
+    const btn=document.createElement('button');btn.type='button';btn.className='answer';
+    btn.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span></span>`;btn.lastChild.textContent=option;
+    btn.addEventListener('click',()=>answer(btn,option));answersEl.appendChild(btn);
+  });
+  sync();updateTimer();
+  timer=setInterval(()=>{time-=.1;updateTimer();if(time<=0){time=0;timeout()}},100);
+}
+function updateTimer(){timerText.textContent=Math.ceil(time)+' seconds';timerFill.style.width=(time/20*100)+'%'}
+function reveal(selectedOption){
+  const item=questions[index];
+  [...answersEl.children].forEach((btn,i)=>{btn.disabled=true;if(item.options[i]===item.answer)btn.classList.add('correct');else if(item.options[i]===selectedOption)btn.classList.add('wrong')});
+  hintBtn.disabled=true;nextBtn.disabled=false;clearInterval(timer);
+}
+function answer(btn,option){
+  if(locked)return;locked=true;const item=questions[index];const right=option===item.answer;reveal(option);
+  if(right){
+    correct++;streak++;const gained=100+Math.round(time)*5+(streak>=3?30:0);score+=gained;stars++;
+    feedbackEl.className='feedback show good';feedbackEl.innerHTML=`<b>Correct! +${gained} points.</b><br>${item.why}`;
+    beep(880,.1,'triangle',.045);setTimeout(()=>beep(1175,.12,'triangle',.045),90);
+  }else{
+    lives--;streak=0;feedbackEl.className='feedback show bad';feedbackEl.innerHTML=`<b>Not quite.</b> Correct answer: <b>${item.answer}</b>.<br>${item.why}`;
+    beep(180,.16,'sawtooth',.04);
+  }
+  sync();
+}
+function timeout(){
+  if(locked)return;locked=true;lives--;streak=0;const item=questions[index];reveal('');
+  feedbackEl.className='feedback show bad';feedbackEl.innerHTML=`<b>Time up!</b> Correct answer: <b>${item.answer}</b>.<br>${item.why}`;
+  beep(160,.18,'sawtooth',.04);sync();
+}
+function finish(){
+  clearInterval(timer);quizScreen.classList.add('hidden');resultScreen.classList.remove('hidden');index=10;sync();
+  const title=correct===10?'Perfect Quest!':correct>=8?'Excellent Work!':correct>=6?'Great Job!':correct>=4?'Good Try!':'Keep Practicing!';
+  $('sq-trophy').textContent=correct>=8?'🏆':correct>=6?'🌟':correct>=4?'🎒':'📚';
+  $('sq-resultTitle').textContent=title;
+  $('sq-resultText').textContent=lives<=0?'You used all your lives, but every mistake taught you something new. Try again and beat your score.':'You reached the treasure. Play again for new questions and a higher score.';
+  $('sq-finalScore').textContent=score;$('sq-finalCorrect').textContent=correct+'/10';$('sq-finalStars').textContent='★ '+stars;
+  beep(784,.14,'triangle',.05);setTimeout(()=>beep(1047,.18,'triangle',.05),140);
+}
+document.querySelectorAll('.level').forEach(btn=>btn.addEventListener('click',()=>start(btn.dataset.level)));
+hintBtn.addEventListener('click',()=>{if(locked||hintUsed)return;hintUsed=true;score=Math.max(0,score-20);hintBtn.disabled=true;hintBtn.textContent='Hint Used';feedbackEl.className='feedback show good';feedbackEl.innerHTML=`<b>Hint:</b> ${questions[index].hint}`;sync();beep(520,.08,'triangle',.035)});
+nextBtn.addEventListener('click',()=>{if(index>=9||lives<=0)finish();else{index++;showQuestion()}});
+$('sq-againBtn').addEventListener('click',()=>{resultScreen.classList.add('hidden');startScreen.classList.remove('hidden');index=0;score=0;stars=0;lives=3;sync()});
+$('sq-soundBtn').addEventListener('click',e=>{soundOn=!soundOn;e.target.textContent=soundOn?'Sound On':'Sound Off';if(soundOn)beep(760)});
+sync();
+})();
+</script>
+</div>
+<h2>How to play Student Quest</h2>
+<p>Pick the level that matches your class. Junior Quest is for Class 1-5, Middle Quest is for Class 6-8 and Senior Quest is for Class 9-12. You get 20 seconds for each question, three lives and one hint button. Fast correct answers earn bonus points, and three correct answers in a row earn a streak bonus.</p>
+<h2>What subjects are included?</h2>
+<p>Each quest mixes five Math questions with English, Science, Logic and general knowledge questions. Math questions change every time you play, so students can practice again without seeing the same quest.</p>
+<h2>More free student tools</h2>
+<p>Try the <a href="/p/quiz-maker.html">Quiz Maker</a>, <a href="/p/flashcard-maker.html">Flashcard Maker</a>, <a href="/p/study-planner.html">Study Planner</a> and <a href="/p/test-grade-calculator.html">Test Grade Calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is Student Quest free?</h3><p>Yes. Student Quest is free to play in your browser with no sign-up.</p>
+<h3>Which students can play?</h3><p>Junior, Middle and Senior levels cover Class 1 to Class 12. Parents and teachers can also use it for quick practice.</p>
+<h3>Does the game save personal information?</h3><p>No account is needed and the game does not ask for personal information.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Student Quest","url":"https://www.freetoolspedia.com/p/student-quest.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free learning game with math, English, science and logic questions for Class 1-12 students."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Student Quest free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Student Quest is free to play in your browser with no sign-up."}},{"@type":"Question","name":"Which students can play Student Quest?","acceptedAnswer":{"@type":"Answer","text":"Junior, Middle and Senior levels cover Class 1 to Class 12."}},{"@type":"Question","name":"Does Student Quest save personal information?","acceptedAnswer":{"@type":"Answer","text":"No account is needed and the game does not ask for personal information."}}]}</script>
+<noscript><p>Please enable JavaScript to play Student Quest.</p></noscript>
