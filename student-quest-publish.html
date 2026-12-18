@@ -144,7 +144,7 @@ function makeQuestions(){
   return shuffle(list);
 }
 function sync(){
-  scoreEl.textContent=score;starsEl.textContent='★ '+stars;livesEl.textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives));roundEl.textContent=Math.min(index+1,10)+'/10';
+  scoreEl.textContent=score;starsEl.textContent='\u2605 '+stars;livesEl.textContent='\u2665'.repeat(Math.max(0,lives))+'\u2661'.repeat(Math.max(0,3-lives));roundEl.textContent=Math.min(index+1,10)+'/10';
   pathEl.innerHTML=Array.from({length:10},(_,i)=>`<div class="dot ${i<index?'done':i===index?'now':''}"></div>`).join('');
 }
 function start(chosen){
@@ -194,7 +194,7 @@ function finish(){
   $('sq-trophy').textContent=correct>=8?'🏆':correct>=6?'🌟':correct>=4?'🎒':'📚';
   $('sq-resultTitle').textContent=title;
   $('sq-resultText').textContent=lives<=0?'You used all your lives, but every mistake taught you something new. Try again and beat your score.':'You reached the treasure. Play again for new questions and a higher score.';
-  $('sq-finalScore').textContent=score;$('sq-finalCorrect').textContent=correct+'/10';$('sq-finalStars').textContent='★ '+stars;
+  $('sq-finalScore').textContent=score;$('sq-finalCorrect').textContent=correct+'/10';$('sq-finalStars').textContent='\u2605 '+stars;
   beep(784,.14,'triangle',.05);setTimeout(()=>beep(1047,.18,'triangle',.05),140);
 }
 document.querySelectorAll('.level').forEach(btn=>btn.addEventListener('click',()=>start(btn.dataset.level)));
