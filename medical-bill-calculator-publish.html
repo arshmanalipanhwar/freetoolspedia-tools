@@ -75,18 +75,10 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{bor
 </div>
 <noscript><p><strong>Without JavaScript:</strong> this calculator needs JavaScript because the math runs privately in your browser. The formula is: pay the deductible you still owe first, add your coinsurance percentage of the rest of the allowed amount, then cap the total at the out-of-pocket room you have left this year.</p></noscript>
 <div class="card"><h2 style="margin-top:0">More free tools</h2>
-<p><a href="https://www.freetoolspedia.com/p/medical-bill-calculator.html">Medical Bill Calculator</a> - deductible, coinsurance and out-of-pocket maximum, plus a two-plan compare.</p>
-<p><a href="https://www.freetoolspedia.com/p/fafsa-sai-calculator.html">FAFSA SAI + Pell Grant Estimator 2026-27</a> - estimate your Student Aid Index and Pell Grant before you file.</p>
-<p><a href="https://www.freetoolspedia.com/p/bmi-calculator.html">BMI Calculator</a> - check your body mass index and healthy weight range.</p>
-<p><a href="https://www.freetoolspedia.com/p/loan-calculator.html">Loan Calculator</a> - monthly payment, total interest and payoff date.</p>
-<p><a href="https://www.freetoolspedia.com/p/mortgage-calculator.html">Mortgage Calculator</a> - estimate a monthly mortgage payment.</p>
-<p><a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split take-home pay into needs, wants and savings.</p>
+<p><a href="https://www.freetoolspedia.com/p/deductible-break-even-calculator.html">Deductible Break-Even Calculator</a> - compare a low deductible with a high deductible plan.</p>
+<p><a href="https://www.freetoolspedia.com/p/glp1-cost-tracker.html">GLP-1 Cost Tracker</a> - track monthly and yearly medication costs.</p>
 <p><a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> - how much to save and how long it takes.</p>
-<p><a href="https://www.freetoolspedia.com/p/high-school-gpa-calculator.html">High School GPA Calculator</a> - weighted and unweighted GPA from your grades.</p>
-<p><a href="https://www.freetoolspedia.com/p/final-grade-calculator.html">Final Grade Calculator</a> - the score you need on the final exam.</p>
-<p><a href="https://www.freetoolspedia.com/p/jpg-to-pdf.html">JPG to PDF</a> - turn photos into a PDF, even under 100 KB for forms.</p>
-<p><a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> - make a clean invoice and save it as PDF.</p>
-<p><a href="https://www.freetoolspedia.com/p/qr-code-generator.html">QR Code Generator</a> - free QR code for a link, text or Wi-Fi.</p>
+<p><a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">50/30/20 Budget Calculator</a> - split take-home pay into needs, wants and savings.</p>
 </div>
 </div>
 <script>
@@ -151,29 +143,3 @@ calc();
 {"@type":"Question","name":"Is a high-deductible plan with an HSA cheaper?","acceptedAnswer":{"@type":"Answer","text":"Often in a healthy or moderate year because the premium is lower and an employer HSA deposit offsets the deductible, but its worst case can be higher. Compare the healthy, expected and worst-case year totals before deciding."}},
 {"@type":"Question","name":"Are my numbers uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Every calculation runs in your browser tab. Nothing is sent to a server and there is no sign-up."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Medical Bill Calculator","url":"https://www.freetoolspedia.com/p/medical-bill-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Free medical bill and out-of-pocket calculator: deductible, coinsurance and out-of-pocket maximum, plus a two-plan compare with premium, expected care and worst-case year. No sign-up, no upload."}</script>
-
-<!-- ftp-currency-selector: symbol only, USD default, saved as ftp-currency -->
-<script>
-(function(){
-var SYM={"USD":"$","EUR":"€","GBP":"£","INR":"₹","PKR":"Rs","AUD":"A$","CAD":"C$","JPY":"¥","AED":"د.إ","SAR":"ر.س"};
-var cards=Array.prototype.slice.call(document.querySelectorAll(".card"));var card=cards[0];
-if(!card){var h0=document.querySelector("h2");card=h0?h0.parentNode:null;cards=card?[card]:[];}
-if(!card||document.querySelector(".ftp-cur-wrap")||document.querySelector("[id$=-cur]"))return;
-var stored="USD";try{stored=localStorage.getItem("ftp-currency")||"USD";}catch(e){}
-if(!/^[A-Z]{3,5}$/.test(stored))stored="USD";
-var cur=SYM[stored]||stored;
-var wrap=document.createElement("div");wrap.className="ftp-cur-wrap";wrap.setAttribute("style","margin:0 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap");
-wrap.innerHTML="<label style=font-weight:600>Currency <select id=ftp-cur-sel style=padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit><option value=USD>USD ($)</option><option value=EUR>EUR (€)</option><option value=GBP>GBP (£)</option><option value=INR>INR (₹)</option><option value=PKR>PKR (Rs)</option><option value=AUD>AUD (A$)</option><option value=CAD>CAD (C$)</option><option value=JPY>JPY (¥)</option><option value=AED>AED (د.إ)</option><option value=SAR>SAR (ر.س)</option><option value=custom>Custom code…</option></select></label><input id=ftp-cur-code maxlength=5 placeholder=\"Code e.g. BDT\" style=\"display:none;width:130px;padding:8px;border:1px solid #b9c9b9;border-radius:8px;font:inherit;text-transform:uppercase\"><span style=\"font-size:12px;color:#6b7a6b\">Symbol only — amounts are not converted. Your choice is saved on this device.</span>";
-var h=card.querySelector("h2");if(h&&h.parentNode===card){card.insertBefore(wrap,h.nextSibling);}else{card.insertBefore(wrap,card.firstChild);}
-var sel=wrap.querySelector("#ftp-cur-sel"),inp=wrap.querySelector("#ftp-cur-code");
-if(SYM[stored]){sel.value=stored;}else{sel.value="custom";inp.value=stored;inp.style.display="";}
-function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
-function swap(from,to){if(!from||from===to)return;var dollar=(from==="$");var re=dollar?new RegExp("(^|[^A-Za-z])\\$(?=[0-9\\s).,:;/%-]|$)","g"):new RegExp(esc(from)+"(?=[0-9\\s).,:;/%-]|$)","g");function rep(s){return dollar?s.replace(re,function(m,p1){return p1+to;}):s.replace(re,to);}cards.forEach(function(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode()){var n=w.currentNode;if(wrap.contains(n))continue;var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;if(n.nodeValue.indexOf(from)>-1)nodes.push(n);}nodes.forEach(function(n){n.nodeValue=rep(n.nodeValue);});root.querySelectorAll("input[placeholder]").forEach(function(el){if(el.placeholder.indexOf(from)>-1)el.placeholder=rep(el.placeholder);});});}
-var obs=new MutationObserver(function(){if(cur==="$")return;obs.disconnect();swap("$",cur);observeAll();});function observeAll(){cards.forEach(function(c){obs.observe(c,{subtree:true,childList:true,characterData:true});});}
-if(cur!=="$")swap("$",cur);
-observeAll();
-function apply(code){var sym=SYM[code]||code;try{localStorage.setItem("ftp-currency",code);}catch(e){}swap(cur,sym);cur=sym;}
-sel.addEventListener("change",function(){if(sel.value==="custom"){inp.style.display="";inp.focus();var c=inp.value.trim().toUpperCase();if(/^[A-Z]{3,5}$/.test(c))apply(c);}else{inp.style.display="none";apply(sel.value);}});
-inp.addEventListener("change",function(){var c=inp.value.trim().toUpperCase();inp.value=c;if(/^[A-Z]{3,5}$/.test(c))apply(c);});
-})();
-</script>
