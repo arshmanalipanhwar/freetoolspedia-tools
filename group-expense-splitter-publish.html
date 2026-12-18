@@ -1,0 +1,176 @@
+<!-- Short title: Group Expense Splitter | Full title: Group Expense Splitter - Who Pays Whom | FreeToolsPedia | Search description: Free group expense splitter: enter who paid and split trip, dinner or roommate costs fairly. See balances and who pays whom. No sign-up. | Slug: group-expense-splitter | data-cat: money | Homepage card: Split group costs and see who pays whom. -->
+<div id="ftp-ges">
+<style>
+#ftp-ges{box-sizing:border-box;color:#1c2b1c;line-height:1.6}
+#ftp-ges *{box-sizing:border-box}
+#ftp-ges .ges-sub{color:#4b5b4b;font-size:16px}
+#ftp-ges .ges-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#ftp-ges h2{font-size:21px;margin:30px 0 8px;color:#14532d;line-height:1.3}
+#ftp-ges .ges-card h2{margin-top:0}
+#ftp-ges p{margin:8px 0}
+#ftp-ges a{color:#14532d}
+#ftp-ges label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#ftp-ges input[type=text],#ftp-ges input[type=number],#ftp-ges select,#ftp-ges textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+#ftp-ges textarea{min-height:170px;line-height:1.55;resize:vertical}
+#ftp-ges input:focus,#ftp-ges select:focus,#ftp-ges textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#ftp-ges .ges-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ftp-ges .ges-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-ges .ges-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-ges .ges-btn:hover,#ftp-ges .ges-btn2:hover{opacity:.88}
+#ftp-ges .ges-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-ges .ges-privacy strong{color:#14532d}
+#ftp-ges .ges-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-ges .ges-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;margin:16px 0}
+#ftp-ges .ges-big{font-size:26px;font-weight:800;color:#14532d}
+#ftp-ges .ges-note{font-size:13px;color:#6b7a6b}
+#ftp-ges .ges-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+#ftp-ges .ges-tblwrap{overflow-x:auto}
+#ftp-ges table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+#ftp-ges th,#ftp-ges td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}
+#ftp-ges th{background:#14532d;color:#fff}
+#ftp-ges .ges-bar{background:#dce5dc;border-radius:99px;height:14px;overflow:hidden;margin:10px 0}
+#ftp-ges .ges-bar i{display:block;height:100%;background:#14532d}
+#ftp-ges .ges-chip{display:inline-block;background:#fff;border:1px solid #bfe6c8;color:#14532d;border-radius:99px;padding:4px 11px;margin:3px 3px 3px 0;font-size:14px;font-weight:600}
+#ftp-ges .ges-chip-miss{background:#fff8e6;border-color:#f0d48a;color:#7a5a00}
+#ftp-ges .ges-faq p{margin:4px 0 14px}
+#ftp-ges .ges-faq strong{color:#14532d}
+#ftp-ges .ges-out{white-space:pre-wrap;word-break:break-word}
+#ftp-ges .ges-check{display:block;padding:8px 12px;border:1px solid #cfe3d2;border-radius:9px;margin:7px 0;background:#fff;cursor:pointer;font-weight:500;font-size:15px}
+#ftp-ges .ges-check input{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+@media(max-width:640px){#ftp-ges .ges-grid{grid-template-columns:1fr}#ftp-ges .ges-card{padding:16px}#ftp-ges .ges-big{font-size:21px}}
+</style>
+<p class="ges-sub"><strong>Split group costs without arguments.</strong> Enter who paid for dinner, travel or shared bills and see fair shares, balances and who pays whom.</p>
+<div class="ges-privacy"><strong>Private and free:</strong> no sign-up and no upload. This tool runs in your browser, so the text you paste stays on your device.</div>
+<div class="ges-card">
+<h2>Group Expense Splitter</h2>
+<label for="ges-people">People (separate with commas)</label>
+<input type="text" id="ges-people" value="Ali, Sara, Ahmed">
+<label for="ges-expenses">Expenses, one per line: Name, amount, description</label>
+<textarea id="ges-expenses">Ali, 60, Dinner
+Sara, 30, Taxi
+Ahmed, 15, Snacks</textarea>
+<div class="ges-grid">
+<div><label for="ges-currency">Currency symbol</label>
+<select id="ges-currency"><option value="$" selected>$ USD</option><option value="Rs ">Rs PKR</option><option value="EUR ">EUR</option><option value="GBP ">GBP</option><option value="INR ">INR</option></select></div>
+<div><label for="ges-note">Optional participants</label>
+<p class="ges-note">Add a fourth part to share with only some people, for example: Ali, 40, Movie, Ali+Sara</p></div>
+</div>
+<button class="ges-btn" id="ges-make" type="button">Split expenses</button>
+<button class="ges-btn2" id="ges-copy" type="button">Copy summary</button>
+<button class="ges-btn2" id="ges-download" type="button">Download summary</button>
+<div id="ges-result" aria-live="polite"></div>
+</div>
+<h2>How to use this splitter</h2>
+<p>Write the people in the group, then one expense per line with who paid, the amount and what it was for. The tool adds up who paid, each person's fair share, and the smallest set of payments to settle everyone.</p>
+<h2>Worked example</h2>
+<p>Ali paid <strong>$60</strong> for dinner, Sara paid <strong>$30</strong> for a taxi and Ahmed paid <strong>$15</strong> for snacks. The total is <strong>$105</strong>, so the fair share is <strong>$35 each</strong>. Ahmed pays Ali <strong>$20</strong> and Sara pays Ali <strong>$5</strong>, and everyone is settled. Press <strong>Split expenses</strong> to see the same result.</p>
+<h2>How settlement works</h2>
+<div class="ges-formula">Fair share = total expenses / number of people
+Balance = amount paid - fair share
+People with a negative balance pay people with a positive balance.</div>
+<p>The currency choice changes the symbol only. Amounts are not converted, so enter every expense in the same currency.</p>
+<div class="ges-warn"><strong>Common mistake:</strong> spelling a name two ways, such as Ali and ali khan. Use the same name in the people list and every expense line.</div>
+<h2>Frequently asked questions</h2>
+<div class="ges-faq">
+<p><strong>Are my expenses uploaded?</strong><br>No. Splitting runs in your browser and nothing is sent to a server.</p>
+<p><strong>Can one expense be shared by only some people?</strong><br>Yes. Add the participants as a fourth part of the line with plus signs, for example Ali, 40, Movie, Ali+Sara. Only those people share that expense.</p>
+<p><strong>Does it convert currencies?</strong><br>No. The currency choice changes the symbol only and amounts stay as entered, so use one currency for the whole trip or event.</p>
+<p><strong>How are cents rounded?</strong><br>Shares are rounded to cents and any leftover cent is assigned so balances still add up to zero.</p>
+<p><strong>Why does it show fewer payments than people?</strong><br>It matches people who owe money directly with people who are owed, so the group settles in the smallest practical number of payments.</p>
+</div>
+<h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> &middot; <a href="https://www.freetoolspedia.com/p/grocery-budget-calculator-free-usda.html">Grocery Budget Calculator</a></p>
+<noscript><div class="ges-warn">This tool needs JavaScript to calculate in your browser. Please enable JavaScript, or use the worked example above as a guide.</div></noscript>
+</div>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+function parsePeople(text){
+ var seen={},out=[];
+ String(text||'').split(',').forEach(function(n){n=n.trim();if(n&&!seen[n.toLowerCase()]){seen[n.toLowerCase()]=1;out.push(n);}});
+ return out;
+}
+function splitExpenses(peopleText,expenseText){
+ var people=parsePeople(peopleText),errors=[],paid={},share={},total=0;
+ people.forEach(function(n){paid[n]=0;share[n]=0;});
+ function canon(name){var f=people.filter(function(n){return n.toLowerCase()===String(name).trim().toLowerCase();});return f.length?f[0]:null;}
+ String(expenseText||'').split(/\r?\n/).forEach(function(line,i){
+   line=line.trim();if(!line)return;
+   var parts=line.split(',').map(function(s){return s.trim();});
+   if(parts.length<2){errors.push('Line '+(i+1)+': use Name, amount, description.');return;}
+   var payer=canon(parts[0]),amount=Number(parts[1]);
+   if(!payer){errors.push('Line '+(i+1)+': '+parts[0]+' is not in the people list.');return;}
+   if(!isFinite(amount)||amount<0){errors.push('Line '+(i+1)+': amount must be a number of 0 or more.');return;}
+   var who=people;
+   if(parts.length>=4&&parts[3]){
+     who=[];var bad=false;
+     parts[3].split('+').forEach(function(n){var c=canon(n);if(c)who.push(c);else bad=true;});
+     if(bad||!who.length){errors.push('Line '+(i+1)+': check participant names.');return;}
+   }
+   total+=amount;paid[payer]+=amount;
+   var each=Math.round(amount/who.length*100)/100,assigned=0;
+   who.forEach(function(n,j){
+     var s=(j===who.length-1)?Math.round((amount-assigned)*100)/100:each;
+     share[n]=Math.round((share[n]+s)*100)/100;assigned+=s;
+   });
+ });
+ var balances=people.map(function(n){return {name:n,paid:Math.round(paid[n]*100)/100,share:Math.round(share[n]*100)/100,balance:Math.round((paid[n]-share[n])*100)/100};});
+ var debtors=balances.filter(function(b){return b.balance<-0.004;}).map(function(b){return {name:b.name,amount:-b.balance};});
+ var creditors=balances.filter(function(b){return b.balance>0.004;}).map(function(b){return {name:b.name,amount:b.balance};});
+ var settlements=[],di=0,ci=0;
+ while(di<debtors.length&&ci<creditors.length){
+   var pay=Math.min(debtors[di].amount,creditors[ci].amount);
+   pay=Math.round(pay*100)/100;
+   if(pay>0)settlements.push({from:debtors[di].name,to:creditors[ci].name,amount:pay});
+   debtors[di].amount=Math.round((debtors[di].amount-pay)*100)/100;
+   creditors[ci].amount=Math.round((creditors[ci].amount-pay)*100)/100;
+   if(debtors[di].amount<=0.004)di++;
+   if(creditors[ci].amount<=0.004)ci++;
+ }
+ return {people:people,total:Math.round(total*100)/100,balances:balances,settlements:settlements,errors:errors};
+}
+function money(n,sym){return sym+(Math.round(n*100)/100).toFixed(2);}
+function splitText(r,sym){
+ var L=['Group expense split','Total: '+money(r.total,sym),''];
+ r.balances.forEach(function(b){L.push(b.name+': paid '+money(b.paid,sym)+', share '+money(b.share,sym)+', balance '+money(b.balance,sym));});
+ L.push('','Settlements:');
+ if(!r.settlements.length)L.push('Everyone is settled.');
+ r.settlements.forEach(function(s){L.push(s.from+' pays '+s.to+' '+money(s.amount,sym));});
+ return L.join('\n');
+}
+/*LOGIC-END*/
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1500);}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+ else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function downloadText(name,t){var b=new Blob([t],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);},last=null;
+function render(){
+ last=splitExpenses($('ges-people').value,$('ges-expenses').value);
+ var sym=$('ges-currency').value;
+ var h='<div class="ges-result"><div class="ges-big">Total '+money(last.total,sym)+'</div>';
+ if(last.errors.length)h+='<div class="ges-warn">'+last.errors.map(esc).join('<br>')+'</div>';
+ h+='<div class="ges-tblwrap"><table><tr><th>Person</th><th>Paid</th><th>Share</th><th>Balance</th></tr>';
+ last.balances.forEach(function(b){h+='<tr><td>'+esc(b.name)+'</td><td>'+money(b.paid,sym)+'</td><td>'+money(b.share,sym)+'</td><td>'+money(b.balance,sym)+'</td></tr>';});
+ h+='</table></div><h3>Who pays whom</h3>';
+ if(!last.settlements.length)h+='<p>Everyone is settled.</p>';
+ last.settlements.forEach(function(s){h+='<p><strong>'+esc(s.from)+'</strong> pays <strong>'+esc(s.to)+'</strong> '+money(s.amount,sym)+'</p>';});
+ h+='</div>';$('ges-result').innerHTML=h;
+}
+$('ges-make').addEventListener('click',render);
+$('ges-copy').addEventListener('click',function(){if(!last)render();copyText(splitText(last,$('ges-currency').value),this);});
+$('ges-download').addEventListener('click',function(){if(!last)render();downloadText('expense-split.txt',splitText(last,$('ges-currency').value));});
+render();
+}
+})();
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Group Expense Splitter", "url": "https://www.freetoolspedia.com/p/group-expense-splitter.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free group expense splitter: enter who paid and split trip, dinner or roommate costs fairly. See balances and who pays whom. No sign-up.", "dateModified": "2026-12-18"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my expenses uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Splitting runs in your browser and nothing is sent to a server."}}, {"@type": "Question", "name": "Can one expense be shared by only some people?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add the participants as a fourth part of the line with plus signs, for example Ali, 40, Movie, Ali+Sara. Only those people share that expense."}}, {"@type": "Question", "name": "Does it convert currencies?", "acceptedAnswer": {"@type": "Answer", "text": "No. The currency choice changes the symbol only and amounts stay as entered, so use one currency for the whole trip or event."}}, {"@type": "Question", "name": "How are cents rounded?", "acceptedAnswer": {"@type": "Answer", "text": "Shares are rounded to cents and any leftover cent is assigned so balances still add up to zero."}}, {"@type": "Question", "name": "Why does it show fewer payments than people?", "acceptedAnswer": {"@type": "Answer", "text": "It matches people who owe money directly with people who are owed, so the group settles in the smallest practical number of payments."}}]}
+</script>

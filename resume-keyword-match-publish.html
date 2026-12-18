@@ -1,0 +1,126 @@
+<!-- Short title: Resume Keyword Match | Full title: Resume Keyword Match Checker - Skills in Job Post | FreeToolsPedia | Search description: Free resume keyword match checker: paste a job post and resume to see match %, matched skills and missing skills. No sign-up, no upload. | Slug: resume-keyword-match | data-cat: everyday | Homepage card: Compare resume skills with a job post in seconds. -->
+<div id="ftp-rkm">
+<style>
+#ftp-rkm{box-sizing:border-box;color:#1c2b1c;line-height:1.6}
+#ftp-rkm *{box-sizing:border-box}
+#ftp-rkm .rkm-sub{color:#4b5b4b;font-size:16px}
+#ftp-rkm .rkm-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#ftp-rkm h2{font-size:21px;margin:30px 0 8px;color:#14532d;line-height:1.3}
+#ftp-rkm .rkm-card h2{margin-top:0}
+#ftp-rkm p{margin:8px 0}
+#ftp-rkm a{color:#14532d}
+#ftp-rkm label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#ftp-rkm input[type=text],#ftp-rkm input[type=number],#ftp-rkm select,#ftp-rkm textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+#ftp-rkm textarea{min-height:170px;line-height:1.55;resize:vertical}
+#ftp-rkm input:focus,#ftp-rkm select:focus,#ftp-rkm textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#ftp-rkm .rkm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ftp-rkm .rkm-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-rkm .rkm-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-rkm .rkm-btn:hover,#ftp-rkm .rkm-btn2:hover{opacity:.88}
+#ftp-rkm .rkm-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-rkm .rkm-privacy strong{color:#14532d}
+#ftp-rkm .rkm-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-rkm .rkm-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;margin:16px 0}
+#ftp-rkm .rkm-big{font-size:26px;font-weight:800;color:#14532d}
+#ftp-rkm .rkm-note{font-size:13px;color:#6b7a6b}
+#ftp-rkm .rkm-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+#ftp-rkm .rkm-tblwrap{overflow-x:auto}
+#ftp-rkm table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+#ftp-rkm th,#ftp-rkm td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}
+#ftp-rkm th{background:#14532d;color:#fff}
+#ftp-rkm .rkm-bar{background:#dce5dc;border-radius:99px;height:14px;overflow:hidden;margin:10px 0}
+#ftp-rkm .rkm-bar i{display:block;height:100%;background:#14532d}
+#ftp-rkm .rkm-chip{display:inline-block;background:#fff;border:1px solid #bfe6c8;color:#14532d;border-radius:99px;padding:4px 11px;margin:3px 3px 3px 0;font-size:14px;font-weight:600}
+#ftp-rkm .rkm-chip-miss{background:#fff8e6;border-color:#f0d48a;color:#7a5a00}
+#ftp-rkm .rkm-faq p{margin:4px 0 14px}
+#ftp-rkm .rkm-faq strong{color:#14532d}
+#ftp-rkm .rkm-out{white-space:pre-wrap;word-break:break-word}
+#ftp-rkm .rkm-check{display:block;padding:8px 12px;border:1px solid #cfe3d2;border-radius:9px;margin:7px 0;background:#fff;cursor:pointer;font-weight:500;font-size:15px}
+#ftp-rkm .rkm-check input{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+@media(max-width:640px){#ftp-rkm .rkm-grid{grid-template-columns:1fr}#ftp-rkm .rkm-card{padding:16px}#ftp-rkm .rkm-big{font-size:21px}}
+</style>
+<p class="rkm-sub"><strong>Does your resume match the job post?</strong> Paste both texts to see your skill match percentage and which skills to review before you apply.</p>
+<div class="rkm-privacy"><strong>Private and free:</strong> no sign-up and no upload. This tool runs in your browser, so the text you paste stays on your device.</div>
+<div class="rkm-card">
+<h2>Resume Keyword Match</h2>
+<div class="rkm-grid">
+<div><label for="rkm-jd">Job description</label><textarea id="rkm-jd">We need a support assistant with customer service experience, Excel skills, data entry accuracy, strong communication, problem solving, CRM experience, email support and fast typing.</textarea></div>
+<div><label for="rkm-resume">Your resume text</label><textarea id="rkm-resume">Customer service assistant with 2 years of email support experience. Skilled in Excel reports and clear communication with customers.</textarea></div>
+</div>
+<button class="rkm-btn" id="rkm-make" type="button">Check match</button>
+<button class="rkm-btn2" id="rkm-copy" type="button">Copy report</button>
+<div id="rkm-result" aria-live="polite"></div>
+<p class="rkm-note">Only add a missing keyword if it is true for you. Honest resumes win interviews; copied keywords you cannot explain do not.</p>
+</div>
+<h2>How to use this checker</h2>
+<p>Paste the job description on one side and your resume text on the other. The tool finds known skills in the job post, checks which ones already appear in your resume, and lists the missing skills to review.</p>
+<h2>Worked example</h2>
+<p>The default job post asks for <strong>8 skills</strong>: customer service, Excel, data entry, communication, problem solving, CRM, email support and typing. The default resume already has <strong>4 of them</strong>, so the match is <strong>50%</strong>. Missing skills are data entry, problem solving, CRM and typing. Press <strong>Check match</strong> to see the same result.</p>
+<h2>How the score works</h2>
+<div class="rkm-formula">Match % = skills found in both texts / skills found in the job post x 100
+Example: 4 / 8 x 100 = 50%</div>
+<p>The score is a guide for editing, not a hiring decision. A strong resume shows results with numbers, not just keywords.</p>
+<div class="rkm-warn"><strong>Honest limit:</strong> this tool cannot promise an ATS pass or a job. Every company screens differently. Use the missing list only for skills you truly have.</div>
+<h2>Frequently asked questions</h2>
+<div class="rkm-faq">
+<p><strong>Will this guarantee my resume passes ATS?</strong><br>No. No tool can promise that, because each company uses different screening. This checker only shows which job-post skills already appear in your resume.</p>
+<p><strong>Are my resume and job post uploaded?</strong><br>No. Matching runs in your browser and nothing is sent to a server, so your resume stays on your device.</p>
+<p><strong>Should I add every missing keyword?</strong><br>Only add skills that are true and that you can explain in an interview. Adding false skills can end an application at the interview stage.</p>
+<p><strong>Why is a skill from the job post not listed?</strong><br>The tool checks a built-in list of common skills. A rare or company-specific term may not be in the list yet, so also read the job post yourself.</p>
+<p><strong>What is a good match score?</strong><br>As a rough guide, 70% or more of the listed skills is a strong fit. Below 50%, check whether the role truly matches your experience before applying.</p>
+</div>
+<h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/ats-keyword-checker.html">ATS Keyword Checker</a> &middot; <a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> &middot; <a href="https://www.freetoolspedia.com/p/essay-outline-generator.html">Essay Outline Generator</a></p>
+<noscript><div class="rkm-warn">This tool needs JavaScript to calculate in your browser. Please enable JavaScript, or use the worked example above as a guide.</div></noscript>
+</div>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+var SKILLS=['customer service','customer support','email support','data entry','problem solving','communication','excel','crm','typing','microsoft word','powerpoint','google sheets','sql','python','javascript','html','css','wordpress','seo','social media','content writing','copywriting','sales','marketing','accounting','bookkeeping','inventory','shipping','logistics','project management','team leadership','time management','attention to detail','data analysis','reporting','research','translation','teaching','nursing','driving','cash handling','point of sale','technical support','troubleshooting','networking','cybersecurity','graphic design','video editing','photoshop','canva','autocad','machine learning','artificial intelligence','public speaking','negotiation','budgeting','forecasting','quality control','health and safety','food safety','childcare','elder care'];
+function findSkills(text){
+ var low=' '+String(text||'').toLowerCase().replace(/[^a-z0-9+# ]+/g,' ')+' ';
+ return SKILLS.filter(function(s){return low.indexOf(' '+s+' ')>-1||low.indexOf(' '+s+'s ')>-1;});
+}
+function resumeMatch(jd,resume){
+ var wanted=findSkills(jd),have=findSkills(resume);
+ var matched=wanted.filter(function(s){return have.indexOf(s)>-1;});
+ var missing=wanted.filter(function(s){return have.indexOf(s)<0;});
+ var score=wanted.length?Math.round(matched.length/wanted.length*100):0;
+ return {wanted:wanted,matched:matched,missing:missing,score:score};
+}
+function resumeText(r){
+ return 'Resume keyword match: '+r.score+'% ('+r.matched.length+' of '+r.wanted.length+' skills)\n\nMatched: '+(r.matched.join(', ')||'none')+'\nMissing (add only if true): '+(r.missing.join(', ')||'none');
+}
+/*LOGIC-END*/
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1500);}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+ else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function downloadText(name,t){var b=new Blob([t],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);},last=null;
+function chips(items,cls){if(!items.length)return '<p class="rkm-note">None.</p>';return items.map(function(s){return '<span class="rkm-chip '+cls+'">'+esc(s)+'</span>';}).join('');}
+function render(){
+ last=resumeMatch($('rkm-jd').value,$('rkm-resume').value);
+ var h='<div class="rkm-result"><div class="rkm-big">'+last.score+'% match</div><div class="rkm-bar"><i style="width:'+last.score+'%"></i></div>';
+ h+='<p><strong>'+last.matched.length+' of '+last.wanted.length+' job-post skills</strong> already appear in your resume.</p>';
+ h+='<h3>Matched skills</h3>'+chips(last.matched,'');
+ h+='<h3>Missing skills to review</h3>'+chips(last.missing,'rkm-chip-miss');
+ h+='<p class="rkm-note">Add a missing skill only if it is true, ideally with a result: what you did, how much, and how often.</p></div>';
+ $('rkm-result').innerHTML=h;
+}
+$('rkm-make').addEventListener('click',render);
+$('rkm-copy').addEventListener('click',function(){if(!last)render();copyText(resumeText(last),this);});
+render();
+}
+})();
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resume Keyword Match", "url": "https://www.freetoolspedia.com/p/resume-keyword-match.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free resume keyword match checker: paste a job post and resume to see match %, matched skills and missing skills. No sign-up, no upload.", "dateModified": "2026-12-18"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will this guarantee my resume passes ATS?", "acceptedAnswer": {"@type": "Answer", "text": "No. No tool can promise that, because each company uses different screening. This checker only shows which job-post skills already appear in your resume."}}, {"@type": "Question", "name": "Are my resume and job post uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Matching runs in your browser and nothing is sent to a server, so your resume stays on your device."}}, {"@type": "Question", "name": "Should I add every missing keyword?", "acceptedAnswer": {"@type": "Answer", "text": "Only add skills that are true and that you can explain in an interview. Adding false skills can end an application at the interview stage."}}, {"@type": "Question", "name": "Why is a skill from the job post not listed?", "acceptedAnswer": {"@type": "Answer", "text": "The tool checks a built-in list of common skills. A rare or company-specific term may not be in the list yet, so also read the job post yourself."}}, {"@type": "Question", "name": "What is a good match score?", "acceptedAnswer": {"@type": "Answer", "text": "As a rough guide, 70% or more of the listed skills is a strong fit. Below 50%, check whether the role truly matches your experience before applying."}}]}
+</script>

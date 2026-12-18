@@ -1,0 +1,155 @@
+<!-- Short title: Lecture Notes to Quiz | Full title: Lecture Notes to Quiz Maker - Cloze Questions | FreeToolsPedia | Search description: Free lecture notes to quiz maker: paste notes to make fill-in-the-blank questions, an answer key and flashcards. No sign-up, no upload. | Slug: lecture-notes-to-quiz | data-cat: everyday | Homepage card: Turn lecture notes into quiz questions and flashcards. -->
+<div id="ftp-lnq">
+<style>
+#ftp-lnq{box-sizing:border-box;color:#1c2b1c;line-height:1.6}
+#ftp-lnq *{box-sizing:border-box}
+#ftp-lnq .lnq-sub{color:#4b5b4b;font-size:16px}
+#ftp-lnq .lnq-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#ftp-lnq h2{font-size:21px;margin:30px 0 8px;color:#14532d;line-height:1.3}
+#ftp-lnq .lnq-card h2{margin-top:0}
+#ftp-lnq p{margin:8px 0}
+#ftp-lnq a{color:#14532d}
+#ftp-lnq label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#ftp-lnq input[type=text],#ftp-lnq input[type=number],#ftp-lnq select,#ftp-lnq textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+#ftp-lnq textarea{min-height:170px;line-height:1.55;resize:vertical}
+#ftp-lnq input:focus,#ftp-lnq select:focus,#ftp-lnq textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#ftp-lnq .lnq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ftp-lnq .lnq-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-lnq .lnq-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-lnq .lnq-btn:hover,#ftp-lnq .lnq-btn2:hover{opacity:.88}
+#ftp-lnq .lnq-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-lnq .lnq-privacy strong{color:#14532d}
+#ftp-lnq .lnq-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-lnq .lnq-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;margin:16px 0}
+#ftp-lnq .lnq-big{font-size:26px;font-weight:800;color:#14532d}
+#ftp-lnq .lnq-note{font-size:13px;color:#6b7a6b}
+#ftp-lnq .lnq-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+#ftp-lnq .lnq-tblwrap{overflow-x:auto}
+#ftp-lnq table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+#ftp-lnq th,#ftp-lnq td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}
+#ftp-lnq th{background:#14532d;color:#fff}
+#ftp-lnq .lnq-bar{background:#dce5dc;border-radius:99px;height:14px;overflow:hidden;margin:10px 0}
+#ftp-lnq .lnq-bar i{display:block;height:100%;background:#14532d}
+#ftp-lnq .lnq-chip{display:inline-block;background:#fff;border:1px solid #bfe6c8;color:#14532d;border-radius:99px;padding:4px 11px;margin:3px 3px 3px 0;font-size:14px;font-weight:600}
+#ftp-lnq .lnq-chip-miss{background:#fff8e6;border-color:#f0d48a;color:#7a5a00}
+#ftp-lnq .lnq-faq p{margin:4px 0 14px}
+#ftp-lnq .lnq-faq strong{color:#14532d}
+#ftp-lnq .lnq-out{white-space:pre-wrap;word-break:break-word}
+#ftp-lnq .lnq-check{display:block;padding:8px 12px;border:1px solid #cfe3d2;border-radius:9px;margin:7px 0;background:#fff;cursor:pointer;font-weight:500;font-size:15px}
+#ftp-lnq .lnq-check input{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+@media(max-width:640px){#ftp-lnq .lnq-grid{grid-template-columns:1fr}#ftp-lnq .lnq-card{padding:16px}#ftp-lnq .lnq-big{font-size:21px}}
+</style>
+<p class="lnq-sub"><strong>Turn notes into a test.</strong> Paste lecture notes and get fill-in-the-blank questions with an answer key and downloadable flashcards.</p>
+<div class="lnq-privacy"><strong>Private and free:</strong> no sign-up and no upload. This tool runs in your browser, so the text you paste stays on your device.</div>
+<div class="lnq-card">
+<h2>Lecture Notes to Quiz</h2>
+<label for="lnq-notes">Paste your lecture notes</label>
+<textarea id="lnq-notes">Photosynthesis is the process plants use to make food from sunlight.
+Chlorophyll is the green pigment that absorbs light in leaves.
+The mitochondria produces most of the energy in a cell.
+Water boils at 100 degrees Celsius at sea level.
+The French Revolution began in 1789.</textarea>
+<div class="lnq-grid">
+<div><label for="lnq-count">Maximum questions</label>
+<select id="lnq-count"><option value="5" selected>5</option><option value="10">10</option><option value="20">20</option></select></div>
+<div><label for="lnq-show">Answer key</label>
+<select id="lnq-show"><option value="hide" selected>Hidden first</option><option value="show">Show answers</option></select></div>
+</div>
+<button class="lnq-btn" id="lnq-make" type="button">Make quiz</button>
+<button class="lnq-btn2" id="lnq-copy" type="button">Copy quiz</button>
+<button class="lnq-btn2" id="lnq-download" type="button">Download flashcards</button>
+<div id="lnq-result" aria-live="polite"></div>
+<p class="lnq-note">Best notes: one fact per sentence, with the key term or number inside the sentence.</p>
+</div>
+<h2>How to use this quiz maker</h2>
+<p>Paste lecture notes with one fact per sentence. The tool hides the key term or number in each sentence to make a fill-in-the-blank question, keeps an answer key, and can download the same facts as flashcards.</p>
+<h2>Worked example</h2>
+<p>The default notes make <strong>5 questions</strong>. The answers are <strong>Photosynthesis, Chlorophyll, mitochondria, 100 and 1789</strong>. Press <strong>Make quiz</strong> to see the same questions, then switch the answer key to Show answers to check.</p>
+<h2>How questions are made</h2>
+<div class="lnq-formula">One sentence = one question.
+The hidden answer is a number if present, else a key term in the sentence.
+Example: Water boils at ____ degrees Celsius at sea level. Answer: 100</div>
+<p>Testing yourself from memory is stronger than re-reading. Answer out loud before you open the answer key.</p>
+<div class="lnq-warn"><strong>Honest limit:</strong> questions come only from your notes. If a fact is wrong in the notes, the quiz will repeat the mistake, so check important facts against your textbook.</div>
+<h2>Frequently asked questions</h2>
+<div class="lnq-faq">
+<p><strong>Are my notes uploaded?</strong><br>No. Questions are made in your browser and your notes stay on your device.</p>
+<p><strong>What notes work best?</strong><br>Short factual sentences work best, one fact per sentence, with the key term or number written in the sentence.</p>
+<p><strong>Can I make flashcards too?</strong><br>Yes. Download flashcards saves a tab-separated file with the question on the front and the answer on the back, ready for flashcard apps.</p>
+<p><strong>Why is a question too easy or odd?</strong><br>The tool hides a number or key term automatically. Edit that sentence in your notes so the important word stands out, then make the quiz again.</p>
+<p><strong>How should I study with the quiz?</strong><br>Answer every question from memory first, then open the answer key. Repeat only the questions you missed the next day.</p>
+</div>
+<h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/quiz-maker.html">Quiz Maker</a> &middot; <a href="https://www.freetoolspedia.com/p/flashcard-maker.html">Flashcard Maker</a> &middot; <a href="https://www.freetoolspedia.com/p/study-planner.html">Study Planner</a> &middot; <a href="https://www.freetoolspedia.com/p/test-grade-calculator.html">Test Grade Calculator</a></p>
+<noscript><div class="lnq-warn">This tool needs JavaScript to calculate in your browser. Please enable JavaScript, or use the worked example above as a guide.</div></noscript>
+</div>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+var STOP={the:1,and:1,that:1,with:1,from:1,this:1,have:1,were:1,been:1,into:1,most:1,used:1,uses:1,using:1,called:1,which:1,there:1,their:1,about:1,after:1,before:1,between:1,through:1,process:1,degrees:1};
+function keyTerm(sentence){
+ var num=sentence.match(/\b\d[\d,]*(?:\.\d+)?\b/);
+ if(num)return num[0];
+ var words=sentence.replace(/[^A-Za-z ]+/g,' ').split(/\s+/).filter(Boolean);
+ var caps=words.filter(function(w,i){return i>0&&/^[A-Z][a-z]{2,}$/.test(w);});
+ if(caps.length)return caps[0];
+ var best='';
+ words.forEach(function(w){var l=w.toLowerCase();if(w.length>best.length&&w.length>=6&&!STOP[l])best=w;});
+ return best||words[0]||'';
+}
+function notesToQuiz(text,maxQ){
+ var sentences=String(text||'').replace(/\r/g,'').split(/(?<=[.!?])\s+|\n+/).map(function(s){return s.trim();}).filter(function(s){return s.split(/\s+/).length>=4;});
+ maxQ=Math.max(1,Math.min(50,Number(maxQ)||5));
+ var out=[];
+ sentences.slice(0,maxQ).forEach(function(s){
+   var clean=s.replace(/[.!?]+$/,'');
+   var key=keyTerm(clean);
+   if(!key)return;
+   var idx=clean.toLowerCase().indexOf(key.toLowerCase());
+   var q=idx>-1?clean.slice(0,idx)+'____'+clean.slice(idx+key.length):clean+' ____';
+   out.push({question:q,answer:key,fact:clean});
+ });
+ return out;
+}
+function quizText(items,show){
+ var L=['Lecture notes quiz',''];
+ items.forEach(function(x,i){L.push((i+1)+'. '+x.question);if(show)L.push('   Answer: '+x.answer);});
+ if(!show){L.push('','Answer key:');items.forEach(function(x,i){L.push((i+1)+'. '+x.answer);});}
+ return L.join('\n');
+}
+function flashcardText(items){
+ return items.map(function(x){return x.question.replace(/\t/g,' ')+'\t'+x.answer;}).join('\n');
+}
+/*LOGIC-END*/
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1500);}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+ else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function downloadText(name,t){var b=new Blob([t],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);},last=[];
+function render(){
+ last=notesToQuiz($('lnq-notes').value,$('lnq-count').value);
+ var show=$('lnq-show').value==='show';
+ var h='<div class="lnq-result"><div class="lnq-big">'+last.length+' questions</div>';
+ if(!last.length)h+='<p>Add notes with one fact per sentence, at least four words each.</p>';
+ last.forEach(function(x,i){h+='<p><strong>'+(i+1)+'.</strong> '+esc(x.question)+(show?'<br><strong>Answer:</strong> '+esc(x.answer):'')+'</p>';});
+ if(last.length&&!show){h+='<h3>Answer key</h3><p>'+last.map(function(x,i){return (i+1)+'. '+esc(x.answer);}).join(' &middot; ')+'</p>';}
+ h+='</div>';$('lnq-result').innerHTML=h;
+}
+$('lnq-make').addEventListener('click',render);
+$('lnq-copy').addEventListener('click',function(){if(!last.length)render();copyText(quizText(last,$('lnq-show').value==='show'),this);});
+$('lnq-download').addEventListener('click',function(){if(!last.length)render();downloadText('lecture-flashcards.tsv',flashcardText(last));});
+render();
+}
+})();
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lecture Notes to Quiz", "url": "https://www.freetoolspedia.com/p/lecture-notes-to-quiz.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free lecture notes to quiz maker: paste notes to make fill-in-the-blank questions, an answer key and flashcards. No sign-up, no upload.", "dateModified": "2026-12-18"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my notes uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Questions are made in your browser and your notes stay on your device."}}, {"@type": "Question", "name": "What notes work best?", "acceptedAnswer": {"@type": "Answer", "text": "Short factual sentences work best, one fact per sentence, with the key term or number written in the sentence."}}, {"@type": "Question", "name": "Can I make flashcards too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download flashcards saves a tab-separated file with the question on the front and the answer on the back, ready for flashcard apps."}}, {"@type": "Question", "name": "Why is a question too easy or odd?", "acceptedAnswer": {"@type": "Answer", "text": "The tool hides a number or key term automatically. Edit that sentence in your notes so the important word stands out, then make the quiz again."}}, {"@type": "Question", "name": "How should I study with the quiz?", "acceptedAnswer": {"@type": "Answer", "text": "Answer every question from memory first, then open the answer key. Repeat only the questions you missed the next day."}}]}
+</script>

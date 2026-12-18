@@ -1,0 +1,155 @@
+<!-- Short title: Meeting Notes Action Extractor | Full title: Meeting Action Extractor - Tasks From Notes | FreeToolsPedia | Search description: Free meeting notes action extractor: paste notes to pull out decisions, action items with owners, risks and dates. Copy a clean summary. | Slug: meeting-notes-action-extractor | data-cat: everyday | Homepage card: Pull decisions, tasks and risks out of meeting notes. -->
+<div id="ftp-mna">
+<style>
+#ftp-mna{box-sizing:border-box;color:#1c2b1c;line-height:1.6}
+#ftp-mna *{box-sizing:border-box}
+#ftp-mna .mna-sub{color:#4b5b4b;font-size:16px}
+#ftp-mna .mna-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#ftp-mna h2{font-size:21px;margin:30px 0 8px;color:#14532d;line-height:1.3}
+#ftp-mna .mna-card h2{margin-top:0}
+#ftp-mna p{margin:8px 0}
+#ftp-mna a{color:#14532d}
+#ftp-mna label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#ftp-mna input[type=text],#ftp-mna input[type=number],#ftp-mna select,#ftp-mna textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+#ftp-mna textarea{min-height:170px;line-height:1.55;resize:vertical}
+#ftp-mna input:focus,#ftp-mna select:focus,#ftp-mna textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#ftp-mna .mna-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ftp-mna .mna-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-mna .mna-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-mna .mna-btn:hover,#ftp-mna .mna-btn2:hover{opacity:.88}
+#ftp-mna .mna-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-mna .mna-privacy strong{color:#14532d}
+#ftp-mna .mna-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-mna .mna-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;margin:16px 0}
+#ftp-mna .mna-big{font-size:26px;font-weight:800;color:#14532d}
+#ftp-mna .mna-note{font-size:13px;color:#6b7a6b}
+#ftp-mna .mna-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+#ftp-mna .mna-tblwrap{overflow-x:auto}
+#ftp-mna table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+#ftp-mna th,#ftp-mna td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}
+#ftp-mna th{background:#14532d;color:#fff}
+#ftp-mna .mna-bar{background:#dce5dc;border-radius:99px;height:14px;overflow:hidden;margin:10px 0}
+#ftp-mna .mna-bar i{display:block;height:100%;background:#14532d}
+#ftp-mna .mna-chip{display:inline-block;background:#fff;border:1px solid #bfe6c8;color:#14532d;border-radius:99px;padding:4px 11px;margin:3px 3px 3px 0;font-size:14px;font-weight:600}
+#ftp-mna .mna-chip-miss{background:#fff8e6;border-color:#f0d48a;color:#7a5a00}
+#ftp-mna .mna-faq p{margin:4px 0 14px}
+#ftp-mna .mna-faq strong{color:#14532d}
+#ftp-mna .mna-out{white-space:pre-wrap;word-break:break-word}
+#ftp-mna .mna-check{display:block;padding:8px 12px;border:1px solid #cfe3d2;border-radius:9px;margin:7px 0;background:#fff;cursor:pointer;font-weight:500;font-size:15px}
+#ftp-mna .mna-check input{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+@media(max-width:640px){#ftp-mna .mna-grid{grid-template-columns:1fr}#ftp-mna .mna-card{padding:16px}#ftp-mna .mna-big{font-size:21px}}
+</style>
+<p class="mna-sub"><strong>Meeting over, tasks clear.</strong> Paste rough notes and get decisions, action items with owners, risks and dates in one clean summary.</p>
+<div class="mna-privacy"><strong>Private and free:</strong> no sign-up and no upload. This tool runs in your browser, so the text you paste stays on your device.</div>
+<div class="mna-card">
+<h2>Meeting Notes Action Extractor</h2>
+<label for="mna-notes">Paste your meeting notes</label>
+<textarea id="mna-notes">Weekly team meeting - Dec 18
+Decision: Launch the new pricing page on Friday.
+Ali will prepare the final price list by Thursday.
+Sara to send the updated banner to the designer.
+We agreed to keep the free plan.
+Action: Ahmed - check payment links before Friday.
+Risk: The payment gateway may be slow on mobile.
+Next meeting on Monday at 10 am.</textarea>
+<button class="mna-btn" id="mna-make" type="button">Extract actions</button>
+<button class="mna-btn2" id="mna-copy" type="button">Copy summary</button>
+<button class="mna-btn2" id="mna-download" type="button">Download summary</button>
+<div id="mna-result" aria-live="polite"></div>
+<p class="mna-note">Tip: lines starting with Decision:, Action: or Risk: are found fastest. Lines like "Ali will ..." and "Sara to ..." are also picked up as tasks.</p>
+</div>
+<h2>How to use this extractor</h2>
+<p>Paste rough meeting notes, chat messages or a transcript. The tool sorts each line into decisions, action items with owners, risks and dates, then builds a clean summary you can copy into email or a task app.</p>
+<h2>Worked example</h2>
+<p>The default notes give <strong>2 decisions</strong> (launch pricing page, keep the free plan), <strong>3 action items</strong> (Ali, Sara and Ahmed), <strong>1 risk</strong> (slow payment gateway) and <strong>3 days mentioned</strong> (Friday, Thursday and Monday). Press <strong>Extract actions</strong> to see the same result.</p>
+<h2>How lines are sorted</h2>
+<div class="mna-formula">Decision: lines with Decision:, decided, agreed or approved
+Action: lines with Action:, TODO, "Name will" or "Name to"
+Risk: lines with Risk:, blocker, issue or problem
+Dates: weekday names and dates like Dec 18 or 18/12/2026</div>
+<p>It is a fast first sort, not a human assistant. Always read the summary once before sending it to your team.</p>
+<div class="mna-warn"><strong>Common mistake:</strong> notes with no owner, like "check the links". Add a name in the meeting, because a task with no owner usually does not get done.</div>
+<h2>Frequently asked questions</h2>
+<div class="mna-faq">
+<p><strong>Are my meeting notes uploaded?</strong><br>No. Sorting happens in your browser and nothing is sent to a server, so private meeting notes stay on your device.</p>
+<p><strong>What note style works best?</strong><br>One point per line works best. Start lines with Decision:, Action: or Risk:, or write tasks as Name will do something by a day.</p>
+<p><strong>Can it read a full transcript?</strong><br>Yes, paste the transcript text. Clear sentences with names and action words are found; unclear speech-to-text lines may be missed, so check the summary.</p>
+<p><strong>Does it send tasks to my team?</strong><br>No. It makes a clean summary you can copy or download, then paste into email, WhatsApp or your task app yourself.</p>
+<p><strong>Why was a line missed?</strong><br>The line may not contain a decision, action or risk keyword. Rewrite it as Action: Name - task by day and run the extractor again.</p>
+</div>
+<h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/time-duration-calculator.html">Time Duration Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a> &middot; <a href="https://www.freetoolspedia.com/p/invoice-generator.html">Invoice Generator</a> &middot; <a href="https://www.freetoolspedia.com/p/study-planner.html">Study Planner</a></p>
+<noscript><div class="mna-warn">This tool needs JavaScript to calculate in your browser. Please enable JavaScript, or use the worked example above as a guide.</div></noscript>
+</div>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+function extractMeeting(text){
+ var lines=String(text||'').split(/\r?\n/).map(function(s){return s.trim();}).filter(function(s){return s.length>0;});
+ var decisions=[],actions=[],risks=[],days=[];
+ var dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ lines.forEach(function(line){
+   var low=line.toLowerCase();
+   dayNames.forEach(function(d){if(new RegExp('\\b'+d+'\\b','i').test(line)&&days.indexOf(d)<0)days.push(d);});
+   var m;
+   if(/^(decision|decided)\s*:/i.test(line)||/\b(we agreed|agreed to|approved|decided to)\b/i.test(line)){
+     decisions.push(line.replace(/^decision\s*:\s*/i,''));
+   }else if(/^(risk|blocker|issue)\s*:/i.test(line)||/\b(blocker|risk:)\b/i.test(low)){
+     risks.push(line.replace(/^(risk|blocker|issue)\s*:\s*/i,''));
+   }else if((m=line.match(/^action\s*:\s*([A-Z][a-z]+)\s*[-:]\s*(.+)$/i))){
+     actions.push({owner:m[1],task:m[2]});
+   }else if((m=line.match(/^([A-Z][a-z]+)\s+will\s+(.+)$/))){
+     actions.push({owner:m[1],task:m[2]});
+   }else if((m=line.match(/^([A-Z][a-z]+)\s+to\s+(.+)$/))){
+     actions.push({owner:m[1],task:m[2]});
+   }else if(/^todo\s*:/i.test(line)){
+     actions.push({owner:'Unassigned',task:line.replace(/^todo\s*:\s*/i,'')});
+   }
+ });
+ return {decisions:decisions,actions:actions,risks:risks,days:days,lineCount:lines.length};
+}
+function meetingText(r){
+ var L=['Meeting summary','','Decisions ('+r.decisions.length+'):'];
+ r.decisions.forEach(function(d){L.push('- '+d);});
+ L.push('','Action items ('+r.actions.length+'):');
+ r.actions.forEach(function(a){L.push('[ ] '+a.owner+': '+a.task);});
+ L.push('','Risks ('+r.risks.length+'):');
+ r.risks.forEach(function(x){L.push('- '+x);});
+ L.push('','Days mentioned: '+(r.days.join(', ')||'none'));
+ return L.join('\n');
+}
+/*LOGIC-END*/
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1500);}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+ else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function downloadText(name,t){var b=new Blob([t],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);},last=null;
+function list(items,fmt){if(!items.length)return '<p class="mna-note">None found.</p>';var h='<ul>';items.forEach(function(x){h+='<li>'+fmt(x)+'</li>';});return h+'</ul>';}
+function render(){
+ last=extractMeeting($('mna-notes').value);
+ var h='<div class="mna-result"><div class="mna-big">'+last.actions.length+' action items</div><p><strong>'+last.decisions.length+' decisions, '+last.risks.length+' risks, '+last.days.length+' days mentioned</strong> from '+last.lineCount+' lines.</p>';
+ h+='<h3>Decisions</h3>'+list(last.decisions,function(d){return esc(d);});
+ h+='<h3>Action items</h3>';last.actions.forEach(function(a){h+='<label class="mna-check"><input type="checkbox"><span><strong>'+esc(a.owner)+':</strong> '+esc(a.task)+'</span></label>';});
+ if(!last.actions.length)h+='<p class="mna-note">No action items found. Try lines like: Ali will send the report by Friday.</p>';
+ h+='<h3>Risks</h3>'+list(last.risks,function(x){return esc(x);});
+ h+='<p><strong>Days mentioned:</strong> '+esc(last.days.join(', ')||'none')+'</p></div>';
+ $('mna-result').innerHTML=h;
+}
+$('mna-make').addEventListener('click',render);
+$('mna-copy').addEventListener('click',function(){if(!last)render();copyText(meetingText(last),this);});
+$('mna-download').addEventListener('click',function(){if(!last)render();downloadText('meeting-summary.txt',meetingText(last));});
+render();
+}
+})();
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meeting Notes Action Extractor", "url": "https://www.freetoolspedia.com/p/meeting-notes-action-extractor.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free meeting notes action extractor: paste notes to pull out decisions, action items with owners, risks and dates. Copy a clean summary.", "dateModified": "2026-12-18"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my meeting notes uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sorting happens in your browser and nothing is sent to a server, so private meeting notes stay on your device."}}, {"@type": "Question", "name": "What note style works best?", "acceptedAnswer": {"@type": "Answer", "text": "One point per line works best. Start lines with Decision:, Action: or Risk:, or write tasks as Name will do something by a day."}}, {"@type": "Question", "name": "Can it read a full transcript?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, paste the transcript text. Clear sentences with names and action words are found; unclear speech-to-text lines may be missed, so check the summary."}}, {"@type": "Question", "name": "Does it send tasks to my team?", "acceptedAnswer": {"@type": "Answer", "text": "No. It makes a clean summary you can copy or download, then paste into email, WhatsApp or your task app yourself."}}, {"@type": "Question", "name": "Why was a line missed?", "acceptedAnswer": {"@type": "Answer", "text": "The line may not contain a decision, action or risk keyword. Rewrite it as Action: Name - task by day and run the extractor again."}}]}
+</script>

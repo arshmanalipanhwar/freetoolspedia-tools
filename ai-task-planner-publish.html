@@ -1,0 +1,170 @@
+<!-- Short title: AI Task Planner | Full title: AI Task Planner - Goal to Daily Checklist | FreeToolsPedia | Search description: Free AI task planner: turn a goal into a day-by-day checklist with ready prompts for study, business, content or job goals. No sign-up. | Slug: ai-task-planner | data-cat: ai | Homepage card: Turn a goal into a daily checklist with ready AI prompts. -->
+<div id="ftp-atp">
+<style>
+#ftp-atp{box-sizing:border-box;color:#1c2b1c;line-height:1.6}
+#ftp-atp *{box-sizing:border-box}
+#ftp-atp .atp-sub{color:#4b5b4b;font-size:16px}
+#ftp-atp .atp-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#ftp-atp h2{font-size:21px;margin:30px 0 8px;color:#14532d;line-height:1.3}
+#ftp-atp .atp-card h2{margin-top:0}
+#ftp-atp p{margin:8px 0}
+#ftp-atp a{color:#14532d}
+#ftp-atp label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#ftp-atp input[type=text],#ftp-atp input[type=number],#ftp-atp select,#ftp-atp textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+#ftp-atp textarea{min-height:170px;line-height:1.55;resize:vertical}
+#ftp-atp input:focus,#ftp-atp select:focus,#ftp-atp textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#ftp-atp .atp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ftp-atp .atp-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-atp .atp-btn2{background:#fff;color:#14532d;border:1.5px solid #14532d;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-atp .atp-btn:hover,#ftp-atp .atp-btn2:hover{opacity:.88}
+#ftp-atp .atp-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-atp .atp-privacy strong{color:#14532d}
+#ftp-atp .atp-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-atp .atp-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;margin:16px 0}
+#ftp-atp .atp-big{font-size:26px;font-weight:800;color:#14532d}
+#ftp-atp .atp-note{font-size:13px;color:#6b7a6b}
+#ftp-atp .atp-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+#ftp-atp .atp-tblwrap{overflow-x:auto}
+#ftp-atp table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+#ftp-atp th,#ftp-atp td{border:1px solid #dce5dc;padding:8px 10px;text-align:left;vertical-align:top}
+#ftp-atp th{background:#14532d;color:#fff}
+#ftp-atp .atp-bar{background:#dce5dc;border-radius:99px;height:14px;overflow:hidden;margin:10px 0}
+#ftp-atp .atp-bar i{display:block;height:100%;background:#14532d}
+#ftp-atp .atp-chip{display:inline-block;background:#fff;border:1px solid #bfe6c8;color:#14532d;border-radius:99px;padding:4px 11px;margin:3px 3px 3px 0;font-size:14px;font-weight:600}
+#ftp-atp .atp-chip-miss{background:#fff8e6;border-color:#f0d48a;color:#7a5a00}
+#ftp-atp .atp-faq p{margin:4px 0 14px}
+#ftp-atp .atp-faq strong{color:#14532d}
+#ftp-atp .atp-out{white-space:pre-wrap;word-break:break-word}
+#ftp-atp .atp-check{display:block;padding:8px 12px;border:1px solid #cfe3d2;border-radius:9px;margin:7px 0;background:#fff;cursor:pointer;font-weight:500;font-size:15px}
+#ftp-atp .atp-check input{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+@media(max-width:640px){#ftp-atp .atp-grid{grid-template-columns:1fr}#ftp-atp .atp-card{padding:16px}#ftp-atp .atp-big{font-size:21px}}
+</style>
+<p class="atp-sub"><strong>Big goal, small daily steps.</strong> Type your goal, pick the type and your real time, and get a day-by-day checklist plus ready prompts for your AI assistant.</p>
+<div class="atp-privacy"><strong>Private and free:</strong> no sign-up and no upload. This tool runs in your browser, so the text you paste stays on your device.</div>
+<div class="atp-card">
+<h2>AI Task Planner</h2>
+<label for="atp-goal">Your goal</label>
+<input type="text" id="atp-goal" value="Launch a small online store">
+<div class="atp-grid">
+<div><label for="atp-type">Goal type</label>
+<select id="atp-type">
+<option value="business" selected>Business</option>
+<option value="study">Study</option>
+<option value="content">Content / YouTube</option>
+<option value="job">Job search</option>
+<option value="personal">Personal</option>
+</select></div>
+<div><label for="atp-days">Days available</label>
+<input type="number" id="atp-days" value="7" min="1" max="90"></div>
+<div><label for="atp-hours">Hours per day</label>
+<input type="number" id="atp-hours" value="2" min="0.25" max="16" step="0.25"></div>
+<div><label for="atp-level">Your level</label>
+<select id="atp-level"><option value="beginner" selected>Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
+</div>
+<button class="atp-btn" id="atp-make" type="button">Make my plan</button>
+<button class="atp-btn2" id="atp-copy" type="button">Copy plan</button>
+<button class="atp-btn2" id="atp-download" type="button">Download plan</button>
+<div id="atp-result" aria-live="polite"></div>
+<p class="atp-note">Honest note: this is a structured planner, not a live AI chat. It builds your plan locally from proven steps and writes ready-to-paste prompts you can use in any AI assistant.</p>
+</div>
+<h2>How to use this planner</h2>
+<p>Write one clear goal, choose the type, then set how many days and hours you really have. The planner splits the work into four phases, gives each day a focus with three tasks, and writes prompts you can paste into an AI assistant for help with each phase.</p>
+<h2>Worked example</h2>
+<p>The default goal is <strong>Launch a small online store</strong> in <strong>7 days</strong> at <strong>2 hours per day</strong>, which is <strong>14 total hours</strong>. Days 1-2 are Research, days 3-4 are Setup, days 5-6 are Build and day 7 is Launch and review. Press <strong>Make my plan</strong> to see the same result.</p>
+<h2>How the plan is built</h2>
+<div class="atp-formula">Total hours = days x hours per day
+Each day is placed in one of four phases: Research, Setup, Build, Launch and review.
+Three tasks per day are chosen from that phase, rotating so days do not repeat.</div>
+<p>A short daily plan you finish beats a long plan you abandon. If a day is missed, move its tasks forward instead of doubling the next day.</p>
+<div class="atp-warn"><strong>Common mistake:</strong> writing a vague goal like "be successful". A clear goal with a finish line, such as "publish 5 product listings", gives a plan you can actually check off.</div>
+<h2>Frequently asked questions</h2>
+<div class="atp-faq">
+<p><strong>Is this a real AI assistant?</strong><br>No. It is a structured planner that runs in your browser. It turns your goal into phases, daily tasks and ready-to-paste prompts. You can paste those prompts into any AI assistant you already use.</p>
+<p><strong>Are my goals uploaded anywhere?</strong><br>No. The plan is built on your device and nothing is sent to a server. Copy or download the plan if you want to keep it.</p>
+<p><strong>How many days should I choose?</strong><br>Choose the days you can honestly work. A 7-day plan at 2 hours a day is 14 focused hours, which is enough for a small launch or one study topic.</p>
+<p><strong>What if I miss a day?</strong><br>Move that day's three tasks to the next day and shift the rest forward. Do not double the work, because overloaded days are the main reason plans are dropped.</p>
+<p><strong>Can I use it for study goals?</strong><br>Yes. Choose Study and the phases become topic research, notes, practice questions and revision, with prompts for explanations and quizzes.</p>
+</div>
+<h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/study-planner.html">Study Planner</a> &middot; <a href="https://www.freetoolspedia.com/p/time-duration-calculator.html">Time Duration Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/essay-outline-generator.html">Essay Outline Generator</a> &middot; <a href="https://www.freetoolspedia.com/p/word-counter.html">Word Counter</a></p>
+<noscript><div class="atp-warn">This tool needs JavaScript to calculate in your browser. Please enable JavaScript, or use the worked example above as a guide.</div></noscript>
+</div>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+var PHASES={
+business:[['Research',['List 10 products or services people already pay for','Check 3 competitors: price, offer and reviews','Write who your first customer is','Pick one simple offer you can deliver first']],
+['Setup',['Choose your shop or page name and logo','Set up payment and delivery basics','Write your first product description','Make a simple price list']],
+['Build',['Publish your first 3 to 5 listings','Take or make clear product photos','Write answers to common customer questions','Ask one person to test the buying steps']],
+['Launch and review',['Share the launch with your first audience','Reply to every question the same day','Check what got clicks and what did not','Plan the next 7 days from real feedback']]],
+study:[['Research',['List every topic in the syllabus','Mark topics easy, medium and hard','Collect notes and past papers','Pick the highest-weight topics first']],
+['Setup',['Make short notes for the first topics','Turn notes into flashcards','Write formulas on one page','Set a daily revision time']],
+['Build',['Solve practice questions without notes','Mark every wrong answer and why','Redo weak topics the next day','Take one timed mini test']],
+['Launch and review',['Take a full timed practice test','Revise only the mistakes','Sleep well before the exam day','Pack everything you need early']]],
+content:[['Research',['List 10 questions your audience asks','Check 3 channels in your niche','Note titles that get real comments','Pick one video or post idea']],
+['Setup',['Write a simple script or outline','Prepare title and thumbnail text','Set up phone, light and quiet corner','Plan captions and hashtags']],
+['Build',['Record or write the first version','Edit for clarity, not perfection','Add captions and a clear ending','Ask one viewer for honest feedback']],
+['Launch and review',['Publish at your audience active time','Reply to early comments','Check watch time and clicks','Plan the next piece from the best part']]],
+job:[['Research',['List 10 target companies','Save 5 job posts that fit you','Note skills repeated in the posts','Check salary range for the role']],
+['Setup',['Update your resume for one role','Write a short cover letter base','Clean your online profile','Prepare answers to common questions']],
+['Build',['Apply to 3 jobs with tailored resumes','Message 2 people in the field','Practice interview answers out loud','Make one small work sample']],
+['Launch and review',['Follow up on applications politely','Review which posts got replies','Fix the weakest part of your resume','Plan the next week of applications']]],
+personal:[['Research',['Write what done looks like','List what is blocking you now','Find one example to copy','Choose the smallest first step']],
+['Setup',['Clear time in your calendar','Prepare tools and materials','Tell one person your plan','Remove one distraction']],
+['Build',['Do the main work in short sessions','Track progress each day','Fix problems as they appear','Keep the routine simple']],
+['Launch and review',['Finish and check the result','Celebrate the small win','Write what worked and what did not','Choose the next goal']]]};
+function buildPlan(goal,type,days,hours,level){
+ goal=String(goal||'').trim()||'My goal';
+ if(!PHASES[type])type='personal';
+ days=Math.max(1,Math.min(90,Math.round(Number(days)||1)));
+ hours=Math.max(0.25,Math.min(16,Number(hours)||1));
+ var phases=PHASES[type],plan=[],i,idx,tasks;
+ for(i=1;i<=days;i++){
+   idx=Math.min(3,Math.floor((i-1)/days*4));
+   tasks=[];
+   for(var k=0;k<3;k++)tasks.push(phases[idx][1][(i-1+k)%4]);
+   plan.push({day:i,phase:phases[idx][0],tasks:tasks});
+ }
+ var prompts=[
+  'I am a '+level+' and my goal is: '+goal+'. Give me a simple step-by-step plan for the first phase, with examples.',
+  'My goal is: '+goal+'. Act as a coach. Ask me 5 questions, then tell me the biggest mistake beginners make and how to avoid it.',
+  'My goal is: '+goal+'. I have '+days+' days and '+hours+' hours per day. Make a daily checklist I can tick off, starting today.'];
+ return {goal:goal,type:type,days:days,hours:hours,totalHours:Math.round(days*hours*100)/100,plan:plan,prompts:prompts};
+}
+function planText(r){
+ var lines=['Goal: '+r.goal,'Plan: '+r.days+' days x '+r.hours+' hours = '+r.totalHours+' total hours',''];
+ r.plan.forEach(function(d){lines.push('Day '+d.day+' - '+d.phase);d.tasks.forEach(function(t){lines.push('[ ] '+t);});lines.push('');});
+ lines.push('Ready prompts:');r.prompts.forEach(function(pr,i){lines.push((i+1)+'. '+pr);});
+ return lines.join('\n');
+}
+/*LOGIC-END*/
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1500);}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+ else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function downloadText(name,t){var b=new Blob([t],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);},last=null;
+function render(){
+ last=buildPlan($('atp-goal').value,$('atp-type').value,$('atp-days').value,$('atp-hours').value,$('atp-level').value);
+ var h='<div class="atp-result"><div class="atp-big">'+esc(last.goal)+'</div><p><strong>'+last.days+' days x '+last.hours+' hours = '+last.totalHours+' total hours</strong></p>';
+ last.plan.forEach(function(d){h+='<h3>Day '+d.day+' - '+esc(d.phase)+'</h3>';d.tasks.forEach(function(t){h+='<label class="atp-check"><input type="checkbox"><span>'+esc(t)+'</span></label>';});});
+ h+='<h3>Ready prompts for your AI assistant</h3>';last.prompts.forEach(function(pr,i){h+='<p><strong>Prompt '+(i+1)+':</strong> '+esc(pr)+'</p>';});
+ h+='</div>';$('atp-result').innerHTML=h;
+}
+$('atp-make').addEventListener('click',render);
+$('atp-copy').addEventListener('click',function(){if(!last)render();copyText(planText(last),this);});
+$('atp-download').addEventListener('click',function(){if(!last)render();downloadText('ai-task-plan.txt',planText(last));});
+render();
+}
+})();
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Task Planner", "url": "https://www.freetoolspedia.com/p/ai-task-planner.html", "applicationCategory": "ProductivityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free AI task planner: turn a goal into a day-by-day checklist with ready prompts for study, business, content or job goals. No sign-up.", "dateModified": "2026-12-18"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a real AI assistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a structured planner that runs in your browser. It turns your goal into phases, daily tasks and ready-to-paste prompts. You can paste those prompts into any AI assistant you already use."}}, {"@type": "Question", "name": "Are my goals uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The plan is built on your device and nothing is sent to a server. Copy or download the plan if you want to keep it."}}, {"@type": "Question", "name": "How many days should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the days you can honestly work. A 7-day plan at 2 hours a day is 14 focused hours, which is enough for a small launch or one study topic."}}, {"@type": "Question", "name": "What if I miss a day?", "acceptedAnswer": {"@type": "Answer", "text": "Move that day's three tasks to the next day and shift the rest forward. Do not double the work, because overloaded days are the main reason plans are dropped."}}, {"@type": "Question", "name": "Can I use it for study goals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Study and the phases become topic research, notes, practice questions and revision, with prompts for explanations and quizzes."}}]}
+</script>
