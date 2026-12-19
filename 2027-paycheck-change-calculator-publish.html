@@ -1,0 +1,76 @@
+<!-- Short title: 2027 Paycheck Change Calculator | Full title: 2027 Paycheck Change Calculator - Why Pay Changed | FreeToolsPedia | Search description: Free 2027 paycheck change calculator: compare old and new deductions to see why your January take-home pay went up or down. No sign-up. | Slug: 2027-paycheck-change-calculator | data-cat: money | Homepage card: See why your January 2027 paycheck changed. -->
+<div id="ftp-pcc">
+<style>
+#ftp-pcc{box-sizing:border-box;color:#1c2b1c;line-height:1.6}#ftp-pcc *{box-sizing:border-box}
+#ftp-pcc .pcc-sub{color:#4b5b4b;font-size:16px}#ftp-pcc .pcc-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#ftp-pcc h2{font-size:21px;margin:30px 0 8px;color:#14532d;line-height:1.3}#ftp-pcc .pcc-card h2{margin-top:0}#ftp-pcc p{margin:8px 0}#ftp-pcc a{color:#14532d}
+#ftp-pcc label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#ftp-pcc input,#ftp-pcc select,#ftp-pcc textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+#ftp-pcc textarea{min-height:150px;line-height:1.55;resize:vertical}#ftp-pcc input:focus,#ftp-pcc select:focus,#ftp-pcc textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#ftp-pcc .pcc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ftp-pcc .pcc-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-pcc .pcc-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}#ftp-pcc .pcc-privacy strong{color:#14532d}
+#ftp-pcc .pcc-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-pcc .pcc-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;margin:16px 0}#ftp-pcc .pcc-big{font-size:26px;font-weight:800;color:#14532d}
+#ftp-pcc .pcc-note{font-size:13px;color:#6b7a6b}#ftp-pcc .pcc-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+#ftp-pcc .pcc-tblwrap{overflow-x:auto}#ftp-pcc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+#ftp-pcc th,#ftp-pcc td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}#ftp-pcc th{background:#14532d;color:#fff}
+#ftp-pcc .pcc-faq p{margin:4px 0 14px}#ftp-pcc .pcc-faq strong{color:#14532d}
+@media(max-width:640px){#ftp-pcc .pcc-grid{grid-template-columns:1fr}#ftp-pcc .pcc-card{padding:16px}#ftp-pcc .pcc-big{font-size:21px}}
+</style>
+
+<p class="pcc-sub"><strong>Your first 2027 paycheck looks different?</strong> Compare the old and new deduction lines to see exactly which change moved your take-home pay.</p>
+<div class="pcc-privacy"><strong>Private and free:</strong> no sign-up and no upload. This tool runs in your browser.</div>
+<div class="pcc-card"><h2>2027 Paycheck Change Calculator</h2>
+<label for="pcc-gross">Gross pay per paycheck ($)</label><input type="number" id="pcc-gross" value="3000" min="0" step="any">
+<div class="pcc-grid"><div><label for="pcc-old">Old deductions, one per line: Name, amount</label><textarea id="pcc-old">Federal tax, 360
+State tax, 120
+Social Security, 186
+Medicare, 43.50
+401(k), 150
+Health insurance, 80</textarea></div>
+<div><label for="pcc-new">New deductions, one per line: Name, amount</label><textarea id="pcc-new">Federal tax, 345
+State tax, 120
+Social Security, 186
+Medicare, 43.50
+401(k), 180
+Health insurance, 95</textarea></div></div>
+<button class="pcc-btn" id="pcc-make" type="button">Compare paychecks</button><div id="pcc-result" aria-live="polite"></div></div>
+<h2>Worked example</h2><p>Gross pay is <strong>$3,000</strong>. Old deductions total <strong>$939.50</strong>, so old take-home is <strong>$2,060.50</strong>. New deductions total <strong>$969.50</strong>, so new take-home is <strong>$2,030.50</strong>. Pay fell <strong>$30.00</strong>: federal tax saved $15, but 401(k) rose $30 and health insurance rose $15.</p>
+<h2>Why January paychecks change</h2><p>Tax brackets and the standard deduction are adjusted, Social Security wage limits reset, retirement contribution limits can change, and employers update benefit premiums. Use the deduction lines from your real pay stubs for an exact comparison. Official sources: <a href="https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill">IRS tax inflation adjustments</a> and <a href="https://www.ssa.gov/oact/cola/cbb.html">Social Security wage base</a>. Last updated: December 19, 2026.</p>
+<div class="pcc-warn"><strong>Honest limit:</strong> this compares lines you enter. It does not calculate your tax withholding and is not tax advice. Ask payroll if a line looks wrong.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="pcc-faq"><p><strong>Why did my January paycheck change?</strong><br>Tax withholding tables, benefit premiums, retirement contributions and wage-base resets can all change in January. Compare each deduction line.</p><p><strong>Does this calculate my taxes?</strong><br>No. It compares deduction amounts from your pay stubs so the difference is exact.</p><p><strong>What if gross pay also changed?</strong><br>Run it once with each gross amount, or compare deduction totals to separate a raise from deduction changes.</p><p><strong>Is my pay data uploaded?</strong><br>No. The comparison runs in your browser.</p></div>
+<h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/paycheck-calculator.html">Paycheck Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/salary-calculator.html">Salary Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/budget-by-paycheck-calculator.html">Budget by Paycheck Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a></p>
+<noscript><div class="pcc-warn">This tool needs JavaScript to calculate in your browser. Please enable JavaScript, or use the worked example above as a guide.</div></noscript>
+</div>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+function parseLines(t){var m={},order=[];String(t||'').split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var i=l.lastIndexOf(',');if(i<0)return;var n=l.slice(0,i).trim(),v=Number(l.slice(i+1));if(n&&isFinite(v)){if(!(n in m))order.push(n);m[n]=v;}});return {map:m,order:order};}
+function comparePay(gross,oldT,newT){var o=parseLines(oldT),n=parseLines(newT),names=o.order.slice();n.order.forEach(function(x){if(names.indexOf(x)<0)names.push(x);});
+var rows=names.map(function(name){var a=o.map[name]||0,b=n.map[name]||0;return {name:name,old:a,new:b,change:Math.round((b-a)*100)/100};});
+var ot=rows.reduce(function(s,r){return s+r.old;},0),nt=rows.reduce(function(s,r){return s+r.new;},0);
+return {rows:rows,oldTotal:Math.round(ot*100)/100,newTotal:Math.round(nt*100)/100,oldNet:Math.round((gross-ot)*100)/100,newNet:Math.round((gross-nt)*100)/100,diff:Math.round((ot-nt)*100)/100};}
+/*LOGIC-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function money(n){return '$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);};
+function render(){var r=comparePay(Number($('pcc-gross').value)||0,$('pcc-old').value,$('pcc-new').value);
+var h='<div class="pcc-result"><div class="pcc-big">Take-home change: '+money(r.diff)+'</div><p>Old take-home '+money(r.oldNet)+' &middot; New take-home '+money(r.newNet)+'</p><div class="pcc-tblwrap"><table><tr><th>Deduction</th><th>Old</th><th>New</th><th>Change</th></tr>';
+r.rows.forEach(function(x){h+='<tr><td>'+esc(x.name)+'</td><td>'+money(x.old)+'</td><td>'+money(x.new)+'</td><td>'+money(x.change)+'</td></tr>';});
+h+='</table></div></div>';$('pcc-result').innerHTML=h;}
+$('pcc-make').addEventListener('click',render);render();
+}
+})();
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 Paycheck Change Calculator", "url": "https://www.freetoolspedia.com/p/2027-paycheck-change-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free 2027 paycheck change calculator: compare old and new deductions to see why your January take-home pay went up or down. No sign-up.", "dateModified": "2026-12-19"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did my January paycheck change?", "acceptedAnswer": {"@type": "Answer", "text": "Tax withholding tables, benefit premiums, retirement contributions and wage-base resets can all change in January. Compare each deduction line."}}, {"@type": "Question", "name": "Does this calculate my taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. It compares deduction amounts from your pay stubs so the difference is exact."}}, {"@type": "Question", "name": "What if gross pay also changed?", "acceptedAnswer": {"@type": "Answer", "text": "Run it once with each gross amount, or compare deduction totals to separate a raise from deduction changes."}}, {"@type": "Question", "name": "Is my pay data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The comparison runs in your browser."}}]}
+</script>

@@ -1,0 +1,73 @@
+<!-- Short title: Bill Creep Checker | Full title: Bill Creep Checker - Find Rising Monthly Bills | FreeToolsPedia | Search description: Free bill creep checker: compare old and new monthly bills to find quiet price rises and yearly cost. No sign-up, runs in your browser. | Slug: bill-creep-checker | data-cat: money | Homepage card: Find monthly bills that quietly went up. -->
+<div id="ftp-bcc">
+<style>
+#ftp-bcc{box-sizing:border-box;color:#1c2b1c;line-height:1.6}#ftp-bcc *{box-sizing:border-box}
+#ftp-bcc .bcc-sub{color:#4b5b4b;font-size:16px}#ftp-bcc .bcc-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#ftp-bcc h2{font-size:21px;margin:30px 0 8px;color:#14532d;line-height:1.3}#ftp-bcc .bcc-card h2{margin-top:0}#ftp-bcc p{margin:8px 0}#ftp-bcc a{color:#14532d}
+#ftp-bcc label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#ftp-bcc input,#ftp-bcc select,#ftp-bcc textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+#ftp-bcc textarea{min-height:150px;line-height:1.55;resize:vertical}#ftp-bcc input:focus,#ftp-bcc select:focus,#ftp-bcc textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#ftp-bcc .bcc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ftp-bcc .bcc-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-bcc .bcc-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}#ftp-bcc .bcc-privacy strong{color:#14532d}
+#ftp-bcc .bcc-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-bcc .bcc-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;margin:16px 0}#ftp-bcc .bcc-big{font-size:26px;font-weight:800;color:#14532d}
+#ftp-bcc .bcc-note{font-size:13px;color:#6b7a6b}#ftp-bcc .bcc-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+#ftp-bcc .bcc-tblwrap{overflow-x:auto}#ftp-bcc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+#ftp-bcc th,#ftp-bcc td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}#ftp-bcc th{background:#14532d;color:#fff}
+#ftp-bcc .bcc-faq p{margin:4px 0 14px}#ftp-bcc .bcc-faq strong{color:#14532d}
+@media(max-width:640px){#ftp-bcc .bcc-grid{grid-template-columns:1fr}#ftp-bcc .bcc-card{padding:16px}#ftp-bcc .bcc-big{font-size:21px}}
+</style>
+
+<p class="bcc-sub"><strong>Bills quietly rising?</strong> Compare last year and this year to see which fixed bills crept up and what they cost over a year.</p>
+<div class="bcc-privacy"><strong>Private and free:</strong> no sign-up and no upload. This tool runs in your browser.</div>
+<div class="bcc-card"><h2>Bill Creep Checker</h2>
+<div class="bcc-grid"><div><label for="bcc-old">Old monthly bills: Name, amount</label><textarea id="bcc-old">Internet, 60
+Phone, 45
+Streaming, 15
+Gym, 30
+Insurance, 120</textarea></div>
+<div><label for="bcc-new">New monthly bills: Name, amount</label><textarea id="bcc-new">Internet, 72
+Phone, 45
+Streaming, 23
+Gym, 39
+Insurance, 138</textarea></div></div>
+<button class="bcc-btn" id="bcc-make" type="button">Check bill creep</button><div id="bcc-result" aria-live="polite"></div></div>
+<h2>Worked example</h2><p>Old bills total <strong>$270</strong> a month. New bills total <strong>$317</strong>. That is <strong>$47 more a month</strong>, or <strong>$564 a year</strong>. Insurance rose most in dollars, up $18.</p>
+<h2>How to use it</h2><p>Copy the same bills from an old bank statement and a new one. Sort your attention by dollar rise first, then call, downgrade or cancel the biggest creepers.</p>
+<div class="bcc-warn"><strong>Common mistake:</strong> comparing a month with a one-time fee. Use normal monthly amounts for both lists.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="bcc-faq"><p><strong>What is bill creep?</strong><br>Small price rises on fixed monthly bills that add up over a year without you noticing.</p><p><strong>Which bill should I fix first?</strong><br>Start with the biggest dollar rise, not the biggest percentage.</p><p><strong>Are my bills uploaded?</strong><br>No. The check runs in your browser.</p><p><strong>Can I include yearly bills?</strong><br>Yes. Divide a yearly bill by 12 and enter the monthly amount in both lists.</p></div>
+<h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/subscription-audit-calculator.html">Subscription Audit Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/503020-budget-calculator.html">503020 Budget Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a></p>
+<noscript><div class="bcc-warn">This tool needs JavaScript to calculate in your browser. Please enable JavaScript, or use the worked example above as a guide.</div></noscript>
+</div>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+function parseBills(t){var m={},o=[];String(t||'').split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var i=l.lastIndexOf(',');if(i<0)return;var n=l.slice(0,i).trim(),v=Number(l.slice(i+1));if(n&&isFinite(v)){if(!(n in m))o.push(n);m[n]=v;}});return {map:m,order:o};}
+function billCreep(oldT,newT){var o=parseBills(oldT),n=parseBills(newT),names=o.order.slice();n.order.forEach(function(x){if(names.indexOf(x)<0)names.push(x);});
+var rows=names.map(function(name){var a=o.map[name]||0,b=n.map[name]||0;return {name:name,old:a,new:b,rise:Math.round((b-a)*100)/100,pct:a?Math.round((b-a)/a*1000)/10:null};}).sort(function(x,y){return y.rise-x.rise;});
+var ot=rows.reduce(function(s,r){return s+r.old;},0),nt=rows.reduce(function(s,r){return s+r.new;},0);
+return {rows:rows,oldTotal:ot,newTotal:nt,monthly:Math.round((nt-ot)*100)/100,yearly:Math.round((nt-ot)*1200)/100};}
+/*LOGIC-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function money(n){return '$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);};
+function render(){var r=billCreep($('bcc-old').value,$('bcc-new').value);
+var h='<div class="bcc-result"><div class="bcc-big">'+money(r.monthly)+' more per month</div><p>That is '+money(r.yearly)+' per year. Old total '+money(r.oldTotal)+', new total '+money(r.newTotal)+'.</p><div class="bcc-tblwrap"><table><tr><th>Bill</th><th>Old</th><th>New</th><th>Rise</th></tr>';
+r.rows.forEach(function(x){h+='<tr><td>'+esc(x.name)+'</td><td>'+money(x.old)+'</td><td>'+money(x.new)+'</td><td>'+money(x.rise)+(x.pct===null?'':' ('+x.pct+'%)')+'</td></tr>';});
+h+='</table></div></div>';$('bcc-result').innerHTML=h;}
+$('bcc-make').addEventListener('click',render);render();
+}
+})();
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bill Creep Checker", "url": "https://www.freetoolspedia.com/p/bill-creep-checker.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free bill creep checker: compare old and new monthly bills to find quiet price rises and yearly cost. No sign-up, runs in your browser.", "dateModified": "2026-12-19"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is bill creep?", "acceptedAnswer": {"@type": "Answer", "text": "Small price rises on fixed monthly bills that add up over a year without you noticing."}}, {"@type": "Question", "name": "Which bill should I fix first?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the biggest dollar rise, not the biggest percentage."}}, {"@type": "Question", "name": "Are my bills uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The check runs in your browser."}}, {"@type": "Question", "name": "Can I include yearly bills?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Divide a yearly bill by 12 and enter the monthly amount in both lists."}}]}
+</script>

@@ -1,0 +1,65 @@
+<!-- Short title: HYSA Interest Calculator | Full title: HYSA Interest Calculator - High-Yield Savings | FreeToolsPedia | Search description: Free HYSA interest calculator: estimate high-yield savings growth with monthly deposits and APY. No sign-up, runs in your browser. | Slug: hysa-interest-calculator | data-cat: savings | Homepage card: Estimate high-yield savings account growth. -->
+<div id="ftp-hysa">
+<style>
+#ftp-hysa{box-sizing:border-box;color:#1c2b1c;line-height:1.6}#ftp-hysa *{box-sizing:border-box}
+#ftp-hysa .hysa-sub{color:#4b5b4b;font-size:16px}#ftp-hysa .hysa-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#ftp-hysa h2{font-size:21px;margin:30px 0 8px;color:#14532d;line-height:1.3}#ftp-hysa .hysa-card h2{margin-top:0}#ftp-hysa p{margin:8px 0}#ftp-hysa a{color:#14532d}
+#ftp-hysa label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#ftp-hysa input,#ftp-hysa select,#ftp-hysa textarea{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid #b9c9b9;border-radius:9px;background:#fff;font-family:inherit;color:#1c2b1c}
+#ftp-hysa textarea{min-height:150px;line-height:1.55;resize:vertical}#ftp-hysa input:focus,#ftp-hysa select:focus,#ftp-hysa textarea:focus{outline:2px solid #22a35a;border-color:#22a35a}
+#ftp-hysa .hysa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ftp-hysa .hysa-btn{background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin:10px 6px 6px 0;font-family:inherit}
+#ftp-hysa .hysa-privacy{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:14px 16px;margin:18px 0}#ftp-hysa .hysa-privacy strong{color:#14532d}
+#ftp-hysa .hysa-warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin:18px 0}
+#ftp-hysa .hysa-result{background:#eaf7ee;border:1px solid #bfe6c8;border-radius:12px;padding:16px;margin:16px 0}#ftp-hysa .hysa-big{font-size:26px;font-weight:800;color:#14532d}
+#ftp-hysa .hysa-note{font-size:13px;color:#6b7a6b}#ftp-hysa .hysa-formula{background:#f4f7f4;border:1px solid #dce5dc;border-radius:10px;padding:12px 16px;font-family:monospace;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+#ftp-hysa .hysa-tblwrap{overflow-x:auto}#ftp-hysa table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+#ftp-hysa th,#ftp-hysa td{border:1px solid #dce5dc;padding:8px 10px;text-align:left}#ftp-hysa th{background:#14532d;color:#fff}
+#ftp-hysa .hysa-faq p{margin:4px 0 14px}#ftp-hysa .hysa-faq strong{color:#14532d}
+@media(max-width:640px){#ftp-hysa .hysa-grid{grid-template-columns:1fr}#ftp-hysa .hysa-card{padding:16px}#ftp-hysa .hysa-big{font-size:21px}}
+</style>
+
+<p class="hysa-sub"><strong>How much will a high-yield savings account earn?</strong> Enter balance, APY, monthly deposit and years.</p>
+<div class="hysa-privacy"><strong>Private and free:</strong> no sign-up and no upload. This tool runs in your browser.</div>
+<div class="hysa-card"><h2>HYSA Interest Calculator</h2>
+<div class="hysa-grid">
+<div><label for="hysa-bal">Starting balance ($)</label><input type="number" id="hysa-bal" value="10000" min="0" step="any"></div>
+<div><label for="hysa-apy">APY (%)</label><input type="number" id="hysa-apy" value="4.2" min="0" step="any"></div>
+<div><label for="hysa-dep">Monthly deposit ($)</label><input type="number" id="hysa-dep" value="200" min="0" step="any"></div>
+<div><label for="hysa-years">Years</label><input type="number" id="hysa-years" value="2" min="0" step="any"></div>
+</div>
+<button class="hysa-btn" id="hysa-make" type="button">Calculate interest</button><div id="hysa-result" aria-live="polite"></div></div>
+<h2>Worked example</h2><p>Start with <strong>$10,000</strong> at <strong>4.2% APY</strong>, add <strong>$200 a month</strong> for <strong>2 years</strong>. You deposit $4,800 more, earn about <strong>$1,052.08</strong> interest, and end near <strong>$15,852.08</strong>.</p>
+<h2>APY, explained simply</h2><p>APY already includes compounding for a year. This tool converts APY to a monthly rate, adds your deposit each month, and assumes the APY stays the same. Real HYSA rates are variable and can change. Check deposit insurance at <a href="https://www.fdic.gov/resources/deposit-insurance/">FDIC deposit insurance</a> or <a href="https://ncua.gov/consumers/share-insurance-coverage">NCUA share insurance</a>. Last updated: December 19, 2026.</p>
+<div class="hysa-warn"><strong>Honest limit:</strong> estimate only, before taxes and fees. A bank can lower the APY at any time.</div>
+
+<h2>Frequently asked questions</h2>
+<div class="hysa-faq"><p><strong>Is HYSA interest guaranteed?</strong><br>No. Most HYSA rates are variable and the bank can change the APY.</p><p><strong>What is the difference between APY and interest rate?</strong><br>APY includes compounding over a year, so APY is the better number for comparing savings accounts.</p><p><strong>Are HYSA deposits insured?</strong><br>At FDIC-insured banks or NCUA-insured credit unions, deposits are insured within limits. Verify the institution.</p><p><strong>Does this include taxes?</strong><br>No. Savings interest is usually taxable income, so keep tax in mind.</p></div>
+<h2>More free tools</h2>
+<p><a href="https://www.freetoolspedia.com/p/compound-interest-calculator.html">Compound Interest Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/emergency-fund-calculator.html">Emergency Fund Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/52-week-savings-challenge-calculator.html">52-Week Savings Challenge Calculator</a> &middot; <a href="https://www.freetoolspedia.com/p/percentage-calculator.html">Percentage Calculator</a></p>
+<noscript><div class="hysa-warn">This tool needs JavaScript to calculate in your browser. Please enable JavaScript, or use the worked example above as a guide.</div></noscript>
+</div>
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+function hysa(bal,apy,dep,years){var months=Math.round(years*12),mr=Math.pow(1+apy/100,1/12)-1,b=bal;
+for(var i=0;i<months;i++){b=b*(1+mr)+dep;}
+var deposits=dep*months;return {end:Math.round(b*100)/100,deposits:Math.round(deposits*100)/100,interest:Math.round((b-bal-deposits)*100)/100,months:months};}
+/*LOGIC-END*/
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function money(n){return '$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+if(typeof document!=='undefined'){
+var $=function(id){return document.getElementById(id);};
+function render(){var r=hysa(Number($('hysa-bal').value)||0,Number($('hysa-apy').value)||0,Number($('hysa-dep').value)||0,Number($('hysa-years').value)||0);
+$('hysa-result').innerHTML='<div class="hysa-result"><div class="hysa-big">'+money(r.end)+'</div><p>Interest earned: '+money(r.interest)+' &middot; Deposits added: '+money(r.deposits)+' over '+r.months+' months.</p></div>';}
+$('hysa-make').addEventListener('click',render);render();
+}
+})();
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "HYSA Interest Calculator", "url": "https://www.freetoolspedia.com/p/hysa-interest-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free HYSA interest calculator: estimate high-yield savings growth with monthly deposits and APY. No sign-up, runs in your browser.", "dateModified": "2026-12-19"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is HYSA interest guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Most HYSA rates are variable and the bank can change the APY."}}, {"@type": "Question", "name": "What is the difference between APY and interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "APY includes compounding over a year, so APY is the better number for comparing savings accounts."}}, {"@type": "Question", "name": "Are HYSA deposits insured?", "acceptedAnswer": {"@type": "Answer", "text": "At FDIC-insured banks or NCUA-insured credit unions, deposits are insured within limits. Verify the institution."}}, {"@type": "Question", "name": "Does this include taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Savings interest is usually taxable income, so keep tax in mind."}}]}
+</script>
